@@ -11,3 +11,4 @@
 | 2026-11-25 | 공통 컴포넌트 `className`은 배치·간격에만, 간격은 `2`·`4`·`6` 세 단계만 (`AGENTS.md` 5.1.1) | 페이지마다 컴포넌트 모양·간격이 달라지는 것 방지 |
 | 2026-11-25 | 컴포넌트 사용 규칙 문서 `docs/components/{이름}.md`를 필요한 것부터 작성 | 전체를 한 번에 만들면 문서끼리 어긋나기 쉬움 |
 | 2026-11-25 | `vite.config.ts`의 `base`를 `/publishTemplate/` → `/`로 변경, GitHub Pages 배포 워크플로 제외 | 원본 저장소 배포용 설정이므로 이 프로젝트에 맞지 않음 |
+| 2026-11-29 | GitHub Pages 배포 워크플로 추가(`.github/workflows/deploy.yml`), `base`는 `BASE_PATH` 환경 변수로 지정(배포 시 `/ssot-test1/`, 로컬은 `/`) | `https://soi8511240.github.io/ssot-test1/`로 공유하기 위해. 로컬 개발 경로는 그대로 유지 |

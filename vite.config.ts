@@ -12,7 +12,8 @@ export default defineConfig(() => {
   // const backendUrl = env.VITE_BACKEND_URL || "http://localhost:8080";
 
   return {
-    base: "/",
+    // GitHub Pages 배포 시 워크플로에서 BASE_PATH=/ssot-test1/ 로 지정
+    base: process.env.BASE_PATH ?? "/",
     plugins: [react(), svgr(), tailwindcss()],
     resolve: {
       alias: {
