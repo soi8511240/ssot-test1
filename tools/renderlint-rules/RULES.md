@@ -9,7 +9,7 @@
 - renderlint 규칙 이름: renderlint v0.2.0(npm @yitec/renderlint) docs/rules.md의 규칙 이름. 검사 대상만 참고하고 문장·기준은 새로 썼습니다.
 - WCAG 2.2: W3C 성공 기준 번호
 - Core Web Vitals: web.dev 기준 수치
-- AGENTS.md·stack/react.md·doc-history.md: 이 프로젝트 문서의 장 번호
+- AGENTS.md·stack.md·doc-history.md: 이 프로젝트 문서의 장 번호
 -->
 
 
@@ -185,15 +185,15 @@ C3 renderlint line-length
 | D3 | 필수 | 아이콘이 크기 지정 없이 커지지 않았는가 | 아이콘 SVG에 폭·높이가 있음 | 측정 |
 | D4 | 필수 | 이모지를 아이콘 대신 쓰지 않았는가 | UI에 이모지 없음. 아이콘은 `src/assets/icons/` → `lucide-react` | 측정+코드 |
 | D5 | 권장 | 아이콘이 옆 글자와 세로 중앙이 맞는가 | 눈에 띄게 위아래로 어긋나지 않음 (`items-center`) | 측정 |
-| D6 | 필수 | 이미지에 `alt`가 있는가 (`AGENTS.md` 5.4) | `alt` 속성 존재. 정보 전달 이미지는 의미 있는 글, 장식이면 `alt=""` | 측정 |
+| D6 | 필수 | 이미지에 `alt`가 있는가 (`AGENTS.md` 6.1) | `alt` 속성 존재. 정보 전달 이미지는 의미 있는 글, 장식이면 `alt=""` | 측정 |
 
 <!-- 근거
 D1 renderlint broken-image
 D2 renderlint image-distortion
 D3 renderlint oversized-icon
-D4 renderlint emoji, AGENTS.md 5.4 (아이콘 위치·순서)
+D4 renderlint emoji, AGENTS.md 6.1 (아이콘 위치·순서)
 D5 renderlint icon-misaligned
-D6 renderlint missing-alt, AGENTS.md 5.4 (등급 필수, alt 작성법)
+D6 renderlint missing-alt, AGENTS.md 6.1 (등급 필수, alt 작성법)
 -->
 
 ### E. 폼 컨트롤
@@ -214,7 +214,7 @@ E2 renderlint input-icon-overlap
 E3 renderlint checkbox-layout
 E4 renderlint dropdown-arrow
 E5 renderlint control-height-mismatch
-E6 renderlint cramped-control, AGENTS.md 5.1.1 (8px = gap-2)
+E6 renderlint cramped-control, design.md 6장 간격 (8px = gap-2)
 E7 renderlint button-text-wrap
 -->
 
@@ -223,7 +223,7 @@ E7 renderlint button-text-wrap
 | 코드 | 등급 | 확인할 것 | 합격 조건 | 수단 |
 | --- | --- | --- | --- | --- |
 | F1 | 필수 | 버튼·링크 안에 또 버튼·링크가 없는가 | 중첩 없음 | 측정 |
-| F2 | 필수 | 아이콘만 있는 버튼, 입력칸에 이름이 있는가 (`AGENTS.md` 5.4·6.1) | `aria-label` 또는 연결된 `<label>`. placeholder만으로는 불합격 | 측정 |
+| F2 | 필수 | 아이콘만 있는 버튼, 입력칸에 이름이 있는가 (`AGENTS.md` 6.1) | `aria-label` 또는 연결된 `<label>`. placeholder만으로는 불합격 | 측정 |
 | F3 | 필수 | 포커스가 눈에 보이는가 (WCAG 2.4.7, `AGENTS.md` 6.1) | Tab으로 갔을 때 테두리·링 등 변화가 있음 | 조작 |
 | F4 | 권장 | 터치 영역이 충분한가 (WCAG 2.5.8) | 24×24px 이상, 주요 버튼 44×44px 권장 | 측정 |
 | F5 | 필수 | `aria-labelledby`·`aria-describedby`·`<label for>`가 실제 id를 가리키는가 (`AGENTS.md` 6.1) | 가리키는 요소가 있음. React는 `useId()` | 측정 |
@@ -235,10 +235,10 @@ E7 renderlint button-text-wrap
 
 <!-- 근거
 F1 renderlint nested-interactive
-F2 renderlint unlabeled-control, AGENTS.md 5.4·6.1 (등급 필수)
+F2 renderlint unlabeled-control, AGENTS.md 6.1 (등급 필수)
 F3 renderlint focus-indicator, WCAG 2.2 2.4.7, AGENTS.md 6.1 (등급 필수)
 F4 renderlint tap-target, WCAG 2.2 2.5.8
-F5 renderlint aria-reference, AGENTS.md 6.1 (등급 필수), stack/react.md 5장 (useId)
+F5 renderlint aria-reference, AGENTS.md 6.1 (등급 필수), stack.md 5장 (useId)
 F6 renderlint label-in-name, WCAG 2.2 2.5.3
 F7 renderlint tooltip-keyboard, WCAG 2.2 2.1.1 (키보드로 열기), 1.4.13 (Esc로 닫기)
 F8 renderlint focus-obscured, WCAG 2.2 2.4.11
@@ -320,7 +320,7 @@ H8 renderlint back-navigation
 
 다음은 화면이 아니라 코드로 확인하므로 `AGENTS.md`를 봅니다.
 
-- hex 색 직접 사용 금지 (5.3)
-- 간격 `2`·`4`·`6`, 공통 컴포넌트 `className` 덮어쓰기 금지 (5.1.1)
+- hex 색 직접 사용 금지 (design.md 6장)
+- 간격 `2`·`4`·`6`, 공통 컴포넌트 `className` 덮어쓰기 금지 (design.md 6장, stack.md 4장)
 - 새 페이지 퍼블리싱 목록 등록 (6.2)
 - `<button>`에 `type` 지정 (6.1). 화면에서는 F10으로 보고, 코드에서는 `<button`에 `type`이 빠진 곳을 찾습니다. 공통 `Button`은 기본값이 `button`이라 따로 적지 않아도 됩니다

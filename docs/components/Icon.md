@@ -1,7 +1,7 @@
 # Icon
 
 > 파일: `src/components/ui/Icon/Icon.tsx` (+ `Icon.types.ts`, 그림 파일 `src/assets/icons/*.svg`) · 가이드: `/guide/icon` (Samples · Playground 탭)
-> 기준: 컴포넌트 코드 (2026-11-25). 규칙: `AGENTS.md` 5.1.1
+> 기준: 컴포넌트 코드 (2026-11-25). 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
 import { Icon } from "@/components/ui";
@@ -26,6 +26,7 @@ import { Icon } from "@/components/ui";
 | 날짜 | `calendar` · `datepicker-left` · `datepicker-right` · `datepicker-left-double` · `datepicker-right-double` |
 | 기타 | `admin` · `user-settings` · `ai-agent-line` · `calculator-on` · `identification-on` · `desktop-icon` · `logo` |
 
+- 아이콘은 `src/assets/icons/`(SVG)에 두고 `Icon` 컴포넌트 또는 `vite-plugin-svgr`(`?react`)로 사용합니다. 파일명은 kebab-case로 용도를 알 수 있게 작성합니다. 예: `arrow-down.svg`
 - 새 아이콘은 `src/assets/icons/`에 svg를 넣고 `Icon.types.ts`의 `IconName`에도 이름을 추가합니다.
 - 색은 svg 파일에 들어 있습니다. 글자색을 따라가는 것(`currentColor`)은 `admin`, `datepicker-*` 5개뿐입니다. 나머지는 색이 고정입니다.
 

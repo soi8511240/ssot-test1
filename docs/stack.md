@@ -1,4 +1,4 @@
-# React 스택 규칙 (`docs/stack/react.md`)
+# React 스택 규칙 (`docs/stack.md`)
 
 > `docs/requirements.md` 0장의 스택이 **React + TypeScript**일 때 읽는 파일입니다.
 > 공통 규칙(무엇을 지킬지)은 `AGENTS.md`에 있고, 이 파일은 그 규칙을 **이 프로젝트에서 어떻게 구현하는지**만 정의합니다.
@@ -14,7 +14,7 @@
 | 프레임워크 | React 19 | 함수형 컴포넌트와 Hooks |
 | 언어 | TypeScript 5.9 | `strict: true` |
 | 라우팅 | React Router 7 | `src/routes/routes.tsx` |
-| 스타일 | Tailwind CSS 4, CSS/SCSS(`sass-embedded`), CSS Modules | `AGENTS.md` 5.3 |
+| 스타일 | Tailwind CSS 4, CSS/SCSS(`sass-embedded`), CSS Modules | 12장 |
 | 공통 UI 기반 | Radix UI(`radix-ui`), `class-variance-authority`, `clsx`, `tailwind-merge` (`cn()` in `src/lib/utils.ts`) | shadcn 설정은 `components.json` |
 | 아이콘 | `src/assets/icons/*.svg` + `Icon` 컴포넌트, 보조 `lucide-react` | |
 | 슬라이드 | Swiper 12 | `src/components/ui/SwiperCustom/` |
@@ -88,6 +88,8 @@ tools/                           # 빌드에 들어가지 않는 작업 도구·
 └── renderlint-rules/            # 화면 검수 체크리스트 (RULES.md, 에이전트 공용)
 ```
 
+- 트리에 없는 폴더를 추가하면 이 트리를 갱신합니다.
+
 **퍼블리싱 페이지 자동 라우팅**
 
 - `src/publish/pages/**/*.tsx` 파일은 `import.meta.glob`으로 읽어 `/publish/{파일 경로}`로 자동 등록됩니다. `PageLayoutBasic` 레이아웃 안에서 렌더링됩니다.
@@ -127,6 +129,13 @@ function Sample({ className, variant, ...props }: SampleProps) {
 export { Sample };
 ```
 
+**className 사용 범위**
+
+- 공통 컴포넌트(`src/components/ui`)의 **색·크기·모양**은 `className`으로 덮어쓰지 않습니다. 필요한 모양이 없으면 컴포넌트에 `variant`(cva)를 추가하고 가이드 샘플과 `docs/components/{이름}.md`를 함께 갱신합니다.
+- 페이지에서 `className`은 **배치·간격**에만 씁니다. (예: `flex`, `grid`, `grid-cols-2`, `items-center`, `justify-between`, `w-full`, `gap-4`, `mt-6`)
+    - 금지 예: `<Button className="bg-red-500 h-12 rounded-none">`, `<Input className="text-lg border-2">`
+- 간격 값은 `docs/design.md` 6장 **간격**을 따릅니다.
+
 ## 5. 공통 규칙 ↔ 구현 대응표
 
 | 공통 규칙 (`AGENTS.md`) | 구현 |
@@ -142,13 +151,16 @@ export { Sample };
 ## 6. TypeScript 및 상태 관리
 
 - `any`는 ESLint에서 허용되어 있지만, 새 코드에서는 구체적인 타입이나 `unknown`을 우선 사용합니다.
+- 같은 상태를 중복 관리하지 않고, 계산 가능한 값은 원본 상태에서 도출합니다.
+- 상태는 그 상태를 쓰는 가장 가까운 공통 부모에서 관리합니다.
 - 단순한 화면 상태는 `useState`, 여러 페이지 공유 상태만 Context 또는 `zustand`를 사용합니다.
-- 상태 변경 시 배열·객체는 새 값으로 교체합니다.
+- 상태 변경 시 배열·객체는 새 값으로 교체합니다. (불변성 유지)
 - 직접 등록한 이벤트 리스너는 `useEffect` cleanup에서 해제합니다.
 
 ## 7. 슬라이드 (Swiper)
 
-- `@/components/ui`에서 export하는 `Swiper`, `SwiperSlide`, `Navigation`, `SwiperPagination`을 사용합니다. 예시는 `src/publish/pages/home.tsx`와 `/guide/swiper`를 참고합니다.
+- 슬라이드·캐러셀은 `@/components/ui`에서 export하는 `Swiper`, `SwiperSlide`, `Navigation`, `SwiperPagination`으로 구현하며 직접 구현하지 않습니다. 예시는 `src/publish/pages/home.tsx`와 `/guide/swiper`를 참고합니다.
+- 자동 재생·페이지네이션·네비게이션은 디자인·요구사항에 있을 때만 추가합니다.
 
 ## 8. 조회 목록: 데이터 없음
 
@@ -184,3 +196,29 @@ export { Sample };
 - [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
 - [ ] `vite.config.ts`, `tsconfig*.json`, `main.tsx`를 이유 없이 수정하지 않았다.
 - [ ] 직접 등록한 이벤트 리스너를 cleanup에서 해제했다.
+
+## 11. 이름 규칙 (가이드 `/guide/naming-convention`)
+
+| 대상 | 규칙 | 예시 |
+| --- | --- | --- |
+| 컴포넌트 함수, 타입 | PascalCase | `SampleUserCard`, `ButtonProps` |
+| 변수, 함수, 객체 key | camelCase | `userName`, `fetchUserList` |
+| 이벤트 핸들러 | `handle` + 대상 + 동사 | `handleClickSave` |
+| Boolean | `is/has/can/should` 접두어 | `isOpen`, `hasError` |
+| 상수 | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT` |
+| 커스텀 훅 | `use` + camelCase | `useScrollSpy` |
+| 가이드 샘플 파일 | camelCase, `sample` 접두어 | `sampleButton.tsx` |
+| 커스텀 CSS 클래스 | camelCase | `.userCardWrap` |
+| Tailwind·외부 라이브러리 클래스 | kebab-case 그대로 | `flex`, `swiper-slide` |
+
+- 축약어는 팀 공통 약속어만 허용합니다. 약속어: `icon`, `btn`, `inner`, `area`, `wrap`, `box`, `list`/`item`, `title`/`desc`, `thumb`, `content`, `header`/`body`/`footer`, `form`/`field`
+
+## 12. 스타일 (가이드 `/guide/tailwind-strategy`)
+
+- **컴포넌트 규칙은 SCSS/CSS, 페이지 유동 배치는 Tailwind `className`**으로 혼용합니다.
+    - 공통 컴포넌트의 기본 스타일, variant, size, 상태 스타일 → 컴포넌트 폴더의 스타일 파일(`.module.css`/`.module.scss`/`.scss`)
+    - 페이지 단위 레이아웃, 반응형 그리드·간격, 정렬 → Tailwind 유틸리티 클래스
+- 기존 `module.css` 구간은 점진적으로 SCSS로 통일하는 것을 권장하되, 요청 없이 일괄 변환하지 않습니다.
+- 전역 스타일은 `src/assets/styles/global.css`에서 `_font.css` → `_color.css` → `_base.css` → `_layout.css` → `_mixin.scss` → `common.scss` → `contents.scss` 순서로 불러옵니다. 페이지 전용 공통 스타일은 `contents.scss`에 둡니다.
+- 인라인 `style`은 런타임에 계산되는 동적 값에만 사용합니다. 고정 값은 Tailwind 클래스나 스타일 파일로 작성합니다.
+- 색상 사용 규칙과 반응형 기준은 `docs/design.md` 6장을 따릅니다.

@@ -1,7 +1,7 @@
 # Accordion
 
 > 파일: `src/components/ui/Accordion/Accordion.tsx` (+ `Accordion.variants.ts`, `Accordion.module.scss`) · 가이드: `/guide/accordion` (Samples · Playground 탭)
-> 기준: 컴포넌트 코드 (2026-11-25). 규칙: `AGENTS.md` 5.1.1
+> 기준: 컴포넌트 코드 (2026-11-25). 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
 import {
@@ -32,7 +32,7 @@ import {
 | 처음부터 열림 | `defaultValue="item-2"` | 주계약 보장은 기본으로 펼침 |
 | 비활성 항목 | `AccordionItem disabled` | 가입 불가 특약 |
 
-- 가이드의 "커스텀 스타일이 적용된 Accordion"(컴팩트·강조) 예시는 `className`으로 테두리·배경·글자 크기를 바꾸므로 5.1.1에 맞지 않습니다. **따라 쓰지 않습니다.** 그런 모양이 필요하면 variant에 스타일을 먼저 만들어 달라고 요청합니다.
+- 가이드의 "커스텀 스타일이 적용된 Accordion"(컴팩트·강조) 예시는 `className`으로 테두리·배경·글자 크기를 바꾸므로 className 사용 범위(`docs/stack.md` 4장)에 맞지 않습니다. **따라 쓰지 않습니다.** 그런 모양이 필요하면 variant에 스타일을 먼저 만들어 달라고 요청합니다.
 
 ## 접근성
 

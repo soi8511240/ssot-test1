@@ -14,7 +14,7 @@ Vercel의 `vercel-react-best-practices`(MIT)를 이 프로젝트(Vite 7 + React 
 
 ## 이 프로젝트에서의 우선순위 (먼저 읽기)
 
-1. **`AGENTS.md`와 `docs/stack/react.md`가 이 스킬보다 우선합니다.** 충돌하면 프로젝트 규칙을 따르고, 차이를 사용자에게 보고합니다.
+1. **`AGENTS.md`와 `docs/stack.md`가 이 스킬보다 우선합니다.** 충돌하면 프로젝트 규칙을 따르고, 차이를 사용자에게 보고합니다.
 2. **import 경로:** 공통 컴포넌트는 `@/components/ui`에서 가져옵니다. barrel import를 개별 경로로 바꾸자고 제안하지 않습니다 (`rules/bundle-barrel-imports.md`).
 3. **데이터 요청:** SWR을 쓰지 않고, 이미 있는 `@tanstack/react-query`를 씁니다 (`rules/client-query-dedup.md`). 퍼블리싱 단계에서는 실제 API를 연동하지 않습니다.
 4. **새 라이브러리 금지:** 규칙을 지키려고 패키지를 새로 설치하지 않습니다. 필요하면 이유를 설명하고 승인을 받습니다.

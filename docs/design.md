@@ -3,7 +3,7 @@
 > 이 문서는 **어떻게 만드는지** 정의하는 설계 문서입니다.
 > 기능 요구사항은 `docs/requirements.md`, AI 개발 및 코딩 규칙은 `AGENTS.md`를 따릅니다.
 > **현재 작업 범위:** React + TypeScript 퍼블리싱 전용
-> 마지막 수정: 2026-11-25
+> 마지막 수정: 2026-11-30
 
 ---
 
@@ -38,12 +38,13 @@ App (ThemeProvider)
 
 ### 1.3 폴더 구조
 
-`docs/stack/react.md` 3장을 따릅니다.
+`docs/stack.md` 3장을 따릅니다.
 
 ## 2. 컴포넌트 명세
 
 > 프로젝트에 포함된 공통 UI 컴포넌트 목록입니다. 사용 규칙은 `docs/components/{이름}.md`(작성된 것 12개: Accordion, AlertDialog, Button, Card, Chart, Checkbox, Chip, Collapsible, DatePicker, Icon, Input, InputStepper), 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
 > 화면 분석(`AGENTS.md` 6.4 2단계)에서 부족한 컴포넌트·variant가 나오면 `상태`를 `제안`으로 추가하고, 승인 후 `승인`으로 바꿔 `docs/tasks.md`에 등록합니다.
+> 새 공통 컴포넌트는 2곳 이상에서 쓰일 때만 만들고, 1곳에서만 쓰는 UI는 해당 페이지 파일 안에 작성합니다.
 
 | 컴포넌트 | 위치 (`components/ui/`) | 가이드 | 상태 |
 | --- | --- | --- | --- |
@@ -127,6 +128,22 @@ App (ThemeProvider)
 
 - 폰트: Pretendard Variable (`src/assets/fonts/PretendardVariable.woff2`)
 - 전체 값은 `/guide/color`, `/guide/font`에서 확인합니다.
+
+**색상 사용**
+
+- 색상은 하드코딩하지 않고 토큰(`var(--primary)`, `--font-*`, `--bg-*`, `--line*` 등, 위 표)이나 대응되는 Tailwind 색(`text-primary`, `bg-base` 등)을 사용합니다. 다크모드는 `.dark` 클래스로 토큰 값이 바뀌므로 hex 직접 사용을 최소화합니다.
+
+**반응형 기준**
+
+- Mobile `360~767`, Tablet `768~1023`, Desktop `1024~1439`, Wide `1440+`
+
+**간격**
+
+- 간격(`gap-*`, `space-*`, `m*-*`, `p*-*`)은 **`2`(8px)·`4`(16px)·`6`(24px) 세 단계만** 씁니다.
+    - `2`: 라벨과 입력창, 버튼끼리 등 작은 묶음
+    - `4`: 입력 항목 사이, 카드 사이 (기본)
+    - `6`: 페이지 안 구역 사이
+- 세 단계로 표현할 수 없는 간격이 디자인에 있으면 임의 값(`gap-[13px]` 등)을 쓰지 않고 사용자에게 확인합니다.
 
 ## 7. API / 데이터 소스
 

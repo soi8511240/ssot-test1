@@ -69,6 +69,6 @@
     - 접근성: DatePicker 월·연 이동 버튼 이름 없음, 지우기(×) 키보드 불가, 기간 선택 라벨 연결 불가 / InputStepper −·+ 버튼 이름 고정 / Chart 대체 설명 불가 / Icon `aria-hidden` 기본값 없음 / Accordion 포커스 시 크기 흔들림
     - 스타일 미적용: Accordion variant·size 11개, AlertDialog `size="sm"`, Icon 색 지정(27개 SVG 색 고정, 글자색 덮어씀), Chart 원형 차트 고정 색
     - 동작·타입: DatePicker 기간 비우기 반영 안 됨, InputStepper 직접 입력 범위 제한 없음, AccordionContent className 이중 적용, Checkbox children 사용 시 ref 미연결, Chip `color` 아무 문자열 허용
-    - 가이드 샘플의 5.1.1 위반(Accordion 커스텀 예시, Chip·Collapsible·Icon 샘플 일부) 정리
+    - 가이드 샘플의 className 사용 범위(`docs/stack.md` 4장) 위반(Accordion 커스텀 예시, Chip·Collapsible·Icon 샘플 일부) 정리
 - [ ] 빌드 결과 번들 크기 경고(가이드의 shiki 언어 번들 등) 검토
 - [ ] 실제 API 연동
