@@ -14,7 +14,7 @@
 | 프레임워크 | React 19 | 함수형 컴포넌트와 Hooks |
 | 언어 | TypeScript 5.9 | `strict: true` |
 | 라우팅 | React Router 7 | `src/routes/routes.tsx` |
-| 스타일 | Tailwind CSS 4, CSS/SCSS(`sass-embedded`), CSS Modules | 12장 |
+| 스타일 | Tailwind CSS 4, CSS/SCSS(`sass-embedded`), CSS Modules | 10장 |
 | 공통 UI 기반 | Radix UI(`radix-ui`), `class-variance-authority`, `clsx`, `tailwind-merge` (`cn()` in `src/lib/utils.ts`) | shadcn 설정은 `components.json` |
 | 아이콘 | `src/assets/icons/*.svg` + `Icon` 컴포넌트, 보조 `lucide-react` | |
 | 슬라이드 | Swiper 12 | `src/components/ui/SwiperCustom/` |
@@ -83,9 +83,6 @@ src/
         ├── hooks/               # 훅 샘플 페이지
         ├── layout/              # 레이아웃 샘플 페이지
         └── pageFeatures/        # 페이지 기능 샘플 페이지
-
-tools/                           # 빌드에 들어가지 않는 작업 도구·자료
-└── renderlint-rules/            # 화면 검수 체크리스트 (RULES.md, 에이전트 공용)
 ```
 
 - 트리에 없는 폴더를 추가하면 이 트리를 갱신합니다.
@@ -104,7 +101,7 @@ tools/                           # 빌드에 들어가지 않는 작업 도구·
 - 기존 코드 방식을 따릅니다. 컴포넌트는 `function` 선언 또는 화살표 함수 모두 허용하며, 같은 파일 안에서는 기존 스타일에 맞춥니다.
 - 공통 UI 컴포넌트는 **이름 있는 export**(`export { Button }`)로 내보내고 `src/components/ui/index.ts`에 추가합니다. 사용하는 쪽은 `import { Button } from "@/components/ui";`로 불러옵니다.
 - 페이지·가이드 샘플 페이지는 `export default`로 내보냅니다.
-- 변형은 `class-variance-authority`(`cva`)로 정의하고, 클래스 병합은 `cn()`(`@/lib/utils`)을 사용합니다. 변형을 다른 파일에서도 쓰려면 `{Name}.variants.ts`로 분리해 내보냅니다. (9장)
+- 변형은 `class-variance-authority`(`cva`)로 정의하고, 클래스 병합은 `cn()`(`@/lib/utils`)을 사용합니다. 변형을 다른 파일에서도 쓰려면 `{Name}.variants.ts`로 분리해 내보냅니다. (11장)
 - 네이티브 속성은 `React.ComponentProps<"button">` 등을 확장해 `...props`로 전달합니다.
 - import 경로는 `@/` 별칭을 사용합니다.
 
@@ -178,26 +175,7 @@ export { Sample };
 
 - 테이블은 `TableBody` 안에 `colSpan`을 준 한 행으로 넣습니다.
 
-## 9. 자동 검사
-
-| 규칙 | 도구 |
-| --- | --- |
-| 타입 오류 없음 | `pnpm build` (`tsc -b`) |
-| ESLint 권장 규칙, Hooks 규칙 | `pnpm lint` (`eslint.config.js`) |
-
-- 린트 오류 0건 상태를 유지합니다. (2026-11-25 기존 오류 정리 완료)
-- `_` 접두어 변수·인자는 "의도적으로 쓰지 않는 값"으로 보고 미사용 검사에서 제외합니다.
-- `react-refresh/only-export-components` 규칙 때문에 컴포넌트 파일(`.tsx`)에서는 **컴포넌트와 타입만** 내보냅니다. cva 변형·상수·유틸 함수는 같은 폴더의 `{Name}.variants.ts`, 훅은 별도 `.ts` 파일(예: `Portal/usePortalContainer.ts`, `providers/theme-context.ts`의 `useTheme`)에 두고 `index.ts`에서 다시 내보냅니다.
-
-## 10. 완료 전 점검
-
-- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
-- [ ] 새 페이지를 `src/publish/pages/`에 만들고 `publishing.ts`에 등록했다.
-- [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
-- [ ] `vite.config.ts`, `tsconfig*.json`, `main.tsx`를 이유 없이 수정하지 않았다.
-- [ ] 직접 등록한 이벤트 리스너를 cleanup에서 해제했다.
-
-## 11. 이름 규칙 (가이드 `/guide/naming-convention`)
+## 9. 이름 규칙 (가이드 `/guide/naming-convention`)
 
 | 대상 | 규칙 | 예시 |
 | --- | --- | --- |
@@ -213,7 +191,7 @@ export { Sample };
 
 - 축약어는 팀 공통 약속어만 허용합니다. 약속어: `icon`, `btn`, `inner`, `area`, `wrap`, `box`, `list`/`item`, `title`/`desc`, `thumb`, `content`, `header`/`body`/`footer`, `form`/`field`
 
-## 12. 스타일 (가이드 `/guide/tailwind-strategy`)
+## 10. 스타일 (가이드 `/guide/tailwind-strategy`)
 
 - **컴포넌트 규칙은 SCSS/CSS, 페이지 유동 배치는 Tailwind `className`**으로 혼용합니다.
     - 공통 컴포넌트의 기본 스타일, variant, size, 상태 스타일 → 컴포넌트 폴더의 스타일 파일(`.module.css`/`.module.scss`/`.scss`)
@@ -221,4 +199,24 @@ export { Sample };
 - 기존 `module.css` 구간은 점진적으로 SCSS로 통일하는 것을 권장하되, 요청 없이 일괄 변환하지 않습니다.
 - 전역 스타일은 `src/assets/styles/global.css`에서 `_font.css` → `_color.css` → `_base.css` → `_layout.css` → `_mixin.scss` → `common.scss` → `contents.scss` 순서로 불러옵니다. 페이지 전용 공통 스타일은 `contents.scss`에 둡니다.
 - 인라인 `style`은 런타임에 계산되는 동적 값에만 사용합니다. 고정 값은 Tailwind 클래스나 스타일 파일로 작성합니다.
-- 색상 사용 규칙과 반응형 기준은 `docs/design.md` 6장을 따릅니다.
+- 색상 사용 규칙은 `docs/design.md` 6장, 반응형 기준은 `docs/requirements.md` 5장을 따릅니다.
+
+## 11. 자동 검사
+
+| 규칙 | 도구 |
+| --- | --- |
+| 타입 오류 없음 | `pnpm build` (`tsc -b`) |
+| ESLint 권장 규칙, Hooks 규칙 | `pnpm lint` (`eslint.config.js`) |
+
+- 린트 오류 0건 상태를 유지합니다. (2026-11-25 기존 오류 정리 완료)
+- `_` 접두어 변수·인자는 "의도적으로 쓰지 않는 값"으로 보고 미사용 검사에서 제외합니다.
+- `react-refresh/only-export-components` 규칙 때문에 컴포넌트 파일(`.tsx`)에서는 **컴포넌트와 타입만** 내보냅니다. cva 변형·상수·유틸 함수는 같은 폴더의 `{Name}.variants.ts`, 훅은 별도 `.ts` 파일(예: `Portal/usePortalContainer.ts`, `providers/theme-context.ts`의 `useTheme`)에 두고 `index.ts`에서 다시 내보냅니다.
+
+## 12. 완료 전 점검
+
+- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
+- [ ] `index.ts`에서 export한 공통 컴포넌트마다 `docs/components/{이름}.md`가 있다.
+- [ ] 새 페이지를 `src/publish/pages/`에 만들고 `publishing.ts`에 등록했다.
+- [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
+- [ ] `vite.config.ts`, `tsconfig*.json`, `main.tsx`를 이유 없이 수정하지 않았다.
+- [ ] 직접 등록한 이벤트 리스너를 cleanup에서 해제했다.

@@ -42,8 +42,8 @@ App (ThemeProvider)
 
 ## 2. 컴포넌트 명세
 
-> 프로젝트에 포함된 공통 UI 컴포넌트 목록입니다. 사용 규칙은 `docs/components/{이름}.md`(작성된 것 12개: Accordion, AlertDialog, Button, Card, Chart, Checkbox, Chip, Collapsible, DatePicker, Icon, Input, InputStepper), 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
-> 화면 분석(`AGENTS.md` 6.4 2단계)에서 부족한 컴포넌트·variant가 나오면 `상태`를 `제안`으로 추가하고, 승인 후 `승인`으로 바꿔 `docs/tasks.md`에 등록합니다.
+> 프로젝트에 포함된 공통 UI 컴포넌트 목록입니다. 사용 규칙은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
+> 화면 분석(`AGENTS.md` 4.2 2단계)에서 부족한 컴포넌트·variant가 나오면 `상태`를 `제안`으로 추가하고, 승인 후 `승인`으로 바꿔 `docs/tasks.md`에 등록합니다.
 > 새 공통 컴포넌트는 2곳 이상에서 쓰일 때만 만들고, 1곳에서만 쓰는 UI는 해당 페이지 파일 안에 작성합니다.
 
 | 컴포넌트 | 위치 (`components/ui/`) | 가이드 | 상태 |
@@ -135,7 +135,7 @@ App (ThemeProvider)
 
 **반응형 기준**
 
-- Mobile `360~767`, Tablet `768~1023`, Desktop `1024~1439`, Wide `1440+`
+- `docs/requirements.md` 5장 반응형 항목을 참조합니다.
 
 **간격**
 
@@ -164,4 +164,4 @@ App (ThemeProvider)
 
 ## 10. 화면 검수
 
-- 페이지 화면을 브라우저로 자세히 검수할 때는 `tools/renderlint-rules/RULES.md`(화면 검수 체크리스트)를 기준으로 하고, 그 문서의 보고 형식을 따릅니다.
+- 페이지 화면을 브라우저로 자세히 검수할 때는 `docs/render-lint.md`(화면 검수 체크리스트)를 기준으로 하고, 그 문서의 보고 형식을 따릅니다.
