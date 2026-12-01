@@ -1,8 +1,7 @@
 # 설계 (Design)
 
 > 이 문서는 **어떻게 만드는지** 정의하는 설계 문서입니다.
-> 기능 요구사항은 `docs/requirements.md`, AI 개발 및 코딩 규칙은 `AGENTS.md`를 따릅니다.
-> **현재 작업 범위:** React + TypeScript 퍼블리싱 전용
+> 기능 요구사항은 `docs/requirements.md`, AI 작업 규칙은 `AGENTS.md`, React 코드 작성 규칙(폴더·이름·스타일·명령어)은 `docs/stack.md`를 따릅니다.
 > 마지막 수정: 2026-11-30
 
 ---
@@ -17,8 +16,10 @@ App (ThemeProvider)
 ├── /guide (Guide 셸: 헤더·검색·사이드바·다크모드)
 │   ├── /guide/ialist       퍼블리싱 목록 (PublishingList)
 │   └── /guide/{샘플}       컴포넌트·훅·레이아웃·기본설정 샘플
+├── /guide/layout           DefaultLayout 레이아웃 샘플 (독립 화면)
 ├── /guide/layout-basic     PageLayoutBasic 레이아웃 샘플 (독립 화면)
 └── /publish (PageLayoutBasic)
+    ├── /publish            → 첫 번째 페이지로 이동
     └── /publish/{페이지}   src/publish/pages/ 파일 기준 자동 라우트
 ```
 
@@ -34,7 +35,7 @@ App (ThemeProvider)
 | `PageLayoutBasic` | `components/layout/pageLayoutBasic/` | Header·본문·Footer 기본 페이지 레이아웃. `/publish/*` 페이지에 적용 |
 
 - 레이아웃 타입은 `useLayoutClass("type2")`처럼 페이지에서 지정합니다. (`/guide/layout-basic` 참고)
-- 레이아웃 공통 스타일은 `src/assets/styles/_layout.css`와 각 레이아웃의 `.module.scss`에 있습니다.
+- 레이아웃 공통 스타일은 `src/assets/styles/_layout.css`와 각 레이아웃의 CSS 모듈(`PageLayoutBasic`은 `.module.scss`, `DefaultLayout`은 `.module.css`)에 있습니다.
 
 ### 1.3 폴더 구조
 
@@ -159,9 +160,6 @@ App (ThemeProvider)
 
 - 기능 요구사항이 변경되면 `docs/requirements.md`를 먼저 확인합니다.
 - 컴포넌트 구조, 데이터 흐름, 인터랙션 등이 변경되면 이 문서를 갱신합니다.
-- 코딩 규칙이나 라이브러리 정책 변경은 `AGENTS.md`에서 관리합니다.
-- 실제 코드와 설계 문서가 다르면 임의로 수정하지 않고 차이를 확인합니다.
-
-## 10. 화면 검수
-
-- 페이지 화면을 브라우저로 자세히 검수할 때는 `docs/render-lint.md`(화면 검수 체크리스트)를 기준으로 하고, 그 문서의 보고 형식을 따릅니다.
+- 라이브러리 설치 정책은 `AGENTS.md` 2장, 사용 기술 목록과 React 코드 작성 규칙은 `docs/stack.md`에서 관리합니다.
+- 실제 코드와 설계 문서가 다를 때의 처리는 `AGENTS.md` 5장을 따릅니다.
+- 화면 검수는 `docs/render-lint.md`(화면 검수 체크리스트)를 기준으로 하고, 그 문서의 보고 형식을 따릅니다.
