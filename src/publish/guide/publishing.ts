@@ -2,6 +2,12 @@
 
 export const publishingList = [
   {
+    name: "설계 고객 목록",
+    path: "/publish/customer/list",
+    status: "완료",
+    date: "2026-12-01",
+  },
+  {
     name: "홈",
     path: "/publish/home",
     status: "완료",

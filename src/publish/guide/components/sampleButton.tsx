@@ -283,7 +283,7 @@ function SampleButtonPage() {
             title="Variants : defalut"
             description="기본 버튼의 size와 square shape 조합을 확인합니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default</div>
     <div className="gap-2 flex">
@@ -306,7 +306,7 @@ function SampleButtonPage() {
     </div>
   </div>
 </div>
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default + shape: square</div>
     <div className="gap-2 flex">
@@ -331,7 +331,7 @@ function SampleButtonPage() {
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">Sizes: default</div>
                 <div className="gap-2 flex">
@@ -358,7 +358,7 @@ function SampleButtonPage() {
                 </div>
               </div>
             </div>
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">
                   Sizes: default + shape: square
@@ -403,7 +403,7 @@ function SampleButtonPage() {
             title="Variants : defalut + color:black"
             description="기본 variant에 검정 색상 옵션을 적용한 케이스입니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default</div>
     <div className="gap-2 flex">
@@ -426,7 +426,7 @@ function SampleButtonPage() {
     </div>
   </div>
 </div>
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default + shape: square</div>
     <div className="gap-2 flex">
@@ -460,7 +460,7 @@ function SampleButtonPage() {
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">Sizes: default</div>
                 <div className="gap-2 flex">
@@ -493,7 +493,7 @@ function SampleButtonPage() {
                 </div>
               </div>
             </div>
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">
                   Sizes: default + shape: square
@@ -540,7 +540,7 @@ function SampleButtonPage() {
             title="Variants : outline"
             description="테두리형 outline 버튼의 size와 shape 조합입니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default</div>
     <div className="gap-2 flex">
@@ -563,7 +563,7 @@ function SampleButtonPage() {
     </div>
   </div>
 </div>
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default + shape: square</div>
     <div className="gap-2 flex">
@@ -588,7 +588,7 @@ function SampleButtonPage() {
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">Sizes: default</div>
                 <div className="gap-2 flex">
@@ -621,7 +621,7 @@ function SampleButtonPage() {
                 </div>
               </div>
             </div>
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">
                   Sizes: default + shape: square
@@ -668,7 +668,7 @@ function SampleButtonPage() {
             title="Variants : outline + color:gray"
             description="outline variant에 gray, grayBg 컬러를 더한 확장형 케이스입니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default</div>
     <div className="gap-2 flex">
@@ -709,7 +709,7 @@ function SampleButtonPage() {
     </div>
   </div>
 </div>
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default + shape: square</div>
     <div className="gap-2 flex">
@@ -750,7 +750,7 @@ function SampleButtonPage() {
     </div>
   </div>
 </div>
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default + shape: square + color:grayBg</div>
     <div className="gap-2 flex">
@@ -793,7 +793,7 @@ function SampleButtonPage() {
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">Sizes: default</div>
                 <div className="gap-2 flex">
@@ -834,7 +834,7 @@ function SampleButtonPage() {
                 </div>
               </div>
             </div>
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">
                   Sizes: default + shape: square
@@ -893,7 +893,7 @@ function SampleButtonPage() {
                 </div>
               </div>
             </div>
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">
                   Sizes: default + shape: square + color:grayBg
@@ -973,54 +973,54 @@ function SampleButtonPage() {
             title="Variants : outline + color:gray + iconOnly"
             description="텍스트 없이 아이콘만 표시하는 사각 outline 버튼 예시입니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default + shape: square + color:gray</div>
     <div className="gap-2 flex">
-      <Button variant="outline" color="gray" shape="square">
-        <Icon name="arrow-left-right" />
+      <Button variant="outline" color="gray" shape="square" aria-label="전환">
+        <Icon name="arrow-left-right" aria-hidden />
       </Button>
-      <Button variant="outline" color="gray" shape="square" disabled>
-        <Icon name="arrow-left-right" />
+      <Button variant="outline" color="gray" shape="square" disabled aria-label="전환">
+        <Icon name="arrow-left-right" aria-hidden />
       </Button>
     </div>
   </div>
   <div>
     <div className="mb-1.5 text-font-g">Sizes: md + shape: square + color:gray</div>
     <div className="gap-2 flex">
-      <Button variant="outline" color="gray" size="md" shape="square">
-        <Icon name="arrow-left-right" />
+      <Button variant="outline" color="gray" size="md" shape="square" aria-label="전환">
+        <Icon name="arrow-left-right" aria-hidden />
       </Button>
-      <Button variant="outline" color="gray" size="md" shape="square" disabled>
-        <Icon name="arrow-left-right" />
+      <Button variant="outline" color="gray" size="md" shape="square" disabled aria-label="전환">
+        <Icon name="arrow-left-right" aria-hidden />
       </Button>
     </div>
   </div>
   <div>
     <div className="mb-1.5 text-font-g">Sizes: sm + shape: square + color:gray</div>
     <div className="gap-2 flex">
-      <Button variant="outline" color="gray" size="sm" shape="square">
-        <Icon name="arrow-left-right" />
+      <Button variant="outline" color="gray" size="sm" shape="square" aria-label="전환">
+        <Icon name="arrow-left-right" aria-hidden />
       </Button>
-      <Button variant="outline" color="gray" size="sm" shape="square" disabled>
-        <Icon name="arrow-left-right" />
+      <Button variant="outline" color="gray" size="sm" shape="square" disabled aria-label="전환">
+        <Icon name="arrow-left-right" aria-hidden />
       </Button>
     </div>
   </div>
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">
                   Sizes: default + shape: square + color:gray
                 </div>
                 <div className="gap-2 flex">
-                  <Button variant="outline" color="gray" shape="square">
-                    <Icon name="arrow-left-right" />
+                  <Button variant="outline" color="gray" shape="square" aria-label="전환">
+                    <Icon name="arrow-left-right" aria-hidden />
                   </Button>
-                  <Button variant="outline" color="gray" shape="square" disabled>
-                    <Icon name="arrow-left-right" />
+                  <Button variant="outline" color="gray" shape="square" disabled aria-label="전환">
+                    <Icon name="arrow-left-right" aria-hidden />
                   </Button>
                 </div>
               </div>
@@ -1029,8 +1029,8 @@ function SampleButtonPage() {
                   Sizes: md + shape: square + color:gray
                 </div>
                 <div className="gap-2 flex">
-                  <Button variant="outline" color="gray" size="md" shape="square">
-                    <Icon name="arrow-left-right" />
+                  <Button variant="outline" color="gray" size="md" shape="square" aria-label="전환">
+                    <Icon name="arrow-left-right" aria-hidden />
                   </Button>
                   <Button
                     variant="outline"
@@ -1038,8 +1038,10 @@ function SampleButtonPage() {
                     size="md"
                     shape="square"
                     disabled
+
+                    aria-label="전환"
                   >
-                    <Icon name="arrow-left-right" />
+                    <Icon name="arrow-left-right" aria-hidden />
                   </Button>
                 </div>
               </div>
@@ -1048,8 +1050,8 @@ function SampleButtonPage() {
                   Sizes: sm + shape: square + color:gray
                 </div>
                 <div className="gap-2 flex">
-                  <Button variant="outline" color="gray" size="sm" shape="square">
-                    <Icon name="arrow-left-right" />
+                  <Button variant="outline" color="gray" size="sm" shape="square" aria-label="전환">
+                    <Icon name="arrow-left-right" aria-hidden />
                   </Button>
                   <Button
                     variant="outline"
@@ -1057,8 +1059,10 @@ function SampleButtonPage() {
                     size="sm"
                     shape="square"
                     disabled
+
+                    aria-label="전환"
                   >
-                    <Icon name="arrow-left-right" />
+                    <Icon name="arrow-left-right" aria-hidden />
                   </Button>
                 </div>
               </div>
@@ -1069,7 +1073,7 @@ function SampleButtonPage() {
             title="Variants : text"
             description="배경 없이 텍스트 액션처럼 쓰는 버튼 스타일입니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default</div>
     <div className="gap-2 flex">
@@ -1112,7 +1116,7 @@ function SampleButtonPage() {
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">Sizes: default</div>
                 <div className="gap-2 flex">
@@ -1159,30 +1163,34 @@ function SampleButtonPage() {
             title="Variants : ghost"
             description="아이콘 액션에 어울리는 원형 ghost 버튼 케이스입니다."
             code={`
-<div className="gap-12 flex">
+<div className="flex flex-wrap gap-6">
   <div>
     <div className="mb-1.5 text-font-g">Sizes: default</div>
     <div className="gap-2 flex">
       <Button
         variant="ghost"
         className="size-12 rounded-full hover:bg-box"
+
+        aria-label="전환"
       >
-        <Icon name="arrow-left-right" size={24} />
+        <Icon name="arrow-left-right" size={24} aria-hidden />
       </Button>
     </div>
   </div>
 </div>
         `}
           >
-            <div className="gap-12 flex">
+            <div className="flex flex-wrap gap-6">
               <div>
                 <div className="mb-1.5 text-font-g">Sizes: default</div>
                 <div className="gap-2 flex">
                   <Button
                     variant="ghost"
                     className="size-12 rounded-full hover:bg-box"
+
+                    aria-label="전환"
                   >
-                    <Icon name="arrow-left-right" size={24} />
+                    <Icon name="arrow-left-right" size={24} aria-hidden />
                   </Button>
                 </div>
               </div>

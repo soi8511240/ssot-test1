@@ -12,3 +12,5 @@
 | 2026-11-25 | 컴포넌트 사용 규칙 문서 `docs/components/{이름}.md`를 필요한 것부터 작성 | 전체를 한 번에 만들면 문서끼리 어긋나기 쉬움 |  |  |
 | 2026-11-25 | `vite.config.ts`의 `base`를 `/publishTemplate/` → `/`로 변경, GitHub Pages 배포 워크플로 제외 | 원본 저장소 배포용 설정이므로 이 프로젝트에 맞지 않음 |  |  |
 | 2026-11-29 | GitHub Pages 배포 워크플로 추가(`.github/workflows/deploy.yml`), `base`는 `BASE_PATH` 환경 변수로 지정(배포 시 `/ssot-test1/`, 로컬은 `/`) | `https://soi8511240.github.io/ssot-test1/`로 공유하기 위해. 로컬 개발 경로는 그대로 유지 |  |  |
+| 2026-12-01 | 설계 고객 목록 화면 분석(가상) 결과 승인: EmptyState 공통 컴포넌트 신규, Table·Pagination·Select 사용 규칙 문서 작성 | 디자인 원본 없이 샘플 페이지를 진행하기 위해 가상 화면으로 분석. 데이터 없음 영역은 모든 조회 목록에 필요 | 미커밋 | soi8511240 |
+| 2026-12-01 | Input 기본 크기(36px · 여백 9px · 14px/20px)는 그대로 두고 render-lint E1 측정 위반은 예외로 봄. 글자가 커지면 줄 높이를 글자에 맞게 늘리고 상자 높이를 함께 늘리는 것을 기본, 높이를 못 바꿀 때만 여백으로 조절 (`docs/components/Input.md` 크기 절) | 기본 14px 글자는 잘리지 않음. 글자만 키우고 높이를 그대로 두면 잘릴 수 있어 규칙으로 남김 | 미커밋 | soi8511240 |

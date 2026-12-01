@@ -13,6 +13,7 @@ import SampleCollapsiblePage from "@/publish/guide/components/sampleCollapsible"
 import SampleCheckboxPage from "@/publish/guide/components/sampleCheckbox";
 import SampleChipPage from "@/publish/guide/components/sampleChip";
 import SampleDatePickerPage from "@/publish/guide/components/sampleDatePicker";
+import SampleEmptyStatePage from "@/publish/guide/components/sampleEmptyState";
 import SampleModalPage from "@/publish/guide/components/sampleModal";
 import SampleIconPage from "@/publish/guide/components/SampleIcon";
 import SampleInputPage from "@/publish/guide/components/sampleInput";
@@ -193,6 +194,11 @@ export const routes = [
         path: "datepicker",
         element: <SampleDatePickerPage />,
         handle: { title: getGuideChildTitle("datepicker") },
+      },
+      {
+        path: "empty-state",
+        element: <SampleEmptyStatePage />,
+        handle: { title: getGuideChildTitle("empty-state") },
       },
       {
         path: "icon",

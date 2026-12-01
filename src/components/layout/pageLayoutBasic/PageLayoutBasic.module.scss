@@ -9,8 +9,9 @@
   flex: 1 1 auto;
   min-width: 0;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  /* body가 overflow: hidden이라, 높이를 화면에 고정해야 .viewport 안에서 본문이 스크롤됩니다. */
+  height: 100vh;
+  height: 100dvh;
   background: var(--bg-base);
   &.type2 {
     background: var(--bg-container);

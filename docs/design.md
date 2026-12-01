@@ -82,8 +82,35 @@ App (ThemeProvider)
 | Toast | `Toast/` | `/guide/toast` | 기본 |
 | Tooltip | `Tooltip/` | `/guide/tooltip` | 기본 |
 | TreeView | `TreeView/` | `/guide/tree-view` | 기본 |
+| EmptyState | `EmptyState/` | `/guide/empty-state` | 승인 |
 
 > `상태`: `기본`(기본 제공) / `제안`(화면 분석 후 승인 대기) / `승인`(구현 대상)
+
+### 2.1 화면 분석: 설계 고객 목록 (`/publish/customer/list`)
+
+> 디자인 원본이 없어 **가상으로 예측한 화면 구성**입니다(사용자 요청, 2026-12-01). 디자인 원본이 나오면 이 절을 다시 분석합니다.
+
+| 영역 | 구성 | 사용 컴포넌트 |
+| --- | --- | --- |
+| 페이지 제목 | 제목 `설계 고객 목록` + 오른쪽 [신규 설계] 버튼 | Button |
+| 검색 조건 | 고객명, 연락처(Input) · 설계 상태(전체/작성중/설계완료/청약완료) · 설계일 기간 · [초기화] [조회] | Card, Input, SelectSimple, DateRangePicker, Button |
+| 결과 요약 | `총 N건` | (페이지 마크업) |
+| 결과 목록 | No · 고객명 · 생년월일/성별 · 연락처 · 상품명 · 월 보험료 · 설계일 · 상태 · [상세] | Table, Chip, Button |
+| 페이지 이동 | 10개씩 | Pagination |
+| 데이터 없음 | 조회 결과 0건일 때 목록 대신 표시 | **EmptyState (제안)** |
+
+**부족한 것 (2026-12-01 승인)**
+
+| 항목 | 내용 | 이유 |
+| --- | --- | --- |
+| EmptyState 신규 | 아이콘 + 안내 문구(+ 선택 보조 문구) 묶음. 아이콘은 기존 에셋 `search.svg` 사용 | 모든 조회 목록에 필요(`AGENTS.md` 4.2)해 2곳 이상에서 쓰임 |
+| Table 사용 규칙 문서 | `docs/components/Table.md` 작성 | 코드는 있으나 문서 없음 |
+| Pagination 사용 규칙 문서 | `docs/components/Pagination.md` 작성 | 코드는 있으나 문서 없음 |
+| Select 사용 규칙 문서 | `docs/components/Select.md` 작성 | 코드는 있으나 문서 없음 |
+
+**문서와 코드 차이 (보고)**
+
+- `Pagination`(`ellipsis` 표시), `Select`, `Accordion`, `AlertDialog`, `Toast`가 `lucide-react` 아이콘을 씁니다. 아이콘 규칙(`AGENTS.md` 2장: `src/assets/icons/`만 사용)과 다릅니다. 이번 페이지는 `ellipsis`를 쓰지 않아 영향이 없고, Select의 화살표 아이콘은 그대로 둡니다.
 
 **공통 훅** (`src/hooks/`, 가이드 `hooks` 섹션): `useHtmlRootClass`, `useHtmlTag`, `useLayoutClass`, `useMediaDevice`, `useNearestScrollableMetrics`, `useRemainingHeight`, `useScrollSpy`
 

@@ -6,9 +6,9 @@
 ---
 
 ## 진행 상태
-- **현재 단계**: Phase 1 완료 → Phase 2 대기
-- **다음 작업**: 2-1
-- **막힌 부분**: `requirements.md` 6장(디자인 원본) 없음
+- **현재 단계**: Phase 4 완료 (4-1 설계 고객 목록) → 다음 페이지 대기
+- **다음 작업**: 다음 페이지 선정 시 Phase 2 화면 분석부터 (또는 Phase 5 마무리)
+- **막힌 부분**: `requirements.md` 6장(디자인 원본) 없음 → 이번에 한해 가상 예측으로 분석
 
 ---
 
@@ -24,10 +24,10 @@
 
 ## Phase 2. 화면 분석 (코드 작성 없음)
 
-- [ ] 2-1. 디자인 원본(`requirements.md` 6장) 전체 페이지 확인
-- [ ] 2-2. 필요한 UI를 공통 컴포넌트(`design.md` 2장)와 대조하고, 부족한 컴포넌트·variant를 `제안`으로 기록
-- [ ] 2-3. 제안 목록 사용자 승인 → 상태 `승인`으로 변경
-- [ ] 2-4. 승인된 항목을 Phase 3에 작업으로 등록
+- [x] 2-1. 디자인 원본(`requirements.md` 6장) 전체 페이지 확인 — 원본 없음, 설계 고객 목록을 가상 예측으로 구성(`design.md` 2.1)
+- [x] 2-2. 필요한 UI를 공통 컴포넌트(`design.md` 2장)와 대조하고, 부족한 컴포넌트·variant를 `제안`으로 기록
+- [x] 2-3. 제안 목록 사용자 승인 → 상태 `승인`으로 변경
+- [x] 2-4. 승인된 항목을 Phase 3에 작업으로 등록
 
 > 시안이 페이지별로 순차 전달되면, 새 시안마다 이 Phase를 다시 수행하고 Phase 3에 작업을 추가합니다.
 
@@ -35,13 +35,16 @@
 
 > 컴포넌트마다 "구현 → 가이드 샘플 갱신 → 수동 검수(`AGENTS.md` 7.2)"를 마쳐야 체크합니다.
 
-- [ ] 3-1. {Phase 2에서 승인된 컴포넌트} + 가이드 샘플
+- [x] 3-1. EmptyState 신규 (`components/ui/EmptyState/`) + 가이드 샘플(`/guide/empty-state`) + `docs/components/EmptyState.md`
+- [x] 3-2. `docs/components/Table.md` 작성 (코드 변경 없음)
+- [x] 3-3. `docs/components/Pagination.md` 작성 (코드 변경 없음)
+- [x] 3-4. `docs/components/Select.md` 작성 (코드 변경 없음)
 
 ## Phase 4. 페이지
 
 > 페이지마다 `src/publish/pages/`에 만들고 `publishing.ts` 등록까지 같은 작업에서 완료합니다. 공통 컴포넌트가 부족하면 멈추고 Phase 2로 돌아갑니다.
 
-- [ ] 4-1. {페이지명} (`/publish/{경로}`)
+- [x] 4-1. 설계 고객 목록 (`/publish/customer/list`, 화면 구성: `design.md` 2.1)
 
 ## Phase 5. 마무리
 
@@ -69,4 +72,7 @@
     - 동작·타입: DatePicker 기간 비우기 반영 안 됨, InputStepper 직접 입력 범위 제한 없음, AccordionContent className 이중 적용, Checkbox children 사용 시 ref 미연결, Chip `color` 아무 문자열 허용
     - 가이드 샘플의 className 사용 범위(`docs/stack.md` 4장) 위반(Accordion 커스텀 예시, Chip·Collapsible·Icon 샘플 일부) 정리
 - [ ] 빌드 결과 번들 크기 경고(가이드의 shiki 언어 번들 등) 검토
+- [ ] 공통 컴포넌트의 `lucide-react` 아이콘 사용(Pagination·Select·Accordion·AlertDialog·Toast)을 아이콘 규칙(`src/assets/icons/`)에 맞게 정리할지 결정 (`design.md` 2.1 보고)
+- [ ] 라이트모드 Button 글자 대비(render-lint C1) 미달 5개 조합 결정 (2026-12-01 측정): default 2.44 · outline 3.60 · outline gray 3.72 · outline grayBg 3.49 · text 3.72 (기준 4.5:1). 원인은 `--primary`·`--font-g`·`--gradient` 토큰이라 `design.md` 6장 토큰 변경 승인 필요
+- [ ] render-lint B3에서 가이드 바로가기 메뉴(`GuideQuickMenu`, absolute)가 본문을 가리는 것은 문제로 보지 않음(2026-12-01 사용자 판단). 이런 가이드 셸 예외를 `render-lint.md`에 어떻게 반영할지 결정 (예: 3장 `data-check-ignore`, 검수 범위에서 가이드 셸 제외)
 - [ ] 실제 API 연동

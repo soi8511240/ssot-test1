@@ -9,12 +9,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest",
-    "nexus:parse": "node scripts/parse-lockfile.cjs",
-    "nexus:download": "node scripts/download-tarballs.cjs",
-    "nexus:upload": "node scripts/upload-to-nexus-npm.cjs",
-    "nexus:prepare": "npm run nexus:parse && npm run nexus:download",
-    "nexus:all": "npm run nexus:parse && npm run nexus:download && npm run nexus:upload"
+    "test": "vitest"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

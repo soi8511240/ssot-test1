@@ -178,10 +178,11 @@ export { Sample };
     ))}
   </ul>
 ) : (
-  <div className="noData">검색 결과가 없습니다.</div>
+  <EmptyState title="검색 결과가 없습니다." />
 )}
 ```
 
+- 데이터 없음 영역은 공통 컴포넌트 `EmptyState`로 만듭니다. (`docs/components/EmptyState.md`)
 - 테이블은 `TableBody` 안에 `colSpan`을 준 한 행으로 넣습니다.
 
 ## 9. 이름 규칙 (가이드 `/guide/naming-convention`)

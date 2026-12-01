@@ -30,6 +30,8 @@ export {
   DateRangePickerTwoPickers,
 } from "./DatePicker/DatePicker";
 export type { DateRange } from "./DatePicker/DatePicker";
+export { EmptyState } from "./EmptyState/EmptyState";
+export type { EmptyStateProps } from "./EmptyState/EmptyState";
 export { Loading, LoadingIndicator } from "./Loading/Loading";
 export type { LoadingIndicatorProps, LoadingProps } from "./Loading/Loading";
 export {

@@ -1,0 +1,95 @@
+# Table
+
+> 파일: `src/components/ui/Table/Table.tsx` (+ `Table.module.css`) · 가이드: `/guide/table` (Samples · Playground 탭)
+> 기준: 컴포넌트 코드 (2026-12-01). 규칙: `docs/stack.md` 4장 className 사용 범위, 8장 조회 목록 데이터 없음
+
+```tsx
+import {
+  Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption,
+} from "@/components/ui";
+```
+
+## Props
+
+`Table`만 variant가 있습니다. 나머지 조각은 각 HTML 태그(`thead`·`tbody`·`tfoot`·`tr`·`th`·`td`·`caption`)의 속성을 그대로 전달합니다.
+
+| Props (`Table`) | 값 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `default` · `sub` | `default` | 모양. `default`: 바깥 테두리·둥근 모서리, 칸 높이 48 / `sub`: 바깥 테두리 없음, 진한 회색 머리글, 칸 높이 40 |
+| `type` | `horizontal` · `vertical` | `horizontal` | 머리글 위치. `horizontal`: 행 안에 `TableHead`(왼쪽 정렬) / `vertical`: 위쪽 `TableHeader` 한 줄 |
+| 그 외 | `aria-label`, `id` 등 `<table>` 속성 | | `<table>`에 전달 (`className`은 바깥 `<div>`에 붙음) |
+
+| 조각 | 태그 | 설명 |
+| --- | --- | --- |
+| `TableHeader` | `<thead>` | `vertical`의 머리글 줄 |
+| `TableBody` | `<tbody>` | 본문 |
+| `TableFooter` | `<tfoot>` | 전용 스타일 없음 (가이드 예시 없음) |
+| `TableRow` | `<tr>` | 행 |
+| `TableHead` | `<th>` | 머리글 칸 |
+| `TableCell` | `<td>` | 내용 칸. `colSpan` 등 전달 |
+| `TableCaption` | `<caption>` | 화면에 표시되지 않음(`display: none`) |
+
+## 쓸 수 있는 형태 (가이드에 있는 것만)
+
+| 형태 | 구성 | 보험 설계 예 |
+| --- | --- | --- |
+| 조회 목록 | `type="vertical"` + `TableHeader` + `TableBody` | 설계 고객 목록 |
+| 상세 정보 | `type="horizontal"`, 행마다 `TableHead` + `TableCell` 쌍 | 피보험자 상세 정보 |
+| 입력 폼 | `horizontal`·`vertical` + `colgroup`으로 머리글 폭 고정 + 칸 안에 `Input` | 피보험자 정보 입력 |
+| 서브 목록 | `variant="sub" type="vertical"` (+ 첫 열 `Checkbox`) | 담보 선택 목록 |
+| 가로 스크롤 | `<div className="overflow-x-auto">` 안에 `Table`(`className="whitespace-nowrap"`) | 열이 많은 목록 (`/publish/customer/list`) |
+| 데이터 없음 | `TableBody` 안 한 행, `<TableCell colSpan={열 수}>` 안에 `EmptyState` | 조회 0건 (`docs/components/EmptyState.md`) |
+
+```tsx
+<Table type="vertical" aria-label="설계 고객 목록">
+  <TableHeader>
+    <TableRow>
+      {columns.map((column) => (
+        <TableHead key={column} scope="col">{column}</TableHead>
+      ))}
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {list.length > 0 ? (
+      list.map((item) => (
+        <TableRow key={item.id}>
+          <TableCell>{item.name}</TableCell>
+          {/* … */}
+        </TableRow>
+      ))
+    ) : (
+      <TableRow>
+        <TableCell colSpan={columns.length}>
+          <EmptyState title="조회된 고객이 없습니다." />
+        </TableCell>
+      </TableRow>
+    )}
+  </TableBody>
+</Table>
+```
+
+- 열 폭은 `<colgroup><col className="w-30" /></colgroup>`처럼 `col`에 폭 클래스를 줍니다. (가이드 입력 폼 예시)
+
+## 접근성
+
+- 표 이름은 `Table`에 `aria-label`로 붙입니다. `TableCaption`은 `display: none`이라 화면낭독기도 읽지 못합니다.
+- 머리글 칸에는 방향을 적습니다. `vertical`은 `scope="col"`, `horizontal`은 `scope="row"`.
+- 칸 안 입력칸·체크박스에는 이름을 붙입니다. 머리글 글자만으로는 연결되지 않습니다.
+    - 예: `<Input aria-label="고객명" />`, 행 선택 체크박스는 `aria-label="홍길동 선택"`
+- 행 전체를 클릭 영역(`<TableRow onClick>`)으로 만들지 않습니다. 키보드로 누를 수 없습니다. 이동은 칸 안에 `Button`(링크는 `asChild`)을 둡니다.
+- 정렬·선택 상태를 색으로만 나타내지 않습니다.
+
+## 하면 안 되는 것
+
+- `className`으로 칸 높이·여백·글자 크기·머리글 색 바꾸기 → `variant`를 쓰거나 새 variant를 추가합니다.
+    - 허용: `Table`의 `className`으로 배치(`w-full`, `mt-4`), `col`의 폭 클래스
+- 레이아웃(화면 나누기)을 표로 만들기 → 표는 행·열이 있는 데이터에만 씁니다.
+- 데이터 없음을 빈 `TableBody`로 두기 → 위 "데이터 없음" 형태를 씁니다.
+- 열이 많아 넘치는 표를 그대로 두기 → `overflow-x-auto` 묶음으로 감싸 가로 스크롤을 줍니다.
+- 표 가로 스크롤에 `ScrollArea` 쓰기 → 브라우저 스크롤바가 숨겨지고, 가로 스크롤바는 표 맨 아래에 마우스를 올렸을 때만 보여 스크롤할 수 있는지 알기 어렵습니다. (`ScrollBar`가 `ScrollArea` 자식이면 viewport 안에 들어감. 가이드 Table 예시도 같은 구조)
+
+## 알려진 제약
+
+- `TableCaption`이 `display: none`이라 표 설명이 보조기기에 전달되지 않습니다. (위 접근성 첫 줄로 대신함)
+- `TableFooter`는 전용 스타일이 없습니다.
+- 가이드 입력 폼 예시의 `Input`·`Checkbox`에 이름(`aria-label`)이 없습니다. 가이드 샘플은 이번 작업(문서 작성) 범위가 아니라 그대로 둡니다.

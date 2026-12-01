@@ -104,6 +104,14 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     section: "components",
   },
   {
+    id: "emptyState",
+    title: "EmptyState",
+    path: "/guide/empty-state",
+    description:
+      "조회 결과가 없을 때 표시하는 안내 영역(아이콘·문구·버튼)과 테이블 안 사용 예시를 확인합니다.",
+    section: "components",
+  },
+  {
     id: "base",
     title: "Base",
     path: "/guide/base",
