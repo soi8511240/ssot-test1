@@ -34,7 +34,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 | 전체 | `render-lint.md 기준으로 publishing.ts 목록 전체 검수해 줘` |
 | 특정 묶음만 | `render-lint.md의 A·B 항목만 /publish/xxx 검수해 줘` |
 | 필수만 | `render-lint.md 기준으로 /publish/xxx 필수 항목만 검수해 줘` |
-| 특정 폭·모드만 | `render-lint.md 기준으로 /publish/xxx를 360px 다크모드에서만 검수해 줘` |
+| 특정 폭·모드만 | `render-lint.md 기준으로 /publish/xxx를 768px 다크모드에서만 검수해 줘` |
 | 고친 뒤 재확인 | `render-lint.md 기준으로 /publish/xxx 다시 검수해서 지난번 위반이 없어졌는지 알려 줘` |
 
 **에이전트가 지킬 것**
@@ -92,7 +92,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 보고는 맨 위에 요약 한 줄을 쓰고, 그 아래 위반 1건마다 한 묶음으로 씁니다. `확인 못함`은 위반 다음에 항목마다 한 줄씩 씁니다.
 
 ```
-검수: /publish/xxx · 360·768·1024·1440 · 라이트·다크
+검수: /publish/xxx · 768·1024 · 라이트·다크
 결과: 필수 2건 · 권장 3건 · 확인 못함 1건 → 불합격
 ```
 

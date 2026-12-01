@@ -208,7 +208,7 @@ export { Sample };
 | 타입 오류 없음 | `pnpm build` (`tsc -b`) |
 | ESLint 권장 규칙, Hooks 규칙 | `pnpm lint` (`eslint.config.js`) |
 
-- 린트 오류 0건 상태를 유지합니다. (2026-11-25 기존 오류 정리 완료)
+- 린트 오류 0건 상태를 유지합니다. 
 - `_` 접두어 변수·인자는 "의도적으로 쓰지 않는 값"으로 보고 미사용 검사에서 제외합니다.
 - `react-refresh/only-export-components` 규칙 때문에 컴포넌트 파일(`.tsx`)에서는 **컴포넌트와 타입만** 내보냅니다. cva 변형·상수·유틸 함수는 같은 폴더의 `{Name}.variants.ts`, 훅은 별도 `.ts` 파일(예: `Portal/usePortalContainer.ts`, `providers/theme-context.ts`의 `useTheme`)에 두고 `index.ts`에서 다시 내보냅니다.
 
