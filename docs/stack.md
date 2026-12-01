@@ -16,7 +16,7 @@
 | 라우팅 | React Router 7 | `src/routes/routes.tsx` |
 | 스타일 | Tailwind CSS 4, CSS/SCSS(`sass-embedded`), CSS Modules | 10장 |
 | 공통 UI 기반 | Radix UI(`radix-ui`), `class-variance-authority`, `clsx`, `tailwind-merge` (`cn()` in `src/lib/utils.ts`) | shadcn 설정은 `components.json` |
-| 아이콘 | `src/assets/icons/*.svg` + `Icon` 컴포넌트, 보조 `lucide-react` | |
+| 아이콘 | `src/assets/icons/*.svg` + `Icon` 컴포넌트 | 아이콘은 이것만 사용. `lucide-react`·`react-icons`는 아래 사용 금지 참고 |
 | 슬라이드 | Swiper 12 | `src/components/ui/SwiperCustom/` |
 | 기타 포함 라이브러리 | `react-day-picker`·`date-fns`(DatePicker), `recharts`(Chart), `@dnd-kit/*`(SortableList), `@minoru/react-dnd-treeview`(TreeView), `sonner`(Toast), `shiki`(가이드 코드 하이라이트), `zustand`, `@tanstack/react-query`, `msw` | 정확한 목록은 `package.json` |
 | 테스트 | Vitest + Testing Library | `vitest.setup.ts` |
@@ -32,7 +32,7 @@
 **사용 금지**
 
 - 클래스형 React 컴포넌트
-- 이미 있는 라이브러리와 같은 역할의 새 라이브러리 (예: MUI·Emotion은 `package.json` 의존성에 있지만 새 화면에서 쓰지 않습니다. `react-icons`는 새로 쓰지 않습니다)
+- 이미 있는 라이브러리와 같은 역할의 새 라이브러리 (예: MUI·Emotion은 `package.json` 의존성에 있지만 새 화면에서 쓰지 않습니다. 아이콘은 `src/assets/icons/`만 쓰고 `lucide-react`·`react-icons`는 새로 쓰지 않습니다)
 
 ## 2. 주요 명령어
 

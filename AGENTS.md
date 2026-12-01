@@ -21,7 +21,7 @@
 정확한 버전과 목록은 `package.json`이 기준이며, 요약은 스택 파일 1장에 있습니다.
 
 **설치 정책**
-- `package.json`에 이미 있는 라이브러리를 우선 사용합니다. 같은 역할의 라이브러리를 새로 추가하지 않습니다. (예: 아이콘이 필요하면 `react-icons`를 새로 쓰지 말고 `src/assets/icons/` 또는 `lucide-react`)
+- `package.json`에 이미 있는 라이브러리를 우선 사용합니다. 같은 역할의 라이브러리를 새로 추가하지 않습니다. (예: 아이콘이 필요하면 `lucide-react`·`react-icons`를 쓰지 말고 `src/assets/icons/`)
 - 새 라이브러리는 이유와 영향 범위를 설명하고 승인받은 뒤 `pnpm add`로 설치하며(npm·yarn으로 설치하지 않음), `docs/stack.md` 1장 기술 스택 표를 갱신합니다.
 
 ## 3. 주요 명령어
