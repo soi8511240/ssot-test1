@@ -8,19 +8,28 @@
 
 ## 1. 기술 스택
 
+> 버전은 `package.json`의 선언 범위(major.minor) 기준입니다. 정확한 목록과 버전은 `package.json`이 원본입니다.
+
 | 구분 | 사용 기술 | 비고 |
 | --- | --- | --- |
-| 빌드 | Vite 7 | `vite.config.ts` (`@` → `src` 별칭, `vite-plugin-svgr`, `@tailwindcss/vite`) |
-| 프레임워크 | React 19 | 함수형 컴포넌트와 Hooks |
-| 언어 | TypeScript 5.9 | `strict: true` |
-| 라우팅 | React Router 7 | `src/routes/routes.tsx` |
-| 스타일 | Tailwind CSS 4, CSS/SCSS(`sass-embedded`), CSS Modules | 10장 |
-| 공통 UI 기반 | Radix UI(`radix-ui`), `class-variance-authority`, `clsx`, `tailwind-merge` (`cn()` in `src/lib/utils.ts`) | shadcn 설정은 `components.json` |
+| 빌드 | Vite 7.2 (`vite`), `@vitejs/plugin-react` 5, `vite-plugin-svgr` 4, `@tailwindcss/vite` 4.2 | `vite.config.ts` (`@` → `src` 별칭) |
+| 프레임워크 | React 19.2 (`react`, `react-dom`) | 함수형 컴포넌트와 Hooks |
+| 언어 | TypeScript 5.9 (`~5.9.3`) | `strict: true` |
+| 라우팅 | React Router 7 (`react-router-dom`) | `src/routes/routes.tsx` |
+| 스타일 | Tailwind CSS 4.2, CSS/SCSS(`sass-embedded` 1.97), CSS Modules, `tw-animate-css` 1.4 | 10장 |
+| 공통 UI 기반 | Radix UI(`radix-ui` 1.4, `@radix-ui/react-slot` 1.2), `class-variance-authority` 0.7, `clsx` 2, `tailwind-merge` 3 (`cn()` in `src/lib/utils.ts`) | shadcn CLI(`shadcn` 3, dev) 설정은 `components.json` |
 | 아이콘 | `src/assets/icons/*.svg` + `Icon` 컴포넌트 | 아이콘은 이것만 사용. `lucide-react`·`react-icons`는 아래 사용 금지 참고 |
-| 슬라이드 | Swiper 12 | `src/components/ui/SwiperCustom/` |
-| 기타 포함 라이브러리 | `react-day-picker`·`date-fns`(DatePicker), `recharts`(Chart), `@dnd-kit/*`(SortableList), `@minoru/react-dnd-treeview`(TreeView), `sonner`(Toast), `shiki`(가이드 코드 하이라이트), `zustand`, `@tanstack/react-query`, `msw` | 정확한 목록은 `package.json` |
-| 테스트 | Vitest + Testing Library | `vitest.setup.ts` |
-| 패키지 매니저 | pnpm 10 | `pnpm-lock.yaml` |
+| 슬라이드 | Swiper 12 (`swiper`) | `src/components/ui/SwiperCustom/` |
+| 날짜 | `react-day-picker` 9, `date-fns` 4 | DatePicker |
+| 차트 | `recharts` 3 | Chart |
+| 드래그 앤 드롭 | `@dnd-kit/core` 6·`@dnd-kit/sortable` 10·`@dnd-kit/utilities` 3, `@minoru/react-dnd-treeview` 3 + `react-dnd` 16 | SortableList, TreeView |
+| 토스트 | `sonner` 2 | Toast |
+| 코드 하이라이트 | `shiki` 4 | 가이드 `GuideBox` |
+| 상태·데이터·목업 | `zustand` 5, `@tanstack/react-query` 5, `msw` 2 | `msw`는 `vitest.setup.ts`에서 사용, `public/`에 워커. 나머지는 현재 `src`에서 미사용 |
+| 기타 포함 라이브러리 | `lucide-react` 0.576, `react-icons` 5, `@mui/material` 7, `@emotion/react`·`@emotion/styled` 11, `next-themes`, `@tanstack/react-table` 8, `ag-grid-community`·`ag-grid-react` 35, `@react-pdf-viewer/*` 3, `pdfjs-dist` 3, `axios`·`form-data`·`js-yaml`(dev) | 아이콘 2종은 기존 코드에서만 사용, 나머지는 현재 `src`에서 미사용. 아이콘·MUI·Emotion은 아래 사용 금지 참고 |
+| 테스트 | Vitest 3, `@testing-library/react` 16·`jest-dom` 6·`user-event` 14, `jsdom` 26 | `vitest.setup.ts` |
+| 린트 | ESLint 9, `typescript-eslint` 8, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh` | `eslint.config.js` |
+| 패키지 매니저 | pnpm 10.26.1 (`packageManager` 필드) | `pnpm-lock.yaml` |
 
 **명세 문서**
 
