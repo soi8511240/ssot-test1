@@ -1,5 +1,5 @@
 ---
-status: 초안 # 임시 | 초안 | 확정 | 동결
+status: 확정 # 임시 | 초안 | 확정 | 동결
 ---
 
 # 퍼블리싱 가이드 명세 (`docs/guide-spec-react.md`)
