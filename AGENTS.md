@@ -17,7 +17,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 - **스택 파일:** `docs/requirements.md` 0장에 지정된 스택 파일 **하나만** 읽습니다.
 - **문서 읽기 순서:** `AGENTS.md` → `docs/requirements.md` 0장(스택 확인) → 스택 파일 → `docs/requirements.md` → `docs/design.md` → `docs/tasks.md`
 - **디자인 원본:** 사용하는 디자인 툴과 링크·파일 위치, 디자인 원본이 없을 때의 작업 기준은 `docs/requirements.md` 2장에서만 정의합니다.
-- **작업별 추가 문서:** 퍼블리싱 목록(IA) 작업은 `docs/ia-spec-react.md`, 가이드 작업은 `docs/guide-spec-react.md`, 문서 상태를 바꾸거나 프로젝트 단계를 전환하는 작업은 `docs/phase.md`를 읽습니다.
+- **작업별 추가 문서:** 퍼블리싱 목록(IA) 작업은 `docs/ia-spec-react.md`, 가이드 작업은 `docs/guide-spec-react.md`를 읽습니다. `docs/phase.md`는 규칙·스펙 문서나 공통 컴포넌트를 고칠 때, 문서에 없거나 부족한 부분(빈 부분)이나 문서끼리의 충돌을 만났을 때, 문서 상태를 바꾸거나 프로젝트 단계를 전환할 때 읽습니다.
 - 문서가 없거나 내용이 불명확하면 6장 **판단 기준** 항목에 따라 질문하거나, 정하고 진행한 뒤 가정을 기록합니다. 기준 문서에 있어야 할 기준이 빠졌거나 문서끼리 충돌하면 1.1을 따릅니다.
 
 ### 1.1 프로젝트 단계와 문서 상태
