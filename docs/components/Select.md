@@ -111,7 +111,7 @@ const STATUS_OPTIONS: SelectOption[] = [
 
 ## 알려진 제약
 
-- 아이콘 규칙과 다름: 화살표는 `react-icons`(`IoMdArrowDropdown`), 체크·스크롤 화살표는 `lucide-react`입니다. (`docs/tasks.md` Backlog)
+- 아이콘 규칙과 다름: 화살표는 `react-icons`(`IoMdArrowDropdown`), 체크·스크롤 화살표는 `lucide-react`입니다. (`docs/pending.md` P9)
 - 지우기(×) 버튼은 트리거 `<button>` 안의 `<span>`이라 **키보드로 누를 수 없습니다.** 마우스로만 동작합니다.
 - `SelectMultiple`의 항목 버튼은 선택 상태를 체크 표시(보조기기에 숨김)로만 보여 줍니다. `aria-pressed`가 없어 화면낭독기는 선택 여부를 알 수 없습니다.
 - `SelectMultiple`의 `label`이 글자가 아닌 옵션(아이콘 등)은 트리거 글자에서 빠집니다.

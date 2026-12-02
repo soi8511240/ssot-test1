@@ -88,6 +88,6 @@ import type { ToastProps } from "@/components/ui";
 ## 알려진 제약
 
 - **지금 `<Toast />`를 두는 곳이 없습니다.** 가이드 `/guide/toast` 페이지만 자기 안에 둡니다. 레이아웃(`DefaultLayout` 등)에 없어서 일반 페이지에서 `toast()`를 불러도 보이지 않습니다.
-- 아이콘 규칙과 다름: 아이콘이 `lucide-react`입니다. (`docs/tasks.md` Backlog)
+- 아이콘 규칙과 다름: 아이콘이 `lucide-react`입니다. (`docs/pending.md` P9)
 - 토스트 목록 이름과 닫기 버튼 이름이 sonner 기본값인 영어("Notifications", "Close toast")입니다. 바꾸는 Props(`containerAriaLabel`, `toastOptions.closeButtonAriaLabel`)는 컴포넌트에서 지정하지 않았습니다.
 - `z-index: 100`(`toastRoot`)과 sonner 기본 스타일(`z-index: 999999999`) 중 무엇이 적용되는지 확인하지 않았습니다. 100이 적용되면 전체 화면 `Loading`(`z-index: 9999`)에 가려집니다.
