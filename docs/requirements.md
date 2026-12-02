@@ -38,7 +38,7 @@
 | 경로 | 페이지 | 설명 | 우선순위 |
 |---|---|---|---|
 | `/publish/{경로}` | `{페이지명}` | 실제 프로젝트 화면(요구사항 확정 후 작성, `src/publish/pages/`) | 프로젝트별 |
-| `/publish/customer/list` | 설계 고객 목록 | 설계 고객 검색·목록 조회 (화면 구성: `design.md` 2.1) | 샘플 |
+| `/publish/customer/list` | 설계 고객 목록 | 설계 고객 검색·목록 조회 | 샘플 |
 | `/publish/home` | 홈 | 예시 페이지 (교체 예정) | 예시 |
 | `/publish/login/login` | 로그인 | 예시 페이지 (교체 예정) | 예시 |
 | `/publish/dashboard/dashboard` | 대시보드 | 예시 페이지 (교체 예정) | 예시 |
