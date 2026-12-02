@@ -10,23 +10,26 @@
 > 토큰은 `src/assets/styles/_color.css`(색상), `_font.css`(폰트)에 정의합니다. Tailwind에서는 `@theme inline` 별칭으로 `text-primary`, `bg-base`, `border-line01` 등으로 사용합니다.
 > `.dark` 클래스가 붙으면 같은 토큰 이름으로 다크 값이 적용됩니다.
 
-| 토큰 | 라이트 | 다크 | Tailwind 별칭 |
-| --- | --- | --- | --- |
-| `--primary` | `#00997a` | `#04bc90` | `primary` |
-| `--font-b` | `#1f2533` | `#ffffff` | `font-b` |
-| `--font-g` | `#7a8599` | `#8d9199` | `font-g` |
-| `--font-lg` | `#aab2bd` | `#5e6166` | `font-lg` |
-| `--font-w` | `#ffffff` | `#17181a` | `font-w` |
-| `--bg-base` | `#ffffff` | `#17181a` | `base` |
-| `--bg-container` | `#ebf0f5` | `#000000` | `container` |
-| `--bg-box` | `#f5f8fa` | `#222426` | `box` |
-| `--bg-row` | `#ffffff` | `#222426` | `row` |
-| `--blue` / `--red` / `--purple` / `--yellow` | 상태 색 | 상태 색 | 같은 이름 |
-| `--green-50` ~ `--gray-50` | 상태 배경 | 상태 배경 | 같은 이름 |
-| `--line01` / `--line02` | `#ebf0f5` / `#dde4eb` | `#2d2f33` / `#363940` | `line01` / `line02` |
-| `--btn-b` / `--btn-g` | 버튼 색 | 버튼 색 | |
-| `--gradient` | `--gr01` → `--gr02` | | |
+| 토큰 | 역할 (의미·기능) | 라이트 | 다크 | Tailwind 별칭 |
+| --- | --- | --- | --- | --- |
+| `--primary` | 브랜드 주 색. 강조 글자·선택 상태·활성 표시 | `#00997a` | `#04bc90` | `primary` |
+| `--font-b` | 기본 글자 (본문·제목) | `#1f2533` | `#ffffff` | `font-b` |
+| `--font-g` | 보조 글자 (설명·라벨·부가 정보) | `#7a8599` | `#8d9199` | `font-g` |
+| `--font-lg` | 흐린 글자 (placeholder·비활성) | `#aab2bd` | `#5e6166` | `font-lg` |
+| `--font-w` | 반전 글자·채움. 진한 배경(primary·gradient 버튼 등) 위 글자, 체크박스 등 컨트롤 안쪽 채움 | `#ffffff` | `#17181a` | `font-w` |
+| `--bg-base` | 기본 배경 (카드·패널·입력창 등 콘텐츠 면) | `#ffffff` | `#17181a` | `base` |
+| `--bg-container` | 페이지 바탕 배경 (레이아웃 본문 영역 뒤). 슬라이더 트랙 | `#ebf0f5` | `#000000` | `container` |
+| `--bg-box` | 약한 강조 배경 (박스·hover·선택 메뉴) | `#f5f8fa` | `#222426` | `box` |
+| `--bg-row` | 표 행 배경 | `#ffffff` | `#222426` | `row` |
+| `--blue` / `--red` / `--purple` / `--yellow` | 상태 색 (글자·테두리·점). `--red`는 오류·필수 표시 | 상태 색 | 상태 색 | 같은 이름 |
+| `--green-50` ~ `--gray-50` | 상태 배경 (Chip 등 상태 표시의 연한 바탕). 같은 계열 상태 색과 짝으로 사용 | 상태 배경 | 상태 배경 | 같은 이름 |
+| `--line01` | 약한 구분선·비활성 바탕 (비활성 입력창·체크박스 배경 등) | `#ebf0f5` | `#2d2f33` | `line01` |
+| `--line02` | 기본 테두리·구분선 (레이아웃 헤더·푸터, Accordion, 표 등) | `#dde4eb` | `#363940` | `line02` |
+| `--btn-b` | 진한 버튼·선택 표시 배경 (DatePicker 선택일, Pagination 현재 페이지) | `#1f2533` | `#ffffff` | `btn-b` |
+| `--btn-g` | 회색 테두리·아이콘 (outline 버튼 테두리, 체크박스 테두리) | `#b8c2cc` | `#767980` | `btn-g` |
+| `--gradient` | 주요 버튼·활성 탭 배경 (`--gr01` → `--gr02`) | `--gr01` → `--gr02` | (라이트와 같음) | `gradient` |
 
+- 역할은 현재 공통 컴포넌트의 사용처를 기준으로 적었습니다. 새 화면에서도 같은 역할에 같은 토큰을 씁니다.
 - 전체 값은 `/guide/color`에서 확인합니다.
 
 ## 2. 폰트
