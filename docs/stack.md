@@ -224,8 +224,8 @@ export { Sample };
 
 ## 12. 완료 전 점검
 
-- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
-- [ ] `index.ts`에서 export한 공통 컴포넌트마다 `docs/components/{이름}.md`가 있다.
+<!--- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
+- [ ] `index.ts`에서 export한 공통 컴포넌트마다 `docs/components/{이름}.md`가 있다. -->
 - [ ] 새 페이지를 `src/publish/pages/`에 만들고 `publishing.ts`에 등록했다.
 - [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
 - [ ] `vite.config.ts`, `tsconfig*.json`, `main.tsx`를 이유 없이 수정하지 않았다.

@@ -37,10 +37,6 @@ App (ThemeProvider)
 - 레이아웃 타입은 `useLayoutClass("type2")`처럼 페이지에서 지정합니다. (`/guide/layout-basic` 참고)
 - 레이아웃 공통 스타일은 `src/assets/styles/_layout.css`와 각 레이아웃의 CSS 모듈(`PageLayoutBasic`은 `.module.scss`, `DefaultLayout`은 `.module.css`)에 있습니다.
 
-### 1.3 폴더 구조
-
-`docs/stack.md` 3장을 따릅니다.
-
 ## 2. 데이터 타입
 
 - 여러 파일에서 공유하는 타입은 사용하는 모듈 가까이에 두되, 2곳 이상에서 쓰면 해당 컴포넌트 파일에서 `export type`으로 내보내 재사용합니다. (예: `DateRange`, `ModalSize`)
