@@ -1,5 +1,5 @@
 ---
-status: 초안 # 초안 | 임시 | 확정 | 동결
+status: 초안 # 임시 | 초안 | 확정 | 동결
 ---
 
 # 컴포넌트 토큰 (Component Token)
