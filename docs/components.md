@@ -33,27 +33,27 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | Icon | `Icon/` | `/guide/icon` | [Icon.md](components/Icon.md) | 초안 |
 | Input | `Input/` | `/guide/input` | [Input.md](components/Input.md) | 초안 |
 | InputStepper | `InputStepper/` | `/guide/input-stepper` | [InputStepper.md](components/InputStepper.md) | 초안 |
-| Loading | `Loading/` | `/guide/loading` | 없음 | 초안 |
-| Modal | `Modal/` | `/guide/modal` | 없음 | 초안 |
-| PageChangePanel | `PageChangePanel/` | `/guide/pagechangepanel` | 없음 | 초안 |
+| Loading | `Loading/` | `/guide/loading` | [Loading.md](components/Loading.md) | 초안 |
+| Modal | `Modal/` | `/guide/modal` | [Modal.md](components/Modal.md) | 초안 |
+| PageChangePanel | `PageChangePanel/` | `/guide/pagechangepanel` | [PageChangePanel.md](components/PageChangePanel.md) | 초안 |
 | Pagination | `Pagination/` | `/guide/pagination` | [Pagination.md](components/Pagination.md) | 초안 |
-| Popover | `Popover/` | `/guide/popover` | 없음 | 초안 |
-| Portal | `Portal/` | `/guide/portal` | 없음 | 초안 |
-| Radio | `Radio/` | `/guide/radio` | 없음 | 초안 |
-| ScrollArea | `ScrollArea/` | `/guide/scrollarea` | 없음 | 초안 |
+| Popover | `Popover/` | `/guide/popover` | [Popover.md](components/Popover.md) | 초안 |
+| Portal | `Portal/` | `/guide/portal` | [Portal.md](components/Portal.md) | 초안 |
+| Radio | `Radio/` | `/guide/radio` | [Radio.md](components/Radio.md) | 초안 |
+| ScrollArea | `ScrollArea/` | `/guide/scrollarea` | [ScrollArea.md](components/ScrollArea.md) | 초안 |
 | Select | `Select/` | `/guide/select` | [Select.md](components/Select.md) | 초안 |
-| Skeleton | `Skeleton/` | `/guide/skeleton` | 없음 | 초안 |
-| Slider | `Slider/` | `/guide/slider` | 없음 | 초안 |
-| SortableList | `SortableList/` | `/guide/sortable-list` | 없음 | 초안 |
-| Swiper (SwiperCustom) | `SwiperCustom/` | `/guide/swiper` | 없음 | 초안 |
-| Switch | `Switch/` | `/guide/switch` | 없음 | 초안 |
+| Skeleton | `Skeleton/` | `/guide/skeleton` | [Skeleton.md](components/Skeleton.md) | 초안 |
+| Slider | `Slider/` | `/guide/slider` | [Slider.md](components/Slider.md) | 초안 |
+| SortableList | `SortableList/` | `/guide/sortable-list` | [SortableList.md](components/SortableList.md) | 초안 |
+| Swiper (SwiperCustom) | `SwiperCustom/` | `/guide/swiper` | [Swiper.md](components/Swiper.md) | 초안 |
+| Switch | `Switch/` | `/guide/switch` | [Switch.md](components/Switch.md) | 초안 |
 | Table | `Table/` | `/guide/table` | [Table.md](components/Table.md) | 초안 |
-| Tabs | `Tabs/` | `/guide/tabs` | 없음 | 초안 |
-| Textarea | `TextArea/` | `/guide/textarea` | 없음 | 초안 |
-| TextList | `TextList/` | `/guide/text-list` | 없음 | 초안 |
-| Toast | `Toast/` | `/guide/toast` | 없음 | 초안 |
-| Tooltip | `Tooltip/` | `/guide/tooltip` | 없음 | 초안 |
-| TreeView | `TreeView/` | `/guide/tree-view` | 없음 | 초안 |
+| Tabs | `Tabs/` | `/guide/tabs` | [Tabs.md](components/Tabs.md) | 초안 |
+| Textarea | `TextArea/` | `/guide/textarea` | [Textarea.md](components/Textarea.md) | 초안 |
+| TextList | `TextList/` | `/guide/text-list` | [TextList.md](components/TextList.md) | 초안 |
+| Toast | `Toast/` | `/guide/toast` | [Toast.md](components/Toast.md) | 초안 |
+| Tooltip | `Tooltip/` | `/guide/tooltip` | [Tooltip.md](components/Tooltip.md) | 초안 |
+| TreeView | `TreeView/` | `/guide/tree-view` | [TreeView.md](components/TreeView.md) | 초안 |
 | EmptyState | `EmptyState/` | `/guide/empty-state` | [EmptyState.md](components/EmptyState.md) | 초안 |
 
 > `상태`(낮음 → 높음): `임시`(화면 분석에서 제안, 승인 대기) / `초안`(승인됨·사용 중, 검수 전) / `확정`(사람이 검수하고 정함, 수정 시 승인 필요) / `동결`(수정 금지). 규칙·스펙 문서와 같은 상태 값이며, 수정 규칙과 바꾸는 절차는 `docs/phase.md` 4장을 따릅니다.
