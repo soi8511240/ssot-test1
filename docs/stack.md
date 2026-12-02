@@ -142,9 +142,9 @@ export { Sample };
     - 금지 예: `<Button className="bg-red-500 h-12 rounded-none">`, `<Input className="text-lg border-2">`
 - 간격 값은 `docs/design_token.md` 5장 **간격**을 따릅니다.
 
-## 5. 공통 규칙 ↔ 구현 대응표
+## 5. 상황별 구현 방법
 
-| 공통 규칙 (`AGENTS.md`) | 구현 |
+| 상황 | 이 프로젝트에서 쓰는 방법 |
 | --- | --- |
 | 이벤트 Props | `onClick`, `onCheckedChange` 등 (Radix 규칙 유지). 내부 함수는 `handleXxx` |
 | 변형·크기 | `cva`의 `variants` + `defaultVariants` |
