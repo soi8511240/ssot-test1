@@ -4,4 +4,4 @@
 
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 |---|---|---|---|---|
-| 2026-12-02 | 알려진 제약의 Icon 색 문제 문장에서 `(docs/tasks.md Backlog의 Icon 색 지정 문제와 같음)` 참조 삭제 | `docs/tasks.md` Backlog 삭제로 참조 대상이 없어짐(사용자 결정) | 미커밋 | soi8511240 |
+| 2026-12-02 | 알려진 제약의 Icon 색 문제 문장에서 `(docs/tasks.md Backlog의 Icon 색 지정 문제와 같음)` 참조 삭제 | `docs/tasks.md` Backlog 삭제로 참조 대상이 없어짐(사용자 결정) | 3178077 | soi8511240 |
