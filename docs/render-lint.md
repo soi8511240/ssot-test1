@@ -62,7 +62,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 
 | 항목 | 기준 |
 | --- | --- |
-| 화면 폭 | `docs/requirements.md` 5장 반응형 기준의 각 구간 시작 폭 |
+| 화면 폭 | `docs/stack.md` 13장 반응형 기준의 각 구간 시작 폭 |
 | 색 모드 | 라이트, 다크. 다크는 `<html class="dark">`로 전환해서 봅니다 |
 | 화면 | `/guide/*`, `/publish/*` (`publishing.ts` 목록 전체) |
 | 상태 | 기본 상태와 열린 상태(Modal, 드롭다운, 아코디언). 목록 화면은 데이터 0건 상태도 봅니다 |

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 /**
  * 뷰포트 구간 (px). Tailwind `md`(768)·`lg`(1024)와 동일 계열
- * 값은 `docs/requirements.md` 5장 반응형 기준과 맞춥니다. 기준이 바뀌면 이 값도 함께 고칩니다.
+ * 값은 `docs/stack.md` 13장 반응형 기준과 맞춥니다. 기준이 바뀌면 이 값도 함께 고칩니다.
  */
 export const MEDIA_DEVICE_BREAKPOINTS = {
   tabletMin: 768,

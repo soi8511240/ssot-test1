@@ -209,7 +209,7 @@ export { Sample };
 - 기존 `module.css` 구간은 점진적으로 SCSS로 통일하는 것을 권장하되, 요청 없이 일괄 변환하지 않습니다.
 - 전역 스타일은 `src/assets/styles/global.css`에서 `_font.css` → `_color.css` → `_base.css` → `_layout.css` → `_mixin.scss` → `common.scss` → `contents.scss` 순서로 불러옵니다. 페이지 전용 공통 스타일은 `contents.scss`에 둡니다.
 - 인라인 `style`은 런타임에 계산되는 동적 값에만 사용합니다. 고정 값은 Tailwind 클래스나 스타일 파일로 작성합니다.
-- 색상 사용 규칙은 `docs/design_token.md` 3장, 반응형 기준은 `docs/requirements.md` 5장을 따릅니다.
+- 색상 사용 규칙은 `docs/design_token.md` 3장, 반응형 기준은 13장을 따릅니다.
 
 ## 11. 자동 검사
 
@@ -230,3 +230,10 @@ export { Sample };
 - [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
 - [ ] `vite.config.ts`, `tsconfig*.json`, `main.tsx`를 이유 없이 수정하지 않았다.
 - [ ] 직접 등록한 이벤트 리스너를 cleanup에서 해제했다.
+
+## 13. 비기능 요구사항
+
+- **반응형**: Tablet `768~1023`, Desktop `1024+` (px). 반응형 기준의 원본이며, 다른 문서는 이 값을 참조합니다.
+- **브라우저**: 최신 Chrome, Safari, Edge
+- **접근성**: 이미지 `alt` 필수, 버튼과 링크는 키보드로 접근 가능
+- **성능**: 이미지는 적절한 크기로 최적화, 첫 화면 3초 이내 로딩

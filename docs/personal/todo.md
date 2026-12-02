@@ -106,7 +106,7 @@
 >
 > - 먼저 확인할 것: 피그마 요금제와 좌석 (View/Collab 좌석이면 MCP 월 20회)
 > - `get-components-from-figma`: REST(PAT) 또는 자체 플러그인으로 JSON을 받아 컴포넌트를 생성함. cva·Tailwind·간격 규칙은 우리와 다름
-> - 디자인 원본(`requirements.md` 6장)이 아직 없음 → 코드는 Phase 2 승인 뒤
+> - 디자인 원본(`requirements.md` 2장)이 아직 없음 → 코드는 Phase 2 승인 뒤
 
 > **11-27 추출 품질 점검** (`D:\workspace\get-components-from-figma`, 피그마 파일 `transfer html`, 비교 갤러리로 눈으로 확인 + 코드 집계. 픽셀 단위 비교는 안 함)
 >
@@ -130,7 +130,7 @@
 >
 > - 손질한 `ui/Button`은 `<button>`, `type="button"`, `disabled`를 갖춰 방향은 맞음. 다만 cva가 아니고 템플릿 `Button`(variant `default/outline/ghost/text`, color `default/gray/black/grayBg`)과 API가 달라, 가져올 때는 새 컴포넌트가 아니라 **템플릿 Button에 variant·color 추가**로 가야 함 (`AGENTS.md` 5.1)
 >
-> **결론:** 생성기는 "치수·색·변형 목록을 뽑는 도구"로 쓰고, 코드는 그 데이터를 보고 우리 규칙대로 새로 쓴다. 남은 결정: ① `transfer html`이 이 프로젝트 디자인 원본인지(`requirements.md` 6장) ② 피그마 변수 ↔ 우리 토큰 대응표 ③ 4·12px 등 간격 예외
+> **결론:** 생성기는 "치수·색·변형 목록을 뽑는 도구"로 쓰고, 코드는 그 데이터를 보고 우리 규칙대로 새로 쓴다. 남은 결정: ① `transfer html`이 이 프로젝트 디자인 원본인지(`requirements.md` 2장) ② 피그마 변수 ↔ 우리 토큰 대응표 ③ 4·12px 등 간격 예외
 
 ### 4. SSOT 수정 기록
 

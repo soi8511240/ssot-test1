@@ -12,7 +12,7 @@
 - **작업 범위:** **퍼블리싱 전용** (실제 API 연동은 하지 않습니다)
 - **스택 파일:** `docs/requirements.md` 0장에 지정된 스택 파일 **하나만** 읽습니다.
 - **문서 읽기 순서:** `AGENTS.md` → `docs/requirements.md` 0장(스택 확인) → 스택 파일 → `docs/requirements.md` → `docs/design.md` → `docs/tasks.md`
-- **디자인 원본:** 사용하는 디자인 툴과 링크·파일 위치, 디자인 원본이 없을 때의 작업 기준은 `docs/requirements.md` 6장에서만 정의합니다.
+- **디자인 원본:** 사용하는 디자인 툴과 링크·파일 위치, 디자인 원본이 없을 때의 작업 기준은 `docs/requirements.md` 2장에서만 정의합니다.
 - **작업별 추가 문서:** 퍼블리싱 목록(IA) 작업은 `docs/ia-spec-react.md`, 가이드 작업은 `docs/guide-spec-react.md`를 읽습니다.
 - 문서가 없거나 내용이 불명확하면 6장 **판단 기준** 항목에 따라 질문하거나, 정하고 진행한 뒤 가정을 기록합니다.
 
@@ -62,7 +62,7 @@
 | 프로젝트 정보·사용 스택 | `docs/requirements.md` 0장 |
 | 스택별 규칙 (문법, 폴더, 명령어, 예시) | `docs/stack.md` |
 | 기능 요구사항 | `docs/requirements.md` |
-| 디자인 원본 | `docs/requirements.md` 6장 |
+| 디자인 원본 | `docs/requirements.md` 2장 |
 | 구조 및 설계 | `docs/design.md` |
 | 디자인 토큰 (색상·폰트·간격) | `docs/design_token.md` |
 | 컴포넌트 토큰 (Props 값의 이름과 공통 의미: color·variant·size 등) | `docs/component_token.md` |
@@ -134,7 +134,7 @@
 | 다크모드 | 가이드 상단 다크모드 스위치를 켰을 때 색이 토큰대로 바뀐다. |
 | 키보드 | Tab으로 이동되고 Enter·Space로 동작한다. 포커스 표시가 보인다. |
 | 오버레이 | Modal은 ESC로 닫히고 포커스가 내부로 이동했다가 복귀한다. |
-| 반응형 | `docs/requirements.md` 5장 반응형 기준의 각 구간 시작 폭에서 깨지지 않는다. |
+| 반응형 | `docs/stack.md` 13장 반응형 기준의 각 구간 시작 폭에서 깨지지 않는다. |
 
 ### 7.3 완료 전 점검 목록
 
