@@ -1,7 +1,7 @@
 # 설계 (Design)
 
 > 이 문서는 **어떻게 만드는지** 정의하는 설계 문서입니다.
-> 기능 요구사항은 `docs/requirements.md`, AI 작업 규칙은 `AGENTS.md`, React 코드 작성 규칙(폴더·이름·스타일·명령어)은 `docs/stack.md`, 디자인 토큰은 `docs/design_token.md`를 따릅니다.
+> 기능 요구사항은 `docs/requirements.md`, AI 작업 규칙은 `AGENTS.md`, React 코드 작성 규칙(폴더·이름·스타일·명령어)은 `docs/stack.md`, 디자인 토큰은 `docs/design_token.md`, 공통 컴포넌트 목록은 `docs/components.md`를 따릅니다.
 > 마지막 수정: 2026-12-02
 
 ---
@@ -41,50 +41,9 @@ App (ThemeProvider)
 
 `docs/stack.md` 3장을 따릅니다.
 
-## 2. 컴포넌트 명세
+## 2. 화면 분석
 
-> 프로젝트에 포함된 공통 UI 컴포넌트 목록입니다. 사용 규칙은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
-> 화면 분석(`AGENTS.md` 4.2 2단계)에서 부족한 컴포넌트·variant가 나오면 `상태`를 `제안`으로 추가하고, 승인 후 `승인`으로 바꿔 `docs/tasks.md`에 등록합니다.
-> 새 공통 컴포넌트는 2곳 이상에서 쓰일 때만 만들고, 1곳에서만 쓰는 UI는 해당 페이지 파일 안에 작성합니다.
-
-| 컴포넌트 | 위치 (`components/ui/`) | 가이드 | 상태 |
-| --- | --- | --- | --- |
-| Accordion | `Accordion/` | `/guide/accordion` | 기본 |
-| AlertDialog | `AlertDialog/` | `/guide/alert-dialog` | 기본 |
-| Button | `Button/` | `/guide/button` | 기본 |
-| Card | `Card/` | `/guide/card` | 기본 |
-| Chart | `Chart/` | `/guide/chart` | 기본 |
-| Checkbox, CheckboxGroup | `Checkbox/` | `/guide/checkbox` | 기본 |
-| Chip | `Chip/` | `/guide/chip` | 기본 |
-| Collapsible | `Collapsible/` | `/guide/collapsible` | 기본 |
-| DatePicker, DateRangePicker | `DatePicker/` | `/guide/datepicker` | 기본 |
-| Icon | `Icon/` | `/guide/icon` | 기본 |
-| Input | `Input/` | `/guide/input` | 기본 |
-| InputStepper | `InputStepper/` | `/guide/input-stepper` | 기본 |
-| Loading | `Loading/` | `/guide/loading` | 기본 |
-| Modal | `Modal/` | `/guide/modal` | 기본 |
-| PageChangePanel | `PageChangePanel/` | `/guide/pagechangepanel` | 기본 |
-| Pagination | `Pagination/` | `/guide/pagination` | 기본 |
-| Popover | `Popover/` | `/guide/popover` | 기본 |
-| Portal | `Portal/` | `/guide/portal` | 기본 |
-| Radio | `Radio/` | `/guide/radio` | 기본 |
-| ScrollArea | `ScrollArea/` | `/guide/scrollarea` | 기본 |
-| Select | `Select/` | `/guide/select` | 기본 |
-| Skeleton | `Skeleton/` | `/guide/skeleton` | 기본 |
-| Slider | `Slider/` | `/guide/slider` | 기본 |
-| SortableList | `SortableList/` | `/guide/sortable-list` | 기본 |
-| Swiper (SwiperCustom) | `SwiperCustom/` | `/guide/swiper` | 기본 |
-| Switch | `Switch/` | `/guide/switch` | 기본 |
-| Table | `Table/` | `/guide/table` | 기본 |
-| Tabs | `Tabs/` | `/guide/tabs` | 기본 |
-| Textarea | `TextArea/` | `/guide/textarea` | 기본 |
-| TextList | `TextList/` | `/guide/text-list` | 기본 |
-| Toast | `Toast/` | `/guide/toast` | 기본 |
-| Tooltip | `Tooltip/` | `/guide/tooltip` | 기본 |
-| TreeView | `TreeView/` | `/guide/tree-view` | 기본 |
-| EmptyState | `EmptyState/` | `/guide/empty-state` | 승인 |
-
-> `상태`: `기본`(기본 제공) / `제안`(화면 분석 후 승인 대기) / `승인`(구현 대상)
+> 페이지별 화면 분석(`AGENTS.md` 4.2 2단계) 결과를 기록합니다. 공통 컴포넌트 목록과 상태(`기본`/`제안`/`승인`)는 `docs/components.md`에서 관리합니다.
 
 ### 2.1 화면 분석: 설계 고객 목록 (`/publish/customer/list`)
 
@@ -111,8 +70,6 @@ App (ThemeProvider)
 **문서와 코드 차이 (보고)**
 
 - `Pagination`(`ellipsis` 표시), `Select`, `Accordion`, `AlertDialog`, `Toast`가 `lucide-react` 아이콘을 씁니다. 아이콘 규칙(`AGENTS.md` 2장: `src/assets/icons/`만 사용)과 다릅니다. 이번 페이지는 `ellipsis`를 쓰지 않아 영향이 없고, Select의 화살표 아이콘은 그대로 둡니다.
-
-**공통 훅** (`src/hooks/`, 가이드 `hooks` 섹션): `useHtmlRootClass`, `useHtmlTag`, `useLayoutClass`, `useMediaDevice`, `useNearestScrollableMetrics`, `useRemainingHeight`, `useScrollSpy`
 
 ## 3. 데이터 타입
 
@@ -142,11 +99,7 @@ App (ThemeProvider)
 - 환경 변수는 `.env.*` 파일에 `VITE_` 접두사로 관리합니다. (`VITE_USE_MOCK_API`, `VITE_API_BASE_URL`, `VITE_API_TIMEOUT`, `VITE_BACKEND_URL`)
 - 실제 비밀키나 인증 정보는 클라이언트 환경 변수에 저장하지 않습니다.
 
-## 8. 결정 기록 (ADR)
-
-결정 기록은 `docs/design_history.md`에 있습니다. 새 결정도 그 파일에 추가합니다.
-
-## 9. 설계 변경 관리
+## 8. 설계 변경 관리
 
 - 기능 요구사항이 변경되면 `docs/requirements.md`를 먼저 확인합니다.
 - 컴포넌트 구조, 데이터 흐름, 인터랙션 등이 변경되면 이 문서를 갱신합니다.
