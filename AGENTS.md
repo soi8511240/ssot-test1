@@ -35,7 +35,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 
 - 문서끼리 충돌하면 상태가 높은 문서를 따르고(`동결` > `확정` > `초안` > `임시`), 차이를 결과 보고에 적습니다. 상태가 같으면 빈 부분과 같이 처리합니다. 빈 부분의 범위와 자세한 처리는 `docs/phase.md` 4.2를 따릅니다.
 - 상태를 올리거나 낮추는 것은 사용자만 결정하고 `docs/design_history.md`에 기록합니다. 잠긴 문서를 예외로 고치지 않고, 필요하면 그 문서의 상태를 먼저 낮춥니다.
-- 운영 문서(`docs/tasks.md`, `docs/pending.md`, 퍼블리싱 목록)는 상태와 상관없이 수정할 수 있고, `*_history.md`는 추가만 합니다. 문서 종류와 자세한 규칙은 `docs/phase.md`를 따릅니다.
+- 운영 문서(`docs/tasks.md`, `docs/pending.md`, `docs/pub.ia.md`, 퍼블리싱 목록)는 상태와 상관없이 수정할 수 있고, `*_history.md`는 추가만 합니다. 문서 종류와 자세한 규칙은 `docs/phase.md`를 따릅니다.
 
 ## 2. 기술 스택 및 라이브러리
 
@@ -94,6 +94,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 공통 훅 목록 | `docs/hooks.md` |
 | 공통 컴포넌트별 사용 규칙 (Props, variant, 접근성, 금지 사항) | `docs/components/{이름}.md` (공통 컴포넌트마다 작성) |
 | 작업 진행 상태 | `docs/tasks.md` (체크박스) |
+| 페이지별 작업 상태 (고유 ID·작업 상태·완료일) | `docs/pub.ia.md` |
 | 화면 검수 기준 (브라우저로 점검하는 체크리스트, 에이전트 공용) | `docs/render-lint.md` |
 | 퍼블리싱 목록 명세 | `docs/ia-spec-react.md` (데이터는 `src/publish/guide/publishing.ts`) |
 | 가이드 명세 | `docs/guide-spec-react.md` (메뉴는 `src/publish/guide/sampleMeta.ts`) |
