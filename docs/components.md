@@ -1,6 +1,6 @@
 # 공통 컴포넌트 (Components)
 
-> 이 문서는 프로젝트의 **공통 컴포넌트·공통 훅 전체 목록과 상태**를 관리합니다.
+> 이 문서는 프로젝트의 **공통 컴포넌트 전체 목록과 상태**를 관리합니다. 공통 훅 목록은 `docs/hooks.md`를 따릅니다.
 > 컴포넌트별 사용 규칙(Props, variant, 접근성, 금지 사항)은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
 > 마지막 수정: 2026-12-02
 
@@ -53,7 +53,3 @@
 | EmptyState | `EmptyState/` | `/guide/empty-state` | [EmptyState.md](components/EmptyState.md) | 승인 |
 
 > `상태`: `기본`(기본 제공) / `제안`(화면 분석 후 승인 대기) / `승인`(구현 대상)
-
-## 3. 공통 훅
-
-`src/hooks/`, 가이드 `hooks` 섹션: `useHtmlRootClass`, `useHtmlTag`, `useLayoutClass`, `useMediaDevice`, `useNearestScrollableMetrics`, `useRemainingHeight`, `useScrollSpy`

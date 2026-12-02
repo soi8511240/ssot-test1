@@ -65,7 +65,8 @@
 | 디자인 원본 | `docs/requirements.md` 6장 |
 | 구조 및 설계 | `docs/design.md` |
 | 디자인 토큰 (색상·폰트·간격) | `docs/design_token.md` |
-| 공통 컴포넌트·공통 훅 목록과 상태 | `docs/components.md` |
+| 공통 컴포넌트 목록과 상태 | `docs/components.md` |
+| 공통 훅 목록 | `docs/hooks.md` |
 | 공통 컴포넌트별 사용 규칙 (Props, variant, 접근성, 금지 사항) | `docs/components/{이름}.md` (공통 컴포넌트마다 작성) |
 | 작업 진행 상태 | `docs/tasks.md` (체크박스) |
 | 퍼블리싱 목록 명세 | `docs/ia-spec-react.md` (데이터는 `src/publish/guide/publishing.ts`) |
