@@ -65,6 +65,7 @@
 | 디자인 원본 | `docs/requirements.md` 6장 |
 | 구조 및 설계 | `docs/design.md` |
 | 디자인 토큰 (색상·폰트·간격) | `docs/design_token.md` |
+| 컴포넌트 토큰 (Props 값의 이름과 공통 의미: color·variant·size 등) | `docs/component_token.md` |
 | 공통 컴포넌트 목록과 상태 | `docs/components.md` |
 | 공통 훅 목록 | `docs/hooks.md` |
 | 공통 컴포넌트별 사용 규칙 (Props, variant, 접근성, 금지 사항) | `docs/components/{이름}.md` (공통 컴포넌트마다 작성) |

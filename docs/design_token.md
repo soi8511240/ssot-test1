@@ -56,4 +56,5 @@
 ## 6. 토큰 변경 관리
 
 - 토큰 값·이름을 바꾸거나 추가할 때는 사용자 승인을 받은 뒤 이 문서를 먼저 고치고, 같은 작업에서 `_color.css`·`_font.css`와 가이드(`/guide/color`, `/guide/font`)를 맞춥니다. (`AGENTS.md` 5장)
+- 색이 바뀌어 컴포넌트 토큰(`docs/component_token.md` 2장 color)의 의미에 영향이 있으면 같은 작업에서 그 문서도 맞춥니다.
 - 결정 기록은 `docs/design_history.md`에 추가합니다.
