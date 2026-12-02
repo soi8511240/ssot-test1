@@ -1,3 +1,7 @@
+---
+status: 임시 # 초안 | 임시 | 확정 | 동결
+---
+
 # React 스택 규칙 (`docs/stack.md`)
 
 > `docs/requirements.md` 0장의 스택이 **React + TypeScript**일 때 읽는 파일입니다.

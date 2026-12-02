@@ -1,3 +1,7 @@
+---
+status: 임시 # 초안 | 임시 | 확정 | 동결
+---
+
 # 퍼블리싱 목록 명세 (`docs/ia-spec-react.md`)
 
 > 퍼블리싱 페이지 목록(IA) 화면 `/guide/ialist`의 명세입니다 (`AGENTS.md` 5장). 화면은 `PublishingList` 컴포넌트입니다.

@@ -1,13 +1,20 @@
+---
+status: 임시 # 초안 | 임시 | 확정 | 동결
+---
+
 # 화면 검수 체크리스트
 
 > 퍼블리싱 결과 화면을 **브라우저에 띄운 상태로** 점검하는 기준입니다. 어떤 에이전트나 사람이든 이 문서만 보고 같은 판정을 내릴 수 있게 썼습니다.
-> 기준은 공개 표준(WCAG 2.2 AA, Core Web Vitals)과 이 프로젝트 규칙(`AGENTS.md`)입니다. 작성 시 오픈소스 화면 검사 도구들의 검사 범위를 참고했습니다.
+> 기준은 공개 표준(WCAG 2.2, KWCAG 2.2, Core Web Vitals)과 이 프로젝트 규칙(`AGENTS.md`)입니다. 작성 시 오픈소스 화면 검사 도구들의 검사 범위를 참고했습니다.
 > 작성일: 2026-11-27
 
 <!-- 근거 표기
 각 표 아래 "근거" 주석에 항목마다 어디에 근거했는지 적었습니다. 화면에는 보이지 않습니다.
 - renderlint 규칙 이름: renderlint v0.2.0(npm @yitec/renderlint) docs/rules.md의 규칙 이름. 검사 대상만 참고하고 문장·기준은 새로 썼습니다.
-- WCAG 2.2: W3C 성공 기준 번호
+- WCAG 2.2: W3C 성공 기준 번호와 수준(A·AA·AAA). 예: WCAG 2.2 1.4.3 (AA)
+- KWCAG 2.2: 한국형 웹 콘텐츠 접근성 지침 2.2(KS X OT0003:2022) 검사항목 번호. 예: KWCAG 5.4.3
+  (확인 출처: NULI nuli.navercorp.com/guideline 해설. TTA 공식 원문으로 재확인 필요)
+- APCA: WCAG 3 후보 대비 계산법(초안). 판정 근거로 쓰지 않고 참고값으로만 적습니다
 - Core Web Vitals: web.dev 기준 수치
 - AGENTS.md·stack.md·doc-history.md: 이 프로젝트 문서의 장 번호
 -->
@@ -35,6 +42,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 | 특정 묶음만 | `render-lint.md의 A·B 항목만 /publish/xxx 검수해 줘` |
 | 필수만 | `render-lint.md 기준으로 /publish/xxx 필수 항목만 검수해 줘` |
 | 특정 폭·모드만 | `render-lint.md 기준으로 /publish/xxx를 768px 다크모드에서만 검수해 줘` |
+| 접근성 수준 지정 | `render-lint.md 기준으로 /publish/xxx를 WCAG AAA로 검수해 줘` / `KWCAG로 검수해 줘` (지정하지 않으면 `docs/requirements.md` 0장의 접근성 수준) |
 | 고친 뒤 재확인 | `render-lint.md 기준으로 /publish/xxx 다시 검수해서 지난번 위반이 없어졌는지 알려 줘` |
 
 **에이전트가 지킬 것**
@@ -66,6 +74,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 | 색 모드 | 라이트, 다크. 다크는 `<html class="dark">`로 전환해서 봅니다 |
 | 화면 | `/guide/*`, `/publish/*` (`publishing.ts` 목록 전체) |
 | 상태 | 기본 상태와 열린 상태(Modal, 드롭다운, 아코디언). 목록 화면은 데이터 0건 상태도 봅니다 |
+| 접근성 수준 | `WCAG A` / `WCAG AA` / `WCAG AAA` / `KWCAG`. 기본값은 `docs/requirements.md` 0장, 수준별 기준은 1.5 |
 
 ### 1.3 필요한 수단
 
@@ -108,6 +117,43 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 이유: 재지 못한 까닭 (예: 다크모드 전환 수단 없음 / 드롭다운이 열리지 않음)
 ```
 
+### 1.5 접근성 수준
+
+이 문서는 자체 등급을 만들지 않고 **WCAG 2.2의 적합성 수준(A·AA·AAA)**과 **KWCAG 2.2 검사항목**을 그대로 씁니다. 요청에 수준이 없으면 `docs/requirements.md` 0장 **접근성 수준**으로 검수하고, 0장에도 없으면 `WCAG AA`로 검수합니다.
+
+| 수준 | 기준 | 적용 범위 |
+| --- | --- | --- |
+| `WCAG A` | W3C WCAG 2.2, A 성공 기준 | A 기준만 |
+| `WCAG AA` | W3C WCAG 2.2, A + AA 성공 기준 | A·AA 기준 |
+| `WCAG AAA` | W3C WCAG 2.2, A + AA + AAA 성공 기준 | 전체 |
+| `KWCAG` | KWCAG 2.2 (KS X OT0003:2022) 33개 검사항목 | KWCAG 번호가 달린 항목. 기준 수치는 KWCAG 문구를 따름 |
+
+**필수·권장 정하는 법**
+
+- 근거 주석에 WCAG 수준이 적힌 항목: 고른 수준 **이하**이면 `필수`, 고른 수준보다 **높으면** `권장`.
+  예: `WCAG AA`에서 C3(1.4.8, AAA)는 권장, `WCAG AAA`에서는 필수.
+- 항목 하나에 여러 수준이 있으면(예: F3 = 2.4.7 AA / 2.4.13 AAA) 고른 수준의 기준 수치를 씁니다.
+- WCAG·KWCAG 대응 기준이 없는 항목(A~B·D~E 대부분, C2, F10, G, H)은 수준과 관계없이 표에 적힌 등급을 그대로 씁니다.
+- 표의 등급이 `필수`이고 `AGENTS.md`에 근거가 있는 항목(F2·F3·F5·D6 등)은 수준이 낮아도 `필수`로 둡니다.
+
+**수준에 따라 기준 수치가 바뀌는 항목**
+
+| 코드 | WCAG A | WCAG AA | WCAG AAA | KWCAG 2.2 |
+| --- | --- | --- | --- | --- |
+| C1 대비 | 기준 없음 (해당 없음) | 4.5:1, 큰 글자 3:1 (1.4.3) | 7:1, 큰 글자 4.5:1 (1.4.6) | 4.5:1, 큰 글자 3:1. 화면 확대가 가능한 콘텐츠는 3:1까지 (5.4.3) |
+| C3 한 줄 길이 | 권장 | 권장 | 80자, 한중일 40자 이하, 필수 (1.4.8) | 대응 항목 없음 |
+| F3 포커스 표시 | 권장 | 변화가 보임 (2.4.7) | 2px 이상 두께, 포커스 전후 대비 3:1 (2.4.13) | 보이고 시간 제한 없이 유지 (6.1.2) |
+| F4 터치 영역 | 권장 | 24×24px (2.5.8) | 44×44px (2.5.5) | 대각선 6.0mm(약 23px), '바람직'이라 권장 (6.1.3) |
+| F8 포커스 가려짐 | 권장 | 일부라도 보임 (2.4.11) | 전혀 가려지지 않음 (2.4.12) | 직접 대응 항목 확인 못함 |
+
+**C1 대비 공통 규칙** (WCAG 2.2 1.4.3 해설, KWCAG 5.4.3)
+
+- 큰 글자: 24px 이상, 또는 굵은 글씨 약 18.5px 이상 (18pt / 굵은 14pt)
+- 비율은 반올림하지 않습니다. 4.499:1은 4.5:1 불합격
+- **대비 기준 없음:** 비활성(disabled) 컨트롤, 순수 장식, 보이지 않는 글자, 사진 속 글자, 로고·브랜드명. KWCAG는 초점을 받을 때 대비가 커지는 콘텐츠도 예외
+- **대비 기준 적용:** placeholder, hover·focus 때 나타나는 글자
+- 참고값: APCA Lc(본문 75, 그 밖의 글자 60, 큰 글자 45, placeholder·비활성 30)를 함께 적을 수 있습니다. 초안 기준이라 판정에는 쓰지 않습니다
+
 ---
 
 ## 2. 체크 항목
@@ -127,7 +173,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 | A9 | 권장 | 실제 데이터가 더 길어도 버티는가 | 글자를 1.5배로, 띄어쓰기 없는 긴 이메일·URL을, 숫자에 세 자리를 더 넣어도 A1~A5 통과 | 측정+조작 |
 
 <!-- 근거
-A1 renderlint viewport-overflow
+A1 renderlint viewport-overflow, WCAG 2.2 1.4.10 (AA, 320px 폭에서 가로 스크롤 없음)
 A2 renderlint text-overflow
 A3 renderlint text-crowding
 A4 renderlint text-clipped
@@ -164,14 +210,14 @@ B5 renderlint text-near-overlap
 
 | 코드 | 등급 | 확인할 것 | 합격 조건 | 수단 |
 | --- | --- | --- | --- | --- |
-| C1 | 필수 | 글자 대비가 충분한가 | WCAG 1.4.3: 일반 글자 4.5:1, 큰 글자(24px 이상, 또는 약 18.7px 이상 굵은 글씨) 3:1. **라이트·다크 각각** | 색 |
+| C1 | 필수 | 글자 대비가 충분한가 | 1.5 수준별 기준의 대비 이상. 비율은 반올림하지 않음(4.499:1은 불합격). 예외는 1.5. **라이트·다크 각각** | 색 |
 | C2 | 권장 | 너무 작은 글자가 없는가 | 12px 이상 (본문 14~16px) | 측정 |
-| C3 | 권장 | 문단 한 줄이 너무 길지 않은가 | 한 줄 약 120자 이하 (`max-w-prose` 권장) | 측정 |
+| C3 | 권장 | 문단 한 줄이 너무 길지 않은가 | 한 줄 80자 이하, 한글 등 한중일 문자는 40자 이하 (`max-w-prose` 권장) | 측정 |
 
 <!-- 근거
-C1 renderlint contrast, WCAG 2.2 1.4.3 (기준 수치), AGENTS.md 7.2 (라이트·다크 각각)
-C2 renderlint font-size-min
-C3 renderlint line-length
+C1 renderlint contrast, WCAG 2.2 1.4.3 (AA) / 1.4.6 (AAA), KWCAG 5.4.3, AGENTS.md 7.2 (라이트·다크 각각)
+C2 renderlint font-size-min (WCAG·KWCAG 대응 기준 없음, 가독성)
+C3 renderlint line-length, WCAG 2.2 1.4.8 (AAA, 80자·한중일 40자)
 -->
 
 **해결:** 색 토큰 교체. hex로 직접 고치지 않습니다.
@@ -193,7 +239,7 @@ D2 renderlint image-distortion
 D3 renderlint oversized-icon
 D4 renderlint emoji, AGENTS.md 4.1 (아이콘 위치·순서)
 D5 renderlint icon-misaligned
-D6 renderlint missing-alt, AGENTS.md 4.1 (등급 필수, alt 작성법)
+D6 renderlint missing-alt, WCAG 2.2 1.1.1 (A), KWCAG 5.1.1, AGENTS.md 4.1 (등급 필수, alt 작성법)
 -->
 
 ### E. 폼 컨트롤
@@ -224,26 +270,26 @@ E7 renderlint button-text-wrap
 | --- | --- | --- | --- | --- |
 | F1 | 필수 | 버튼·링크 안에 또 버튼·링크가 없는가 | 중첩 없음 | 측정 |
 | F2 | 필수 | 아이콘만 있는 버튼, 입력칸에 이름이 있는가 (`AGENTS.md` 4.1) | `aria-label` 또는 연결된 `<label>`. placeholder만으로는 불합격 | 측정 |
-| F3 | 필수 | 포커스가 눈에 보이는가 (WCAG 2.4.7, `AGENTS.md` 4.1) | Tab으로 갔을 때 테두리·링 등 변화가 있음 | 조작 |
-| F4 | 권장 | 터치 영역이 충분한가 (WCAG 2.5.8) | 24×24px 이상, 주요 버튼 44×44px 권장 | 측정 |
+| F3 | 필수 | 포커스가 눈에 보이는가 (WCAG 2.4.7, `AGENTS.md` 4.1) | Tab으로 갔을 때 테두리·링 등 변화가 있음. AAA는 1.5 기준 | 조작 |
+| F4 | 권장 | 터치 영역이 충분한가 (WCAG 2.5.8) | 1.5 수준별 기준 이상 (AA 24×24px, AAA 44×44px) | 측정 |
 | F5 | 필수 | `aria-labelledby`·`aria-describedby`·`<label for>`가 실제 id를 가리키는가 (`AGENTS.md` 4.1) | 가리키는 요소가 있음. React는 `useId()` | 측정 |
 | F6 | 권장 | 보이는 글자와 접근 이름이 맞는가 (WCAG 2.5.3) | `aria-label`이 보이는 글자를 포함 | 측정 |
 | F7 | 권장 | 툴팁이 키보드로도 열리고 Esc로 닫히는가 (WCAG 2.1.1, 1.4.13) | 포커스 시 열림, Esc로 닫힘 | 조작 |
-| F8 | 권장 | Tab으로 간 요소가 고정 헤더·하단 바에 완전히 가려지지 않는가 (WCAG 2.4.11) | 일부라도 보임 (`scroll-padding-top`) | 조작 |
+| F8 | 권장 | Tab으로 간 요소가 고정 헤더·하단 바에 완전히 가려지지 않는가 (WCAG 2.4.11) | AA: 일부라도 보임, AAA: 전혀 가려지지 않음 (`scroll-padding-top`) | 조작 |
 | F9 | 권장 | 모달이 포커스를 제대로 다루는가 | 열면 안으로 이동, Esc로 닫힘, 닫으면 연 버튼으로 복귀 (`Modal`·`AlertDialog` 사용) | 조작 |
 | F10 | 필수 | 모든 `<button>`에 `type`이 있는가 (`AGENTS.md` 4.1) | `type` 속성이 `button`·`submit`·`reset` 중 하나로 적혀 있음. 속성 값으로 확인 (`getAttribute("type")`, `button.type`은 없어도 `submit`이 나옴) | 측정+코드 |
 
 <!-- 근거
-F1 renderlint nested-interactive
-F2 renderlint unlabeled-control, AGENTS.md 4.1 (등급 필수)
-F3 renderlint focus-indicator, WCAG 2.2 2.4.7, AGENTS.md 4.1 (등급 필수)
-F4 renderlint tap-target, WCAG 2.2 2.5.8
-F5 renderlint aria-reference, AGENTS.md 4.1 (등급 필수), stack.md 5장 (useId)
-F6 renderlint label-in-name, WCAG 2.2 2.5.3
-F7 renderlint tooltip-keyboard, WCAG 2.2 2.1.1 (키보드로 열기), 1.4.13 (Esc로 닫기)
-F8 renderlint focus-obscured, WCAG 2.2 2.4.11
-F9 renderlint dialog-focus, WCAG 2.2 2.4.3 (포커스 순서), AGENTS.md 7.2 (오버레이)
-F10 자체 추가, AGENTS.md 4.1 (버튼 type) / doc-history.md 4장 리허설 위반 기준
+F1 renderlint nested-interactive, WCAG 2.2 4.1.2 (A), KWCAG 8.2.1 (가까운 항목)
+F2 renderlint unlabeled-control, WCAG 2.2 4.1.2 (A)·3.3.2 (A), KWCAG 7.3.2, AGENTS.md 4.1 (등급 필수)
+F3 renderlint focus-indicator, WCAG 2.2 2.4.7 (AA) / 2.4.13 (AAA), KWCAG 6.1.2, AGENTS.md 4.1 (등급 필수)
+F4 renderlint tap-target, WCAG 2.2 2.5.8 (AA) / 2.5.5 (AAA), KWCAG 6.1.3
+F5 renderlint aria-reference, WCAG 2.2 1.3.1 (A)·4.1.2 (A), KWCAG 8.2.1, AGENTS.md 4.1 (등급 필수), stack.md 5장 (useId)
+F6 renderlint label-in-name, WCAG 2.2 2.5.3 (A), KWCAG 6.5.3
+F7 renderlint tooltip-keyboard, WCAG 2.2 2.1.1 (A, 키보드로 열기)·1.4.13 (AA, Esc로 닫기), KWCAG 6.1.1
+F8 renderlint focus-obscured, WCAG 2.2 2.4.11 (AA) / 2.4.12 (AAA), KWCAG 직접 대응 항목 확인 못함
+F9 renderlint dialog-focus, WCAG 2.2 2.4.3 (A)·2.1.2 (A), KWCAG 6.1.2, AGENTS.md 7.2 (오버레이)
+F10 자체 추가(WCAG·KWCAG 대응 기준 없음), AGENTS.md 4.1 (버튼 type) / doc-history.md 4장 리허설 위반 기준
 -->
 
 ### G. 내용과 동작
@@ -324,3 +370,21 @@ H8 renderlint back-navigation
 - 간격 `2`·`4`·`6`, 공통 컴포넌트 `className` 덮어쓰기 금지 (design_token.md 5장, stack.md 4장)
 - 새 페이지 퍼블리싱 목록 등록 (AGENTS.md 6장 5번, ia-spec-react.md)
 - `<button>`에 `type` 지정 (AGENTS.md 4.1). 화면에서는 F10으로 보고, 코드에서는 `<button`에 `type`이 빠진 곳을 찾습니다. 공통 `Button`은 기본값이 `button`이라 따로 적지 않아도 됩니다
+
+## 5. 아직 검사하지 않는 접근성 기준 (추가 여부 결정 필요)
+
+이 문서의 항목에 대응이 없는 WCAG 2.2 A·AA 기준과 KWCAG 2.2 검사항목입니다. 화면으로 잴 수 있는 것만 적었습니다.
+
+| WCAG 2.2 | KWCAG 2.2 | 확인할 것 | 수단 |
+| --- | --- | --- | --- |
+| 1.4.11 비텍스트 대비 (AA) | 5.4.4 콘텐츠 간의 구분 (가까운 항목) | 입력칸 테두리·체크박스·아이콘이 인접 색과 3:1 이상 | 색 |
+| 1.4.1 색 사용 (A) | 5.4.1 색에 무관한 콘텐츠 인식 | 색만으로 상태·오류를 구분하지 않음 | 측정 |
+| 2.4.2 페이지 제목 (A) | 6.4.2 제목 제공 | `<title>`이 화면마다 있음 | 측정 |
+| 3.1.1 페이지 언어 (A) | 7.1.1 기본 언어 표시 | `<html lang="ko">` | 측정 |
+| 2.4.1 블록 건너뛰기 (A) | 6.4.1 반복 영역 건너뛰기 | 본문 바로가기 링크 등 | 조작 |
+| 1.3.1 정보와 관계 (A) | 5.3.1 표의 구성 | 표에 `<th>`·`<caption>` | 측정 |
+| 2.1.2 키보드 함정 없음 (A) | 6.1.2 초점 이동과 표시 | Tab으로 빠져나올 수 없는 곳 없음 | 조작 |
+
+<!-- 근거
+KWCAG 번호는 NULI(nuli.navercorp.com/guideline) 해설 기준. 5.4.4와 1.4.11의 대응은 확인하지 못한 추정
+-->
