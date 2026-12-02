@@ -73,6 +73,6 @@
     - 가이드 샘플의 className 사용 범위(`docs/stack.md` 4장) 위반(Accordion 커스텀 예시, Chip·Collapsible·Icon 샘플 일부) 정리
 - [ ] 빌드 결과 번들 크기 경고(가이드의 shiki 언어 번들 등) 검토
 - [ ] 공통 컴포넌트의 `lucide-react` 아이콘 사용(Pagination·Select·Accordion·AlertDialog·Toast)을 아이콘 규칙(`src/assets/icons/`)에 맞게 정리할지 결정 (`design.md` 2.1 보고)
-- [ ] 라이트모드 Button 글자 대비(render-lint C1) 미달 5개 조합 결정 (2026-12-01 측정): default 2.44 · outline 3.60 · outline gray 3.72 · outline grayBg 3.49 · text 3.72 (기준 4.5:1). 원인은 `--primary`·`--font-g`·`--gradient` 토큰이라 `design.md` 6장 토큰 변경 승인 필요
+- [ ] 라이트모드 Button 글자 대비(render-lint C1) 미달 5개 조합 결정 (2026-12-01 측정): default 2.44 · outline 3.60 · outline gray 3.72 · outline grayBg 3.49 · text 3.72 (기준 4.5:1). 원인은 `--primary`·`--font-g`·`--gradient` 토큰이라 `design_token.md` 토큰 변경 승인 필요
 - [ ] render-lint B3에서 가이드 바로가기 메뉴(`GuideQuickMenu`, absolute)가 본문을 가리는 것은 문제로 보지 않음(2026-12-01 사용자 판단). 이런 가이드 셸 예외를 `render-lint.md`에 어떻게 반영할지 결정 (예: 3장 `data-check-ignore`, 검수 범위에서 가이드 셸 제외)
 - [ ] 실제 API 연동

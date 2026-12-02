@@ -63,7 +63,8 @@
 | 스택별 규칙 (문법, 폴더, 명령어, 예시) | `docs/stack.md` |
 | 기능 요구사항 | `docs/requirements.md` |
 | 디자인 원본 | `docs/requirements.md` 6장 |
-| 구조 및 설계, 디자인 토큰 | `docs/design.md` |
+| 구조 및 설계 | `docs/design.md` |
+| 디자인 토큰 (색상·폰트·간격) | `docs/design_token.md` |
 | 공통 컴포넌트별 사용 규칙 (Props, variant, 접근성, 금지 사항) | `docs/components/{이름}.md` (공통 컴포넌트마다 작성) |
 | 작업 진행 상태 | `docs/tasks.md` (체크박스) |
 | 퍼블리싱 목록 명세 | `docs/ia-spec-react.md` (데이터는 `src/publish/guide/publishing.ts`) |
@@ -135,7 +136,7 @@
 ### 7.3 완료 전 점검 목록
 
 - [ ] 스택 파일 3장 폴더 구조와 9장 이름 규칙을 지켰다.
-- [ ] 공통 컴포넌트에 `className`으로 색·크기·모양을 덮어쓰지 않았고, 간격은 `2`·`4`·`6`만 썼다. (스택 파일 4장, `docs/design.md` 6장)
+- [ ] 공통 컴포넌트에 `className`으로 색·크기·모양을 덮어쓰지 않았고, 간격은 `2`·`4`·`6`만 썼다. (스택 파일 4장, `docs/design_token.md` 5장)
 - [ ] 디버깅용 `console.log`가 남아 있지 않다.
 - [ ] 승인되지 않은 패키지를 설치하지 않았다. (2장)
 - [ ] 같은 기능의 공통 컴포넌트를 중복으로 만들지 않았다. (6장 2번)

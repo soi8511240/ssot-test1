@@ -214,7 +214,7 @@ E2 renderlint input-icon-overlap
 E3 renderlint checkbox-layout
 E4 renderlint dropdown-arrow
 E5 renderlint control-height-mismatch
-E6 renderlint cramped-control, design.md 6장 간격 (8px = gap-2)
+E6 renderlint cramped-control, design_token.md 5장 간격 (8px = gap-2)
 E7 renderlint button-text-wrap
 -->
 
@@ -320,7 +320,7 @@ H8 renderlint back-navigation
 
 다음은 화면이 아니라 코드로 확인하므로 `AGENTS.md`·`docs/design.md`·`docs/stack.md`를 봅니다.
 
-- hex 색 직접 사용 금지 (design.md 6장)
-- 간격 `2`·`4`·`6`, 공통 컴포넌트 `className` 덮어쓰기 금지 (design.md 6장, stack.md 4장)
+- hex 색 직접 사용 금지 (design_token.md 3장)
+- 간격 `2`·`4`·`6`, 공통 컴포넌트 `className` 덮어쓰기 금지 (design_token.md 5장, stack.md 4장)
 - 새 페이지 퍼블리싱 목록 등록 (AGENTS.md 6장 5번, ia-spec-react.md)
 - `<button>`에 `type` 지정 (AGENTS.md 4.1). 화면에서는 F10으로 보고, 코드에서는 `<button`에 `type`이 빠진 곳을 찾습니다. 공통 `Button`은 기본값이 `button`이라 따로 적지 않아도 됩니다

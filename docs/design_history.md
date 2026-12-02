@@ -14,3 +14,4 @@
 | 2026-11-29 | GitHub Pages 배포 워크플로 추가(`.github/workflows/deploy.yml`), `base`는 `BASE_PATH` 환경 변수로 지정(배포 시 `/ssot-test1/`, 로컬은 `/`) | `https://soi8511240.github.io/ssot-test1/`로 공유하기 위해. 로컬 개발 경로는 그대로 유지 |  |  |
 | 2026-12-01 | 설계 고객 목록 화면 분석(가상) 결과 승인: EmptyState 공통 컴포넌트 신규, Table·Pagination·Select 사용 규칙 문서 작성 | 디자인 원본 없이 샘플 페이지를 진행하기 위해 가상 화면으로 분석. 데이터 없음 영역은 모든 조회 목록에 필요 | 97d14b6 | soi8511240 |
 | 2026-12-01 | Input 기본 크기(36px · 여백 9px · 14px/20px)는 그대로 두고 render-lint E1 측정 위반은 예외로 봄. 글자가 커지면 줄 높이를 글자에 맞게 늘리고 상자 높이를 함께 늘리는 것을 기본, 높이를 못 바꿀 때만 여백으로 조절 (`docs/components/Input.md` 크기 절) | 기본 14px 글자는 잘리지 않음. 글자만 키우고 높이를 그대로 두면 잘릴 수 있어 규칙으로 남김 | 97d14b6 | soi8511240 |
+| 2026-12-02 | 디자인 토큰(색상·폰트 토큰, 색상 사용·반응형·간격 규칙)을 `docs/design.md` 6장에서 `docs/design_token.md`로 분리. design.md 6장은 참조 문구만 남기고, `AGENTS.md` 5장 SSOT 표와 문서들의 참조(`design.md` 6장 → `design_token.md` 장 번호)를 갱신 | 토큰을 설계 문서와 따로 관리하기 위해(사용자 요청) | 미커밋 | soi8511240 |
