@@ -1,7 +1,7 @@
 // Route definitions are exported for reuse in tests (MemoryRouter) and app router.
 import { RootLayout } from "../components/layout/RootLayout";
 import { Navigate } from "react-router-dom";
-import type { ComponentType } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 
 // Publish Sample Pages
 import { DefaultLayout } from "@/components/layout/DefaultLayout";
@@ -80,6 +80,32 @@ const publishingTitleByPath = Object.fromEntries(
 function getGuideChildTitle(path: string) {
   return titleByPath[`/guide/${path}`];
 }
+
+// 차트 라이브러리 비교 샘플: 라이브러리가 커서 해당 메뉴를 열 때만 불러옵니다.
+const chartLibraryPages: { path: string; Page: ComponentType }[] = [
+  { path: "chart/chartjs", Page: lazy(() => import("@/publish/guide/components/sampleChartChartjs")) },
+  { path: "chart/echarts", Page: lazy(() => import("@/publish/guide/components/sampleChartEcharts")) },
+  { path: "chart/nivo", Page: lazy(() => import("@/publish/guide/components/sampleChartNivo")) },
+  { path: "chart/visx", Page: lazy(() => import("@/publish/guide/components/sampleChartVisx")) },
+  { path: "chart/d3", Page: lazy(() => import("@/publish/guide/components/sampleChartD3")) },
+  { path: "chart/victory", Page: lazy(() => import("@/publish/guide/components/sampleChartVictory")) },
+  {
+    path: "chart/lightweight-charts",
+    Page: lazy(() => import("@/publish/guide/components/sampleChartLightweightCharts")),
+  },
+  { path: "chart/apexcharts", Page: lazy(() => import("@/publish/guide/components/sampleChartApexcharts")) },
+  { path: "chart/highcharts", Page: lazy(() => import("@/publish/guide/components/sampleChartHighcharts")) },
+];
+
+const chartLibraryChildren = chartLibraryPages.map(({ path, Page }) => ({
+  path,
+  element: (
+    <Suspense fallback={null}>
+      <Page />
+    </Suspense>
+  ),
+  handle: { title: getGuideChildTitle(path) },
+}));
 
 type GuidePageModule = {
   default: ComponentType;
@@ -170,6 +196,7 @@ export const routes = [
         element: <SampleChartPage />,
         handle: { title: getGuideChildTitle("chart") },
       },
+      ...chartLibraryChildren,
       {
         path: "alert-dialog",
         element: <SampleAlertDialogPage />,

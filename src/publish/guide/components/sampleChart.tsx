@@ -8,6 +8,7 @@ import {
   ChartRadar,
 } from "@/components/ui";
 import { GuideBox } from "@/publish/guide/GuideBox";
+import { GuideChartLibraryInfo } from "@/publish/guide/GuideChartLibraryPage";
 import {
   GuidePlayground,
   GuideSampleTabs,
@@ -347,6 +348,8 @@ function SampleChartPage() {
     <div className="guide-layout">
       <h1 className="guide-title">Chart</h1>
       <div className="guide-content">
+        {/* Chart 메뉴의 "1. Recharts"로 보이는 페이지라, 다른 라이브러리 샘플과 같은 정보 박스를 둡니다. */}
+        <GuideChartLibraryInfo id="recharts" />
         <GuideSampleTabs playground={<ChartPlayground />}>
           <GuideBox
             title="Line Chart"

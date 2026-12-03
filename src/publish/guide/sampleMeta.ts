@@ -22,6 +22,10 @@ export interface PublishGuideNavItem extends PublishSampleItem {
   showExternalIcon?: boolean;
   /** NavLink end */
   end?: boolean;
+  /** 사이드바 묶음 이름. 같은 묶음의 첫 항목 위에 선택되지 않는 묶음 제목을 그리고, 항목은 들여 씁니다. */
+  navGroup?: string;
+  /** 사이드바에 보일 이름 (없으면 title). 탭 제목·검색은 title을 씁니다. */
+  navLabel?: string;
 }
 
 /** 섹션 순서·라벨 (Guide 사이드바와 동일 순서) */
@@ -72,6 +76,11 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     description:
       "Recharts 기반 Line/Area/Bar/Pie/Radar 차트를 공통 컴포넌트로 사용합니다.",
     section: "components",
+    // 아래 Chart/N 메뉴(/guide/chart/*)에서 같이 활성화되지 않도록 정확히 일치할 때만 활성화
+    end: true,
+    // 사이드바에서 "Chart"는 선택되지 않는 묶음 제목이 되므로, 이 페이지는 묶음의 첫 하위 항목(1번, Recharts)으로 보입니다.
+    navGroup: "Chart",
+    navLabel: "1. Recharts",
   },
   {
     id: "checkbox",
@@ -340,9 +349,35 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
   },
 ];
 
-const guideNavComponentItemsByABC = [...guideNavComponentItems].sort((a, b) =>
-  a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
-);
+/**
+ * 차트 라이브러리 비교 메뉴 (Chart 바로 아래, 사용 수(npm 주간 다운로드) 순서 고정)
+ * 1번은 Recharts(기존 Chart 페이지). 정보 문구·순위는 chartLibraryData.ts
+ */
+const guideNavChartLibraryItems: PublishGuideNavItem[] = [
+  { id: "chart-d3", title: "Chart/2. D3", path: "/guide/chart/d3" },
+  { id: "chart-chartjs", title: "Chart/3. Chart.js", path: "/guide/chart/chartjs" },
+  { id: "chart-visx", title: "Chart/4. visx", path: "/guide/chart/visx" },
+  { id: "chart-echarts", title: "Chart/5. ECharts", path: "/guide/chart/echarts" },
+  { id: "chart-highcharts", title: "Chart/6. Highcharts (유료)", path: "/guide/chart/highcharts" },
+  { id: "chart-apexcharts", title: "Chart/7. ApexCharts (유료)", path: "/guide/chart/apexcharts" },
+  { id: "chart-nivo", title: "Chart/8. Nivo", path: "/guide/chart/nivo" },
+  {
+    id: "chart-lightweight-charts",
+    title: "Chart/9. Lightweight Charts",
+    path: "/guide/chart/lightweight-charts",
+  },
+  { id: "chart-victory", title: "Chart/10. Victory", path: "/guide/chart/victory" },
+].map((item) => ({
+  ...item,
+  navGroup: "Chart",
+  navLabel: item.title.replace(/^Chart\//, ""),
+  description: `${item.title.replace(/^Chart\/\d+\. /, "")} 차트 라이브러리 샘플과 추천 이유·인기·사용 수·라이선스 정보입니다.`,
+  section: "components" as const,
+}));
+
+const guideNavComponentItemsByABC = [...guideNavComponentItems]
+  .sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }))
+  .flatMap((item) => (item.id === "chart" ? [item, ...guideNavChartLibraryItems] : [item]));
 
 /** 가이드 사이드바 전체 (레이아웃·훅·컴포넌트) */
 export const publishGuideNavItems: PublishGuideNavItem[] = [
