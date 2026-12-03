@@ -246,6 +246,10 @@ function InputPlayground() {
 }
 
 function SampleInputPage() {
+  // 상자 안 레이블 예시의 <label htmlFor> 연결용
+  const innerNameId = useId();
+  const innerPremiumId = useId();
+
   return (
     <div className="guide-layout">
       <h1 className="guide-title">Input Samples</h1>
@@ -459,6 +463,85 @@ function SampleInputPage() {
                 </InputGroupAddon>
               </InputGroup>
             </div>
+          </div>
+        </GuideBox>
+
+        <GuideBox
+          title="Input group · 상자 안 레이블"
+          description="레이블을 상자 안 위쪽에 두는 모양입니다(높이 56 안에 레이블 + 값 두 줄). 레이블은 <label htmlFor>로 입력창과 연결합니다."
+          code={`
+const nameId = useId();
+const premiumId = useId();
+
+<div className="grid max-w-4xl gap-4 md:grid-cols-2">
+  <InputGroup>
+    <InputGroupAddon align="block-start">
+      <label htmlFor={nameId}>피보험자 이름</label>
+    </InputGroupAddon>
+    <InputGroupInput id={nameId} placeholder="입력하세요" />
+  </InputGroup>
+  <InputGroup>
+    <InputGroupAddon align="block-start">
+      <label htmlFor={premiumId}>월 보험료</label>
+    </InputGroupAddon>
+    <InputGroupInput id={premiumId} defaultValue="52,300" readOnly />
+  </InputGroup>
+</div>
+          `}
+        >
+          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
+            <InputGroup>
+              <InputGroupAddon align="block-start">
+                <label htmlFor={innerNameId}>피보험자 이름</label>
+              </InputGroupAddon>
+              <InputGroupInput
+                id={innerNameId}
+                placeholder="입력하세요"
+              />
+            </InputGroup>
+            <InputGroup>
+              <InputGroupAddon align="block-start">
+                <label htmlFor={innerPremiumId}>월 보험료</label>
+              </InputGroupAddon>
+              <InputGroupInput
+                id={innerPremiumId}
+                defaultValue="52,300"
+                readOnly
+              />
+            </InputGroup>
+          </div>
+        </GuideBox>
+
+        <GuideBox
+          title="shape · capsule (검색창)"
+          description='모서리는 shape로 고릅니다. rounded(기본, 12) · capsule(끝까지 둥긂). 검색창은 capsule + 오른쪽 돋보기 아이콘입니다.'
+          code={`
+<div className="grid max-w-4xl gap-4 md:grid-cols-2">
+  <InputGroup shape="capsule">
+    <InputGroupInput placeholder="검색어를 입력하세요" aria-label="검색어" />
+    <InputGroupAddon align="inline-end">
+      <Icon name="search" size={24} aria-hidden />
+    </InputGroupAddon>
+  </InputGroup>
+  <Input shape="capsule" placeholder="capsule 단독 입력창" aria-label="capsule 예시" />
+</div>
+          `}
+        >
+          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
+            <InputGroup shape="capsule">
+              <InputGroupInput
+                placeholder="검색어를 입력하세요"
+                aria-label="검색어"
+              />
+              <InputGroupAddon align="inline-end">
+                <Icon name="search" size={24} aria-hidden />
+              </InputGroupAddon>
+            </InputGroup>
+            <Input
+              shape="capsule"
+              placeholder="capsule 단독 입력창"
+              aria-label="capsule 예시"
+            />
           </div>
         </GuideBox>
 

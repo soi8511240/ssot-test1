@@ -1,7 +1,7 @@
 # DatePicker
 
 > 파일: `src/components/ui/DatePicker/DatePicker.tsx` (+ `DatePicker.module.css`) · 가이드: `/guide/datepicker` (Samples · Playground 탭)
-> 기준: 컴포넌트 코드 (2026-11-25). 규칙: `docs/stack.md` 4장 className 사용 범위
+> 기준: 컴포넌트 코드 (2026-12-03). 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
 import {
@@ -24,7 +24,8 @@ import {
 | --- | --- | --- | --- |
 | `value` / `onValueChange` | `Date \| null` (기간은 `DateRange \| null`, `DateRange` = `{ from, to }`) | — | 제어형 (값은 부모 `useState`). 값이 없을 때는 `null`을 넘깁니다. `undefined`를 넘기면 비제어형으로 바뀌어 이전 값이 남습니다 |
 | `defaultValue` | 위와 같음 | — | 처음 값 (비제어형) |
-| `variant` | `default` · `btnType` | `default` | `btnType`은 달력 아이콘을 버튼 칸으로 분리한 모양 |
+| `variant` | `default` · `btnType` | `default` | `btnType`은 달력 아이콘을 버튼 칸으로 분리한 모양. 트리거·달력 칸 모두 높이 56 · 모서리 12 |
+| `readOnly` | `boolean` | `false` | 읽기전용. 값은 보이지만 달력이 열리지 않음(포커스는 됨). 트리거에 `data-readonly`, 배경 `--bg-box`(Input readOnly와 같음), 지우기(×) 숨김. 두 칸형은 두 칸 모두 적용. 트리거가 일반 버튼이라 `aria-readonly`는 붙이지 않음(아래 알려진 제약) |
 | `formatString` | date-fns 형식 | `"yyyy.MM.dd"` | 화면에 보이는 날짜 형식 |
 | `align` | `start` · `center` · `end` | `start` | 달력이 열리는 가로 위치 |
 | `side` | `top` · `right` · `bottom` · `left` | `bottom` | 달력이 열리는 방향 |
@@ -51,6 +52,7 @@ import {
 | `resetEnabled` | `boolean` | `false` | 각 칸에 지우기(×) 표시 |
 
 - 시작일 이후 날짜는 종료일 달력에서, 종료일 이후 날짜는 시작일 달력에서 자동으로 막힙니다.
+- 두 칸은 한 칸이 140px보다 좁아지면 위아래로 내려갑니다(글자가 칸 밖으로 넘치지 않게).
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
@@ -58,6 +60,7 @@ import {
 | --- | --- | --- |
 | 기본 · 버튼형 | `DatePicker` / `variant="btnType"` | 보험 시작일 |
 | 상태 | `defaultValue`, `disabled`, `aria-invalid="true"`(오류 테두리) | 시작일 오류 |
+| 읽기전용 | `readOnly` (기본·`btnType` 모두) | 이미 확정된 계약일 표시 |
 | 지우기 | `resetEnabled` (기본·`btnType` 모두) | 선택 사항인 날짜 |
 | 제어형 | `value` + `onValueChange` | 계산에 쓰는 날짜 |
 | 고를 수 있는 날 제한 | `calendarProps={{ disabled: … }}` (이전·이후·구간·주말·특정 날) | 오늘 이후만 시작일로 |
@@ -75,6 +78,13 @@ import {
 />
 ```
 
+## 글자
+
+> 텍스트 스타일 토큰(`docs/design_token.md` 2장). Figma `input/date` 기준.
+
+- 트리거 값·placeholder: `body-large-bold`(16px · 700).
+- 달력 안쪽(제목·요일·날짜)은 Figma에 없어 크기는 그대로 두고 굵기만 400·700으로 맞췄습니다(오늘 600 → 700).
+
 ## 접근성
 
 - **라벨을 반드시 연결합니다.** 트리거는 `<button>`이라 라벨이 없으면 "2026.12.01"처럼 날짜만 읽힙니다. 라벨과 선택값을 함께 읽히도록 `aria-labelledby`에 라벨 id와 트리거 id를 같이 넣습니다.
@@ -84,6 +94,7 @@ import {
 - 화면 날짜는 `formatString`(기본 `yyyy.MM.dd`), 폼으로 보내는 값은 늘 `yyyy-MM-dd`입니다. 둘을 섞어 쓰지 않습니다.
 - 지우기(×)는 키보드로 닿지 않습니다. 꼭 지울 수 있어야 하면 화면에 따로 "선택 해제" 버튼을 둡니다.
 - `DateRangePickerTwoPickers`는 각 칸에 라벨을 붙일 방법이 없습니다. 칸마다 라벨이 필요하면 `DatePicker` 두 개를 직접 씁니다.
+- `readOnly`는 화면낭독기에 "읽기전용"으로 알려지지 않습니다(트리거가 일반 버튼이라 `aria-readonly`를 쓸 수 없음). 바꿀 수 없다는 것을 라벨이나 안내 글자로 함께 보여 줍니다.
 
 ```tsx
 const labelId = useId();

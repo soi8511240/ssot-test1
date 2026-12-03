@@ -458,6 +458,34 @@ function SampleDatePickerPage() {
         </GuideBox>
 
         <GuideBox
+          title="readOnly"
+          description="값은 보이지만 달력이 열리지 않습니다(포커스는 됨). 배경은 Input readOnly와 같습니다. DateRangePicker·DateRangePickerTwoPickers도 같은 Prop을 받습니다."
+          code={`
+<DatePicker readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />
+<DatePicker variant="btnType" readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />`}
+        >
+          <div className="grid max-w-3xl gap-4 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">default</div>
+              <DatePicker
+                readOnly
+                defaultValue={new Date(2026, 2, 7)}
+                aria-label="계약일"
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">btnType</div>
+              <DatePicker
+                variant="btnType"
+                readOnly
+                defaultValue={new Date(2026, 2, 7)}
+                aria-label="계약일"
+              />
+            </div>
+          </div>
+        </GuideBox>
+
+        <GuideBox
           title="resetEnabled"
           description="선택된 날짜가 있을 때만 트리거 우측에 리셋 버튼이 표시됩니다."
           code={`

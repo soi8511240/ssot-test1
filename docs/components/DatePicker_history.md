@@ -1,0 +1,9 @@
+# docs/components/DatePicker.md 변경 기록 (`docs/components/DatePicker_history.md`)
+
+> `docs/components/DatePicker.md`의 수정 기록입니다. 새 기록은 아래 표에 한 줄씩 추가합니다. 관련 커밋·작성자 기재 규칙은 `AGENTS.md` 5장을 따릅니다.
+
+| 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
+|---|---|---|---|---|
+| 2026-12-03 | 트리거 높이 36→56·모서리 12, btnType 달력 칸 56에 맞춤. `readOnly` Prop 추가(세 컴포넌트 공통), 접근성 제약(aria-readonly 없음) 추가 | Figma(Design-test) 컴포넌트 토큰 대조 결정(사용자 승인) | 미커밋 | soi8511240 |
+| 2026-12-03 | `DateRangePickerTwoPickers` 두 칸이 한 칸 140px보다 좁아지면 위아래로 내려가도록 변경 (알려진 제약 아래 문장 추가) | 높이 56·여백 16으로 바뀐 뒤 좁은 폭(768)에서 날짜 글자가 칸 밖으로 넘침(render-lint A3) | 미커밋 | soi8511240 |
+| 2026-12-03 | 글자: 트리거 16 Bold. 달력 오늘 날짜 굵기 600→700 | Figma `input/date` 글자 대조, 굵기 3단계(사용자 결정) | 미커밋 | soi8511240 |

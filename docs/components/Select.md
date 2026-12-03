@@ -1,7 +1,7 @@
 # Select
 
 > 파일: `src/components/ui/Select/Select.tsx` (+ `Select.module.css`) · 가이드: `/guide/select` (Samples · Playground 탭)
-> 기준: 컴포넌트 코드 (2026-12-01). 규칙: `docs/stack.md` 4장 className 사용 범위
+> 기준: 컴포넌트 코드 (2026-12-03). 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
 import {
@@ -33,12 +33,13 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | `resetValue` | `string \| undefined` | `undefined` | 지운 뒤 값 (`undefined`면 placeholder 표시) |
 | `onResetValue` | `(next) => void` | 없음 | 지우기를 눌렀을 때. **제어형이면 여기서 값을 비워야 합니다** (`resetValue`가 `undefined`면 `onValueChange`가 호출되지 않음) |
 | `resetLabel` | `string` | `"리셋"` | 지우기 버튼 이름 |
+| `readOnly` | `boolean` | `false` | 읽기전용. 값은 보이지만 목록이 열리지 않고 글자로 고르기도 막힘(포커스는 됨). 트리거에 `aria-readonly`·`data-readonly`, 배경 `--bg-box`(Input readOnly와 같음), 지우기(×) 숨김. **Root(`Select`)에서 받음** — 조각 구성이든 `SelectSimple`이든 같은 곳 |
 
 **`SelectTrigger`**
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `size` | `default`(높이 36) · `sm`(32) | `default` | 크기 |
+| `size` | `default`(높이 56, 모서리 12) · `sm`(32) | `default` | 크기. `default`는 Figma 입력 높이(56)와 같음 |
 | `variant` | `btnType` | 없음 | 테두리 없는 버튼형 트리거 (굵은 글자) |
 | `id` | `string` | | `<label htmlFor>` 연결용 |
 | `aria-invalid` | `"true"` | | 오류 상태 모양 |
@@ -53,6 +54,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | `label` | `ReactNode` | 왼쪽 라벨. 트리거와 `<label htmlFor>`로 연결됨 |
 | `placeholder` | `string` | |
 | `size` · `variant` | `SelectTrigger`와 같음 | |
+| `readOnly` | `boolean` | `Select`와 같음 |
 | `id` | `string` | 트리거 id (없으면 `useId`) |
 | `className` | `string` | 라벨+트리거 묶음에 붙음 (배치용) |
 
@@ -74,12 +76,13 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | --- | --- | --- |
 | 기본 | `Select` + `defaultValue` 또는 `placeholder` | 설계 상태 |
 | 비활성 · 오류 | `disabled` / `SelectTrigger aria-invalid="true"` | |
+| 읽기전용 | `Select readOnly` / `SelectSimple readOnly` | 가입 완료된 설계의 상태 표시 |
 | 지우기 | `resetEnabled` | 검색 조건 초기화 |
 | 여러 개 선택 | `SelectMultiple` | 담보 종류 여러 개 |
 | 한 줄 폼 | `SelectSimple label="…" options={…}` | 검색 조건: 설계 상태 |
 | 크기 | `SelectTrigger size="sm"` / `SelectSimple size="sm"` | |
 | 그룹 · 구분선 | `SelectGroup` + `SelectLabel` + `SelectSeparator` | 진행 상태 / 보관 상태 |
-| 버튼형 | `SelectTrigger variant="btnType"` | |
+| 버튼형 | `SelectTrigger variant="btnType"` (화살표 칸도 트리거 높이 56에 맞춤) | |
 
 ```tsx
 const STATUS_OPTIONS: SelectOption[] = [
@@ -92,7 +95,15 @@ const STATUS_OPTIONS: SelectOption[] = [
 ```
 
 - 옵션 값에 빈 문자열(`""`)을 쓰지 않습니다. Radix Select는 `""`를 "선택 없음"으로 씁니다. "전체"는 `"all"`처럼 값을 둡니다.
-- 같은 줄의 Input·Button과 높이를 맞출 때는 `size`를 함께 맞춥니다.
+- 같은 줄의 Input·Button과 높이를 맞출 때는 `size`를 함께 맞춥니다. (Input 56 = `size="default"`)
+
+## 글자
+
+> 텍스트 스타일 토큰(`docs/design_token.md` 2장). Figma `input/dropdown` 기준.
+
+- 트리거 값·placeholder: `body-large-bold`(16px · 700). `size="sm"`은 Figma에 없어 `body-medium-bold-compact`(14px · 700).
+- `SelectSimple`·`SelectMultiple`의 `label`: `body-medium-compact`(14px · 400).
+- 목록 항목·그룹 레이블·개수 표시는 Figma에 없어 크기는 그대로 두고 굵기만 400·700으로 맞췄습니다.
 
 ## 접근성
 
@@ -115,4 +126,5 @@ const STATUS_OPTIONS: SelectOption[] = [
 - 지우기(×) 버튼은 트리거 `<button>` 안의 `<span>`이라 **키보드로 누를 수 없습니다.** 마우스로만 동작합니다.
 - `SelectMultiple`의 항목 버튼은 선택 상태를 체크 표시(보조기기에 숨김)로만 보여 줍니다. `aria-pressed`가 없어 화면낭독기는 선택 여부를 알 수 없습니다.
 - `SelectMultiple`의 `label`이 글자가 아닌 옵션(아이콘 등)은 트리거 글자에서 빠집니다.
+- `SelectMultiple`은 `readOnly`를 지원하지 않습니다(Popover 기반이라 따로 구현 필요).
 - 가이드 "Basic select" 등 일부 예시는 라벨이 `<div>`라 트리거에 이름이 없습니다. 가이드 샘플은 이번 작업(문서 작성) 범위가 아니라 그대로 둡니다.

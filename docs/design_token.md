@@ -5,7 +5,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 # 디자인 토큰 (Design Token)
 
 > 이 문서는 **색상·폰트·간격 토큰과 사용 규칙**을 정의합니다. 화면 구조·컴포넌트 명세 등 나머지 설계는 `docs/design.md`, React 코드 작성 규칙은 `docs/stack.md`를 따릅니다.
-> 마지막 수정: 2026-12-02
+> 마지막 수정: 2026-12-03
 
 ---
 
@@ -38,7 +38,28 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 ## 2. 폰트
 
-- 폰트: Pretendard Variable (`src/assets/fonts/PretendardVariable.woff2`)
+> 기준: Figma `Design-test` 로컬 텍스트 스타일 20개 (2026-12-03 확인). 값은 `src/assets/styles/_font.css`.
+
+- **글꼴:** NanumSquare Neo 하나 (`--font-ai`). 네이버 공식 배포본(© NAVER Corp.)의 굵기별 TTF 3개 — `src/assets/fonts/NanumSquareNeo-bRg.ttf`(400) · `-cBd.ttf`(700) · `-dEb.ttf`(800). 다른 굵기(Light·Heavy)·가변·OTF 파일은 두지 않습니다.
+- **굵기:** 400(Regular) · 700(Bold) · 800(ExtraBold) 세 단계만 씁니다. 500·600은 쓰지 않습니다.
+- **텍스트 스타일 토큰:** Figma 이름의 `/`를 `-`로 바꿔 `--text-{이름}`으로 둡니다. 한 토큰에 크기·줄 높이·자간·굵기가 함께 들어 있습니다.
+
+| 토큰 (Tailwind 클래스 `text-*`) | 크기 | 굵기 | 줄 높이 | 자간 |
+| --- | --- | --- | --- | --- |
+| `display-large` · `display-medium` · `display-small` | 44 · 32 · 28 | 800 | 1.4 | 0 |
+| `heading-xlarge` | 24 | 800 | 1.4 | 0 |
+| `heading-large` · `heading-medium` · `heading-small` · `heading-xsmall` | 20 · 18 · 16 · 14 | 800 | 1.5 | 0 |
+| `body-xlarge` / `body-xlarge-bold` | 20 | 400 / 700 | 1.5 | 0 |
+| `body-large` / `body-large-bold` | 16 | 400 / 700 | 1.5 | -0.02em |
+| `body-medium` / `body-medium-bold` | 14 | 400 / 700 | 1.5 | -0.02em |
+| `body-medium-compact` / `body-medium-bold-compact` | 14 | 400 / 700 | 1.3 | -0.02em |
+| `body-small` / `body-small-bold` | 13 | 400 / 700 | 1.5 | -0.02em |
+| `body-xsmall` / `body-xsmall-bold` | 12 | 400 / 700 | 1.5 | -0.02em |
+
+- 줄 높이는 Figma %를 배수로 옮겼습니다(140% → 1.4).
+- 자간: Figma -2%를 `-0.02em`으로 옮겼습니다. 글자 사이 간격은 Figma와 같고, CSS는 마지막 글자 뒤에도 자간을 붙여 글자 묶음 폭이 Figma보다 글자 하나 몫(0.3px 안팎)만큼 좁습니다(2026-12-03 Figma 글자 노드 57개 비교).
+- **사용:** 페이지·가이드는 Tailwind 클래스(`text-body-large-bold`), CSS module은 `font-size: var(--text-X); line-height: var(--text-X--line-height); letter-spacing: var(--text-X--letter-spacing); font-weight: var(--text-X--font-weight);`. 글자 크기·굵기를 px로 새로 적지 않습니다.
+- Figma에 스타일 없이 쓰인 글자(11px ExtraBold·Regular, 12px ExtraBold — 단계 표시·숫자 배지)는 토큰으로 만들지 않고, 해당 화면 작업 때 확인합니다.
 - 전체 값은 `/guide/font`에서 확인합니다.
 
 ## 3. 색상 사용

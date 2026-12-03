@@ -146,7 +146,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "font",
     title: "Font",
     path: "/guide/font",
-    description: "Font 사이즈 두께 조합 샘플을 비교합니다.",
+    description: "텍스트 스타일 토큰(Figma 20개)을 확인합니다.",
     section: "basic",
   },
   {

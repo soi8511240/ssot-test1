@@ -1,14 +1,16 @@
 .input {
   width: 100%;
   min-width: 0;
-  height: 36px;
+  height: 56px;
   border: 1px solid var(--line02);
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: var(--font-w);
   color: var(--font-b);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
+  /* 글자: Figma input 값 (body/large-bold) */
+  font-size: var(--text-body-large-bold);
+  line-height: var(--text-body-large-bold--line-height);
+  letter-spacing: var(--text-body-large-bold--letter-spacing);
+  font-weight: var(--text-body-large-bold--font-weight);
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
@@ -36,13 +38,18 @@
     background-color: var(--line01);
     border-color: var(--line02);
   }
+
+  /* 읽기전용: 값은 보이고 고칠 수 없음 (Select·DatePicker readOnly와 같은 토큰) */
+  &:has(.inputControl[readonly]:not(:disabled)) {
+    background-color: var(--bg-box);
+  }
 }
 
 .inputControl {
   flex: 1 1 auto;
   min-width: 0;
   height: 100%;
-  padding: 9px 11px;
+  padding: 0 15px;
 
   border: 0;
   border-radius: 0;
@@ -51,9 +58,11 @@
   outline: none;
 
   color: var(--font-b);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
+  /* 값·placeholder 모두 Figma body/large-bold (색만 다름) */
+  font-size: var(--text-body-large-bold);
+  line-height: var(--text-body-large-bold--line-height);
+  letter-spacing: var(--text-body-large-bold--letter-spacing);
+  font-weight: var(--text-body-large-bold--font-weight);
 
   &::placeholder {
     color: var(--font-lg);
@@ -74,14 +83,15 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  min-height: 36px;
+  min-height: 56px;
   border: 1px solid var(--line02);
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: var(--font-w);
   color: var(--font-b);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: var(--text-body-large-bold);
+  line-height: var(--text-body-large-bold--line-height);
+  letter-spacing: var(--text-body-large-bold--letter-spacing);
+  font-weight: var(--text-body-large-bold--font-weight);
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
@@ -92,11 +102,17 @@
     min-height: 32px;
     background-color: transparent;
     color: var(--font-b);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
+    /* 테두리 없는 분리형: Figma에 없어 14px. 입력값은 .inputControl(16 Bold)을 따름 */
+    font-size: var(--text-body-medium);
+    line-height: var(--text-body-medium--line-height);
+    letter-spacing: var(--text-body-medium--letter-spacing);
+    font-weight: var(--text-body-medium--font-weight);
     .inputGroupControl {
-      font-weight: bold;
+      font-weight: var(--text-body-medium-bold--font-weight);
+    }
+    /* 테두리 없는 분리형은 예전 높이(34)를 유지 */
+    .inputGroupInput {
+      height: 34px;
     }
 
     &:has(:global([data-slot="input-group-control"]:disabled)) {
@@ -121,6 +137,10 @@
   &:has(> .alignBlockEnd) {
     flex-direction: column;
     align-items: stretch;
+    /* 세로 배치에서 입력 칸이 줄어들지 않게 (레이블·안내 글자가 두 줄이 되어도 입력 칸 높이 유지) */
+    .inputGroupInnerWrapper {
+      flex: none;
+    }
   }
 
   &.typeDefault {
@@ -148,6 +168,11 @@
         pointer-events: none;
       }
     }
+
+    /* 읽기전용 (Input readOnly와 같은 배경) */
+    &:has(:global([data-slot="input-group-control"][readonly]:not(:disabled))) {
+      background-color: var(--bg-box);
+    }
   }
 
   &:has(> .alignInlineStart) {
@@ -165,14 +190,21 @@
   &:has(> .alignBlockStart) {
     :global([data-slot="input-group-control"]) {
       padding-top: 0;
-      padding-bottom: 12px;
+      padding-bottom: 4px;
+    }
+    /* 상자 안 위쪽 레이블(18) + 값(24+4) + 위 여백 8 = 안쪽 54 (테두리 포함 56) */
+    .inputGroupInput {
+      height: 28px;
     }
   }
 
   &:has(> .alignBlockEnd) {
     :global([data-slot="input-group-control"]) {
-      padding-top: 12px;
+      padding-top: 4px;
       padding-bottom: 0;
+    }
+    .inputGroupInput {
+      height: 28px;
     }
   }
 }
@@ -187,8 +219,11 @@
   padding-top: 6px;
   padding-bottom: 6px;
   color: var(--font-g);
-  font-size: 14px;
-  font-weight: 500;
+  /* 앞뒤 글자(단위 등): Figma suffix body/large-bold. 위·아래 레이블은 .alignBlockStart/End */
+  font-size: var(--text-body-large-bold);
+  line-height: var(--text-body-large-bold--line-height);
+  letter-spacing: var(--text-body-large-bold--letter-spacing);
+  font-weight: var(--text-body-large-bold--font-weight);
   user-select: none;
 
   svg {
@@ -209,26 +244,37 @@
 
 .alignInlineStart {
   order: -1;
-  padding-left: 12px;
+  padding-left: 15px;
 }
 
 .alignInlineEnd {
   order: 1;
-  padding-right: 12px;
+  padding-right: 15px;
 }
 
 .alignBlockStart {
   order: -1;
   width: 100%;
   justify-content: flex-start;
-  padding: 12px 12px 10px;
+  padding: 8px 15px 0;
+  /* 상자 안 레이블: Figma body/medium-compact. 줄 높이는 18.2px를 18px로 맞춰 상자 56 유지 */
+  font-size: var(--text-body-medium-compact);
+  line-height: var(--text-body-medium-compact--line-height);
+  letter-spacing: var(--text-body-medium-compact--letter-spacing);
+  font-weight: var(--text-body-medium-compact--font-weight);
+  line-height: 18px;
 }
 
 .alignBlockEnd {
   order: 1;
   width: 100%;
   justify-content: flex-start;
-  padding: 10px 12px 12px;
+  padding: 0 15px 8px;
+  font-size: var(--text-body-medium-compact);
+  line-height: var(--text-body-medium-compact--line-height);
+  letter-spacing: var(--text-body-medium-compact--letter-spacing);
+  font-weight: var(--text-body-medium-compact--font-weight);
+  line-height: 18px;
 }
 
 .inputGroupButton {
@@ -272,8 +318,7 @@
   align-items: center;
   gap: 8px;
   color: var(--font-g);
-  font-size: 14px;
-  line-height: 20px;
+  /* 글자는 감싸는 addon을 따름: 앞뒤 단위(원·세) body/large-bold, 위·아래 레이블 body/medium-compact */
 
   svg {
     width: 16px;
@@ -297,7 +342,7 @@
 }
 
 .inputGroupInput {
-  height: 34px;
+  height: 54px;
 }
 
 .inputGroupTextarea {
@@ -322,4 +367,13 @@
   align-items: center;
   background-color: transparent;
   border: 0;
+}
+
+/* shape: 모서리. rounded(기본, 12) · capsule(끝까지 둥긂, 검색창용). Button shape와 같은 이름 */
+.shapeRounded {
+  border-radius: 12px;
+}
+
+.shapeCapsule {
+  border-radius: 9999px;
 }

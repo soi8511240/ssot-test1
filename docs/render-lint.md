@@ -75,7 +75,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 
 | 항목 | 기준 |
 | --- | --- |
-| 화면 폭 | `docs/stack.md` 13장 반응형 기준의 각 구간 시작 폭 |
+| 화면 폭 | `docs/stack.md` 13장 반응형 기준의 각 구간 시작 폭. 13장에 없는 구간(예: Mobile)의 폭은 검수하지 않습니다. A1 근거의 WCAG 320px 폭도 재지 않습니다 |
 | 색 모드 | 라이트, 다크. 다크는 `<html class="dark">`로 전환해서 봅니다 |
 | 화면 | `/guide/*`, `/publish/*` (`publishing.ts` 목록 전체) |
 | 상태 | 기본 상태와 열린 상태(Modal, 드롭다운, 아코디언). 목록 화면은 데이터 0건 상태도 봅니다 |
@@ -179,7 +179,7 @@ render-lint.md 기준으로 /publish/xxx 검수해 줘
 | A9 | 권장 | 실제 데이터가 더 길어도 버티는가 | 글자를 1.5배로, 띄어쓰기 없는 긴 이메일·URL을, 숫자에 세 자리를 더 넣어도 A1~A5 통과 | 측정+조작 |
 
 <!-- 근거
-A1 renderlint viewport-overflow, WCAG 2.2 1.4.10 (AA, 320px 폭에서 가로 스크롤 없음)
+A1 renderlint viewport-overflow, WCAG 2.2 1.4.10 (AA, 320px 폭에서 가로 스크롤 없음. 이 프로젝트는 1.2 화면 폭만 검수하고 320px은 재지 않음)
 A2 renderlint text-overflow
 A3 renderlint text-crowding
 A4 renderlint text-clipped

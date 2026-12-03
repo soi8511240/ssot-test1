@@ -1,7 +1,7 @@
 {
   "_note": "자동 생성 파일입니다. 직접 고치지 말고 docs/render-lint.md를 고치세요. (.claude/render-lint-hook.mjs build)",
   "source": "docs/render-lint.md",
-  "source_hash": "01d7ad83185f8a2f",
+  "source_hash": "202443dc3dbbfa4f",
   "items": [
     {
       "code": "A1",

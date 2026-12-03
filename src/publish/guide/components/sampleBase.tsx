@@ -13,8 +13,8 @@ function SampleBasePage() {
             <div className="rounded border border-line01 bg-box p-3">
               <strong>프로젝트 타입/해상도</strong>
               <div className="mt-1">
-                Responsive Web 기준. 브레이크포인트 예시: Mobile `360~767`,
-                Tablet `768~1023`, Desktop `1024~1439`, Wide `1440+`.
+                Responsive Web 기준. 브레이크포인트: Tablet `768~1023`, Desktop
+                `1024+` (Mobile 구간 없음, 원본은 `docs/stack.md` 13장).
               </div>
               <div className="mt-1">
                 반응형의 경우 scaling으로 해서 브레이크포인트 까지 상대적으로
@@ -31,15 +31,14 @@ function SampleBasePage() {
             <div className="rounded border border-line01 bg-box p-3">
               <strong>타겟 디바이스/OS</strong>
               <div className="mt-1">
-                Mobile(iOS/Android) + PC(Windows/macOS) 기본 대응. 우선 지원
-                버전은 기획/운영 정책에 맞춰 최소 OS 버전 합의 후 확정.
+                Tablet + PC 대응 (Mobile 구간 없음, 반응형 기준은
+                `docs/stack.md` 13장).
               </div>
             </div>
             <div className="rounded border border-line01 bg-box p-3">
               <strong>타겟 브라우저</strong>
               <div className="mt-1">
-                Chrome/Edge 최신 2버전, Safari(iOS/macOS) 최신 2버전, Samsung
-                Internet 최신 2버전 권장. IE는 미지원.
+                최신 Chrome, Safari, Edge (원본은 `docs/stack.md` 13장).
               </div>
             </div>
           </div>

@@ -38,6 +38,8 @@ type DatePickerProps = Omit<
   placeholder?: string;
   formatString?: string;
   name?: string;
+  /** 읽기전용: 값은 보이지만 달력이 열리지 않음 (포커스는 가능) */
+  readOnly?: boolean;
   variant?: DatePickerVariant;
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
@@ -145,6 +147,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       side = "bottom",
       value,
       variant = "default",
+      readOnly = false,
       ...props
     },
     ref,
@@ -178,10 +181,15 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     }, [handleSelect, onResetValue, resetValue]);
 
     const showResetButton =
-      Boolean(resetEnabled) && !!selectedDate && !disabled;
+      Boolean(resetEnabled) && !!selectedDate && !disabled && !readOnly;
 
     return (
-      <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Root
+        open={readOnly ? false : open}
+        onOpenChange={(next) => {
+          if (!readOnly) setOpen(next);
+        }}
+      >
         <Popover.Trigger asChild>
           <button
             ref={ref}
@@ -189,6 +197,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             data-slot="date-picker-trigger"
             data-empty={!selectedDate}
             data-variant={variant}
+            data-readonly={readOnly ? "" : undefined}
             className={cn(
               styles.trigger,
               variant === "btnType" && styles.triggerBtnType,
@@ -277,6 +286,8 @@ type DateRangePickerProps = Omit<
   onValueChange?: (value: DateRange | undefined) => void;
   placeholder?: string;
   formatString?: string;
+  /** 읽기전용: 값은 보이지만 달력이 열리지 않음 (포커스는 가능) */
+  readOnly?: boolean;
   variant?: DatePickerVariant;
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
@@ -312,6 +323,7 @@ const DateRangePicker = React.forwardRef<
       side = "bottom",
       value,
       variant = "default",
+      readOnly = false,
       ...props
     },
     ref,
@@ -373,7 +385,12 @@ const DateRangePicker = React.forwardRef<
     }, [isControlled, pendingRange, onValueChange]);
 
     return (
-      <Popover.Root open={open} onOpenChange={handleOpenChange}>
+      <Popover.Root
+        open={readOnly ? false : open}
+        onOpenChange={(next) => {
+          if (!readOnly) handleOpenChange(next);
+        }}
+      >
         <Popover.Trigger asChild>
           <button
             ref={ref}
@@ -381,6 +398,7 @@ const DateRangePicker = React.forwardRef<
             data-slot="date-range-picker-trigger"
             data-empty={isEmpty}
             data-variant={variant}
+            data-readonly={readOnly ? "" : undefined}
             className={cn(
               styles.trigger,
               variant === "btnType" && styles.triggerBtnType,
@@ -463,6 +481,8 @@ type DateRangeTwoPickersProps = Omit<
   /** 종료일 placeholder */
   endPlaceholder?: string;
   formatString?: string;
+  /** 읽기전용: 두 칸 모두 달력이 열리지 않음 */
+  readOnly?: boolean;
   variant?: DatePickerVariant;
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
@@ -523,6 +543,7 @@ function DateRangePickerTwoPickers({
   fromName,
   toName,
   resetEnabled = false,
+  readOnly = false,
   className,
   ...rest
 }: DateRangeTwoPickersProps) {
@@ -601,10 +622,10 @@ function DateRangePickerTwoPickers({
   return (
     <div
       data-slot="date-range-two-pickers"
-      className={cn("flex w-full min-w-0 gap-2", className)}
+      className={cn("flex w-full min-w-0 flex-wrap gap-2", className)}
       {...rest}
     >
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_140px]">
         <DatePicker
           variant={variant}
           align={align}
@@ -614,11 +635,12 @@ function DateRangePickerTwoPickers({
           value={committed?.from}
           onValueChange={handleFromChange}
           resetEnabled={resetEnabled}
+          readOnly={readOnly}
           calendarProps={startCalendarProps}
           name={fromName}
         />
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_140px]">
         <DatePicker
           variant={variant}
           align={align}
@@ -628,6 +650,7 @@ function DateRangePickerTwoPickers({
           value={committed?.to}
           onValueChange={handleToChange}
           resetEnabled={resetEnabled}
+          readOnly={readOnly}
           calendarProps={endCalendarProps}
           name={toName}
         />

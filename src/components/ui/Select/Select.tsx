@@ -54,7 +54,12 @@ type SelectResetProps = {
   resetLabel?: string;
 };
 
-type SelectWithResetProps = SelectProps & SelectResetProps;
+type SelectReadOnlyProps = {
+  /** 읽기전용: 값은 보이지만 목록이 열리지 않고 값을 바꿀 수 없음 (포커스는 가능) */
+  readOnly?: boolean;
+};
+
+type SelectWithResetProps = SelectProps & SelectResetProps & SelectReadOnlyProps;
 
 type SelectResetContextValue = {
   resetEnabled: boolean;
@@ -63,6 +68,7 @@ type SelectResetContextValue = {
   disabled?: boolean;
   resetLabel: string;
   reset: () => void;
+  readOnly: boolean;
 };
 
 const SelectResetContext =
@@ -77,10 +83,18 @@ function Select({
   resetValue = undefined,
   onResetValue,
   resetLabel = "리셋",
+  readOnly = false,
   ...props
 }: SelectWithResetProps) {
-  const { value: valueProp, defaultValue, onValueChange, disabled, ...rootProps } =
-    props;
+  const {
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    disabled,
+    open: openProp,
+    onOpenChange,
+    ...rootProps
+  } = props;
 
   const isControlled = valueProp !== undefined;
   const [internalValue, setInternalValue] = React.useState<
@@ -96,10 +110,12 @@ function Select({
 
   const handleValueChange = React.useCallback(
     (next: string) => {
+      // 읽기전용이면 닫힌 트리거에서 글자로 고르는 동작도 막습니다.
+      if (readOnly) return;
       if (!isControlled) setInternalValue(next);
       onValueChange?.(next);
     },
-    [isControlled, onValueChange]
+    [isControlled, onValueChange, readOnly]
   );
 
   const handleReset = React.useCallback(() => {
@@ -118,6 +134,7 @@ function Select({
     disabled,
     resetLabel,
     reset: handleReset,
+    readOnly,
   };
 
   return (
@@ -128,6 +145,12 @@ function Select({
         disabled={disabled}
         value={resolvedValue}
         onValueChange={handleValueChange}
+        // 읽기전용이면 목록을 열지 않습니다.
+        open={readOnly ? false : openProp}
+        onOpenChange={(next) => {
+          if (readOnly) return;
+          onOpenChange?.(next);
+        }}
       />
     </SelectResetContext.Provider>
   );
@@ -157,14 +180,17 @@ function SelectTrigger({
 }: SelectTriggerProps) {
   const ctx = useSelectResetContext();
   const effectiveDisabled = triggerDisabled ?? ctx?.disabled;
+  const isReadOnly = Boolean(ctx?.readOnly);
   const showResetButton = Boolean(
-    ctx?.resetEnabled && ctx?.hasValue && !effectiveDisabled
+    ctx?.resetEnabled && ctx?.hasValue && !effectiveDisabled && !isReadOnly
   );
 
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
+      data-readonly={isReadOnly ? "" : undefined}
+      aria-readonly={isReadOnly || undefined}
       className={cn(selectTriggerVariants({ size, variant }), className)}
       {...props}
     >
@@ -314,6 +340,8 @@ export interface SelectOption {
 
 export type SelectSimpleProps = Omit<SelectProps, "children"> &
   VariantProps<typeof selectTriggerVariants> & {
+    /** 읽기전용 (Select readOnly와 같음) */
+    readOnly?: boolean;
     /** 한 줄 배치 시 왼쪽 라벨 */
     label?: React.ReactNode;
     options: SelectOption[];
@@ -416,7 +444,7 @@ function SelectMultiple({
       {label != null && label !== "" ? (
         <label
           htmlFor={triggerId}
-          className="shrink-0 text-sm font-medium text-font-b"
+          className="shrink-0 text-body-medium-compact text-font-b"
         >
           {label}
         </label>
@@ -538,7 +566,7 @@ function SelectSimple({
       {label != null && label !== "" ? (
         <label
           htmlFor={triggerId}
-          className="shrink-0 text-sm font-medium text-font-b"
+          className="shrink-0 text-body-medium-compact text-font-b"
         >
           {label}
         </label>

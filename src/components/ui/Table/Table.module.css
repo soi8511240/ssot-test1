@@ -22,9 +22,11 @@
     padding: 8px 16px;
     border-right: 1px solid var(--line01);
     color: var(--font-g);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 16px;
+    /* 글자: Figma cell title (body/medium-bold-compact) */
+    font-size: var(--text-body-medium-bold-compact);
+    line-height: var(--text-body-medium-bold-compact--line-height);
+    letter-spacing: var(--text-body-medium-bold-compact--letter-spacing);
+    font-weight: var(--text-body-medium-bold-compact--font-weight);
     &:last-child {
       border-right: none;
     }
@@ -34,9 +36,11 @@
     padding: 8px 16px;
     border-right: 1px solid var(--line01);
     color: var(--font-b);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 16px;
+    /* 글자: Figma cell body (body/medium-compact) */
+    font-size: var(--text-body-medium-compact);
+    line-height: var(--text-body-medium-compact--line-height);
+    letter-spacing: var(--text-body-medium-compact--letter-spacing);
+    font-weight: var(--text-body-medium-compact--font-weight);
     &:last-child {
       border-right: none;
     }
@@ -67,7 +71,11 @@
     border-radius: 8px;
     .tableHead,
     .tableCell {
-      height: 48px;
+      height: 42px;
+    }
+    /* vertical의 위쪽 머리글 줄 */
+    &.typeVertical .tableHeader .tableHead {
+      height: 60px;
     }
   }
 
@@ -93,6 +101,23 @@
       tr {
         border-bottom: 1px solid var(--line02);
       }
+    }
+  }
+}
+
+/* 칸 정렬 (TableHead · TableCell의 align Prop)
+   typeHorizontal 머리글의 왼쪽 정렬보다 뒤에 두어 우선합니다. */
+.tableContainer.typeHorizontal,
+.tableContainer.typeVertical {
+  tr {
+    .alignLeft {
+      text-align: left;
+    }
+    .alignCenter {
+      text-align: center;
+    }
+    .alignRight {
+      text-align: right;
     }
   }
 }

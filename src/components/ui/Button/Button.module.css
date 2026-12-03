@@ -4,13 +4,13 @@
   justify-content: center;
   gap: 0.5rem;
   white-space: nowrap;
-  font-size: 16px;
-  font-weight: 700;
+  /* 글자: Figma Action Medium (body/large-bold) */
+  font-size: var(--text-body-large-bold);
+  line-height: var(--text-body-large-bold--line-height);
+  letter-spacing: var(--text-body-large-bold--letter-spacing);
+  font-weight: var(--text-body-large-bold--font-weight);
   outline: none;
   cursor: pointer;
-  &:has(img) {
-    font-weight: 500;
-  }
   &[data-disabled="true"],
   &:disabled {
     pointer-events: none;
@@ -81,25 +81,50 @@
       }
     }
   }
+  /* 연한 채움 + 브랜드 글자 (Figma Soft) */
+  &.variantSoft {
+    background-color: var(--green-50);
+    color: var(--primary);
+    &:hover {
+      box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.12);
+    }
+  }
   &.variantGhost {
     &:focus-visible {
       outline: none;
       box-shadow: 0 0 3px 2px
         color-mix(in srgb, var(--primary) 60%, transparent);
     }
+    /* 글자가 있는 ghost 버튼 (Figma Ghost). 아이콘만 있는 ghost·링크(asChild)는 지금 모양 그대로 */
+    &:is(button):not(:has(img:only-child, svg:only-child)) {
+      color: var(--font-b);
+      &:hover {
+        background-color: var(--bg-box);
+      }
+    }
   }
-  /* Sizes */
-  &:not(.variantGhost) {
+  /* Sizes: ghost는 글자 버튼(<button>, 아이콘만 있는 경우 제외)일 때만 적용 */
+  &:not(.variantGhost),
+  &.variantGhost:is(button):not(:has(img:only-child, svg:only-child)) {
     &.sizeDefault {
       min-width: 104px;
-      height: 48px;
-      padding: 14px 24px;
-      border-radius: 48px;
-      font-size: 16px;
-      font-weight: 700;
+      height: 56px;
+      padding: 16px 24px;
+      border-radius: 56px;
+      font-size: var(--text-body-large-bold);
+      line-height: var(--text-body-large-bold--line-height);
+      letter-spacing: var(--text-body-large-bold--letter-spacing);
+      font-weight: var(--text-body-large-bold--font-weight);
       &:has(img:only-child, svg:only-child) {
         padding: 0;
-        width: 48px;
+        width: 56px;
+      }
+      /* Figma CTA Large: heading/medium (18 ExtraBold) */
+      &.shapeRounded {
+        font-size: var(--text-heading-medium);
+        line-height: var(--text-heading-medium--line-height);
+        letter-spacing: var(--text-heading-medium--letter-spacing);
+        font-weight: var(--text-heading-medium--font-weight);
       }
     }
     &.sizeLg {
@@ -116,13 +141,23 @@
     }
     &.sizeMd {
       min-width: 92px;
-      height: 40px;
-      padding: 12px 16px;
-      border-radius: 40px;
-      font-size: 14px;
+      height: 48px;
+      padding: 14px 16px;
+      border-radius: 48px;
+      font-size: var(--text-body-large-bold);
+      line-height: var(--text-body-large-bold--line-height);
+      letter-spacing: var(--text-body-large-bold--letter-spacing);
+      font-weight: var(--text-body-large-bold--font-weight);
       &:has(img:only-child, svg:only-child) {
         padding: 0;
-        width: 40px;
+        width: 48px;
+      }
+      /* Figma CTA Medium: heading/small (16 ExtraBold) */
+      &.shapeRounded {
+        font-size: var(--text-heading-small);
+        line-height: var(--text-heading-small--line-height);
+        letter-spacing: var(--text-heading-small--letter-spacing);
+        font-weight: var(--text-heading-small--font-weight);
       }
     }
 
@@ -131,7 +166,11 @@
       height: 32px;
       padding: 8px 12px;
       border-radius: 32px;
-      font-size: 14px;
+      /* Figma Action Small (body/small-bold) */
+      font-size: var(--text-body-small-bold);
+      line-height: var(--text-body-small-bold--line-height);
+      letter-spacing: var(--text-body-small-bold--letter-spacing);
+      font-weight: var(--text-body-small-bold--font-weight);
 
       &:has(img:only-child, svg:only-child) {
         padding: 0;
@@ -168,8 +207,18 @@
   }
 
   /* shape */
-  &.shapeDefault {
-    /* cva 기본 shape */
+  &.shapeCapsule {
+    /* cva 기본 shape: 끝까지 둥긂 (size별 border-radius 그대로) */
+  }
+  /* 둥근 사각 (Figma CTA). size default·md만 정의, sm은 Figma 값이 없어 쓰지 않음.
+     글자는 위 Sizes 블록 안 &.shapeRounded (선택자 우선순위 때문) */
+  &.shapeRounded {
+    &.sizeDefault {
+      border-radius: 16px !important;
+    }
+    &.sizeMd {
+      border-radius: 12px !important;
+    }
   }
   &.shapeSquare {
     border-radius: 8px !important;
@@ -180,7 +229,6 @@
     height: auto !important;
     padding: 0 !important;
     gap: 4px;
-    font-weight: 500;
     &:hover {
       :global(.text) {
         text-decoration: underline;
@@ -189,6 +237,15 @@
     &:disabled {
       pointer-events: none;
       opacity: 0.6;
+    }
+    /* underline: 밑줄 항상 표시 */
+    &.underline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      :global(.text) {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
     }
   }
 }

@@ -12,14 +12,20 @@ import {
 } from "@/publish/guide/GuidePlayground";
 import { useGuideEventLog } from "@/publish/guide/useGuideEventLog";
 
-type ButtonVariant = "default" | "outline" | "text" | "ghost";
+type ButtonVariant = "default" | "outline" | "soft" | "text" | "ghost";
 type ButtonSize = "default" | "md" | "sm";
-type ButtonShape = "default" | "square";
+type ButtonShape = "capsule" | "rounded" | "square";
 type ButtonColor = "default" | "black" | "gray" | "grayBg";
 
-const VARIANT_OPTIONS: ButtonVariant[] = ["default", "outline", "text", "ghost"];
+const VARIANT_OPTIONS: ButtonVariant[] = [
+  "default",
+  "outline",
+  "soft",
+  "text",
+  "ghost",
+];
 const SIZE_OPTIONS: ButtonSize[] = ["default", "md", "sm"];
-const SHAPE_OPTIONS: ButtonShape[] = ["default", "square"];
+const SHAPE_OPTIONS: ButtonShape[] = ["capsule", "rounded", "square"];
 const NONE_VALUE = "__none__";
 const DEFAULT_LABEL = "확인";
 const ICON_LABEL = "검색";
@@ -28,6 +34,7 @@ const ICON_LABEL = "검색";
 const COLOR_OPTIONS_BY_VARIANT: Record<ButtonVariant, ButtonColor[]> = {
   default: ["default", "black"],
   outline: ["default", "gray", "grayBg"],
+  soft: ["default"],
   text: ["default"],
   ghost: ["default"],
 };
@@ -38,6 +45,7 @@ type ButtonPlaygroundValues = {
   size: ButtonSize;
   iconSize: ButtonSize | null;
   shape: ButtonShape;
+  isUnderline: boolean;
   isDisabled: boolean;
   label: string;
 };
@@ -49,17 +57,17 @@ function buildPlaygroundCode({
   size,
   iconSize,
   shape,
+  isUnderline,
   isDisabled,
   label,
 }: ButtonPlaygroundValues) {
   const props = [
     variant !== "default" ? `variant="${variant}"` : "",
     color !== "default" ? `color="${color}"` : "",
-    !iconSize && variant !== "ghost" && size !== "default"
-      ? `size="${size}"`
-      : "",
+    !iconSize && size !== "default" ? `size="${size}"` : "",
     iconSize ? `iconSize="${iconSize}"` : "",
-    shape !== "default" ? `shape="${shape}"` : "",
+    shape !== "capsule" ? `shape="${shape}"` : "",
+    variant === "text" && isUnderline ? "underline" : "",
     isDisabled ? "disabled" : "",
     iconSize ? `aria-label="${ICON_LABEL}"` : "",
     "onClick={handleClickButton}",
@@ -82,7 +90,8 @@ function ButtonPlayground() {
   const [color, setColor] = useState<ButtonColor>("default");
   const [size, setSize] = useState<ButtonSize>("default");
   const [iconSize, setIconSize] = useState<ButtonSize | null>(null);
-  const [shape, setShape] = useState<ButtonShape>("default");
+  const [shape, setShape] = useState<ButtonShape>("capsule");
+  const [isUnderline, setIsUnderline] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const [label, setLabel] = useState(DEFAULT_LABEL);
   const [clickCount, setClickCount] = useState(0);
@@ -90,8 +99,11 @@ function ButtonPlayground() {
 
   const colorOptions = COLOR_OPTIONS_BY_VARIANT[variant];
   const isIconOnly = iconSize !== null;
-  // size 스타일은 ghost에는 연결되어 있지 않고(Button.module.css), iconSize가 있으면 무시됩니다.
-  const isSizeApplied = !isIconOnly && variant !== "ghost";
+  // iconSize가 있으면 size는 무시됩니다. ghost는 글자가 있을 때만 size가 적용됩니다(Button.module.css).
+  const isSizeApplied = !isIconOnly;
+  // rounded는 size default·md에만 정의되어 있습니다(sm + rounded는 쓰지 않음).
+  const isShapeRoundedUnsupported =
+    shape === "rounded" && !isIconOnly && size === "sm";
 
   const handleChangeVariant = (nextValue: string) => {
     const nextVariant = nextValue as ButtonVariant;
@@ -116,7 +128,8 @@ function ButtonPlayground() {
     setColor("default");
     setSize("default");
     setIconSize(null);
-    setShape("default");
+    setShape("capsule");
+    setIsUnderline(false);
     setIsDisabled(false);
     setLabel(DEFAULT_LABEL);
     setClickCount(0);
@@ -126,8 +139,9 @@ function ButtonPlayground() {
   const controls: GuidePlaygroundControl[] = [
     {
       name: "variant",
-      type: '"default" | "outline" | "text" | "ghost"',
-      description: "모양",
+      type: '"default" | "outline" | "soft" | "text" | "ghost"',
+      description:
+        "모양. soft = 연한 채움 + 브랜드 글자, ghost = 배경·테두리 없음(글자 버튼에도 사용)",
       control: (
         <PlaygroundRadioControl
           label="variant"
@@ -141,7 +155,7 @@ function ButtonPlayground() {
       name: "color",
       type: '"default" | "black" | "gray" | "grayBg"',
       description:
-        "색. 가이드에 있는 조합만 고를 수 있습니다 (default: black / outline: gray·grayBg / text·ghost: default만)",
+        "색. 가이드에 있는 조합만 고를 수 있습니다 (default: black / outline: gray·grayBg / soft·text·ghost: default만)",
       control: (
         <PlaygroundRadioControl
           label="color"
@@ -156,7 +170,7 @@ function ButtonPlayground() {
       name: "size",
       type: '"default" | "md" | "sm"',
       description:
-        "글자 버튼 크기 (높이 48 / 40 / 32). iconSize를 지정했거나 ghost일 때는 적용되지 않습니다",
+        "글자 버튼 크기 (높이 56 / 48 / 32). iconSize를 지정하면 적용되지 않습니다. ghost는 글자가 있을 때만 적용됩니다",
       control: (
         <PlaygroundRadioControl
           label="size"
@@ -183,14 +197,28 @@ function ButtonPlayground() {
     },
     {
       name: "shape",
-      type: '"default" | "square"',
-      description: "둥근형 / 각진형",
+      type: '"capsule" | "rounded" | "square"',
+      description:
+        "capsule = 끝까지 둥긂(기본) / rounded = 둥근 사각(default 16 · md 12, sm에는 쓰지 않음) / square = 각진형(8)",
       control: (
         <PlaygroundRadioControl
           label="shape"
           value={shape}
           options={SHAPE_OPTIONS}
           onValueChange={(nextValue) => setShape(nextValue as ButtonShape)}
+        />
+      ),
+    },
+    {
+      name: "underline",
+      type: "boolean",
+      description: "밑줄 항상 표시. variant가 text일 때만 적용됩니다",
+      control: (
+        <PlaygroundSwitchControl
+          label="underline"
+          checked={isUnderline}
+          onCheckedChange={setIsUnderline}
+          disabled={variant !== "text"}
         />
       ),
     },
@@ -239,6 +267,7 @@ function ButtonPlayground() {
         size,
         iconSize,
         shape,
+        isUnderline,
         isDisabled,
         label,
       })}
@@ -249,7 +278,10 @@ function ButtonPlayground() {
         color,
         size: isSizeApplied ? size : "(적용 안 됨)",
         iconSize: iconSize ?? "(없음)",
-        shape,
+        shape: isShapeRoundedUnsupported
+          ? `${shape} (sm에는 정의 없음 → capsule 모양)`
+          : shape,
+        underline: variant === "text" ? isUnderline : "(적용 안 됨)",
         disabled: isDisabled,
         children: isIconOnly ? '<Icon name="search" />' : label,
         clickCount,
@@ -263,6 +295,7 @@ function ButtonPlayground() {
         size={size}
         iconSize={iconSize}
         shape={shape}
+        underline={variant === "text" && isUnderline}
         disabled={isDisabled}
         aria-label={isIconOnly ? ICON_LABEL : undefined}
         onClick={handleClickButton}
@@ -1194,6 +1227,108 @@ function SampleButtonPage() {
                   </Button>
                 </div>
               </div>
+            </div>
+          </GuideBox>
+
+          <GuideBox
+            title="Variants : ghost (글자 버튼)"
+            description="배경·테두리 없는 글자 버튼입니다. 글자가 있으면 size가 적용됩니다. 아이콘만 있는 ghost는 위 예시처럼 지금 모양 그대로입니다."
+            code={`
+<div className="gap-2 flex items-center">
+  <Button variant="ghost">Button</Button>
+  <Button variant="ghost" size="md">Button</Button>
+  <Button variant="ghost" size="sm">Button</Button>
+  <Button variant="ghost" disabled>Button</Button>
+</div>
+        `}
+          >
+            <div className="gap-2 flex items-center">
+              <Button variant="ghost">Button</Button>
+              <Button variant="ghost" size="md">
+                Button
+              </Button>
+              <Button variant="ghost" size="sm">
+                Button
+              </Button>
+              <Button variant="ghost" disabled>
+                Button
+              </Button>
+            </div>
+          </GuideBox>
+
+          <GuideBox
+            title="Variants : soft"
+            description="연한 채움 + 브랜드 글자 버튼입니다. color는 default만 씁니다."
+            code={`
+<div className="gap-2 flex items-center">
+  <Button variant="soft">Button</Button>
+  <Button variant="soft" size="md">Button</Button>
+  <Button variant="soft" size="sm">Button</Button>
+  <Button variant="soft" disabled>Button</Button>
+</div>
+        `}
+          >
+            <div className="gap-2 flex items-center">
+              <Button variant="soft">Button</Button>
+              <Button variant="soft" size="md">
+                Button
+              </Button>
+              <Button variant="soft" size="sm">
+                Button
+              </Button>
+              <Button variant="soft" disabled>
+                Button
+              </Button>
+            </div>
+          </GuideBox>
+
+          <GuideBox
+            title="shape : capsule · rounded · square"
+            description="capsule(기본) = 끝까지 둥긂, rounded = 둥근 사각(default 16 · md 12), square = 각진형(8). rounded는 sm에 쓰지 않습니다."
+            code={`
+<div className="gap-2 flex flex-wrap items-center">
+  <Button>capsule</Button>
+  <Button shape="rounded">rounded</Button>
+  <Button size="md" shape="rounded">rounded md</Button>
+  <Button variant="soft" shape="rounded">rounded soft</Button>
+  <Button shape="square">square</Button>
+</div>
+        `}
+          >
+            <div className="gap-2 flex flex-wrap items-center">
+              <Button>capsule</Button>
+              <Button shape="rounded">rounded</Button>
+              <Button size="md" shape="rounded">
+                rounded md
+              </Button>
+              <Button variant="soft" shape="rounded">
+                rounded soft
+              </Button>
+              <Button shape="square">square</Button>
+            </div>
+          </GuideBox>
+
+          <GuideBox
+            title="Variants : text + underline"
+            description="밑줄을 항상 표시하는 글자 링크입니다. underline은 variant가 text일 때만 씁니다."
+            code={`
+<div className="gap-4 flex items-center">
+  <Button variant="text" underline>
+    <span className="text">자세히 보기</span>
+  </Button>
+  <Button variant="text" underline disabled>
+    <span className="text">자세히 보기</span>
+  </Button>
+</div>
+        `}
+          >
+            <div className="gap-4 flex items-center">
+              <Button variant="text" underline>
+                <span className="text">자세히 보기</span>
+              </Button>
+              <Button variant="text" underline disabled>
+                <span className="text">자세히 보기</span>
+              </Button>
             </div>
           </GuideBox>
 

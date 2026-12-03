@@ -603,6 +603,28 @@ const statusOptions = [
         </GuideBox>
 
         <GuideBox
+          title="readOnly"
+          description="값은 보이지만 목록이 열리지 않습니다(포커스는 됨). 배경은 Input readOnly와 같습니다. Select(Root)·SelectSimple에 readOnly를 넘깁니다."
+          code={`
+<SelectSimple
+  label="가입 상태"
+  options={statusOptions}
+  defaultValue="approved"
+  readOnly
+/>
+        `}
+        >
+          <div className="max-w-xl">
+            <SelectSimple
+              label="가입 상태"
+              options={statusOptions}
+              defaultValue="approved"
+              readOnly
+            />
+          </div>
+        </GuideBox>
+
+        <GuideBox
           title="Size"
           description="트리거 크기 조절과 popper 위치 지정처럼 자주 쓰는 옵션을 보여줍니다."
           code={`
