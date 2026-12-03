@@ -21,7 +21,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 용어 | 뜻 | 위치 |
 | --- | --- | --- |
 | **프로젝트 단계** | 프로젝트 전체의 진행 상태 (1~7단계) | 5장. 현재 값은 `docs/requirements.md` 0장 |
-| **작업 순서** | 작업 하나를 처리하는 순서 (초기 구성 → 화면 분석 → 공통 컴포넌트·가이드 → 페이지) | `AGENTS.md` 4.2, `docs/tasks.md` |
+| **작업 순서** | 작업 하나를 처리하는 순서 (초기 구성 → 화면 분석 → 공통 컴포넌트·가이드 → 페이지) | `AGENTS.md` 4.2 |
 | **문서 상태** | 규칙·스펙 문서와 공통 컴포넌트가 얼마나 굳었는지 (임시 → 초안 → 확정 → 동결) | 4장 |
 
 ## 3. 문서 종류
@@ -31,7 +31,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 종류 | 문서 | 변경 규칙 |
 | --- | --- | --- |
 | **1. 규칙·스펙** | `AGENTS.md`, `docs/phase.md`, `docs/stack.md`, `docs/requirements.md`, `docs/design.md`, `docs/design_token.md`, `docs/component_token.md`, `docs/components.md`, `docs/hooks.md`, `docs/render-lint.md`, `docs/ia-spec-react.md`, `docs/guide-spec-react.md` | 맨 위 `status` 헤더로 관리 (4장) |
-| **2. 운영** | `docs/tasks.md`, `docs/pending.md`, `docs/pub.ia.md`, 퍼블리싱 목록(`src/publish/guide/publishing.ts`) | 헤더 없음. 상태와 상관없이 수정 가능 (각 문서의 기존 규칙은 따름) |
+| **2. 운영** | `docs/pending.md`, `docs/pub.ia.md`, 퍼블리싱 목록(`src/publish/guide/publishing.ts`) | 헤더 없음. 상태와 상관없이 수정 가능 (각 문서의 기존 규칙은 따름) |
 | **3. 기록** | `*_history.md` | 추가만 가능, 수정·삭제 금지 (`AGENTS.md` 5장) |
 | **4. 검토용 파일** | 저장소 루트의 `temp_*.md` | 자유. 내용이 정해지면 해당 1번 문서에 반영하고 삭제 (삭제는 승인 후) |
 | **5. 상태 없음** | `CLAUDE.md`(`AGENTS.md`를 불러오는 연결 파일), `README.md`, `docs/personal/`(개인 메모), `.claude/skills/`(도구용 스킬) | 헤더 없음. 이 장의 상태 규칙을 적용하지 않음 (`AGENTS.md` 6장의 일반 규칙은 따름) |

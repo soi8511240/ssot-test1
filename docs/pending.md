@@ -18,7 +18,6 @@
 | P7 | `docs/render-lint.md` | 가이드 셸(`GuideQuickMenu` 바로가기 메뉴)이 본문을 가리는 것을 예외로 어떻게 적을지 | 문제로 보지 않음 (2026-12-01 사용자 판단) | 다음 render-lint 수정 때 |
 | P8 | `docs/design_token.md` | 라이트모드 Button 글자 대비 미달 5개 조합(기준 4.5:1). 원인이 `--primary`·`--font-g`·`--gradient` 토큰이라 토큰 변경이 필요 | 지금 토큰 그대로 | 디자인 원본 색이 올 때 |
 | P9 | 공통 컴포넌트 (Pagination·Select·Accordion·AlertDialog·Toast) | `lucide-react` 아이콘을 `src/assets/icons/`로 바꿀지 | `lucide-react` 그대로 | 디자인 원본 아이콘이 올 때 |
-| P10 | `AGENTS.md` 6장 7번 ↔ `docs/tasks.md` | 완료 표시를 `[o]`와 `[x]` 중 무엇으로 쓸지 | AGENTS는 `[o]`, tasks.md는 `[x]` | 다음 tasks.md 정리 때 |
-| P11 | `docs/tasks.md` | "작업 순서 5. 마무리"를 어떻게 부를지 (`AGENTS.md` 4.2에는 작업 순서가 4까지만 있고, 프로젝트 단계 묶음 "마무리"와 이름도 겹침) | 그대로 둠 | 다음 tasks.md 정리 때 |
 | P12 | `docs/phase.md` 5.1 1단계 완료 조건 | 확정 대상 8개 문서 밖에 있는 A 항목(`docs/design_token.md`의 토큰 이름, `docs/design.md`의 앱 구조)을 1단계 완료 조건에 넣을지 | 반영 여부만 확인하고 확정은 요구하지 않음 | 1단계 완료를 점검할 때 |
 | P13 | `docs/stack.md` 13장 | 반응형 기준 폭(Tablet 768~1023, Desktop 1024+)은 B 분류(환경 의존) 값 | 지금 값 그대로 | 디자인 원본이 올 때 |
+| P14 | 프로젝트 전체 | 마무리 전체 점검: 반응형 점검(768px / 1024px), 다크모드 점검, 접근성 점검(`alt`, 키보드 포커스), 하드코딩된 색상을 토큰으로 정리, `console.log` 제거·린트 확인(`pnpm lint`), 빌드 최종 확인(`pnpm build`), 문서와 실제 코드가 일치하는지 확인(requirements, design 업데이트), `publishing.ts`의 목록·경로·상태가 실제 라우트·`docs/pub.ia.md`와 일치하는지 확인 | 작업마다 `AGENTS.md` 7장 검사만 함 | 5단계 안정화 |

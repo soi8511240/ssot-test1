@@ -9,4 +9,3 @@
 스펙 문서는 아래 순서로 참고합니다.
 1. `docs/requirements.md`: 무엇을 만드는지
 2. `docs/design.md`: 어떻게 만드는지
-3. `docs/tasks.md`: 지금 무엇을 할 차례인지
