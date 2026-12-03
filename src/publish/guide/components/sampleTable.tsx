@@ -45,6 +45,12 @@ const sampleData = [
   },
 ];
 
+const premiumData = [
+  { id: 1, coverage: "암 진단비", cycle: "월납", premium: "32,000원" },
+  { id: 2, coverage: "뇌혈관 진단비", cycle: "월납", premium: "18,500원" },
+  { id: 3, coverage: "입원 일당", cycle: "연납", premium: "120,000원" },
+];
+
 type TableVariant = "default" | "sub";
 type TableType = "horizontal" | "vertical";
 
@@ -120,7 +126,7 @@ function TablePlayground() {
     {
       name: "variant",
       type: '"default" | "sub"',
-      description: "default: 바깥 테두리·둥근 모서리, 셀 높이 48px / sub: 바깥 테두리 없음, 진한 헤더, 셀 높이 40px",
+      description: "default: 바깥 테두리·둥근 모서리, 셀 높이 42px(vertical 머리글 줄 60px) / sub: 바깥 테두리 없음, 진한 헤더, 셀 높이 40px",
       control: (
         <PlaygroundRadioControl
           label="variant"
@@ -395,6 +401,56 @@ function SampleTablePage() {
                     <Input placeholder="이메일을 입력하세요" />
                   </TableCell>
                 </TableRow>
+              </TableBody>
+            </Table>
+          </GuideBox>
+
+          <GuideBox
+            title="Align"
+            description="TableHead·TableCell의 align으로 칸 정렬을 정합니다(left · center · right). 지정하지 않으면 기존 정렬을 따릅니다. 금액처럼 숫자는 right를 씁니다."
+            code={`
+  <Table type="vertical" aria-label="담보별 보험료">
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col" align="left">담보</TableHead>
+        <TableHead scope="col" align="center">납입 주기</TableHead>
+        <TableHead scope="col" align="right">보험료</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {premiumData.map((item) => (
+        <TableRow key={item.id}>
+          <TableCell align="left">{item.coverage}</TableCell>
+          <TableCell align="center">{item.cycle}</TableCell>
+          <TableCell align="right">{item.premium}</TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+            `}
+          >
+            <Table type="vertical" aria-label="담보별 보험료">
+              <TableHeader>
+                <TableRow>
+                  <TableHead scope="col" align="left">
+                    담보
+                  </TableHead>
+                  <TableHead scope="col" align="center">
+                    납입 주기
+                  </TableHead>
+                  <TableHead scope="col" align="right">
+                    보험료
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {premiumData.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell align="left">{item.coverage}</TableCell>
+                    <TableCell align="center">{item.cycle}</TableCell>
+                    <TableCell align="right">{item.premium}</TableCell>
+                  </TableRow>
+                ))}
               </TableBody>
             </Table>
           </GuideBox>

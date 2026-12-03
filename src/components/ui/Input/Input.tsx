@@ -7,7 +7,16 @@ import { Textarea } from "@/components/ui/TextArea/Textarea";
 import { cn } from "@/lib/utils";
 import styles from "./Input.module.css";
 
-const inputVariants = cva(styles.input);
+// shape: 모서리 (Button shape와 같은 이름). rounded = 12px(기본), capsule = 끝까지 둥긂(검색창용)
+const shapeVariants = {
+  rounded: styles.shapeRounded,
+  capsule: styles.shapeCapsule,
+} as const;
+
+const inputVariants = cva(styles.input, {
+  variants: { shape: shapeVariants },
+  defaultVariants: { shape: "rounded" },
+});
 
 const inputGroupVariants = cva(styles.inputGroup, {
   variants: {
@@ -15,9 +24,11 @@ const inputGroupVariants = cva(styles.inputGroup, {
       default: styles.typeDefault,
       btnType: styles.typeBtnType,
     },
+    shape: shapeVariants,
   },
   defaultVariants: {
     type: "default",
+    shape: "rounded",
   },
 });
 
@@ -32,7 +43,12 @@ type InputResetProps = {
   resetLabel?: string;
 };
 
-type InputProps = React.ComponentProps<"input"> & InputResetProps;
+type InputShapeProps = {
+  /** 모서리. `rounded`(기본, 12px) · `capsule`(끝까지 둥긂, 검색창용). InputGroup 안에서는 무시 */
+  shape?: VariantProps<typeof inputVariants>["shape"];
+};
+
+type InputProps = React.ComponentProps<"input"> & InputResetProps & InputShapeProps;
 function normalizeInputValue(v: unknown): string {
   if (v === null || v === undefined) return "";
   if (Array.isArray(v)) return v.join("");
@@ -54,6 +70,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       resetValue = "",
       onResetValue,
       resetLabel = "리셋",
+      shape,
       disabled,
       readOnly,
       value,
@@ -135,7 +152,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div
         className={cn(
-          isInInputGroup ? styles.inputGroupInnerWrapper : inputVariants(),
+          isInInputGroup ? styles.inputGroupInnerWrapper : inputVariants({ shape }),
           className
         )}
         data-slot="input-reset-wrapper"
@@ -174,13 +191,15 @@ Input.displayName = "Input";
 function InputGroup({
   className,
   type = "default",
+  shape = "rounded",
   ...props
 }: InputGroupProps) {
   return (
     <div
       data-slot="input-group"
       role="group"
-      className={cn(inputGroupVariants({ type }), className)}
+      data-shape={shape ?? undefined}
+      className={cn(inputGroupVariants({ type, shape }), className)}
       {...props}
     />
   );

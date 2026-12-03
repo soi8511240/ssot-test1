@@ -66,35 +66,52 @@ function Guide() {
                     {section.label}
                     <span className="ml-1 text-font-b">({items.length})</span>
                   </div>
-                  {items.map((item) => (
-                    <NavLink
-                      key={item.id}
-                      to={item.path}
-                      end={item.end}
-                      target={item.openInNewTab ? "_blank" : undefined}
-                      rel={
-                        item.openInNewTab ? "noopener noreferrer" : undefined
-                      }
-                      className={({ isActive }) =>
-                        [
-                          "rounded px-2 py-1 text-sm text-font-b",
-                          item.showExternalIcon
-                            ? "flex items-center justify-between"
-                            : "",
-                          isActive
-                            ? "bg-primary text-font-w"
-                            : "hover:bg-container",
-                        ]
-                          .filter(Boolean)
-                          .join(" ")
-                      }
-                    >
-                      {item.title}
-                      {item.showExternalIcon ? (
-                        <ExternalLink size={16} aria-hidden />
-                      ) : null}
-                    </NavLink>
-                  ))}
+                  {items.map((item, itemIndex) => {
+                    // 묶음(navGroup)의 첫 항목 위에 선택되지 않는 묶음 제목을 그립니다.
+                    const isGroupStart =
+                      item.navGroup !== undefined &&
+                      items[itemIndex - 1]?.navGroup !== item.navGroup;
+                    return (
+                      <div key={item.id} className="contents">
+                        {isGroupStart ? (
+                          <div className="flex items-center gap-2 px-2 pt-2 text-sm font-bold text-font-b">
+                            <span
+                              className="h-4 w-1 rounded bg-primary"
+                              aria-hidden
+                            />
+                            {item.navGroup}
+                          </div>
+                        ) : null}
+                        <NavLink
+                          to={item.path}
+                          end={item.end}
+                          target={item.openInNewTab ? "_blank" : undefined}
+                          rel={
+                            item.openInNewTab ? "noopener noreferrer" : undefined
+                          }
+                          className={({ isActive }) =>
+                            [
+                              "rounded px-2 py-1 text-sm text-font-b",
+                              item.navGroup ? "ml-4" : "",
+                              item.showExternalIcon
+                                ? "flex items-center justify-between"
+                                : "",
+                              isActive
+                                ? "bg-primary text-font-w"
+                                : "hover:bg-container",
+                            ]
+                              .filter(Boolean)
+                              .join(" ")
+                          }
+                        >
+                          {item.navLabel ?? item.title}
+                          {item.showExternalIcon ? (
+                            <ExternalLink size={16} aria-hidden />
+                          ) : null}
+                        </NavLink>
+                      </div>
+                    );
+                  })}
                 </div>
               );
             })}

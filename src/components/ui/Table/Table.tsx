@@ -82,21 +82,41 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+/** 칸 정렬. 지정하지 않으면 기존 정렬(horizontal 머리글은 왼쪽, 그 밖은 브라우저 기본)을 따릅니다. */
+type TableAlign = "left" | "center" | "right";
+
+const alignClassName: Record<TableAlign, string> = {
+  left: styles.alignLeft,
+  center: styles.alignCenter,
+  right: styles.alignRight,
+};
+
+// HTML의 deprecated align 속성 대신 data-align + 클래스로 처리합니다.
+type TableHeadProps = Omit<React.ComponentProps<"th">, "align"> & {
+  align?: TableAlign;
+};
+
+function TableHead({ className, align, ...props }: TableHeadProps) {
   return (
     <th
       data-slot="table-head"
-      className={cn(styles.tableHead, className)}
+      data-align={align}
+      className={cn(styles.tableHead, align && alignClassName[align], className)}
       {...props}
     />
   );
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+type TableCellProps = Omit<React.ComponentProps<"td">, "align"> & {
+  align?: TableAlign;
+};
+
+function TableCell({ className, align, ...props }: TableCellProps) {
   return (
     <td
       data-slot="table-cell"
-      className={cn(styles.tableCell, className)}
+      data-align={align}
+      className={cn(styles.tableCell, align && alignClassName[align], className)}
       {...props}
     />
   );

@@ -1,3 +1,7 @@
+---
+status: 확정 # 임시 | 초안 | 확정 | 동결
+---
+
 # React 스택 규칙 (`docs/stack.md`)
 
 > `docs/requirements.md` 0장의 스택이 **React + TypeScript**일 때 읽는 파일입니다.
@@ -22,6 +26,7 @@
 | 슬라이드 | Swiper 12 (`swiper`) | `src/components/ui/SwiperCustom/` |
 | 날짜 | `react-day-picker` 9, `date-fns` 4 | DatePicker |
 | 차트 | `recharts` 3 | Chart |
+| 차트 비교 샘플 (가이드 전용) | `d3` 7(`@types/d3` 7, dev), `chart.js` 4 + `react-chartjs-2` 6, `@visx/*` 4(axis·grid·group·scale·shape), `echarts` 6 + `echarts-for-react` 3, `highcharts` 13 + `highcharts-react-official` 3, `apexcharts` 8 + `react-apexcharts` 2, `@nivo/*` 0.99(core·bar·line·pie), `lightweight-charts` 5, `victory` 38 | 가이드 `/guide/chart/*` 비교 샘플(`src/publish/guide/components/sampleChart*.tsx`)에서만 사용. 공통 Chart는 `recharts`. Highcharts·ApexCharts는 유료 라이선스 |
 | 드래그 앤 드롭 | `@dnd-kit/core` 6·`@dnd-kit/sortable` 10·`@dnd-kit/utilities` 3, `@minoru/react-dnd-treeview` 3 + `react-dnd` 16 | SortableList, TreeView |
 | 토스트 | `sonner` 2 | Toast |
 | 코드 하이라이트 | `shiki` 4 | 가이드 `GuideBox` |
@@ -76,7 +81,7 @@ src/
 ├── lib/utils.ts                 # cn() 등 공통 유틸
 ├── assets/
 │   ├── icons/                   # SVG 아이콘 (kebab-case)
-│   ├── fonts/                   # PretendardVariable.woff2
+│   ├── fonts/                   # NanumSquareNeo-bRg/cBd/dEb.ttf (400·700·800)
 │   └── styles/                  # global.css, _font/_color/_base/_layout.css, _mixin/common/contents.scss
 └── publish/
     ├── pages/                   # 퍼블리싱 페이지 (자동 라우팅)
@@ -140,11 +145,11 @@ export { Sample };
 - 공통 컴포넌트(`src/components/ui`)의 **색·크기·모양**은 `className`으로 덮어쓰지 않습니다. 필요한 모양이 없으면 컴포넌트에 `variant`(cva)를 추가하고 가이드 샘플과 `docs/components/{이름}.md`를 함께 갱신합니다.
 - 페이지에서 `className`은 **배치·간격**에만 씁니다. (예: `flex`, `grid`, `grid-cols-2`, `items-center`, `justify-between`, `w-full`, `gap-4`, `mt-6`)
     - 금지 예: `<Button className="bg-red-500 h-12 rounded-none">`, `<Input className="text-lg border-2">`
-- 간격 값은 `docs/design.md` 6장 **간격**을 따릅니다.
+- 간격 값은 `docs/design_token.md` 5장 **간격**을 따릅니다.
 
-## 5. 공통 규칙 ↔ 구현 대응표
+## 5. 상황별 구현 방법
 
-| 공통 규칙 (`AGENTS.md`) | 구현 |
+| 상황 | 이 프로젝트에서 쓰는 방법 |
 | --- | --- |
 | 이벤트 Props | `onClick`, `onCheckedChange` 등 (Radix 규칙 유지). 내부 함수는 `handleXxx` |
 | 변형·크기 | `cva`의 `variants` + `defaultVariants` |
@@ -209,7 +214,7 @@ export { Sample };
 - 기존 `module.css` 구간은 점진적으로 SCSS로 통일하는 것을 권장하되, 요청 없이 일괄 변환하지 않습니다.
 - 전역 스타일은 `src/assets/styles/global.css`에서 `_font.css` → `_color.css` → `_base.css` → `_layout.css` → `_mixin.scss` → `common.scss` → `contents.scss` 순서로 불러옵니다. 페이지 전용 공통 스타일은 `contents.scss`에 둡니다.
 - 인라인 `style`은 런타임에 계산되는 동적 값에만 사용합니다. 고정 값은 Tailwind 클래스나 스타일 파일로 작성합니다.
-- 색상 사용 규칙은 `docs/design.md` 6장, 반응형 기준은 `docs/requirements.md` 5장을 따릅니다.
+- 색상 사용 규칙은 `docs/design_token.md` 3장, 반응형 기준은 13장을 따릅니다.
 
 ## 11. 자동 검사
 
@@ -224,9 +229,16 @@ export { Sample };
 
 ## 12. 완료 전 점검
 
-- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
-- [ ] `index.ts`에서 export한 공통 컴포넌트마다 `docs/components/{이름}.md`가 있다.
+<!--- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
+- [ ] `index.ts`에서 export한 공통 컴포넌트마다 `docs/components/{이름}.md`가 있다. -->
 - [ ] 새 페이지를 `src/publish/pages/`에 만들고 `publishing.ts`에 등록했다.
 - [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
 - [ ] `vite.config.ts`, `tsconfig*.json`, `main.tsx`를 이유 없이 수정하지 않았다.
 - [ ] 직접 등록한 이벤트 리스너를 cleanup에서 해제했다.
+
+## 13. 비기능 요구사항
+
+- **반응형**: Tablet `768~1023`, Desktop `1024+` (px). 반응형 기준의 원본이며, 다른 문서는 이 값을 참조합니다.
+- **브라우저**: 최신 Chrome, Safari, Edge
+- **접근성**: 이미지 `alt` 필수, 버튼과 링크는 키보드로 접근 가능
+- **성능**: 이미지는 적절한 크기로 최적화, 첫 화면 3초 이내 로딩

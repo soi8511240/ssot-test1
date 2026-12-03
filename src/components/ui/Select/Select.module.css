@@ -9,9 +9,11 @@
   border-radius: 8px;
   background-color: var(--font-w);
   color: var(--font-b);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
+  /* 글자: Figma input/dropdown 값 (body/large-bold) */
+  font-size: var(--text-body-large-bold);
+  line-height: var(--text-body-large-bold--line-height);
+  letter-spacing: var(--text-body-large-bold--letter-spacing);
+  font-weight: var(--text-body-large-bold--font-weight);
   text-align: left;
   outline: none;
   transition:
@@ -44,6 +46,15 @@
     color: var(--font-b);
     background-color: var(--line01);
     border-color: var(--line02);
+  }
+
+  /* 읽기전용: Input readOnly와 같은 배경. 열리지 않으므로 마우스 강조도 없앰 */
+  &[data-readonly] {
+    cursor: default;
+    background-color: var(--bg-box);
+    &:hover {
+      border-color: var(--line02);
+    }
   }
 
   svg {
@@ -87,6 +98,12 @@
       border-radius: 8px;
       border: 1px solid var(--line02);
     }
+    /* 분리형 화살표 칸은 트리거 높이에 맞춤 (default 56 · 모서리 12) */
+    &.triggerSizeDefault .triggerIcon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+    }
     &[data-state="open"] {
       border-color: var(--primary);
       .triggerIcon {
@@ -111,14 +128,20 @@
 }
 
 .triggerSizeDefault {
-  height: 36px;
-  padding: 7px 11px;
+  height: 56px;
+  padding: 0 15px;
+  border-radius: 12px;
 }
 
 .triggerSizeSm {
   height: 32px;
   padding: 5px 11px;
   border-radius: 6px;
+  /* Figma에 작은 드롭다운이 없어 14px 굵게 (body/medium-bold-compact) */
+  font-size: var(--text-body-medium-bold-compact);
+  line-height: var(--text-body-medium-bold-compact--line-height);
+  letter-spacing: var(--text-body-medium-bold-compact--letter-spacing);
+  font-weight: var(--text-body-medium-bold-compact--font-weight);
 }
 
 .value {
@@ -162,7 +185,7 @@
 .multiCount {
   color: var(--font-g);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
 }
@@ -192,7 +215,7 @@
   background: transparent;
   color: var(--font-b);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 20px;
   text-align: left;
   cursor: pointer;
@@ -289,7 +312,7 @@
   padding: 6px 8px;
   color: var(--font-g);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 16px;
 }
 
@@ -303,7 +326,7 @@
   border-radius: 6px;
   color: var(--font-b);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 20px;
   outline: none;
   user-select: none;

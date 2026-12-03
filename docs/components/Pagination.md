@@ -57,6 +57,6 @@ const [page, setPage] = useState(1);
 ## 알려진 제약
 
 - 접근 이름이 영어입니다: `<nav aria-label="pagination">`, "Go back 10 pages"(점프 거리가 `max`여도 문구는 10 고정), "Go to previous page", "Go to next page", "Go forward 10 pages". `Pagination`에서 바꿀 Props가 없습니다.
-- `ellipsis`의 `…` 아이콘이 `lucide-react`(`MoreHorizontalIcon`)입니다. 아이콘 규칙(`src/assets/icons/`만 사용)과 다릅니다. (`docs/tasks.md` Backlog)
+- `ellipsis`의 `…` 아이콘이 `lucide-react`(`MoreHorizontalIcon`)입니다. 아이콘 규칙(`src/assets/icons/`만 사용)과 다릅니다. (`docs/pending.md` P9)
 - 첫 페이지에서 `<<`를 키보드로 누르면 `onPageChange(1)`이 다시 호출됩니다. (`<` `>`는 막혀 있음)
 - `getHref`가 없으면 링크가 `href="#"`입니다. 이동은 막지만 render-lint G7(아무 데도 안 가는 링크) 대상이 될 수 있습니다.

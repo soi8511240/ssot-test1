@@ -54,4 +54,4 @@ import { EmptyState } from "@/components/ui";
 
 ## 알려진 제약
 
-- `Icon`이 글자색을 `text-font-g`로 고정하고, `search.svg`는 색(`#7A8599`)이 파일에 들어 있어 다크모드에서도 같은 회색입니다. (`docs/tasks.md` Backlog의 Icon 색 지정 문제와 같음)
+- `Icon`이 글자색을 `text-font-g`로 고정하고, `search.svg`는 색(`#7A8599`)이 파일에 들어 있어 다크모드에서도 같은 회색입니다.

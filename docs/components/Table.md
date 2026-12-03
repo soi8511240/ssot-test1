@@ -1,7 +1,7 @@
 # Table
 
 > 파일: `src/components/ui/Table/Table.tsx` (+ `Table.module.css`) · 가이드: `/guide/table` (Samples · Playground 탭)
-> 기준: 컴포넌트 코드 (2026-12-01). 규칙: `docs/stack.md` 4장 className 사용 범위, 8장 조회 목록 데이터 없음
+> 기준: 컴포넌트 코드 (2026-12-03). 규칙: `docs/stack.md` 4장 className 사용 범위, 8장 조회 목록 데이터 없음
 
 ```tsx
 import {
@@ -11,11 +11,11 @@ import {
 
 ## Props
 
-`Table`만 variant가 있습니다. 나머지 조각은 각 HTML 태그(`thead`·`tbody`·`tfoot`·`tr`·`th`·`td`·`caption`)의 속성을 그대로 전달합니다.
+`Table`만 variant가 있습니다. `TableHead`·`TableCell`은 `align`이 있습니다. 나머지는 각 HTML 태그(`thead`·`tbody`·`tfoot`·`tr`·`th`·`td`·`caption`)의 속성을 그대로 전달합니다.
 
 | Props (`Table`) | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `variant` | `default` · `sub` | `default` | 모양. `default`: 바깥 테두리·둥근 모서리, 칸 높이 48 / `sub`: 바깥 테두리 없음, 진한 회색 머리글, 칸 높이 40 |
+| `variant` | `default` · `sub` | `default` | 모양. `default`: 바깥 테두리·둥근 모서리, 칸 높이 42(`vertical`의 위쪽 머리글 줄은 60) / `sub`: 바깥 테두리 없음, 진한 회색 머리글, 칸 높이 40 |
 | `type` | `horizontal` · `vertical` | `horizontal` | 머리글 위치. `horizontal`: 행 안에 `TableHead`(왼쪽 정렬) / `vertical`: 위쪽 `TableHeader` 한 줄 |
 | 그 외 | `aria-label`, `id` 등 `<table>` 속성 | | `<table>`에 전달 (`className`은 바깥 `<div>`에 붙음) |
 
@@ -25,9 +25,16 @@ import {
 | `TableBody` | `<tbody>` | 본문 |
 | `TableFooter` | `<tfoot>` | 전용 스타일 없음 (가이드 예시 없음) |
 | `TableRow` | `<tr>` | 행 |
-| `TableHead` | `<th>` | 머리글 칸 |
-| `TableCell` | `<td>` | 내용 칸. `colSpan` 등 전달 |
+| `TableHead` | `<th>` | 머리글 칸. `align` 사용 가능 |
+| `TableCell` | `<td>` | 내용 칸. `align` 사용 가능, `colSpan` 등 전달 |
 | `TableCaption` | `<caption>` | 화면에 표시되지 않음(`display: none`) |
+
+| Props (`TableHead` · `TableCell`) | 값 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `align` | `left` · `center` · `right` | 없음 | 칸 정렬. 없으면 기존 정렬(`horizontal` 머리글은 왼쪽, 그 밖은 브라우저 기본). HTML `align` 속성으로 나가지 않고 `data-align` + 클래스로 적용 |
+
+- 칸 오른쪽 구분선은 자동입니다(행의 마지막 칸만 없음). 칸마다 켜고 끄는 Props는 없습니다.
+- 칸 높이는 최소 높이입니다. 칸 안 내용(입력창 등)이 더 높으면 칸이 같이 커집니다.
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
@@ -37,6 +44,7 @@ import {
 | 상세 정보 | `type="horizontal"`, 행마다 `TableHead` + `TableCell` 쌍 | 피보험자 상세 정보 |
 | 입력 폼 | `horizontal`·`vertical` + `colgroup`으로 머리글 폭 고정 + 칸 안에 `Input` | 피보험자 정보 입력 |
 | 서브 목록 | `variant="sub" type="vertical"` (+ 첫 열 `Checkbox`) | 담보 선택 목록 |
+| 칸 정렬 | `TableHead`·`TableCell`에 `align="left"` · `"center"` · `"right"` | 보험료(금액)는 `right` |
 | 가로 스크롤 | `<div className="overflow-x-auto">` 안에 `Table`(`className="whitespace-nowrap"`) | 열이 많은 목록 (`/publish/customer/list`) |
 | 데이터 없음 | `TableBody` 안 한 행, `<TableCell colSpan={열 수}>` 안에 `EmptyState` | 조회 0건 (`docs/components/EmptyState.md`) |
 
@@ -70,6 +78,13 @@ import {
 
 - 열 폭은 `<colgroup><col className="w-30" /></colgroup>`처럼 `col`에 폭 클래스를 줍니다. (가이드 입력 폼 예시)
 
+## 글자
+
+> 텍스트 스타일 토큰(`docs/design_token.md` 2장). Figma `cell` 기준.
+
+- 머리글(`TableHead`): `body-medium-bold-compact`(14px · 700 · 줄 높이 1.3).
+- 칸(`TableCell`): `body-medium-compact`(14px · 400 · 줄 높이 1.3). 예전 줄 높이 16px 고정은 없앴습니다.
+
 ## 접근성
 
 - 표 이름은 `Table`에 `aria-label`로 붙입니다. `TableCaption`은 `display: none`이라 화면낭독기도 읽지 못합니다.
@@ -82,6 +97,7 @@ import {
 ## 하면 안 되는 것
 
 - `className`으로 칸 높이·여백·글자 크기·머리글 색 바꾸기 → `variant`를 쓰거나 새 variant를 추가합니다.
+- `className="text-right"` 등으로 칸 정렬 바꾸기 → `align`을 씁니다.
     - 허용: `Table`의 `className`으로 배치(`w-full`, `mt-4`), `col`의 폭 클래스
 - 레이아웃(화면 나누기)을 표로 만들기 → 표는 행·열이 있는 데이터에만 씁니다.
 - 데이터 없음을 빈 `TableBody`로 두기 → 위 "데이터 없음" 형태를 씁니다.

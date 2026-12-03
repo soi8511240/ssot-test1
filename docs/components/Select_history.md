@@ -1,0 +1,10 @@
+# docs/components/Select.md 변경 기록 (`docs/components/Select_history.md`)
+
+> `docs/components/Select.md`의 수정 기록입니다. 새 기록은 아래 표에 한 줄씩 추가합니다. 관련 커밋·작성자 기재 규칙은 `AGENTS.md` 5장을 따릅니다.
+
+| 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
+|---|---|---|---|---|
+| 2026-12-02 | 알려진 제약의 아이콘 규칙 문장 참조를 `(docs/tasks.md Backlog)` → `(docs/pending.md P9)`로 변경 | `docs/tasks.md` Backlog 삭제로 참조 대상이 없어짐(사용자 결정) | 3178077 | soi8511240 |
+| 2026-12-03 | SelectTrigger `size="default"` 높이 36→56·모서리 12, btnType 화살표 칸 56에 맞춤. `readOnly` Prop 추가(Root에서 받음, SelectSimple 전달, SelectMultiple 미지원) | Figma(Design-test) 컴포넌트 토큰 대조 결정(사용자 승인) | 46adaa5 | soi8511240 |
+
+| 2026-12-03 | 글자: 트리거 16 Bold, `size="sm"` 14 Bold, `label` 14 Regular(compact). 목록·개수 표시는 굵기만 400·700으로 | Figma `input/dropdown` 글자 대조(사용자 결정) | 46adaa5 | soi8511240 |
