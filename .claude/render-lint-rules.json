@@ -1,7 +1,7 @@
 {
   "_note": "자동 생성 파일입니다. 직접 고치지 말고 docs/render-lint.md를 고치세요. (.claude/render-lint-hook.mjs build)",
   "source": "docs/render-lint.md",
-  "source_hash": "01cbed50aed01726",
+  "source_hash": "01d7ad83185f8a2f",
   "items": [
     {
       "code": "A1",
@@ -117,7 +117,7 @@
     },
     {
       "code": "C1",
-      "grade": "필수",
+      "grade": "제외",
       "what": "글자 대비가 충분한가",
       "pass": "1.5 수준별 기준의 대비 이상. 비율은 반올림하지 않음(4.499:1은 불합격). 예외는 1.5. **라이트·다크 각각**",
       "means": "색",

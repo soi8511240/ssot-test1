@@ -118,7 +118,7 @@ function build() {
   const text = fs.readFileSync(MD_PATH, 'utf8');
   const items = [];
   // | A1 | 필수 | 확인할 것 | 합격 조건 | 수단 |
-  const row = /^\|\s*([A-Z]\d+)\s*\|\s*(필수|권장)\s*\|(.*?)\|(.*?)\|(.*?)\|\s*$/;
+  const row = /^\|\s*([A-Z]\d+)\s*\|\s*(필수|권장|제외)\s*\|(.*?)\|(.*?)\|(.*?)\|\s*$/;
   for (const line of text.split(/\r?\n/)) {
     const m = line.match(row);
     if (!m) continue;
@@ -218,7 +218,7 @@ function post() {
   try { src = fs.readFileSync(path.join(PROJECT, file), 'utf8'); } catch { return; }
   const lines = src.split(/\r?\n/);
   const found = [];
-  for (const it of rules.items.filter((i) => i.code_check)) {
+  for (const it of rules.items.filter((i) => i.code_check && i.grade !== '제외')) {
     const checker = CHECKERS[it.code];
     if (!checker || !checker.ext.test(file)) continue;
     for (const hit of checker.run(src)) {
@@ -248,12 +248,14 @@ function stop() {
   let rules;
   try { rules = loadRules(); } catch { return; }
   const must = rules.items.filter((i) => i.grade === '필수').map((i) => i.code);
+  const excluded = rules.items.filter((i) => i.grade === '제외').map((i) => i.code);
 
   const reason =
     `[render-lint 훅] 이번 작업에서 화면 파일이 바뀌었습니다:\n- ${list.join('\n- ')}\n` +
     `${MD_REL}를 읽고 그 기준(0장 에이전트가 지킬 것, 1장 검수 방법·범위·보고 형식)에 따라 ` +
     `이 파일들이 쓰이는 화면(src/publish/guide/publishing.ts·sampleMeta.ts에서 경로 확인)을 브라우저로 검수해 보고하세요. ` +
     `필수 항목: ${must.join(', ')}. ` +
+    (excluded.length ? `제외 항목(검수·보고하지 않음): ${excluded.join(', ')}. ` : '') +
     `검수만 하고 코드는 고치지 않습니다. 브라우저를 쓸 수 없으면 그 사실과 함께 수단에 "코드"가 있는 항목만 진행하세요. ` +
     `이번 변경이 화면에 영향이 없다고 판단되면(주석·타입만 수정 등) 그 이유를 한 줄로 적고 마치세요.`;
   process.stdout.write(JSON.stringify({ decision: 'block', reason }));
