@@ -314,8 +314,8 @@ function SampleAccordionPage() {
     <AccordionTrigger>설치 및 실행 방법</AccordionTrigger>
     <AccordionContent>
       1. 저장소 클론<br />
-      2. npm install<br />
-      3. npm run dev
+      2. pnpm install<br />
+      3. pnpm dev
     </AccordionContent>
   </AccordionItem>
 </Accordion>
@@ -347,9 +347,9 @@ function SampleAccordionPage() {
                 <AccordionContent>
                   1. 저장소 클론
                   <br />
-                  2. npm install
+                  2. pnpm install
                   <br />
-                  3. npm run dev
+                  3. pnpm dev
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
