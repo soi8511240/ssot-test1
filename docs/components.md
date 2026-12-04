@@ -6,7 +6,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 > 이 문서는 프로젝트의 **공통 컴포넌트 전체 목록과 상태**를 관리합니다. 공통 훅 목록은 `docs/hooks.md`를 따릅니다.
 > 컴포넌트별 사용 규칙(Props, variant, 접근성, 금지 사항)은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
-> 마지막 수정: 2026-12-02
+> 마지막 수정: 2026-12-04
 
 ---
 
@@ -21,40 +21,40 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 | 컴포넌트 | 위치 (`src/components/ui/`) | 가이드 | 사용 규칙 문서 | 상태 | 비고 |
 | --- | --- | --- | --- | --- | --- |
-| Accordion | `Accordion/` | `/guide/accordion` | [Accordion.md](components/Accordion.md) | 초안 | — |
-| AlertDialog | `AlertDialog/` | `/guide/alert-dialog` | [AlertDialog.md](components/AlertDialog.md) | 초안 | — |
+| Accordion | `Accordion/` | `/guide/accordion` | [Accordion.md](components/Accordion.md) | 임시 | — |
+| AlertDialog | `AlertDialog/` | `/guide/alert-dialog` | [AlertDialog.md](components/AlertDialog.md) | 임시 | — |
 | Button | `Button/` | `/guide/button` | [Button.md](components/Button.md) | 초안 | — |
-| Card | `Card/` | `/guide/card` | [Card.md](components/Card.md) | 초안 | — |
-| Chart | `Chart/` | `/guide/chart` | [Chart.md](components/Chart.md) | 초안 | — |
-| Checkbox, CheckboxGroup | `Checkbox/` | `/guide/checkbox` | [Checkbox.md](components/Checkbox.md) | 초안 | — |
-| Chip | `Chip/` | `/guide/chip` | [Chip.md](components/Chip.md) | 초안 | — |
-| Collapsible | `Collapsible/` | `/guide/collapsible` | [Collapsible.md](components/Collapsible.md) | 초안 | — |
+| Card | `Card/` | `/guide/card` | [Card.md](components/Card.md) | 임시 | — |
+| Chart | `Chart/` | `/guide/chart` | [Chart.md](components/Chart.md) | 임시 | — |
+| Checkbox, CheckboxGroup | `Checkbox/` | `/guide/checkbox` | [Checkbox.md](components/Checkbox.md) | 임시 | — |
+| Chip | `Chip/` | `/guide/chip` | [Chip.md](components/Chip.md) | 임시 | — |
+| Collapsible | `Collapsible/` | `/guide/collapsible` | [Collapsible.md](components/Collapsible.md) | 임시 | — |
 | DatePicker, DateRangePicker | `DatePicker/` | `/guide/datepicker` | [DatePicker.md](components/DatePicker.md) | 초안 | — |
-| Icon | `Icon/` | `/guide/icon` | [Icon.md](components/Icon.md) | 초안 | — |
+| Icon | `Icon/` | `/guide/icon` | [Icon.md](components/Icon.md) | 임시 | — |
 | Input | `Input/` | `/guide/input` | [Input.md](components/Input.md) | 초안 | — |
-| InputStepper | `InputStepper/` | `/guide/input-stepper` | [InputStepper.md](components/InputStepper.md) | 초안 | — |
-| Loading | `Loading/` | `/guide/loading` | [Loading.md](components/Loading.md) | 초안 | — |
-| Modal | `Modal/` | `/guide/modal` | [Modal.md](components/Modal.md) | 초안 | — |
-| PageChangePanel | `PageChangePanel/` | `/guide/pagechangepanel` | [PageChangePanel.md](components/PageChangePanel.md) | 초안 | — |
-| Pagination | `Pagination/` | `/guide/pagination` | [Pagination.md](components/Pagination.md) | 초안 | — |
-| Popover | `Popover/` | `/guide/popover` | [Popover.md](components/Popover.md) | 초안 | — |
-| Portal | `Portal/` | `/guide/portal` | [Portal.md](components/Portal.md) | 초안 | — |
-| Radio | `Radio/` | `/guide/radio` | [Radio.md](components/Radio.md) | 초안 | — |
-| ScrollArea | `ScrollArea/` | `/guide/scrollarea` | [ScrollArea.md](components/ScrollArea.md) | 초안 | — |
+| InputStepper | `InputStepper/` | `/guide/input-stepper` | [InputStepper.md](components/InputStepper.md) | 임시 | — |
+| Loading | `Loading/` | `/guide/loading` | [Loading.md](components/Loading.md) | 임시 | — |
+| Modal | `Modal/` | `/guide/modal` | [Modal.md](components/Modal.md) | 임시 | — |
+| PageChangePanel | `PageChangePanel/` | `/guide/pagechangepanel` | [PageChangePanel.md](components/PageChangePanel.md) | 임시 | — |
+| Pagination | `Pagination/` | `/guide/pagination` | [Pagination.md](components/Pagination.md) | 임시 | — |
+| Popover | `Popover/` | `/guide/popover` | [Popover.md](components/Popover.md) | 임시 | — |
+| Portal | `Portal/` | `/guide/portal` | [Portal.md](components/Portal.md) | 임시 | — |
+| Radio | `Radio/` | `/guide/radio` | [Radio.md](components/Radio.md) | 임시 | — |
+| ScrollArea | `ScrollArea/` | `/guide/scrollarea` | [ScrollArea.md](components/ScrollArea.md) | 임시 | — |
 | Select | `Select/` | `/guide/select` | [Select.md](components/Select.md) | 초안 | — |
-| Skeleton | `Skeleton/` | `/guide/skeleton` | [Skeleton.md](components/Skeleton.md) | 초안 | — |
-| Slider | `Slider/` | `/guide/slider` | [Slider.md](components/Slider.md) | 초안 | — |
-| SortableList | `SortableList/` | `/guide/sortable-list` | [SortableList.md](components/SortableList.md) | 초안 | — |
-| Swiper (SwiperCustom) | `SwiperCustom/` | `/guide/swiper` | [Swiper.md](components/Swiper.md) | 초안 | — |
-| Switch | `Switch/` | `/guide/switch` | [Switch.md](components/Switch.md) | 초안 | — |
+| Skeleton | `Skeleton/` | `/guide/skeleton` | [Skeleton.md](components/Skeleton.md) | 임시 | — |
+| Slider | `Slider/` | `/guide/slider` | [Slider.md](components/Slider.md) | 임시 | — |
+| SortableList | `SortableList/` | `/guide/sortable-list` | [SortableList.md](components/SortableList.md) | 임시 | — |
+| Swiper (SwiperCustom) | `SwiperCustom/` | `/guide/swiper` | [Swiper.md](components/Swiper.md) | 임시 | — |
+| Switch | `Switch/` | `/guide/switch` | [Switch.md](components/Switch.md) | 임시 | — |
 | Table | `Table/` | `/guide/table` | [Table.md](components/Table.md) | 초안 | — |
-| Tabs | `Tabs/` | `/guide/tabs` | [Tabs.md](components/Tabs.md) | 초안 | — |
-| Textarea | `TextArea/` | `/guide/textarea` | [Textarea.md](components/Textarea.md) | 초안 | — |
-| TextList | `TextList/` | `/guide/text-list` | [TextList.md](components/TextList.md) | 초안 | — |
-| Toast | `Toast/` | `/guide/toast` | [Toast.md](components/Toast.md) | 초안 | — |
-| Tooltip | `Tooltip/` | `/guide/tooltip` | [Tooltip.md](components/Tooltip.md) | 초안 | — |
-| TreeView | `TreeView/` | `/guide/tree-view` | [TreeView.md](components/TreeView.md) | 초안 | — |
-| EmptyState | `EmptyState/` | `/guide/empty-state` | [EmptyState.md](components/EmptyState.md) | 초안 | — |
+| Tabs | `Tabs/` | `/guide/tabs` | [Tabs.md](components/Tabs.md) | 임시 | — |
+| Textarea | `TextArea/` | `/guide/textarea` | [Textarea.md](components/Textarea.md) | 임시 | — |
+| TextList | `TextList/` | `/guide/text-list` | [TextList.md](components/TextList.md) | 임시 | — |
+| Toast | `Toast/` | `/guide/toast` | [Toast.md](components/Toast.md) | 임시 | — |
+| Tooltip | `Tooltip/` | `/guide/tooltip` | [Tooltip.md](components/Tooltip.md) | 임시 | — |
+| TreeView | `TreeView/` | `/guide/tree-view` | [TreeView.md](components/TreeView.md) | 임시 | — |
+| EmptyState | `EmptyState/` | `/guide/empty-state` | [EmptyState.md](components/EmptyState.md) | 임시 | — |
 
 > `비고`: 검증에 실패하면 실패한 검사와 이유를 적습니다(`AGENTS.md` 6장 7번). 없으면 `—`.
 >
