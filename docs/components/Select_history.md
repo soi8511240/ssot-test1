@@ -8,4 +8,4 @@
 | 2026-12-03 | SelectTrigger `size="default"` 높이 36→56·모서리 12, btnType 화살표 칸 56에 맞춤. `readOnly` Prop 추가(Root에서 받음, SelectSimple 전달, SelectMultiple 미지원) | Figma(Design-test) 컴포넌트 토큰 대조 결정(사용자 승인) | 46adaa5 | soi8511240 |
 
 | 2026-12-03 | 글자: 트리거 16 Bold, `size="sm"` 14 Bold, `label` 14 Regular(compact). 목록·개수 표시는 굵기만 400·700으로 | Figma `input/dropdown` 글자 대조(사용자 결정) | 46adaa5 | soi8511240 |
-| 2026-12-04 | `SelectTrigger`에 `label` Prop 추가(상자 안 왼쪽 레이블, 너비 80, `aria-labelledby` 연결). `SelectSimple`의 `label`을 상자 밖 왼쪽에서 상자 안 왼쪽으로 바꿈. 형태 표에 Figma 기본형 추가, 글자·접근성 안내 수정. `SelectMultiple`은 그대로 | Figma(Design-test) `input/dropdown` 기본형이 상자 안 왼쪽 레이블이라 Input `label`과 같이 맞추기로 함(사용자 결정) | 미커밋 | soi8511240 |
+| 2026-12-04 | `SelectTrigger`에 `label` Prop 추가(상자 안 왼쪽 레이블, 너비 80, `aria-labelledby` 연결). `SelectSimple`의 `label`을 상자 밖 왼쪽에서 상자 안 왼쪽으로 바꿈. 형태 표에 Figma 기본형 추가, 글자·접근성 안내 수정. `SelectMultiple`은 그대로 | Figma(Design-test) `input/dropdown` 기본형이 상자 안 왼쪽 레이블이라 Input `label`과 같이 맞추기로 함(사용자 결정) | 8dc2cfa | soi8511240 |
