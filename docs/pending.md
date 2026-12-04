@@ -20,6 +20,7 @@
 | P17 | 중 | 공통 컴포넌트 (Button·Input·Select·DatePicker·Table 외) | 남은 컴포넌트의 글자 굵기 500·600을 400·700으로, px 글자 크기를 텍스트 스타일 토큰으로 바꾸기 | 그대로 둠 (이번에는 Figma에 있는 5개만) | 해당 컴포넌트를 Figma와 맞출 때 |
 | P9 | 중 | 공통 컴포넌트 (Pagination·Select·Accordion·AlertDialog·Toast) | `lucide-react` 아이콘을 `src/assets/icons/`로 바꿀지 | `lucide-react` 그대로 | 디자인 원본 아이콘이 올 때 |
 | P5 | 중 | `docs/component_token.md` 4장 | 아이콘 크기 토큰 | 정하지 않음 | 디자인 원본이 올 때 |
+| P18 | 중 | `docs/stack.md` 4장 `className` 사용 범위, `docs/render-lint.md` 1.1·4장 | 페이지의 `style` 속성 사용 범위를 규칙에 넣을지. 지금 규칙은 `className`만 다뤄서, `style`로 공통 컴포넌트의 색·크기를 덮거나 간격 `2`·`4`·`6` 밖의 값을 써도 문구상 걸리지 않음(`AGENTS.md` 4.2 "스타일 덮어쓰기" 원칙으로만 막힘). 사례: 템플릿 예시 페이지의 `CardTitle` 글자 크기·굵기 덮기(`dashboard.tsx`), `gap: 20`·`12`·`6`(`home.tsx`·`login.tsx`·`dashboard.tsx`) | 문구 그대로 둠. 템플릿 예시 페이지도 그대로 둠 | 페이지 우회 자동 검사를 만들 때, 늦어도 3단계 파일럿 전 |
 | P2 | 중 | `docs/phase.md` 5.1 4단계 | "모든 공통 컴포넌트 `확정`"에 쓰지 않는 템플릿 컴포넌트도 넣을지 | 전부 포함으로 읽힘 | 3단계 파일럿이 끝날 때 |
 | P14 | 중 | 프로젝트 전체 | 마무리 전체 점검: 반응형 점검(768px / 1024px), 다크모드 점검, 접근성 점검(`alt`, 키보드 포커스), 하드코딩된 색상을 토큰으로 정리, `console.log` 제거·린트 확인(`pnpm lint`), 빌드 최종 확인(`pnpm build`), 문서와 실제 코드가 일치하는지 확인(requirements, design 업데이트), `publishing.ts`의 목록·경로·상태가 실제 라우트·`docs/pub.ia.md`와 일치하는지 확인 | 작업마다 `AGENTS.md` 7장 검사만 함 | 5단계 안정화 |
 | P6 | 중 | `docs/render-lint.md` 5장 | 아직 검사하지 않는 접근성 기준 7개를 검사 항목에 넣을지 | 검사하지 않음 | 첫 페이지 화면 검수 때 |
