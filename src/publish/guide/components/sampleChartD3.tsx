@@ -21,6 +21,7 @@ import {
   type SimulationLinkDatum,
   type SimulationNodeDatum,
 } from "d3";
+import { useId, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent } from "react";
 
 import { GuideBox } from "@/publish/guide/GuideBox";
 import {
@@ -36,12 +37,16 @@ import {
   CHART_HEIGHT,
   CHART_RADAR_HEIGHT,
   LINE_SERIES,
+  LONG_LABEL_DATA,
   MONTHLY_DATA,
   NETWORK_DATA,
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  REVENUE_TARGET,
+  SALES_TARGET,
   SPECIAL_CHART_DESCRIPTIONS,
+  TOOLTIP_MEMOS,
   TREEMAP_DATA,
 } from "@/publish/guide/chartLibraryData";
 
@@ -408,6 +413,356 @@ function ScreenNetworkChart() {
   );
 }
 
+/* ---------- 1. 긴 x축 라벨 줄바꿈 ---------- */
+
+const LABEL_FONT_SIZE = 12;
+const LABEL_LINE_HEIGHT = 15;
+const LABEL_MAX_LINES = 3;
+
+let measureContext: CanvasRenderingContext2D | null = null;
+
+/** 글자 폭을 canvas로 잽니다. (SVG viewBox 단위와 같은 px 기준) */
+function measureTextWidth(text: string) {
+  measureContext ??= document.createElement("canvas").getContext("2d");
+  if (!measureContext) return text.length * LABEL_FONT_SIZE;
+  measureContext.font = `${LABEL_FONT_SIZE}px ${getComputedStyle(document.body).fontFamily}`;
+  return measureContext.measureText(text).width;
+}
+
+/**
+ * 라벨을 maxWidth 안에 들어가게 여러 줄로 나눕니다.
+ * - 띄어쓰기가 없어도 글자 단위로 자릅니다.
+ * - maxLines를 넘으면 마지막 줄 끝을 "…"로 줄입니다.
+ */
+function wrapLabel(text: string, maxWidth: number, maxLines: number) {
+  const lines: string[] = [];
+  let current = "";
+  for (const char of text) {
+    const next = current + char;
+    if (current && measureTextWidth(next) > maxWidth) {
+      lines.push(current.trim());
+      current = char.trim();
+    } else {
+      current = next;
+    }
+  }
+  if (current.trim()) lines.push(current.trim());
+  if (lines.length <= maxLines) return { lines, truncated: false };
+
+  const kept = lines.slice(0, maxLines);
+  let last = kept[maxLines - 1];
+  while (last && measureTextWidth(`${last}…`) > maxWidth) last = last.slice(0, -1);
+  kept[maxLines - 1] = `${last}…`;
+  return { lines: kept, truncated: true };
+}
+
+function LongLabelBarChart() {
+  const xScale = scaleBand<string>()
+    .domain(LONG_LABEL_DATA.map((item) => item.label))
+    .range([0, INNER_WIDTH])
+    .padding(0.3);
+  // 칸 폭 = 막대 폭 + 막대 사이 여백. 라벨은 칸 폭 안에서 나눕니다.
+  const cellWidth = xScale.step() - 4;
+  const wrapped = LONG_LABEL_DATA.map((item) => wrapLabel(item.label, cellWidth, LABEL_MAX_LINES));
+  const lineCount = Math.max(...wrapped.map((item) => item.lines.length));
+  // 줄 수만큼 아래 여백을 늘려서 라벨이 잘리지 않게 합니다.
+  const bottom = 12 + lineCount * LABEL_LINE_HEIGHT;
+  const innerHeight = CHART_HEIGHT - MARGIN.top - bottom;
+  const yScale = scaleLinear()
+    .domain([0, max(LONG_LABEL_DATA, (item) => item.value) ?? 0])
+    .range([innerHeight, 0])
+    .nice();
+
+  return (
+    <svg className="h-70 w-full" viewBox={`0 0 ${WIDTH} ${CHART_HEIGHT}`} role="img" aria-label="긴 기간 이름별 가입 건수 막대 차트">
+      <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
+        {yScale.ticks(4).map((tick) => (
+          <g key={tick} transform={`translate(0,${yScale(tick)})`}>
+            <line x2={INNER_WIDTH} stroke={CHART_GRID_COLOR} />
+            <text x={-8} dy="0.32em" textAnchor="end" fontSize={LABEL_FONT_SIZE} fill={CHART_AXIS_COLOR}>
+              {tick}
+            </text>
+          </g>
+        ))}
+        {LONG_LABEL_DATA.map((item, index) => {
+          const x = xScale(item.label) ?? 0;
+          const center = x + xScale.bandwidth() / 2;
+          return (
+            <g key={item.label}>
+              <rect
+                x={x}
+                y={yScale(item.value)}
+                width={xScale.bandwidth()}
+                height={innerHeight - yScale(item.value)}
+                rx={4}
+                fill={CHART_COLORS[0]}
+              >
+                <title>{`${item.label}: ${item.value}`}</title>
+              </rect>
+              <text y={innerHeight + 18} textAnchor="middle" fontSize={LABEL_FONT_SIZE} fill={CHART_AXIS_COLOR}>
+                {/* 줄인 라벨은 마우스를 올리면 전체 이름이 보이게 title을 둡니다. */}
+                {wrapped[index].truncated ? <title>{item.label}</title> : null}
+                {wrapped[index].lines.map((lineText, lineIndex) => (
+                  <tspan key={lineText} x={center} dy={lineIndex === 0 ? 0 : LABEL_LINE_HEIGHT}>
+                    {lineText}
+                  </tspan>
+                ))}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
+
+/* ---------- 2. 정보가 많고, 화면 끝에서 뒤집히는 툴팁 ---------- */
+
+type ActivePoint = { index: number; x: number; y: number };
+
+const TOOLTIP_OFFSET = 12;
+
+const tooltipXScale = scaleBand<string>()
+  .domain(MONTHLY_DATA.map((item) => item.month))
+  .range([0, INNER_WIDTH]);
+
+/** 툴팁 위치: 기본은 커서 오른쪽 아래, 넘치면 왼쪽·위로 뒤집고 마지막으로 영역 안으로 맞춥니다. */
+function getTooltipPosition(point: ActivePoint, tooltip: HTMLElement, container: HTMLElement) {
+  const width = tooltip.offsetWidth;
+  const height = tooltip.offsetHeight;
+  let left = point.x + TOOLTIP_OFFSET;
+  let top = point.y + TOOLTIP_OFFSET;
+  if (left + width > container.clientWidth) left = point.x - TOOLTIP_OFFSET - width;
+  if (top + height > container.clientHeight) top = point.y - TOOLTIP_OFFSET - height;
+  return {
+    left: Math.max(0, Math.min(left, container.clientWidth - width)),
+    top: Math.max(0, Math.min(top, container.clientHeight - height)),
+  };
+}
+
+function formatDiff(value: number) {
+  return value > 0 ? `+${value}` : `${value}`;
+}
+
+function RichTooltipChart() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<ActivePoint | null>(null);
+
+  // 툴팁을 그린 뒤 실제 크기를 재서 위치를 정합니다. (내용이 길면 크기가 바뀌기 때문)
+  useLayoutEffect(() => {
+    const tooltip = tooltipRef.current;
+    const container = containerRef.current;
+    if (!active || !tooltip || !container) return;
+    const { left, top } = getTooltipPosition(active, tooltip, container);
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+    tooltip.style.visibility = "visible";
+  }, [active]);
+
+  const toContainerPoint = (clientX: number, clientY: number) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    return { x: clientX - (rect?.left ?? 0), y: clientY - (rect?.top ?? 0) };
+  };
+
+  const handleMouseMove = (index: number) => (event: MouseEvent<SVGRectElement>) => {
+    setActive({ index, ...toContainerPoint(event.clientX, event.clientY) });
+  };
+
+  // 키보드로 이동하면 막대 칸의 위쪽 가운데를 기준으로 툴팁을 띄웁니다.
+  const handleFocus = (index: number) => (event: FocusEvent<SVGRectElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setActive({ index, ...toContainerPoint(rect.left + rect.width / 2, rect.top + 24) });
+  };
+
+  const item = active ? MONTHLY_DATA[active.index] : null;
+  const previous = active && active.index > 0 ? MONTHLY_DATA[active.index - 1] : null;
+
+  return (
+    <div ref={containerRef} className="relative flex w-full flex-col gap-2">
+      <svg
+        className="h-70 w-full"
+        viewBox={`0 0 ${WIDTH} ${CHART_HEIGHT}`}
+        role="group"
+        aria-label="월별 Sales·Revenue 선 차트. 월별 칸으로 이동하면 자세한 정보가 나옵니다."
+        onMouseLeave={() => setActive(null)}
+      >
+        <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
+          <XYAxes xPositions={pointXPositions} />
+          {active ? (
+            <rect
+              x={tooltipXScale(MONTHLY_DATA[active.index].month)}
+              width={tooltipXScale.bandwidth()}
+              height={INNER_HEIGHT}
+              fill={CHART_AXIS_COLOR}
+              fillOpacity={0.12}
+            />
+          ) : null}
+          {LINE_SERIES.map((series) => {
+            const path = line<MonthlyItem>()
+              .x((point) => xPointScale(point.month) ?? 0)
+              .y((point) => yScale(point[series.key]))
+              .curve(curveMonotoneX)(MONTHLY_DATA);
+            return <path key={series.key} d={path ?? ""} fill="none" stroke={series.color} strokeWidth={2} />;
+          })}
+          {active
+            ? LINE_SERIES.map((series) => (
+                <circle
+                  key={series.key}
+                  cx={xPointScale(MONTHLY_DATA[active.index].month)}
+                  cy={yScale(MONTHLY_DATA[active.index][series.key])}
+                  r={5}
+                  fill={series.color}
+                  stroke="#ffffff"
+                  strokeWidth={2}
+                />
+              ))
+            : null}
+          {/* 월별 투명 칸: 마우스·키보드로 고르는 영역 */}
+          {MONTHLY_DATA.map((point, index) => (
+            <rect
+              key={point.month}
+              x={tooltipXScale(point.month)}
+              width={tooltipXScale.bandwidth()}
+              height={INNER_HEIGHT}
+              fill="transparent"
+              tabIndex={0}
+              aria-label={`${point.month}: Sales ${point.sales}, Revenue ${point.revenue}. ${TOOLTIP_MEMOS[point.month]}`}
+              onMouseMove={handleMouseMove(index)}
+              onFocus={handleFocus(index)}
+              onBlur={() => setActive(null)}
+            />
+          ))}
+        </g>
+      </svg>
+      <ChartLegend items={LINE_SERIES} />
+
+      {item ? (
+        <div
+          ref={tooltipRef}
+          // 위치는 useLayoutEffect에서 크기를 잰 뒤 정합니다. 그 전에는 보이지 않게 둡니다.
+          style={{ visibility: "hidden", left: 0, top: 0 }}
+          className="pointer-events-none absolute z-10 flex max-w-56 flex-col gap-2 rounded-lg border bg-box p-2 text-sm text-font-b shadow-md"
+          aria-hidden="true"
+        >
+          <p className="font-semibold">{item.month} 실적</p>
+          <dl className="grid grid-cols-[auto_auto] gap-x-4">
+            {LINE_SERIES.map((series) => (
+              <div key={series.key} className="contents">
+                <dt className="flex items-center gap-2">
+                  <svg width="8" height="8" aria-hidden="true">
+                    <circle cx="4" cy="4" r="4" fill={series.color} />
+                  </svg>
+                  {series.name}
+                </dt>
+                <dd className="text-right">{item[series.key]}</dd>
+              </div>
+            ))}
+            <dt>전월 대비 Sales</dt>
+            <dd className="text-right">{previous ? formatDiff(item.sales - previous.sales) : "-"}</dd>
+            <dt>Revenue 달성률</dt>
+            <dd className="text-right">{Math.round((item.revenue / REVENUE_TARGET) * 100)}%</dd>
+          </dl>
+          <p className="text-font-g">{TOOLTIP_MEMOS[item.month]}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/* ---------- 3. 디자인 시안에 맞춘 스타일 ---------- */
+
+/** 위쪽 두 모서리만 둥근 막대 path */
+function roundedTopBarPath(x: number, y: number, width: number, height: number, radius: number) {
+  const r = Math.min(radius, width / 2, height);
+  return `M${x},${y + height}V${y + r}Q${x},${y} ${x + r},${y}H${x + width - r}Q${x + width},${y} ${x + width},${y + r}V${y + height}Z`;
+}
+
+function DesignCustomBarChart() {
+  // useId는 차트가 여러 개 있어도 그라데이션 id가 겹치지 않게 합니다. (url(#id)에 쓸 수 없는 글자는 뺌)
+  const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const designYScale = scaleLinear().domain([0, 200]).range([INNER_HEIGHT, 0]);
+  const designXScale = scaleBand<string>()
+    .domain(MONTHLY_DATA.map((item) => item.month))
+    .range([0, INNER_WIDTH])
+    .padding(0.45);
+  const bestMonth = MONTHLY_DATA.reduce((best, item) => (item.sales > best.sales ? item : best));
+  const targetY = designYScale(SALES_TARGET);
+
+  return (
+    <svg className="h-70 w-full" viewBox={`0 0 ${WIDTH} ${CHART_HEIGHT}`} role="img" aria-label={`월별 Sales 막대 차트. 목표 ${SALES_TARGET}, 최고 ${bestMonth.month} ${bestMonth.sales}`}>
+      <defs>
+        <linearGradient id={`${gradientId}-normal`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={CHART_COLORS[1]} stopOpacity={0.9} />
+          <stop offset="100%" stopColor={CHART_COLORS[1]} stopOpacity={0.25} />
+        </linearGradient>
+        <linearGradient id={`${gradientId}-best`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={CHART_COLORS[0]} />
+          <stop offset="100%" stopColor={CHART_COLORS[0]} stopOpacity={0.5} />
+        </linearGradient>
+      </defs>
+      <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
+        {/* 축선 없이 점선 격자만 둡니다. */}
+        {designYScale.ticks(4).map((tick) => (
+          <g key={tick} transform={`translate(0,${designYScale(tick)})`}>
+            <line x2={INNER_WIDTH} stroke={CHART_GRID_COLOR} strokeDasharray="2 4" />
+            <text x={-8} dy="0.32em" textAnchor="end" fontSize={12} fill={CHART_AXIS_COLOR}>
+              {tick}
+            </text>
+          </g>
+        ))}
+        {MONTHLY_DATA.map((item) => {
+          const x = designXScale(item.month) ?? 0;
+          const y = designYScale(item.sales);
+          const isBest = item.month === bestMonth.month;
+          return (
+            <g key={item.month}>
+              <path
+                d={roundedTopBarPath(x, y, designXScale.bandwidth(), INNER_HEIGHT - y, 10)}
+                fill={`url(#${gradientId}-${isBest ? "best" : "normal"})`}
+              >
+                <title>{`${item.month}: ${item.sales}`}</title>
+              </path>
+              <text
+                x={x + designXScale.bandwidth() / 2}
+                y={INNER_HEIGHT + 20}
+                textAnchor="middle"
+                fontSize={12}
+                fontWeight={isBest ? 700 : 400}
+                fill={isBest ? CHART_COLORS[0] : CHART_AXIS_COLOR}
+              >
+                {item.month}
+              </text>
+            </g>
+          );
+        })}
+        {/* 목표선 + 왼쪽 끝 알약 모양 라벨 */}
+        <line x2={INNER_WIDTH} y1={targetY} y2={targetY} stroke={CHART_COLORS[3]} strokeWidth={1.5} strokeDasharray="6 4" />
+        <g transform={`translate(0,${targetY - 26})`}>
+          <rect width={64} height={22} rx={11} fill={CHART_COLORS[3]} />
+          <text x={32} y={14} textAnchor="middle" fontSize={11} fontWeight={600} fill="#ffffff">
+            목표 {SALES_TARGET}
+          </text>
+        </g>
+        {/* 최고값 강조 배지 (말풍선 꼬리 포함) */}
+        {(() => {
+          const centerX = (designXScale(bestMonth.month) ?? 0) + designXScale.bandwidth() / 2;
+          const badgeY = designYScale(bestMonth.sales) - 34;
+          return (
+            <g transform={`translate(${centerX - 36},${badgeY})`}>
+              <rect width={72} height={24} rx={6} fill={CHART_COLORS[0]} />
+              <path d="M30,24 L36,30 L42,24 Z" fill={CHART_COLORS[0]} />
+              <text x={36} y={16} textAnchor="middle" fontSize={12} fontWeight={700} fill="#ffffff">
+                최고 {bestMonth.sales}
+              </text>
+            </g>
+          );
+        })()}
+      </g>
+    </svg>
+  );
+}
+
 function SampleChartD3Page() {
   return (
     <GuideChartLibraryPage id="d3">
@@ -588,6 +943,112 @@ forceSimulation(nodes)
         `}
       >
         <ScreenNetworkChart />
+      </GuideBox>
+
+      <GuideBox
+        title="Long Label Wrap"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.longLabel}</p>
+            <p>D3에는 자동 줄바꿈이 없어서, canvas로 글자 폭을 재며 칸 폭을 넘기 직전에 줄을 넘깁니다. 띄어쓰기가 없어도 글자 단위로 자르고, 3줄을 넘으면 "…"로 줄인 뒤 마우스를 올리면 전체 이름이 보입니다. 줄 수만큼 아래 여백도 늘립니다.</p>
+          </>
+        }
+        code={`
+function wrapLabel(text: string, maxWidth: number, maxLines: number) {
+  const lines: string[] = [];
+  let current = "";
+  for (const char of text) {
+    const next = current + char;
+    if (current && measureTextWidth(next) > maxWidth) {
+      lines.push(current.trim()); // 폭을 넘기 직전에 줄을 넘김
+      current = char.trim();
+    } else {
+      current = next;
+    }
+  }
+  if (current.trim()) lines.push(current.trim());
+  if (lines.length <= maxLines) return { lines, truncated: false };
+  // 최대 줄 수를 넘으면 마지막 줄을 "…"로 줄임
+  ...
+}
+
+const wrapped = wrapLabel(label, xScale.step() - 4, 3);
+
+<text y={innerHeight + 18} textAnchor="middle">
+  {wrapped.truncated ? <title>{label}</title> : null}
+  {wrapped.lines.map((line, i) => (
+    <tspan key={line} x={center} dy={i === 0 ? 0 : 15}>{line}</tspan>
+  ))}
+</text>
+        `}
+      >
+        <LongLabelBarChart />
+      </GuideBox>
+
+      <GuideBox
+        title="Rich Tooltip"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.richTooltip}</p>
+            <p>툴팁은 React로 만든 HTML 상자라 표·메모 등 무엇이든 넣을 수 있고, 크기는 내용에 맞춰 바뀝니다. 그린 뒤 실제 크기를 재서 오른쪽·아래가 넘치면 왼쪽·위로 뒤집습니다. 월별 칸은 Tab으로도 이동할 수 있습니다. (오른쪽 May·Jun에 마우스를 올려 보세요)</p>
+          </>
+        }
+        code={`
+function getTooltipPosition(point, tooltip, container) {
+  const width = tooltip.offsetWidth;   // 내용에 따라 바뀌는 실제 크기
+  const height = tooltip.offsetHeight;
+  let left = point.x + 12;
+  let top = point.y + 12;
+  if (left + width > container.clientWidth) left = point.x - 12 - width; // 오른쪽이 넘치면 왼쪽으로
+  if (top + height > container.clientHeight) top = point.y - 12 - height; // 아래가 넘치면 위로
+  return { left: Math.max(0, left), top: Math.max(0, top) };
+}
+
+// 툴팁을 그린 뒤 크기를 재서 위치를 정합니다.
+useLayoutEffect(() => {
+  if (!active || !tooltipRef.current || !containerRef.current) return;
+  const { left, top } = getTooltipPosition(active, tooltipRef.current, containerRef.current);
+  tooltipRef.current.style.left = \`\${left}px\`;
+  tooltipRef.current.style.top = \`\${top}px\`;
+  tooltipRef.current.style.visibility = "visible";
+}, [active]);
+
+<div ref={containerRef} className="relative">
+  <svg>... 월별 투명 칸 <rect tabIndex={0} onMouseMove={...} onFocus={...} /> ...</svg>
+  {active ? <div ref={tooltipRef} className="absolute max-w-56 ...">...</div> : null}
+</div>
+        `}
+      >
+        <RichTooltipChart />
+      </GuideBox>
+
+      <GuideBox
+        title="Design Custom"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.designCustom}</p>
+            <p>막대는 위쪽 모서리만 둥근 path로 직접 그리고, linearGradient로 채웁니다. 축선 없이 점선 격자만 두고, 목표선 라벨과 최고값 말풍선 배지도 SVG 도형으로 만듭니다. 그라데이션 id는 useId로 만들어 겹치지 않게 합니다.</p>
+          </>
+        }
+        code={`
+function roundedTopBarPath(x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height);
+  return \`M\${x},\${y + height}V\${y + r}Q\${x},\${y} \${x + r},\${y}H\${x + width - r}Q\${x + width},\${y} \${x + width},\${y + r}V\${y + height}Z\`;
+}
+
+const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+
+<defs>
+  <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stopColor="#2b7bd6" stopOpacity={0.9} />
+    <stop offset="100%" stopColor="#2b7bd6" stopOpacity={0.25} />
+  </linearGradient>
+</defs>
+<path d={roundedTopBarPath(x, y, barWidth, innerHeight - y, 10)} fill={\`url(#\${gradientId})\`} />
+<line x2={innerWidth} y1={targetY} y2={targetY} strokeDasharray="6 4" /> {/* 목표선 */}
+        `}
+      >
+        <DesignCustomBarChart />
       </GuideBox>
     </GuideChartLibraryPage>
   );

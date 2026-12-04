@@ -355,6 +355,9 @@ export const SPECIAL_CHART_DESCRIPTIONS = {
   baseline: "기준값보다 높으면 초록, 낮으면 빨강으로 나눠 보여줍니다.",
   boxPlot: "값의 분포(최솟값·사분위·중앙값·최댓값)를 상자로 보여줍니다.",
   errorBar: "값과 함께 오차 범위를 막대 위 선으로 보여줍니다.",
+  longLabel: "좁은 칸에 긴 x축 라벨이 들어갈 때 폭을 재서 여러 줄로 나눕니다.",
+  richTooltip: "정보가 많은 툴팁의 크기를 내용에 맞추고, 화면 끝에 닿으면 반대쪽으로 뒤집습니다.",
+  designCustom: "디자인 시안처럼 그라데이션·둥근 막대 끝·목표선·강조 배지를 직접 그립니다.",
 } as const;
 
 /** Treemap: 상품군별 매출 (계층 2단계) */
@@ -527,3 +530,29 @@ export const ERROR_DATA = MONTHLY_DATA.map((item, index) => ({
   sales: item.sales,
   error: [12, 8, 15, 10, 18, 14][index],
 }));
+
+/** 긴 라벨 줄바꿈: 띄어쓰기가 거의 없는 긴 기간 이름별 가입 건수 */
+export const LONG_LABEL_DATA = [
+  { label: "봄부터여름까지", value: 120 },
+  { label: "여름부터가을까지", value: 98 },
+  { label: "여름부터가을초입을지나 초겨울까지", value: 140 },
+  { label: "초겨울부터한겨울까지", value: 110 },
+  { label: "늦가을 단풍이 지고 첫눈이 내리기 전까지의 기간", value: 170 },
+  { label: "겨울", value: 155 },
+];
+
+/** 정보가 많은 툴팁: 월별 메모 (길이를 다르게 해서 툴팁 크기가 바뀌는 것을 보여 줍니다) */
+export const TOOLTIP_MEMOS: Record<string, string> = {
+  Jan: "신년 프로모션 시작",
+  Feb: "설 연휴로 영업일이 줄어 판매가 감소함",
+  Mar: "신상품 출시. 온라인 광고 집행을 늘림",
+  Apr: "광고 종료 후 정상 수준으로 돌아옴",
+  May: "가정의 달 이벤트와 제휴 채널 추가로 상반기 최고 실적. 다음 분기 목표 상향 검토 필요",
+  Jun: "반기 마감",
+};
+
+/** Revenue 목표값 (툴팁 달성률 계산용) */
+export const REVENUE_TARGET = 200;
+
+/** 시안형 스타일: Sales 목표선 */
+export const SALES_TARGET = 150;
