@@ -30,6 +30,16 @@ import {
   SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
+/*
+ * accessibility 모듈이 범례 키보드 이동용으로 만드는 버튼 요소에는 type이 없습니다.
+ * 차트를 그릴 때마다 type="button"을 넣어 줍니다. (폼 안에 들어가도 submit으로 동작하지 않게)
+ */
+Highcharts.addEvent(Highcharts.Chart, "render", function (this: Highcharts.Chart) {
+  this.container.parentElement
+    ?.querySelectorAll("button.highcharts-a11y-proxy-element:not([type])")
+    .forEach((button) => button.setAttribute("type", "button"));
+});
+
 const AXIS_LABEL_STYLE = { color: CHART_AXIS_COLOR };
 
 const BASE_OPTIONS: Highcharts.Options = {

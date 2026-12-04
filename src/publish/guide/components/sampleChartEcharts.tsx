@@ -318,7 +318,9 @@ option={{
 echarts.use([RadarChart, RadarComponent]);
 
 option={{
-  radar: { indicator: [{ name: "성능", max: 100 }, { name: "접근성", max: 100 }, ...] },
+  radar: {
+    indicator: [{ name: "성능", max: 100 }, { name: "접근성", max: 100 }, ...],
+  },
   series: [{
     type: "radar",
     data: [

@@ -231,7 +231,8 @@ import { VictoryChart, VictoryLine, VictoryAxis } from "victory";
             width={VIEW_WIDTH}
             height={CHART_RADAR_HEIGHT}
             domain={{ y: [0, 100] }}
-            padding={{ top: 32, right: 32, bottom: 56, left: 32 }}
+            // 맨 위 축 라벨이 기울어져 그려져서 위쪽 여백을 넉넉히 둡니다.
+            padding={{ top: 56, right: 32, bottom: 56, left: 32 }}
           >
             <VictoryPolarAxis
               style={{
