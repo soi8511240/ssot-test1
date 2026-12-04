@@ -1,10 +1,12 @@
 import type { EChartsOption } from "echarts";
-import { BarChart, LineChart, PieChart, RadarChart } from "echarts/charts";
+import { BarChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart } from "echarts/charts";
 import {
+  CalendarComponent,
   GridComponent,
   LegendComponent,
   RadarComponent,
   TooltipComponent,
+  VisualMapComponent,
 } from "echarts/components";
 import * as echarts from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
@@ -19,11 +21,14 @@ import {
   CHART_COLORS,
   CHART_DESCRIPTIONS,
   CHART_GRID_COLOR,
+  DAILY_VISIT_DATA,
+  GOAL_PROGRESS,
   LINE_SERIES,
   MONTHLY_DATA,
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
 // 필요한 차트만 등록해 번들을 줄입니다.
@@ -32,8 +37,12 @@ echarts.use([
   BarChart,
   PieChart,
   RadarChart,
+  GaugeChart,
+  HeatmapChart,
   GridComponent,
   RadarComponent,
+  CalendarComponent,
+  VisualMapComponent,
   TooltipComponent,
   LegendComponent,
   CanvasRenderer,
@@ -142,6 +151,71 @@ const radarOption: EChartsOption = {
         itemStyle: { color: series.color },
         areaStyle: { opacity: 0.2 },
       })),
+    },
+  ],
+};
+
+const gaugeOption: EChartsOption = {
+  series: [
+    {
+      type: "gauge",
+      min: 0,
+      max: 100,
+      center: ["50%", "60%"],
+      radius: "90%",
+      progress: { show: true, width: 16, itemStyle: { color: CHART_COLORS[0] } },
+      axisLine: { lineStyle: { width: 16, color: [[1, CHART_GRID_COLOR]] } },
+      axisTick: { lineStyle: { color: CHART_AXIS_COLOR } },
+      splitLine: { length: 12, lineStyle: { color: CHART_AXIS_COLOR } },
+      axisLabel: { distance: 24, color: CHART_AXIS_COLOR },
+      pointer: { itemStyle: { color: CHART_COLORS[0] } },
+      anchor: { show: true, size: 14, itemStyle: { color: CHART_COLORS[0] } },
+      title: { offsetCenter: [0, "72%"], color: CHART_AXIS_COLOR },
+      detail: { offsetCenter: [0, "42%"], formatter: "{value}%", fontSize: 28, color: CHART_COLORS[0] },
+      data: [GOAL_PROGRESS],
+    },
+  ],
+};
+
+const calendarOption: EChartsOption = {
+  tooltip: {
+    formatter: (params) => {
+      // heatmap 한 칸에 마우스를 올리면 params는 배열이 아닌 한 개이고, value는 [날짜, 값]입니다.
+      const [date, value] = (params as unknown as { value: [string, number] }).value;
+      return `${date}<br />방문 ${value}명`;
+    },
+  },
+  visualMap: {
+    min: 20,
+    max: 120,
+    orient: "horizontal",
+    left: "center",
+    bottom: 0,
+    inRange: { color: ["#e6f5f1", CHART_COLORS[0]] },
+    text: ["많음", "적음"],
+    textStyle: { color: CHART_AXIS_COLOR },
+  },
+  calendar: {
+    range: ["2026-01-01", "2026-06-30"],
+    top: 32,
+    left: 40,
+    right: 16,
+    cellSize: ["auto", 18],
+    // 한국어 이름표는 배열로 직접 넣습니다. (dayLabel은 일요일부터)
+    dayLabel: { firstDay: 1, nameMap: ["일", "월", "화", "수", "목", "금", "토"], color: CHART_AXIS_COLOR },
+    monthLabel: {
+      nameMap: Array.from({ length: 12 }, (_, index) => `${index + 1}월`),
+      color: CHART_AXIS_COLOR,
+    },
+    yearLabel: { show: false },
+    splitLine: { lineStyle: { color: CHART_AXIS_COLOR } },
+    itemStyle: { color: "transparent", borderColor: CHART_GRID_COLOR },
+  },
+  series: [
+    {
+      type: "heatmap",
+      coordinateSystem: "calendar",
+      data: DAILY_VISIT_DATA.map((item) => [item.date, item.value]),
     },
   ],
 };
@@ -256,6 +330,61 @@ option={{
         `}
       >
         <ReactEChartsCore echarts={echarts} option={radarOption} className={RADAR_CLASS} />
+      </GuideBox>
+
+      <GuideBox
+        title="Gauge Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.gauge}</p>
+            <p>GaugeChart를 등록하고 type: "gauge"로 그립니다. 바늘(pointer)·진행 막대(progress)·눈금을 옵션으로 켜고 끕니다.</p>
+          </>
+        }
+        code={`
+echarts.use([GaugeChart]);
+
+option={{
+  series: [{
+    type: "gauge",
+    min: 0,
+    max: 100,
+    progress: { show: true, width: 16 },
+    detail: { formatter: "{value}%" },
+    data: [{ name: "목표 달성률", value: 72 }],
+  }],
+}}
+        `}
+      >
+        <ReactEChartsCore echarts={echarts} option={gaugeOption} className={CHART_CLASS} />
+      </GuideBox>
+
+      <GuideBox
+        title="Calendar Heatmap"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.calendarHeatmap}</p>
+            <p>calendar 좌표계에 heatmap 시리즈를 올리고, visualMap으로 값 범위와 색을 정합니다. 달력 좌표계는 다른 라이브러리에는 거의 없는 ECharts만의 기능입니다.</p>
+          </>
+        }
+        code={`
+echarts.use([HeatmapChart, CalendarComponent, VisualMapComponent]);
+
+option={{
+  visualMap: { min: 20, max: 120, orient: "horizontal", inRange: { color: ["#e6f5f1", "#00997a"] } },
+  calendar: {
+    range: ["2026-01-01", "2026-06-30"],
+    dayLabel: { firstDay: 1, nameMap: ["일", "월", "화", "수", "목", "금", "토"] },
+    monthLabel: { nameMap: ["1월", "2월", "3월", "4월", "5월", "6월", ...] },
+  },
+  series: [{
+    type: "heatmap",
+    coordinateSystem: "calendar",
+    data: [["2026-01-01", 64], ["2026-01-02", 98], ...],
+  }],
+}}
+        `}
+      >
+        <ReactEChartsCore echarts={echarts} option={calendarOption} className={CHART_CLASS} />
       </GuideBox>
     </GuideChartLibraryPage>
   );

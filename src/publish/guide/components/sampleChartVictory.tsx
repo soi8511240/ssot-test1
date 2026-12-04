@@ -2,7 +2,9 @@ import {
   VictoryArea,
   VictoryAxis,
   VictoryBar,
+  VictoryBoxPlot,
   VictoryChart,
+  VictoryErrorBar,
   VictoryGroup,
   VictoryLegend,
   VictoryLine,
@@ -17,17 +19,20 @@ import { GuideChartLibraryPage } from "@/publish/guide/GuideChartLibraryPage";
 import {
   AREA_SERIES,
   BAR_SERIES,
+  BOX_DATA,
   CHART_AXIS_COLOR,
   CHART_COLORS,
   CHART_DESCRIPTIONS,
   CHART_GRID_COLOR,
   CHART_HEIGHT,
   CHART_RADAR_HEIGHT,
+  ERROR_DATA,
   LINE_SERIES,
   MONTHLY_DATA,
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
 /*
@@ -59,6 +64,9 @@ function ChartLegend({ items }: { items: readonly { name: string; color: string 
     />
   );
 }
+
+/** 박스플롯: 원본 값 배열을 넣으면 Victory가 최솟값·사분위·중앙값·최댓값을 계산합니다. */
+const boxPlotData = BOX_DATA.map((item) => ({ x: item.channel, y: item.values }));
 
 function SampleChartVictoryPage() {
   return (
@@ -256,6 +264,99 @@ import { VictoryChart, VictoryLine, VictoryAxis } from "victory";
               style={LEGEND_STYLE}
               data={RADAR_SERIES.map((series) => ({ name: series.name, symbol: { fill: series.color } }))}
             />
+          </VictoryChart>
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Box Plot"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.boxPlot}</p>
+            <p>VictoryBoxPlot에 항목마다 원본 값 배열을 y로 넣으면 사분위·중앙값을 자동으로 계산합니다. 통계 차트를 기본 부품으로 주는 것이 Victory의 특징입니다.</p>
+          </>
+        }
+        code={`
+import { VictoryBoxPlot, VictoryChart } from "victory";
+
+<VictoryChart domainPadding={40}>
+  <VictoryBoxPlot
+    boxWidth={28}
+    data={[
+      { x: "전화", y: [4, 6, 7, 8, 9, 10, 12, 13, 15, 22] },
+      { x: "채팅", y: [2, 3, 3, 4, 5, 6, 7, 8, 9, 14] },
+      ...
+    ]}
+    style={{ q1: { fill: "#00997a" }, q3: { fill: "#2b7bd6" }, median: { stroke: "#ffffff" } }}
+  />
+</VictoryChart>
+        `}
+      >
+        <div className={CHART_FRAME}>
+          <VictoryChart width={VIEW_WIDTH} height={CHART_HEIGHT} domainPadding={{ x: 60 }} padding={PADDING}>
+            <VictoryAxis style={AXIS_STYLE} />
+            <VictoryAxis dependentAxis style={AXIS_STYLE} tickFormat={(value: number) => `${value}분`} />
+            <VictoryBoxPlot
+              data={boxPlotData}
+              boxWidth={28}
+              style={{
+                q1: { fill: CHART_COLORS[0] },
+                q3: { fill: CHART_COLORS[1] },
+                median: { stroke: "#ffffff", strokeWidth: 2 },
+                min: { stroke: CHART_AXIS_COLOR },
+                max: { stroke: CHART_AXIS_COLOR },
+                minLabels: { fill: CHART_AXIS_COLOR },
+                maxLabels: { fill: CHART_AXIS_COLOR },
+              }}
+            />
+            <ChartLegend
+              items={[
+                { name: "하위 50% (Q1~중앙값)", color: CHART_COLORS[0] },
+                { name: "상위 50% (중앙값~Q3)", color: CHART_COLORS[1] },
+              ]}
+            />
+          </VictoryChart>
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Error Bar Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.errorBar}</p>
+            <p>VictoryBar 위에 VictoryErrorBar를 겹쳐 그립니다. errorY에 ± 범위를 넣으면 위아래로 오차 선이 그려집니다.</p>
+          </>
+        }
+        code={`
+import { VictoryBar, VictoryChart, VictoryErrorBar } from "victory";
+
+<VictoryChart domainPadding={40}>
+  <VictoryBar data={ERROR_DATA} x="month" y="sales" style={{ data: { fill: "#00997a" } }} />
+  <VictoryErrorBar data={ERROR_DATA} x="month" y="sales" errorY={(d) => d.error} borderWidth={8} />
+</VictoryChart>
+        `}
+      >
+        <div className={CHART_FRAME}>
+          <VictoryChart width={VIEW_WIDTH} height={CHART_HEIGHT} domainPadding={{ x: 40 }} padding={PADDING}>
+            <VictoryAxis style={AXIS_STYLE} />
+            <VictoryAxis dependentAxis style={AXIS_STYLE} />
+            <VictoryBar
+              data={ERROR_DATA}
+              x="month"
+              y="sales"
+              barRatio={0.6}
+              cornerRadius={{ top: 4 }}
+              style={{ data: { fill: BAR_SERIES.color, fillOpacity: 0.8 } }}
+            />
+            <VictoryErrorBar
+              data={ERROR_DATA}
+              x="month"
+              y="sales"
+              errorY={(datum: (typeof ERROR_DATA)[number]) => datum.error}
+              borderWidth={8}
+              style={{ data: { stroke: CHART_AXIS_COLOR, strokeWidth: 2 } }}
+            />
+            <ChartLegend items={[{ name: "Sales (± 오차)", color: BAR_SERIES.color }]} />
           </VictoryChart>
         </div>
       </GuideBox>

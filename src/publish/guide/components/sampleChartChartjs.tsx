@@ -12,13 +12,14 @@ import {
   Tooltip,
   type ChartOptions,
 } from "chart.js";
-import { Bar, Line, Pie, Radar } from "react-chartjs-2";
+import { Bar, Bubble, Line, Pie, PolarArea, Radar } from "react-chartjs-2";
 
 import { GuideBox } from "@/publish/guide/GuideBox";
 import { GuideChartLibraryPage } from "@/publish/guide/GuideChartLibraryPage";
 import {
   AREA_SERIES,
   BAR_SERIES,
+  BUBBLE_DATA,
   CHART_AXIS_COLOR,
   CHART_COLORS,
   CHART_DESCRIPTIONS,
@@ -28,6 +29,7 @@ import {
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
 // 쓰는 부품만 등록합니다 (트리 셰이킹).
@@ -136,6 +138,63 @@ const radarData = {
     borderColor: series.color,
     backgroundColor: `${series.color}33`,
   })),
+};
+
+const POLAR_OPTIONS: ChartOptions<"polarArea"> = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { ...LEGEND_OPTIONS, position: "right" } },
+  scales: {
+    r: {
+      ticks: { color: CHART_AXIS_COLOR, backdropColor: "transparent" },
+      grid: { color: CHART_GRID_COLOR },
+    },
+  },
+};
+
+const polarData = {
+  labels: PIE_DATA.map((item) => item.name),
+  datasets: [
+    {
+      data: PIE_DATA.map((item) => item.value),
+      backgroundColor: CHART_COLORS.slice(0, PIE_DATA.length).map((color) => `${color}b3`),
+      borderColor: CHART_COLORS,
+      borderWidth: 1,
+    },
+  ],
+};
+
+const BUBBLE_OPTIONS: ChartOptions<"bubble"> = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: LEGEND_OPTIONS,
+    tooltip: {
+      callbacks: {
+        label: (context) => {
+          const item = BUBBLE_DATA[context.dataIndex];
+          return `${item.name}: 가입자 ${item.x}명 · 만족도 ${item.y}점 · 매출 ${item.r}`;
+        },
+      },
+    },
+  },
+  scales: {
+    // 가장자리 원이 잘리지 않도록 데이터보다 넓게 범위를 잡습니다.
+    x: { ...AXIS_OPTIONS, min: 40, max: 230, title: { display: true, text: "가입자 수", color: CHART_AXIS_COLOR } },
+    y: { ...AXIS_OPTIONS, min: 60, max: 95, title: { display: true, text: "만족도", color: CHART_AXIS_COLOR } },
+  },
+};
+
+// 매출(r)을 그대로 반지름으로 쓰면 너무 커서, 화면에 맞게 줄여 반지름(px)으로 씁니다.
+const bubbleData = {
+  datasets: [
+    {
+      label: "상품 (원 크기 = 매출)",
+      data: BUBBLE_DATA.map((item) => ({ x: item.x, y: item.y, r: item.r / 2 })),
+      backgroundColor: `${CHART_COLORS[1]}99`,
+      borderColor: CHART_COLORS[1],
+    },
+  ],
 };
 
 function SampleChartChartjsPage() {
@@ -251,6 +310,65 @@ ChartJS.register(RadialLinearScale);
       >
         <div className="h-80 w-full">
           <Radar data={radarData} options={RADAR_OPTIONS} />
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Polar Area Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.polarArea}</p>
+            <p>원형 차트와 달리 조각의 각도가 모두 같고 반지름 길이로 값을 비교합니다. Chart.js는 PolarArea를 기본 차트 종류로 제공해 따로 그릴 필요가 없습니다.</p>
+          </>
+        }
+        code={`
+import { PolarArea } from "react-chartjs-2";
+
+ChartJS.register(RadialLinearScale, ArcElement);
+
+<PolarArea
+  data={{
+    labels: ["검색", "광고", "직접유입", "소셜"],
+    datasets: [{ data: [36, 24, 20, 20], backgroundColor: CHART_COLORS }],
+  }}
+  options={{ maintainAspectRatio: false, plugins: { legend: { position: "right" } } }}
+/>
+        `}
+      >
+        <div className="h-70 w-full">
+          <PolarArea data={polarData} options={POLAR_OPTIONS} />
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Bubble Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.bubble}</p>
+            <p>데이터를 {"{ x, y, r }"}로 넣으면 r이 원의 반지름(px)이 됩니다. 값이 크면 화면에 맞게 줄여서 넣습니다.</p>
+          </>
+        }
+        code={`
+import { Bubble } from "react-chartjs-2";
+
+ChartJS.register(LinearScale, PointElement);
+
+<Bubble
+  data={{
+    datasets: [{
+      label: "상품 (원 크기 = 매출)",
+      data: BUBBLE_DATA.map((d) => ({ x: d.x, y: d.y, r: d.r / 2 })),
+    }],
+  }}
+  options={{
+    maintainAspectRatio: false,
+    scales: { x: { title: { display: true, text: "가입자 수" } }, y: { title: { display: true, text: "만족도" } } },
+  }}
+/>
+        `}
+      >
+        <div className="h-70 w-full">
+          <Bubble data={bubbleData} options={BUBBLE_OPTIONS} />
         </div>
       </GuideBox>
     </GuideChartLibraryPage>

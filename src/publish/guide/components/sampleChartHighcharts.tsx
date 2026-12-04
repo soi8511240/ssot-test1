@@ -1,7 +1,11 @@
 import Highcharts from "highcharts";
 // Radar(극좌표) 차트를 켭니다 (불러오기만 하면 적용).
 import "highcharts/highcharts-more";
+// Stock(네비게이터·기간 선택)과 Gantt(일정) 차트를 켭니다 (불러오기만 하면 적용).
+import "highcharts/modules/stock";
+import "highcharts/modules/gantt";
 // 스크린리더 설명·키보드 이동을 켭니다 (불러오기만 하면 적용).
+// stock 모듈 뒤에 불러와야 기간 선택 버튼의 키보드 이동이 동작합니다.
 import "highcharts/modules/accessibility";
 import HighchartsReact from "highcharts-react-official";
 
@@ -16,11 +20,14 @@ import {
   CHART_GRID_COLOR,
   CHART_HEIGHT,
   CHART_RADAR_HEIGHT,
+  DAILY_INDEX_DATA,
+  GANTT_TASKS,
   LINE_SERIES,
   MONTHLY_DATA,
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
 const AXIS_LABEL_STYLE = { color: CHART_AXIS_COLOR };
@@ -144,6 +151,66 @@ const radarOptions: Highcharts.Options = {
   })),
 };
 
+/** 네비게이터·기간 선택 버튼까지 들어가서 다른 차트보다 높게 둡니다. */
+const STOCK_HEIGHT = 380;
+
+const stockOptions: Highcharts.Options = {
+  ...BASE_OPTIONS,
+  chart: { ...BASE_OPTIONS.chart, height: STOCK_HEIGHT },
+  accessibility: { description: "2026년 1월부터 180일 동안의 일별 수익률 지수입니다. 아래 네비게이터로 기간을 고를 수 있습니다." },
+  rangeSelector: {
+    selected: 1,
+    inputEnabled: false,
+    buttons: [
+      { type: "month", count: 1, text: "1개월" },
+      { type: "month", count: 3, text: "3개월" },
+      { type: "all", text: "전체" },
+    ],
+    buttonTheme: { width: 48 },
+    labelStyle: { color: CHART_AXIS_COLOR },
+  },
+  navigator: { maskFill: "rgba(43, 123, 214, 0.15)", xAxis: { gridLineColor: CHART_GRID_COLOR } },
+  scrollbar: { enabled: false },
+  xAxis: { labels: { style: AXIS_LABEL_STYLE }, lineColor: CHART_GRID_COLOR },
+  yAxis: { ...VALUE_AXIS, opposite: false },
+  tooltip: { xDateFormat: "%Y-%m-%d", valueDecimals: 2 },
+  series: [
+    {
+      type: "line",
+      name: "수익률 지수",
+      color: CHART_COLORS[1],
+      data: DAILY_INDEX_DATA.map((item) => [item.time, item.value]),
+    },
+  ],
+};
+
+const ganttOptions: Highcharts.Options = {
+  ...BASE_OPTIONS,
+  chart: { ...BASE_OPTIONS.chart, height: CHART_HEIGHT + 40 },
+  accessibility: { description: "2026년 1월부터 4월까지 프로젝트 단계별 일정입니다." },
+  xAxis: [
+    { labels: { style: AXIS_LABEL_STYLE }, gridLineColor: CHART_GRID_COLOR, lineColor: CHART_GRID_COLOR },
+    { labels: { style: AXIS_LABEL_STYLE }, gridLineColor: CHART_GRID_COLOR, lineColor: CHART_GRID_COLOR },
+  ],
+  yAxis: { labels: { style: AXIS_LABEL_STYLE }, gridLineColor: CHART_GRID_COLOR, lineColor: CHART_GRID_COLOR },
+  tooltip: { xDateFormat: "%Y-%m-%d" },
+  series: [
+    {
+      type: "gantt",
+      name: "프로젝트",
+      color: CHART_COLORS[0],
+      data: GANTT_TASKS.map((task, index) => ({
+        name: task.name,
+        start: Date.parse(task.start),
+        end: Date.parse(task.end),
+        color: CHART_COLORS[index % CHART_COLORS.length],
+        // 마지막 "오픈"은 하루짜리 일정이라 마름모(마일스톤)로 표시합니다.
+        milestone: index === GANTT_TASKS.length - 1,
+      })),
+    },
+  ],
+};
+
 function SampleChartHighchartsPage() {
   return (
     <GuideChartLibraryPage id="highcharts">
@@ -253,6 +320,74 @@ options={{
       >
         <div className="w-full">
           <HighchartsReact highcharts={Highcharts} options={radarOptions} />
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Stock Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.stock}</p>
+            <p>stock 모듈을 불러오고 constructorType="stockChart"로 그립니다. 기간 선택 버튼(rangeSelector)과 아래 미니 차트(navigator)가 기본으로 들어 있어, 긴 기간의 수익률 추이를 볼 때 좋습니다.</p>
+          </>
+        }
+        code={`
+import "highcharts/modules/stock";
+
+<HighchartsReact
+  highcharts={Highcharts}
+  constructorType="stockChart"
+  options={{
+    rangeSelector: {
+      selected: 1,
+      buttons: [
+        { type: "month", count: 1, text: "1개월" },
+        { type: "month", count: 3, text: "3개월" },
+        { type: "all", text: "전체" },
+      ],
+    },
+    navigator: { enabled: true },
+    series: [{ type: "line", name: "수익률 지수", data: [[1767225600000, 100], ...] }],
+  }}
+/>
+        `}
+      >
+        <div className="w-full">
+          <HighchartsReact highcharts={Highcharts} constructorType="stockChart" options={stockOptions} />
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Gantt Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.gantt}</p>
+            <p>gantt 모듈을 불러오고 constructorType="ganttChart"로 그립니다. 날짜 축이 위에 두 줄(월·주)로 자동으로 나오고, milestone: true면 마름모로 표시합니다.</p>
+          </>
+        }
+        code={`
+import "highcharts/modules/gantt";
+
+<HighchartsReact
+  highcharts={Highcharts}
+  constructorType="ganttChart"
+  options={{
+    series: [{
+      type: "gantt",
+      name: "프로젝트",
+      data: [
+        { name: "기획", start: Date.parse("2026-01-05"), end: Date.parse("2026-01-23") },
+        { name: "디자인", start: Date.parse("2026-01-19"), end: Date.parse("2026-02-13") },
+        ...
+        { name: "오픈", start: Date.parse("2026-04-27"), end: Date.parse("2026-04-30"), milestone: true },
+      ],
+    }],
+  }}
+/>
+        `}
+      >
+        <div className="w-full">
+          <HighchartsReact highcharts={Highcharts} constructorType="ganttChart" options={ganttOptions} />
         </div>
       </GuideBox>
     </GuideChartLibraryPage>

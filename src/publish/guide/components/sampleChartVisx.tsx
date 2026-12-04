@@ -2,8 +2,8 @@ import { AxisBottom, AxisLeft } from "@visx/axis";
 import { GridRows } from "@visx/grid";
 import { Group } from "@visx/group";
 import { scaleBand, scaleLinear, scalePoint } from "@visx/scale";
-import { AreaClosed, Bar, LinePath, LineRadial, Pie } from "@visx/shape";
-import { curveLinearClosed, curveMonotoneX } from "d3";
+import { Arc, AreaClosed, Bar, LinePath, LineRadial, Pie, Stack } from "@visx/shape";
+import { curveBasis, curveLinearClosed, curveMonotoneX } from "d3";
 import type { ReactNode } from "react";
 
 import { GuideBox } from "@/publish/guide/GuideBox";
@@ -17,11 +17,16 @@ import {
   CHART_GRID_COLOR,
   CHART_HEIGHT,
   CHART_RADAR_HEIGHT,
+  GOAL_PROGRESS,
   LINE_SERIES,
   MONTHLY_DATA,
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  SPECIAL_CHART_DESCRIPTIONS,
+  STREAM_DATA,
+  STREAM_KEYS,
+  STREAM_LABELS,
 } from "@/publish/guide/chartLibraryData";
 
 /*
@@ -251,6 +256,90 @@ function QualityRadarChart() {
   );
 }
 
+type StreamItem = (typeof STREAM_DATA)[number];
+
+/* offset="silhouette": 0을 가운데 두고 위아래로 쌓아서, 전체 합의 절반이 위아래 끝이 됩니다. */
+const streamHalfMax =
+  Math.max(...STREAM_DATA.map((item) => STREAM_KEYS.reduce((sum, key) => sum + item[key], 0))) / 2;
+const streamYScale = scaleLinear({
+  domain: [-streamHalfMax, streamHalfMax],
+  range: [INNER_HEIGHT, 0],
+  nice: true,
+});
+
+function TrafficStreamgraph() {
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <svg className="h-70 w-full" viewBox={`0 0 ${WIDTH} ${CHART_HEIGHT}`} role="img" aria-label="월별 유입 경로 스트림그래프">
+        <Group left={MARGIN.left} top={MARGIN.top}>
+          <Stack<StreamItem, (typeof STREAM_KEYS)[number]>
+            data={STREAM_DATA}
+            keys={[...STREAM_KEYS]}
+            offset="silhouette"
+            curve={curveBasis}
+            x={(item) => xPointScale(item.data.month) ?? 0}
+            y0={(item) => streamYScale(item[0])}
+            y1={(item) => streamYScale(item[1])}
+          >
+            {({ stacks, path }) =>
+              stacks.map((stack, index) => (
+                <path key={stack.key} d={path(stack) ?? ""} fill={CHART_COLORS[index]} fillOpacity={0.85}>
+                  <title>{STREAM_LABELS[stack.key]}</title>
+                </path>
+              ))
+            }
+          </Stack>
+          <AxisBottom
+            top={INNER_HEIGHT}
+            scale={xPointScale}
+            stroke={CHART_GRID_COLOR}
+            tickStroke={CHART_GRID_COLOR}
+            tickLabelProps={TICK_LABEL_PROPS}
+          />
+        </Group>
+      </svg>
+      <ChartLegend items={STREAM_KEYS.map((key, index) => ({ name: STREAM_LABELS[key], color: CHART_COLORS[index] }))} />
+    </div>
+  );
+}
+
+const RING_RADIUS = 110;
+const RING_THICKNESS = 22;
+
+function GoalProgressRing() {
+  const endAngle = (Math.PI * 2 * GOAL_PROGRESS.value) / 100;
+  return (
+    <svg
+      className="h-70 w-full"
+      viewBox={`${-WIDTH / 2} ${-CHART_HEIGHT / 2} ${WIDTH} ${CHART_HEIGHT}`}
+      role="img"
+      aria-label={`${GOAL_PROGRESS.name} ${GOAL_PROGRESS.value}%`}
+    >
+      <Arc
+        innerRadius={RING_RADIUS - RING_THICKNESS}
+        outerRadius={RING_RADIUS}
+        startAngle={0}
+        endAngle={Math.PI * 2}
+        fill={CHART_GRID_COLOR}
+      />
+      <Arc
+        innerRadius={RING_RADIUS - RING_THICKNESS}
+        outerRadius={RING_RADIUS}
+        startAngle={0}
+        endAngle={endAngle}
+        cornerRadius={RING_THICKNESS / 2}
+        fill={CHART_COLORS[0]}
+      />
+      <text textAnchor="middle" y={4} fontSize={36} fontWeight={700} fill={CHART_COLORS[0]}>
+        {GOAL_PROGRESS.value}%
+      </text>
+      <text textAnchor="middle" y={30} fontSize={13} fill={CHART_AXIS_COLOR}>
+        {GOAL_PROGRESS.name}
+      </text>
+    </svg>
+  );
+}
+
 function SampleChartVisxPage() {
   return (
     <GuideChartLibraryPage id="visx">
@@ -369,6 +458,59 @@ import { curveLinearClosed } from "d3";
         `}
       >
         <QualityRadarChart />
+      </GuideBox>
+
+      <GuideBox
+        title="Streamgraph"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.streamgraph}</p>
+            <p>Stack에 offset="silhouette"를 주면 0을 가운데 두고 위아래로 쌓습니다. 쌓는 방식(offset)과 곡선(curve)을 부품 단위로 바꿀 수 있는 것이 visx의 장점입니다.</p>
+          </>
+        }
+        code={`
+import { Stack } from "@visx/shape";
+import { curveBasis } from "d3";
+
+const yScale = scaleLinear({ domain: [-70, 70], range: [innerHeight, 0] });
+
+<Stack
+  data={STREAM_DATA}
+  keys={["search", "ad", "direct", "social"]}
+  offset="silhouette"
+  curve={curveBasis}
+  x={(d) => xScale(d.data.month)}
+  y0={(d) => yScale(d[0])}
+  y1={(d) => yScale(d[1])}
+>
+  {({ stacks, path }) =>
+    stacks.map((stack, i) => <path key={stack.key} d={path(stack) ?? ""} fill={CHART_COLORS[i]} />)
+  }
+</Stack>
+        `}
+      >
+        <TrafficStreamgraph />
+      </GuideBox>
+
+      <GuideBox
+        title="Progress Ring"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.progressRing}</p>
+            <p>Arc 두 개(배경 고리, 진행 고리)를 겹치고 가운데에 글자를 넣습니다. 완성 차트가 아니라 부품이라 시안 모양(두께·끝 모양·글자 위치)을 그대로 맞출 수 있습니다.</p>
+          </>
+        }
+        code={`
+import { Arc } from "@visx/shape";
+
+<svg viewBox="-300 -140 600 280" className="h-70 w-full" role="img" aria-label="목표 달성률 72%">
+  <Arc innerRadius={88} outerRadius={110} startAngle={0} endAngle={Math.PI * 2} fill={gridColor} />
+  <Arc innerRadius={88} outerRadius={110} startAngle={0} endAngle={Math.PI * 2 * 0.72} cornerRadius={11} fill="#00997a" />
+  <text textAnchor="middle">72%</text>
+</svg>
+        `}
+      >
+        <GoalProgressRing />
       </GuideBox>
     </GuideChartLibraryPage>
   );

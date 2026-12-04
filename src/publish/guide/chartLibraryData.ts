@@ -299,3 +299,217 @@ export const CHART_DESCRIPTIONS = {
   pie: "구성 비율을 한눈에 보여줍니다.",
   radar: "다중 지표를 방사형으로 비교할 때 사용합니다.",
 } as const;
+/*
+ * 라이브러리별 특화 차트용 목업 데이터
+ * - 페이지마다 그 라이브러리에만 있거나 특히 잘하는 차트를 2개씩 보여 줍니다.
+ * - 무작위처럼 보이는 값도 새로고침마다 바뀌지 않도록 고정된 값(seed)으로 만듭니다.
+ */
+
+/** 고정 seed 난수 (mulberry32): 같은 seed면 항상 같은 순서의 값을 돌려줍니다. */
+function createSeededRandom(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** 날짜를 YYYY-MM-DD 문자열로 바꿉니다. (UTC 기준이라 시간대에 따라 날짜가 바뀌지 않음) */
+function toDateString(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+
+/** 특화 차트 설명 문구 */
+export const SPECIAL_CHART_DESCRIPTIONS = {
+  treemap: "계층 구조의 비율을 사각형 면적으로 보여줍니다.",
+  network: "항목 사이의 연결 관계를 점과 선으로 보여줍니다.",
+  polarArea: "각도는 같게 두고 반지름 길이로 값을 비교합니다.",
+  bubble: "x·y 위치와 원 크기로 세 가지 값을 함께 보여줍니다.",
+  streamgraph: "가운데 축을 기준으로 여러 항목의 흐름을 쌓아 보여줍니다.",
+  progressRing: "목표 대비 달성률을 고리 모양으로 보여줍니다.",
+  gauge: "현재 값이 범위 안에서 어디쯤인지 계기판처럼 보여줍니다.",
+  calendarHeatmap: "날짜별 값을 달력 칸의 색 농도로 보여줍니다.",
+  stock: "아래 미니 차트(네비게이터)에서 기간을 골라 확대해 봅니다.",
+  gantt: "작업별 시작일·종료일을 일정 막대로 보여줍니다.",
+  radialBar: "여러 지표의 달성률을 겹친 고리로 보여줍니다.",
+  heatmap: "두 기준(요일·시간)이 만나는 칸의 값을 색으로 보여줍니다.",
+  patternBar: "색 대신 무늬(빗금·점)로도 항목을 구분합니다.",
+  divergingBar: "0을 기준으로 늘어난 값과 줄어든 값을 양쪽으로 보여줍니다.",
+  candlestick: "기간별 시가·고가·저가·종가를 봉 모양으로 보여줍니다.",
+  baseline: "기준값보다 높으면 초록, 낮으면 빨강으로 나눠 보여줍니다.",
+  boxPlot: "값의 분포(최솟값·사분위·중앙값·최댓값)를 상자로 보여줍니다.",
+  errorBar: "값과 함께 오차 범위를 막대 위 선으로 보여줍니다.",
+} as const;
+
+/** Treemap: 상품군별 매출 (계층 2단계) */
+export const TREEMAP_DATA = {
+  name: "전체",
+  children: [
+    {
+      name: "보장성",
+      children: [
+        { name: "종신", value: 42 },
+        { name: "건강", value: 35 },
+        { name: "암", value: 28 },
+      ],
+    },
+    {
+      name: "저축성",
+      children: [
+        { name: "연금", value: 30 },
+        { name: "저축", value: 18 },
+      ],
+    },
+    {
+      name: "기타",
+      children: [
+        { name: "자동차", value: 22 },
+        { name: "여행자", value: 9 },
+      ],
+    },
+  ],
+};
+
+/** Network: 화면 사이 이동 관계 */
+export const NETWORK_DATA = {
+  nodes: [
+    { id: "메인", group: 0 },
+    { id: "상품", group: 1 },
+    { id: "상품상세", group: 1 },
+    { id: "가입", group: 2 },
+    { id: "결제", group: 2 },
+    { id: "마이", group: 3 },
+    { id: "계약조회", group: 3 },
+    { id: "고객센터", group: 4 },
+  ],
+  links: [
+    { source: "메인", target: "상품" },
+    { source: "상품", target: "상품상세" },
+    { source: "상품상세", target: "가입" },
+    { source: "가입", target: "결제" },
+    { source: "메인", target: "마이" },
+    { source: "마이", target: "계약조회" },
+    { source: "메인", target: "고객센터" },
+    { source: "계약조회", target: "고객센터" },
+    { source: "상품상세", target: "고객센터" },
+  ],
+};
+
+/** Bubble: 상품별 가입자 수(x)·만족도(y)·매출(r) */
+export const BUBBLE_DATA = [
+  { name: "종신", x: 120, y: 78, r: 42 },
+  { name: "건강", x: 160, y: 84, r: 35 },
+  { name: "암", x: 90, y: 72, r: 28 },
+  { name: "연금", x: 70, y: 88, r: 30 },
+  { name: "자동차", x: 200, y: 66, r: 22 },
+];
+
+/** Streamgraph: 월별 유입 경로별 방문 수 */
+export const STREAM_KEYS = ["search", "ad", "direct", "social"] as const;
+export const STREAM_LABELS: Record<(typeof STREAM_KEYS)[number], string> = {
+  search: "검색",
+  ad: "광고",
+  direct: "직접유입",
+  social: "소셜",
+};
+export const STREAM_DATA = [
+  { month: "Jan", search: 36, ad: 24, direct: 20, social: 12 },
+  { month: "Feb", search: 30, ad: 28, direct: 18, social: 16 },
+  { month: "Mar", search: 42, ad: 22, direct: 24, social: 20 },
+  { month: "Apr", search: 38, ad: 30, direct: 22, social: 26 },
+  { month: "May", search: 50, ad: 26, direct: 28, social: 22 },
+  { month: "Jun", search: 46, ad: 34, direct: 26, social: 30 },
+];
+
+/** 진행률·게이지: 이번 달 목표 달성률(%) */
+export const GOAL_PROGRESS = { name: "목표 달성률", value: 72 };
+
+/** 달력 히트맵: 2026-01-01 ~ 2026-06-30 일별 방문 수 */
+export const DAILY_VISIT_DATA = (() => {
+  const random = createSeededRandom(7);
+  const start = Date.UTC(2026, 0, 1);
+  const end = Date.UTC(2026, 5, 30);
+  const result: { date: string; value: number }[] = [];
+  for (let time = start; time <= end; time += 86400000) {
+    const date = new Date(time);
+    const weekend = date.getUTCDay() === 0 || date.getUTCDay() === 6;
+    result.push({ date: toDateString(date), value: Math.round((weekend ? 20 : 60) + random() * 60) });
+  }
+  return result;
+})();
+
+/** Stock·Baseline: 2026-01-01부터 180일 일별 수익률 지수 (시작 100) */
+export const DAILY_INDEX_DATA = (() => {
+  const random = createSeededRandom(21);
+  const start = Date.UTC(2026, 0, 1);
+  let value = 100;
+  return Array.from({ length: 180 }, (_, index) => {
+    value = Math.max(80, value + (random() - 0.48) * 3);
+    return { time: start + index * 86400000, date: toDateString(new Date(start + index * 86400000)), value: Number(value.toFixed(2)) };
+  });
+})();
+
+/** Gantt: 프로젝트 일정 (UTC 기준 날짜) */
+export const GANTT_TASKS = [
+  { name: "기획", start: "2026-01-05", end: "2026-01-23" },
+  { name: "디자인", start: "2026-01-19", end: "2026-02-13" },
+  { name: "퍼블리싱", start: "2026-02-09", end: "2026-03-13" },
+  { name: "개발", start: "2026-02-23", end: "2026-04-10" },
+  { name: "테스트", start: "2026-04-06", end: "2026-04-24" },
+  { name: "오픈", start: "2026-04-27", end: "2026-04-30" },
+];
+
+/** 히트맵: 요일 × 시간대별 상담 건수 */
+export const HEATMAP_DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+export const HEATMAP_HOURS = ["09시", "11시", "13시", "15시", "17시", "19시"];
+export const HEATMAP_DATA = (() => {
+  const random = createSeededRandom(3);
+  return HEATMAP_DAYS.map((day, dayIndex) => ({
+    day,
+    values: HEATMAP_HOURS.map((hour) => ({
+      hour,
+      value: Math.round((dayIndex >= 5 ? 5 : 20) + random() * 40),
+    })),
+  }));
+})();
+
+/** 좌우 비교 막대: 월별 신규 가입(+)·해지(-) 건수 */
+export const DIVERGING_DATA = [
+  { month: "Jan", join: 42, leave: -18 },
+  { month: "Feb", join: 35, leave: -22 },
+  { month: "Mar", join: 50, leave: -15 },
+  { month: "Apr", join: 38, leave: -26 },
+  { month: "May", join: 56, leave: -20 },
+  { month: "Jun", join: 48, leave: -24 },
+];
+
+/** 캔들스틱: 2026-01-01부터 40일 일별 시가·고가·저가·종가 */
+export const CANDLE_DATA = (() => {
+  const random = createSeededRandom(11);
+  const start = Date.UTC(2026, 0, 1);
+  let close = 100;
+  return Array.from({ length: 40 }, (_, index) => {
+    const open = close;
+    close = Number((open + (random() - 0.48) * 6).toFixed(2));
+    const high = Number((Math.max(open, close) + random() * 3).toFixed(2));
+    const low = Number((Math.min(open, close) - random() * 3).toFixed(2));
+    return { time: toDateString(new Date(start + index * 86400000)), open, high, low, close };
+  });
+})();
+
+/** 박스플롯: 채널별 상담 처리 시간(분) 원본 값 */
+export const BOX_DATA = [
+  { channel: "전화", values: [4, 6, 7, 8, 9, 10, 12, 13, 15, 22] },
+  { channel: "채팅", values: [2, 3, 3, 4, 5, 6, 7, 8, 9, 14] },
+  { channel: "이메일", values: [8, 10, 12, 15, 18, 20, 22, 26, 30, 38] },
+  { channel: "방문", values: [10, 12, 13, 15, 16, 18, 19, 21, 24, 28] },
+];
+
+/** 오차 막대: 월별 Sales와 오차 범위(±) */
+export const ERROR_DATA = MONTHLY_DATA.map((item, index) => ({
+  month: item.month,
+  sales: item.sales,
+  error: [12, 8, 15, 10, 18, 14][index],
+}));

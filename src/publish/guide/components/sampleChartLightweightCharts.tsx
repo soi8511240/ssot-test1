@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import {
   AreaSeries,
+  BaselineSeries,
+  CandlestickSeries,
   ColorType,
   createChart,
   HistogramSeries,
@@ -18,11 +20,15 @@ import {
 import {
   AREA_SERIES,
   BAR_SERIES,
+  CANDLE_DATA,
   CHART_AXIS_COLOR,
+  CHART_COLORS,
   CHART_DESCRIPTIONS,
   CHART_GRID_COLOR,
+  DAILY_INDEX_DATA,
   LINE_SERIES,
   MONTHLY_TIME_DATA,
+  SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
 const CHART_OPTIONS: DeepPartial<ChartOptions> = {
@@ -85,6 +91,40 @@ const setupBarChart = (chart: IChartApi) => {
   chart
     .addSeries(HistogramSeries, { color: BAR_SERIES.color, title: BAR_SERIES.name })
     .setData(MONTHLY_TIME_DATA.map((item) => ({ time: item.time, value: item[BAR_SERIES.key] })));
+};
+
+/** 상승·하락 색 (가이드 차트 색의 초록·빨강) */
+const UP_COLOR = CHART_COLORS[0];
+const DOWN_COLOR = CHART_COLORS[3];
+
+const setupCandlestickChart = (chart: IChartApi) => {
+  chart
+    .addSeries(CandlestickSeries, {
+      upColor: UP_COLOR,
+      downColor: DOWN_COLOR,
+      borderVisible: false,
+      wickUpColor: UP_COLOR,
+      wickDownColor: DOWN_COLOR,
+    })
+    .setData(CANDLE_DATA);
+};
+
+/** 기준값: 시작 지수 100 */
+const BASELINE_VALUE = 100;
+
+const setupBaselineChart = (chart: IChartApi) => {
+  chart
+    .addSeries(BaselineSeries, {
+      baseValue: { type: "price", price: BASELINE_VALUE },
+      topLineColor: UP_COLOR,
+      topFillColor1: "rgba(0, 153, 122, 0.3)",
+      topFillColor2: "rgba(0, 153, 122, 0.05)",
+      bottomLineColor: DOWN_COLOR,
+      bottomFillColor1: "rgba(231, 52, 52, 0.05)",
+      bottomFillColor2: "rgba(231, 52, 52, 0.3)",
+      title: "수익률 지수",
+    })
+    .setData(DAILY_INDEX_DATA.map((item) => ({ time: item.date, value: item.value })));
 };
 
 function SampleChartLightweightChartsPage() {
@@ -161,6 +201,59 @@ chart.addSeries(HistogramSeries, { color: "#00997a" }).setData(salesData);
 
       <GuideBox title="Radar Chart" description={CHART_DESCRIPTIONS.radar}>
         <GuideChartNotSupported reason="시간 축 차트(선·면적·캔들·막대)만 있어서 방사형 차트가 없음." />
+      </GuideBox>
+
+      <GuideBox
+        title="Candlestick Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.candlestick}</p>
+            <p>CandlestickSeries에 {"{ time, open, high, low, close }"}를 넣습니다. 금융 차트용으로 만들어져, 드래그로 이동하고 휠·두 손가락으로 확대하는 동작이 기본으로 들어 있습니다.</p>
+          </>
+        }
+        code={`
+import { CandlestickSeries } from "lightweight-charts";
+
+chart
+  .addSeries(CandlestickSeries, {
+    upColor: "#00997a",
+    downColor: "#e73434",
+    borderVisible: false,
+    wickUpColor: "#00997a",
+    wickDownColor: "#e73434",
+  })
+  .setData([
+    { time: "2026-01-01", open: 100, high: 103.2, low: 98.4, close: 101.5 },
+    ...
+  ]);
+        `}
+      >
+        <TimeSeriesChart label="일별 시가·고가·저가·종가 캔들스틱 차트" setup={setupCandlestickChart} />
+      </GuideBox>
+
+      <GuideBox
+        title="Baseline Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.baseline}</p>
+            <p>BaselineSeries에 baseValue(기준값)를 정하면 그 위·아래를 다른 색으로 칠합니다. 원금 대비 수익·손실처럼 기준이 있는 값을 보여 줄 때 좋습니다.</p>
+          </>
+        }
+        code={`
+import { BaselineSeries } from "lightweight-charts";
+
+chart
+  .addSeries(BaselineSeries, {
+    baseValue: { type: "price", price: 100 },
+    topLineColor: "#00997a",
+    topFillColor1: "rgba(0, 153, 122, 0.3)",
+    bottomLineColor: "#e73434",
+    bottomFillColor2: "rgba(231, 52, 52, 0.3)",
+  })
+  .setData([{ time: "2026-01-01", value: 100.5 }, ...]);
+        `}
+      >
+        <TimeSeriesChart label="기준값 100 대비 일별 수익률 지수 차트" setup={setupBaselineChart} />
       </GuideBox>
     </GuideChartLibraryPage>
   );

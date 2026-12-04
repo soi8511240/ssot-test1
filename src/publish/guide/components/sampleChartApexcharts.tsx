@@ -12,11 +12,13 @@ import {
   CHART_GRID_COLOR,
   CHART_HEIGHT,
   CHART_RADAR_HEIGHT,
+  HEATMAP_DATA,
   LINE_SERIES,
   MONTHLY_DATA,
   PIE_DATA,
   RADAR_DATA,
   RADAR_SERIES,
+  SPECIAL_CHART_DESCRIPTIONS,
 } from "@/publish/guide/chartLibraryData";
 
 const BASE_OPTIONS: ApexOptions = {
@@ -88,6 +90,51 @@ const radarOptions: ApexOptions = {
 const radarSeries = RADAR_SERIES.map((series) => ({
   name: series.name,
   data: RADAR_DATA.map((item) => item[series.key]),
+}));
+
+/** Radial Bar: 품질 지표의 현재 값(%)을 겹친 고리로 표시 */
+const radialBarOptions: ApexOptions = {
+  ...BASE_OPTIONS,
+  colors: CHART_COLORS,
+  labels: RADAR_DATA.map((item) => item.subject),
+  plotOptions: {
+    radialBar: {
+      hollow: { size: "30%" },
+      track: { background: CHART_GRID_COLOR },
+      dataLabels: {
+        name: { color: CHART_AXIS_COLOR },
+        value: { color: CHART_AXIS_COLOR, formatter: (value) => `${value}%` },
+        // 가운데에는 전체 평균을 보여 줍니다.
+        total: {
+          show: true,
+          label: "평균",
+          color: CHART_AXIS_COLOR,
+          formatter: () =>
+            `${Math.round(RADAR_DATA.reduce((sum, item) => sum + item.current, 0) / RADAR_DATA.length)}%`,
+        },
+      },
+    },
+  },
+  legend: { ...BASE_OPTIONS.legend, show: true },
+};
+
+const radialBarSeries = RADAR_DATA.map((item) => item.current);
+
+/** Heatmap: 요일(행) × 시간대(열) 상담 건수. 아래 행부터 그려져서 월요일이 위에 오도록 뒤집습니다. */
+const heatmapOptions: ApexOptions = {
+  ...BASE_OPTIONS,
+  colors: [CHART_COLORS[0]],
+  // 옅은 칸에서도 읽히도록 칸 안 숫자는 어두운 색으로 둡니다.
+  dataLabels: { enabled: true, style: { colors: ["#1f2533"] } },
+  plotOptions: { heatmap: { radius: 4, shadeIntensity: 0.6 } },
+  stroke: { width: 2, colors: ["transparent"] },
+  legend: { show: false },
+  tooltip: { y: { formatter: (value) => `${value}건` } },
+};
+
+const heatmapSeries = [...HEATMAP_DATA].reverse().map((row) => ({
+  name: row.day,
+  data: row.values.map((cell) => ({ x: cell.hour, y: cell.value })),
 }));
 
 function SampleChartApexchartsPage() {
@@ -197,6 +244,67 @@ import ReactApexChart from "react-apexcharts";
       >
         <div className="w-full">
           <ReactApexChart type="radar" height={CHART_RADAR_HEIGHT} series={radarSeries} options={radarOptions} />
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Radial Bar Chart"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.radialBar}</p>
+            <p>type="radialBar"에 0~100 값을 넣으면 고리 하나씩 그려지고, dataLabels.total로 가운데에 합계·평균을 넣습니다. 그려질 때 고리가 차오르는 애니메이션이 기본으로 들어 있습니다.</p>
+          </>
+        }
+        code={`
+<ReactApexChart
+  type="radialBar"
+  height={320}
+  series={[84, 72, 80, 78, 69]}
+  options={{
+    labels: ["성능", "접근성", "SEO", "유지보수", "테스트"],
+    plotOptions: {
+      radialBar: {
+        hollow: { size: "30%" },
+        dataLabels: { total: { show: true, label: "평균", formatter: () => "77%" } },
+      },
+    },
+  }}
+/>
+        `}
+      >
+        <div className="w-full">
+          <ReactApexChart
+            type="radialBar"
+            height={CHART_RADAR_HEIGHT}
+            series={radialBarSeries}
+            options={radialBarOptions}
+          />
+        </div>
+      </GuideBox>
+
+      <GuideBox
+        title="Heatmap"
+        description={
+          <>
+            <p>{SPECIAL_CHART_DESCRIPTIONS.heatmap}</p>
+            <p>type="heatmap"에 행마다 시리즈 하나({"{ name, data: [{ x, y }] }"})를 넣습니다. 색 하나만 정하면 값에 따라 농도를 자동으로 나눕니다. 시리즈는 아래 행부터 그려집니다.</p>
+          </>
+        }
+        code={`
+<ReactApexChart
+  type="heatmap"
+  height={280}
+  series={[
+    { name: "일", data: [{ x: "09시", y: 12 }, { x: "11시", y: 30 }, ...] },
+    ...
+    { name: "월", data: [{ x: "09시", y: 41 }, { x: "11시", y: 25 }, ...] },
+  ]}
+  options={{ colors: ["#00997a"], dataLabels: { enabled: true } }}
+/>
+        `}
+      >
+        <div className="w-full">
+          <ReactApexChart type="heatmap" height={CHART_HEIGHT} series={heatmapSeries} options={heatmapOptions} />
         </div>
       </GuideBox>
     </GuideChartLibraryPage>
