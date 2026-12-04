@@ -35,6 +35,7 @@ import {
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
+| `label` | `ReactNode` | — | 상자 안 **왼쪽** 레이블 (Figma `input/date` 기본형). 너비 80. 트리거 버튼 안 글자라 레이블과 값이 함께 읽힘 |
 | `placeholder` | `string` | `"날짜를 선택하세요"` | 비었을 때 글자 |
 | `name` | `string` | — | 주면 폼용 숨은 값(`yyyy-MM-dd`)을 함께 보냄 |
 | `resetEnabled` | `boolean` | `false` | 값이 있을 때 지우기(×) 표시 |
@@ -58,6 +59,7 @@ import {
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
+| **Figma 기본형 (왼쪽 레이블)** | `DatePicker label="…"` | 보험 시작일 (현재 Figma 날짜 입력 기본 모양) |
 | 기본 · 버튼형 | `DatePicker` / `variant="btnType"` | 보험 시작일 |
 | 상태 | `defaultValue`, `disabled`, `aria-invalid="true"`(오류 테두리) | 시작일 오류 |
 | 읽기전용 | `readOnly` (기본·`btnType` 모두) | 이미 확정된 계약일 표시 |
@@ -83,11 +85,12 @@ import {
 > 텍스트 스타일 토큰(`docs/design_token.md` 2장). Figma `input/date` 기준.
 
 - 트리거 값·placeholder: `body-large-bold`(16px · 700).
+- `label`(상자 안 왼쪽): `body-medium-compact`(14px · 400), 색 `--font-g`, 너비 80, 값과 사이 16.
 - 달력 안쪽(제목·요일·날짜)은 Figma에 없어 크기는 그대로 두고 굵기만 400·700으로 맞췄습니다(오늘 600 → 700).
 
 ## 접근성
 
-- **라벨을 반드시 연결합니다.** 트리거는 `<button>`이라 라벨이 없으면 "2026.12.01"처럼 날짜만 읽힙니다. 라벨과 선택값을 함께 읽히도록 `aria-labelledby`에 라벨 id와 트리거 id를 같이 넣습니다.
+- **라벨을 반드시 연결합니다.** 트리거는 `<button>`이라 라벨이 없으면 "2026.12.01"처럼 날짜만 읽힙니다. `label`을 쓰면 버튼 안 글자라 레이블과 값이 함께 읽힙니다. 상자 밖에 라벨을 두면 `aria-labelledby`에 라벨 id와 트리거 id를 같이 넣습니다.
 - `placeholder`를 라벨 대신 쓰지 않습니다. 값을 고르면 사라집니다.
 - 오류는 `aria-invalid="true"`와 함께 오류 문구를 화면에 보이게 쓰고 `aria-describedby`로 연결합니다.
 - 키보드: 트리거에서 Enter·Space로 달력을 열고, 방향키로 날짜 이동, Enter로 선택, Esc로 닫습니다. 키보드로 끝까지 고를 수 있는지 확인합니다.

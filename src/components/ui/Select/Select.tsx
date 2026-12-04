@@ -29,7 +29,10 @@ type SelectProps = React.ComponentProps<typeof SelectPrimitive.Root>;
 type SelectGroupProps = React.ComponentProps<typeof SelectPrimitive.Group>;
 type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> &
-  VariantProps<typeof selectTriggerVariants>;
+  VariantProps<typeof selectTriggerVariants> & {
+    /** 상자 안 왼쪽 레이블 (Figma input/dropdown 기본형). 주면 aria-labelledby로 트리거 이름이 됨 */
+    label?: React.ReactNode;
+  };
 type SelectContentProps = React.ComponentProps<typeof SelectPrimitive.Content>;
 type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>;
 type SelectItemProps = React.ComponentProps<typeof SelectPrimitive.Item>;
@@ -174,11 +177,14 @@ function SelectTrigger({
   className,
   size,
   variant,
+  label,
   children,
   disabled: triggerDisabled,
   ...props
 }: SelectTriggerProps) {
   const ctx = useSelectResetContext();
+  const labelId = React.useId();
+  const hasLabel = label != null && label !== "";
   const effectiveDisabled = triggerDisabled ?? ctx?.disabled;
   const isReadOnly = Boolean(ctx?.readOnly);
   const showResetButton = Boolean(
@@ -191,9 +197,15 @@ function SelectTrigger({
       data-size={size}
       data-readonly={isReadOnly ? "" : undefined}
       aria-readonly={isReadOnly || undefined}
+      aria-labelledby={hasLabel ? labelId : undefined}
       className={cn(selectTriggerVariants({ size, variant }), className)}
       {...props}
     >
+      {hasLabel ? (
+        <span id={labelId} className={styles.triggerLabel}>
+          {label}
+        </span>
+      ) : null}
       {children}
       <span className={styles.triggerRight} data-slot="select-trigger-right">
         {showResetButton ? (
@@ -342,7 +354,7 @@ export type SelectSimpleProps = Omit<SelectProps, "children"> &
   VariantProps<typeof selectTriggerVariants> & {
     /** 읽기전용 (Select readOnly와 같음) */
     readOnly?: boolean;
-    /** 한 줄 배치 시 왼쪽 라벨 */
+    /** 상자 안 왼쪽 레이블 (SelectTrigger label과 같음) */
     label?: React.ReactNode;
     options: SelectOption[];
     placeholder?: string;
@@ -558,42 +570,30 @@ function SelectSimple({
   return (
     <div
       data-slot="select-simple"
-      className={cn(
-        "flex w-full min-w-0 flex-row flex-wrap items-center gap-2",
-        className,
-      )}
+      className={cn("w-full min-w-0", className)}
     >
-      {label != null && label !== "" ? (
-        <label
-          htmlFor={triggerId}
-          className="shrink-0 text-body-medium-compact text-font-b"
+      <Select {...rootProps}>
+        <SelectTrigger
+          id={triggerId}
+          label={label}
+          size={size}
+          variant={variant}
+          className={triggerClassName}
         >
-          {label}
-        </label>
-      ) : null}
-      <div className="min-w-0 flex-1">
-        <Select {...rootProps}>
-          <SelectTrigger
-            id={triggerId}
-            size={size}
-            variant={variant}
-            className={triggerClassName}
-          >
-            <SelectValue placeholder={placeholder} />
-          </SelectTrigger>
-          <SelectContent className={contentClassName}>
-            {options.map((opt) => (
-              <SelectItem
-                key={opt.value}
-                value={opt.value}
-                disabled={opt.disabled}
-              >
-                {opt.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent className={contentClassName}>
+          {options.map((opt) => (
+            <SelectItem
+              key={opt.value}
+              value={opt.value}
+              disabled={opt.disabled}
+            >
+              {opt.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }

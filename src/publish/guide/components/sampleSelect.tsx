@@ -305,6 +305,102 @@ function SampleSelectPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<SelectPlayground />}>
         <GuideBox
+          title="label · 상자 안 왼쪽 레이블 (Figma 기본형)"
+          description="현재 Figma 드롭다운의 기본 모양입니다. SelectSimple 또는 SelectTrigger에 label을 주면 상자 안 왼쪽에 레이블(너비 80)이 붙고, aria-labelledby로 트리거의 읽기 이름이 됩니다."
+          code={`
+const statusOptions = [
+  { value: "pending", label: "대기" },
+  { value: "reviewing", label: "심사중" },
+  { value: "approved", label: "승인" },
+];
+
+<div className="grid max-w-4xl gap-4 md:grid-cols-2">
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">default</div>
+    <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">completed</div>
+    <SelectSimple label="상태" options={statusOptions} defaultValue="reviewing" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">error</div>
+    <Select>
+      <SelectTrigger label="상태" aria-invalid="true">
+        <SelectValue placeholder="선택하세요" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="pending">대기</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">disabled</div>
+    <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" disabled />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">readOnly</div>
+    <SelectSimple label="상태" options={statusOptions} defaultValue="approved" readOnly />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">조각 구성 (SelectTrigger label)</div>
+    <Select defaultValue="pending">
+      <SelectTrigger label="상태">
+        <SelectValue placeholder="선택하세요" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="pending">대기</SelectItem>
+        <SelectItem value="reviewing">심사중</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
+</div>
+          `}
+        >
+          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">default</div>
+              <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">completed</div>
+              <SelectSimple label="상태" options={statusOptions} defaultValue="reviewing" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">error</div>
+              <Select>
+                <SelectTrigger label="상태" aria-invalid="true">
+                  <SelectValue placeholder="선택하세요" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pending">대기</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">disabled</div>
+              <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" disabled />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">readOnly</div>
+              <SelectSimple label="상태" options={statusOptions} defaultValue="approved" readOnly />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">조각 구성 (SelectTrigger label)</div>
+              <Select defaultValue="pending">
+                <SelectTrigger label="상태">
+                  <SelectValue placeholder="선택하세요" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pending">대기</SelectItem>
+                  <SelectItem value="reviewing">심사중</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </GuideBox>
+
+        <GuideBox
           title="Basic select"
           description="기본값, placeholder, disabled, invalid 등 폼 기본 패턴을 확인합니다."
           code={`
@@ -565,8 +661,8 @@ const [selectedChannels, setSelectedChannels] = React.useState<string[]>([
         </GuideBox>
 
         <GuideBox
-          title="SelectSimple (라벨 + options 한 줄)"
-          description="`label`과 `options`만 넘기면 트리거·SelectContent·SelectItem을 내부에서 구성합니다. Root의 value·defaultValue·onValueChange·disabled 등은 그대로 전달됩니다."
+          title="SelectSimple (label + options)"
+          description="`label`과 `options`만 넘기면 트리거·SelectContent·SelectItem을 내부에서 구성합니다. label은 상자 안 왼쪽에 붙습니다. Root의 value·defaultValue·onValueChange·disabled 등은 그대로 전달됩니다."
           code={`
 const statusOptions = [
   { value: "pending", label: "대기" },

@@ -16,7 +16,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 
 | 컴포넌트 | 언제 | 구성 |
 | --- | --- | --- |
-| `SelectSimple` | 라벨이 **왼쪽**에 붙는 한 줄 폼 | `label` + `options`만 넘김 |
+| `SelectSimple` | 상자 안 왼쪽 레이블이 붙는 기본 폼 (Figma 기본형) | `label` + `options`만 넘김 |
 | `Select` + 조각 | 라벨이 위에 오는 폼(다른 입력칸과 라벨 위치를 맞출 때), 그룹·구분선 | `Select` > `SelectTrigger` > `SelectValue` / `SelectContent` > `SelectItem` (예: `/publish/customer/list` 검색 조건) |
 | `SelectMultiple` | 여러 개 선택 | `options` + `string[]` 값. Radix Select가 아니라 Popover 기반 |
 
@@ -39,6 +39,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
+| `label` | `ReactNode` | 없음 | 상자 안 **왼쪽** 레이블 (Figma `input/dropdown` 기본형). 너비 80, `aria-labelledby`로 트리거 이름이 됨 |
 | `size` | `default`(높이 56, 모서리 12) · `sm`(32) | `default` | 크기. `default`는 Figma 입력 높이(56)와 같음 |
 | `variant` | `btnType` | 없음 | 테두리 없는 버튼형 트리거 (굵은 글자) |
 | `id` | `string` | | `<label htmlFor>` 연결용 |
@@ -51,12 +52,12 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | Props | 값 | 설명 |
 | --- | --- | --- |
 | `options` | `SelectOption[]` (`{ value, label, disabled? }`) | 필수 |
-| `label` | `ReactNode` | 왼쪽 라벨. 트리거와 `<label htmlFor>`로 연결됨 |
+| `label` | `ReactNode` | 상자 안 왼쪽 레이블 (`SelectTrigger` `label`과 같음) |
 | `placeholder` | `string` | |
 | `size` · `variant` | `SelectTrigger`와 같음 | |
 | `readOnly` | `boolean` | `Select`와 같음 |
 | `id` | `string` | 트리거 id (없으면 `useId`) |
-| `className` | `string` | 라벨+트리거 묶음에 붙음 (배치용) |
+| `className` | `string` | 트리거를 감싸는 묶음에 붙음 (배치용) |
 
 **`SelectMultiple`**
 
@@ -74,6 +75,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
+| **Figma 기본형 (왼쪽 레이블)** | `SelectSimple label="…"` / `SelectTrigger label="…"` | 설계 상태 (현재 Figma 드롭다운 기본 모양) |
 | 기본 | `Select` + `defaultValue` 또는 `placeholder` | 설계 상태 |
 | 비활성 · 오류 | `disabled` / `SelectTrigger aria-invalid="true"` | |
 | 읽기전용 | `Select readOnly` / `SelectSimple readOnly` | 가입 완료된 설계의 상태 표시 |
@@ -102,13 +104,13 @@ const STATUS_OPTIONS: SelectOption[] = [
 > 텍스트 스타일 토큰(`docs/design_token.md` 2장). Figma `input/dropdown` 기준.
 
 - 트리거 값·placeholder: `body-large-bold`(16px · 700). `size="sm"`은 Figma에 없어 `body-medium-bold-compact`(14px · 700).
-- `SelectSimple`·`SelectMultiple`의 `label`: `body-medium-compact`(14px · 400).
+- `SelectTrigger`·`SelectSimple`의 `label`(상자 안 왼쪽): `body-medium-compact`(14px · 400), 색 `--font-g`, 너비 80, 값과 사이 16. `SelectMultiple`의 `label`(상자 밖 왼쪽)도 14px · 400.
 - 목록 항목·그룹 레이블·개수 표시는 Figma에 없어 크기는 그대로 두고 굵기만 400·700으로 맞췄습니다.
 
 ## 접근성
 
 - 트리거에는 반드시 이름이 있어야 합니다.
-    - `SelectSimple`·`SelectMultiple`은 `label`을 넘깁니다. (보이는 라벨을 쓰지 않으면 이름을 붙일 방법이 없음)
+    - `SelectSimple`·`SelectTrigger`는 `label`을 넘기면 `aria-labelledby`로 연결됩니다. `SelectMultiple`도 `label`을 넘깁니다(상자 밖 `<label htmlFor>`).
     - `Select` + 조각은 `<label htmlFor={id}>` + `<SelectTrigger id={id}>`로 연결하거나 `SelectTrigger`에 `aria-label`을 줍니다. 라벨처럼 보이는 `<div>`만 두면 연결되지 않습니다.
 - 오류는 `aria-invalid="true"`와 함께 오류 문구를 글자로 보여 줍니다. 색만으로 알리지 않습니다.
 - 열기·닫기·방향키 이동·Esc는 Radix 동작을 그대로 씁니다.

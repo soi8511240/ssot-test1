@@ -428,3 +428,22 @@
     transform: translateY(0);
   }
 }
+
+/* 상자 안 왼쪽 레이블: Figma input/dropdown (너비 80, 값과 사이 16 = gap 8 + 8, body/medium-compact). Input label과 같은 모양 */
+.triggerLabel {
+  flex: 0 0 80px;
+  min-width: 0;
+  margin-right: 8px;
+  color: var(--font-g);
+  font-size: var(--text-body-medium-compact);
+  line-height: var(--text-body-medium-compact--line-height);
+  letter-spacing: var(--text-body-medium-compact--letter-spacing);
+  font-weight: var(--text-body-medium-compact--font-weight);
+  white-space: normal;
+
+  /* 레이블 바로 뒤 값이 남은 폭을 차지하게 (placeholder일 때 SelectValue에 className이 붙지 않음) */
+  & + :global([data-slot="select-value"]) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

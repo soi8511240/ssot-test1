@@ -381,6 +381,58 @@ function SampleDatePickerPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<DatePickerPlayground />}>
         <GuideBox
+          title="label · 상자 안 왼쪽 레이블 (Figma 기본형)"
+          description="현재 Figma 날짜 입력의 기본 모양입니다. label을 주면 상자 안 왼쪽에 레이블(너비 80)이 붙고, 트리거 버튼의 읽기 이름에 함께 들어갑니다."
+          code={`
+<div className="grid max-w-4xl gap-4 md:grid-cols-2">
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">default</div>
+    <DatePicker label="시작일" placeholder="YYYY-MM-DD" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">completed</div>
+    <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} resetEnabled />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">error</div>
+    <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} aria-invalid="true" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">disabled</div>
+    <DatePicker label="시작일" placeholder="YYYY-MM-DD" disabled />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">readOnly</div>
+    <DatePicker label="계약일" defaultValue={new Date(2026, 11, 4)} readOnly />
+  </div>
+</div>
+          `}
+        >
+          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">default</div>
+              <DatePicker label="시작일" placeholder="YYYY-MM-DD" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">completed</div>
+              <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} resetEnabled />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">error</div>
+              <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} aria-invalid="true" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">disabled</div>
+              <DatePicker label="시작일" placeholder="YYYY-MM-DD" disabled />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">readOnly</div>
+              <DatePicker label="계약일" defaultValue={new Date(2026, 11, 4)} readOnly />
+            </div>
+          </div>
+        </GuideBox>
+
+        <GuideBox
           title="Basic date picker"
           description="기본 placeholder, 기본값, 비활성화 상태를 한 번에 확인합니다."
           code={`

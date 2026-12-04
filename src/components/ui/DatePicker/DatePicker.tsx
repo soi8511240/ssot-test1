@@ -36,6 +36,8 @@ type DatePickerProps = Omit<
   onResetValue?: (nextValue: Date | undefined) => void;
   resetLabel?: string;
   placeholder?: string;
+  /** 상자 안 왼쪽 레이블 (Figma input/date 기본형). 트리거 버튼의 읽기 이름에 함께 들어감 */
+  label?: React.ReactNode;
   formatString?: string;
   name?: string;
   /** 읽기전용: 값은 보이지만 달력이 열리지 않음 (포커스는 가능) */
@@ -144,6 +146,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       onResetValue,
       resetLabel = "선택 해제",
       placeholder = "날짜를 선택하세요",
+      label,
       side = "bottom",
       value,
       variant = "default",
@@ -155,6 +158,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     const isControlled = value !== undefined;
     const [open, setOpen] = React.useState(false);
     const [internalValue, setInternalValue] = React.useState(defaultValue);
+    const hasLabel = label != null && label !== "";
     const selectedDate = isControlled ? (value ?? undefined) : internalValue;
 
     const displayValue = selectedDate
@@ -206,6 +210,9 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             disabled={disabled}
             {...props}
           >
+            {hasLabel ? (
+              <span className={styles.triggerLabel}>{label}</span>
+            ) : null}
             <span className={styles.triggerText}>{displayValue}</span>
             <span className={styles.rightActions}>
               {showResetButton ? (
