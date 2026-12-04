@@ -1,4 +1,4 @@
-import { useId, useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 
 import {
   Icon,
@@ -24,9 +24,11 @@ type InputType = "text" | "password" | "email" | "tel";
 
 const INPUT_TYPES: InputType[] = ["text", "password", "email", "tel"];
 const DEFAULT_PLACEHOLDER = "이름을 입력하세요";
+const DEFAULT_LABEL = "이름";
 const RESET_LABEL = "입력값 지우기";
 
 type InputPlaygroundOptions = {
+  label: string;
   inputType: InputType;
   inputValue: string;
   placeholder: string;
@@ -38,6 +40,7 @@ type InputPlaygroundOptions = {
 
 /** 현재 컨트롤 값으로 사용 코드를 만듭니다. */
 function buildPlaygroundCode({
+  label,
   inputType,
   inputValue,
   placeholder,
@@ -47,7 +50,7 @@ function buildPlaygroundCode({
   isResetEnabled,
 }: InputPlaygroundOptions) {
   const props = [
-    "id={inputId}",
+    label ? `label="${label}"` : 'aria-label="이름"',
     inputType === "text" ? "" : `type="${inputType}"`,
     "value={value}",
     "onChange={(e) => setValue(e.target.value)}",
@@ -64,10 +67,8 @@ function buildPlaygroundCode({
     .map((prop) => `  ${prop}`)
     .join("\n");
 
-  return `const inputId = useId();
-const [value, setValue] = useState(${JSON.stringify(inputValue)});
+  return `const [value, setValue] = useState(${JSON.stringify(inputValue)});
 
-<label htmlFor={inputId}>이름</label>
 <Input
 ${props}
 />`;
@@ -75,7 +76,7 @@ ${props}
 
 /** Input Playground (이 페이지에서만 사용) */
 function InputPlayground() {
-  const inputId = useId();
+  const [label, setLabel] = useState(DEFAULT_LABEL);
   const [inputType, setInputType] = useState<InputType>("text");
   const [inputValue, setInputValue] = useState("");
   const [placeholder, setPlaceholder] = useState(DEFAULT_PLACEHOLDER);
@@ -97,6 +98,7 @@ function InputPlayground() {
   };
 
   const handleClickReset = () => {
+    setLabel(DEFAULT_LABEL);
     setInputType("text");
     setInputValue("");
     setPlaceholder(DEFAULT_PLACEHOLDER);
@@ -108,6 +110,18 @@ function InputPlayground() {
   };
 
   const controls: GuidePlaygroundControl[] = [
+    {
+      name: "label",
+      type: "ReactNode",
+      description: "상자 안 왼쪽 레이블 (Figma 기본형). 비우면 레이블 없는 상자이며, 이때는 aria-label 등으로 읽기 이름을 줍니다",
+      control: (
+        <PlaygroundTextControl
+          label="label"
+          value={label}
+          onValueChange={setLabel}
+        />
+      ),
+    },
     {
       name: "value",
       type: "string",
@@ -200,6 +214,7 @@ function InputPlayground() {
     <GuidePlayground
       description="Controls에서 Props를 바꾸면 미리보기와 코드가 바로 바뀝니다. 미리보기에 입력해도 Controls의 value가 함께 바뀝니다(제어형)."
       code={buildPlaygroundCode({
+        label,
         inputType,
         inputValue,
         placeholder,
@@ -211,6 +226,7 @@ function InputPlayground() {
       controls={controls}
       controlsNote="InputGroup(type·InputGroupAddon align)은 앞뒤에 글자·버튼을 붙이는 구성이라 Samples 탭의 예시를 참고하세요. className으로 높이·테두리·글자를 바꾸는 것은 금지(docs/components/Input.md)라 넣지 않았습니다."
       state={{
+        label,
         value: inputValue,
         type: inputType,
         placeholder,
@@ -223,11 +239,9 @@ function InputPlayground() {
       onReset={handleClickReset}
     >
       <div className="flex w-full max-w-md flex-col gap-2">
-        <label htmlFor={inputId} className="text-sm text-font-g">
-          이름
-        </label>
         <Input
-          id={inputId}
+          label={label || undefined}
+          aria-label={label ? undefined : "이름"}
           type={inputType}
           value={inputValue}
           onChange={handleChangeInput}
@@ -246,18 +260,84 @@ function InputPlayground() {
 }
 
 function SampleInputPage() {
-  // 상자 안 레이블 예시의 <label htmlFor> 연결용
-  const innerNameId = useId();
-  const innerPremiumId = useId();
-
   return (
     <div className="guide-layout">
       <h1 className="guide-title">Input Samples</h1>
       <div className="guide-content">
         <GuideSampleTabs playground={<InputPlayground />}>
         <GuideBox
-          title="Basic input"
-          description="기본 입력창, disabled, password, invalid 상태 예시입니다."
+          title="label · 상자 안 왼쪽 레이블 (Figma 기본형)"
+          description="현재 Figma의 입력 기본 모양입니다. label을 주면 상자 안 왼쪽에 레이블(너비 80)을 두고 <label htmlFor>로 입력창과 연결합니다(id가 없으면 자동 생성). 단위가 붙으면 InputGroupInput에 label을 줍니다."
+          code={`
+<div className="grid max-w-4xl gap-4 md:grid-cols-2">
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">default</div>
+    <Input label="레이블" placeholder="입력하세요" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">completed</div>
+    <Input label="이름" defaultValue="홍길동" resetEnabled resetLabel="입력값 지우기" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">error</div>
+    <Input label="생년월일" defaultValue="1990-13-01" aria-invalid="true" />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">disabled</div>
+    <Input label="레이블" placeholder="입력하세요" disabled />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">readOnly</div>
+    <Input label="월 보험료" defaultValue="52,300" readOnly />
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="text-sm text-font-g">suffix (InputGroup)</div>
+    <InputGroup>
+      <InputGroupInput label="월 보험료" defaultValue="52,300" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupText>원</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  </div>
+</div>
+          `}
+        >
+          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">default</div>
+              <Input label="레이블" placeholder="입력하세요" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">completed</div>
+              <Input label="이름" defaultValue="홍길동" resetEnabled resetLabel="입력값 지우기" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">error</div>
+              <Input label="생년월일" defaultValue="1990-13-01" aria-invalid="true" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">disabled</div>
+              <Input label="레이블" placeholder="입력하세요" disabled />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">readOnly</div>
+              <Input label="월 보험료" defaultValue="52,300" readOnly />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm text-font-g">suffix (InputGroup)</div>
+              <InputGroup>
+                <InputGroupInput label="월 보험료" defaultValue="52,300" />
+                <InputGroupAddon align="inline-end">
+                  <InputGroupText>원</InputGroupText>
+                </InputGroupAddon>
+              </InputGroup>
+            </div>
+          </div>
+        </GuideBox>
+
+        <GuideBox
+          title="기본 상자 · 라벨 없음 (Input)"
+          description="라벨 없는 입력 상자 자체입니다. 표 안 입력·검색처럼 라벨이 필요 없는 곳에 씁니다. disabled, password, invalid 상태 예시입니다."
           code={`
 <div className="grid max-w-3xl gap-4 md:grid-cols-2">
   <div className="flex flex-col gap-2">
@@ -463,52 +543,6 @@ function SampleInputPage() {
                 </InputGroupAddon>
               </InputGroup>
             </div>
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="Input group · 상자 안 레이블"
-          description="레이블을 상자 안 위쪽에 두는 모양입니다(높이 56 안에 레이블 + 값 두 줄). 레이블은 <label htmlFor>로 입력창과 연결합니다."
-          code={`
-const nameId = useId();
-const premiumId = useId();
-
-<div className="grid max-w-4xl gap-4 md:grid-cols-2">
-  <InputGroup>
-    <InputGroupAddon align="block-start">
-      <label htmlFor={nameId}>피보험자 이름</label>
-    </InputGroupAddon>
-    <InputGroupInput id={nameId} placeholder="입력하세요" />
-  </InputGroup>
-  <InputGroup>
-    <InputGroupAddon align="block-start">
-      <label htmlFor={premiumId}>월 보험료</label>
-    </InputGroupAddon>
-    <InputGroupInput id={premiumId} defaultValue="52,300" readOnly />
-  </InputGroup>
-</div>
-          `}
-        >
-          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
-            <InputGroup>
-              <InputGroupAddon align="block-start">
-                <label htmlFor={innerNameId}>피보험자 이름</label>
-              </InputGroupAddon>
-              <InputGroupInput
-                id={innerNameId}
-                placeholder="입력하세요"
-              />
-            </InputGroup>
-            <InputGroup>
-              <InputGroupAddon align="block-start">
-                <label htmlFor={innerPremiumId}>월 보험료</label>
-              </InputGroupAddon>
-              <InputGroupInput
-                id={innerPremiumId}
-                defaultValue="52,300"
-                readOnly
-              />
-            </InputGroup>
           </div>
         </GuideBox>
 

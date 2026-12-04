@@ -48,7 +48,15 @@ type InputShapeProps = {
   shape?: VariantProps<typeof inputVariants>["shape"];
 };
 
-type InputProps = React.ComponentProps<"input"> & InputResetProps & InputShapeProps;
+type InputLabelProps = {
+  /** 상자 안 왼쪽 레이블 (Figma input 기본형). 주면 <label htmlFor>로 입력창과 연결. 없으면 레이블 없는 상자 */
+  label?: React.ReactNode;
+};
+
+type InputProps = React.ComponentProps<"input"> &
+  InputResetProps &
+  InputShapeProps &
+  InputLabelProps;
 function normalizeInputValue(v: unknown): string {
   if (v === null || v === undefined) return "";
   if (Array.isArray(v)) return v.join("");
@@ -71,6 +79,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       onResetValue,
       resetLabel = "리셋",
       shape,
+      label,
+      id,
       disabled,
       readOnly,
       value,
@@ -81,6 +91,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     ref
   ) {
     const internalRef = React.useRef<HTMLInputElement | null>(null);
+    const generatedId = React.useId();
+    const inputId = id ?? (label != null ? generatedId : undefined);
     const dataSlot = (props as { "data-slot"?: string })["data-slot"];
     const isInInputGroup = dataSlot === "input-group-control";
     const [uncontrolledValue, setUncontrolledValue] = React.useState(() =>
@@ -157,8 +169,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
         data-slot="input-reset-wrapper"
       >
+        {label != null ? (
+          <label htmlFor={inputId} className={styles.label}>
+            {label}
+          </label>
+        ) : null}
         <input
           ref={setRefs}
+          id={inputId}
           type={type}
           data-slot="input"
           className={styles.inputControl}

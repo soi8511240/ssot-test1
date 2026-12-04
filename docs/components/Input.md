@@ -16,6 +16,7 @@ import {
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
+| `label` | `ReactNode` | — | 상자 안 **왼쪽** 레이블 (Figma `input/text` 기본형, `showLabel`). 주면 `<label htmlFor>`로 입력창과 연결하고, `id`가 없으면 자동으로 만듭니다. 없으면 레이블 없는 상자 |
 | `value` / `onChange` | `string` / 이벤트 | — | 제어형으로 씁니다 (값은 부모 `useState`) |
 | `resetEnabled` | `boolean` | `false` | 값이 있을 때 지우기(×) 버튼 표시 |
 | `resetValue` | `string` | `""` | 지우기를 누르면 들어갈 값. 제어형이면 `onChange`도 이 값으로 호출됩니다 |
@@ -38,14 +39,18 @@ import {
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
-| 기본 | `Input` | 이름, 생년월일 |
+| **Figma 기본형 (왼쪽 레이블)** | `Input label="…"` | 이름, 생년월일 (현재 Figma 입력 기본 모양) |
+| 왼쪽 레이블 + 단위 | `InputGroup` + `InputGroupInput label="…"` + `InputGroupAddon align="inline-end"` | 월 보험료 `원` (Figma `Type=Suffix`) |
+| 기본 상자 (레이블 없음) | `Input` | 표 안 입력, 레이블을 상자 밖에 두는 폼 |
 | 단위 붙임 | `InputGroup` + `InputGroupAddon align="inline-end"` + `InputGroupText` | 보험료 `원`, 보험 기간 `년` |
-| 상자 안 레이블 | `InputGroupAddon align="block-start"` 안에 `<label htmlFor>` + `InputGroupInput id` | 피보험자 이름, 월 보험료 (Figma 입력 기본 모양) |
 | 위·아래 안내 | `InputGroupAddon align="block-start"` · `"block-end"` | 입력 형식 안내 |
 | 검색 | `InputGroup` + `InputGroupButton` / `type="btnType"` | 상품 검색 |
 | 검색 (알약형) | `InputGroup shape="capsule"` + `InputGroupAddon align="inline-end"` + 돋보기 `Icon` | 상품 검색 (Figma `input/search`) |
 | 지우기 | `resetEnabled` | 긴 입력값 |
 | 상태 | `disabled`, `readOnly`(배경 `--bg-box`), `aria-invalid="true"`(오류 테두리) | 계산된 보험료는 `readOnly` |
+
+- 현재 Figma의 입력 기본 모양은 **상자 안 왼쪽 레이블**(`label`)입니다. 가이드에서도 맨 앞에 둡니다.
+- 레이블 너비는 80으로 고정입니다. 80을 넘는 레이블은 두 줄로 넘어가므로 짧게 씁니다(14px 기준 한글 5자 안팎).
 
 ## 크기 (글자 · 줄 높이 · 여백)
 
@@ -56,6 +61,7 @@ import {
 | 상자 높이 (`.input`) | 56px (테두리 1px 포함) |
 | 모서리 | 12px (`shape="rounded"`) · 끝까지 둥긂 (`shape="capsule"`) |
 | 입력 여백 (`.inputControl` padding) | 위아래 0 (높이 안에서 가운데 정렬) · 좌우 15px |
+| 왼쪽 레이블 (`label`) | `body-medium-compact` (14px · 400), 색 `--font-g`. 너비 80 · 왼쪽 여백 15(테두리 포함 16) · 값과 사이 16 — Figma `input/text` |
 | 값·placeholder·앞뒤 addon 글자(단위 `원`·`세`) | `body-large-bold` (16px · 700 · 줄 높이 24px) — Figma `input/text` 값·suffix |
 | 상자 안 레이블(`block-start`·`block-end`) | `body-medium-compact` (14px · 400). 줄 높이는 18.2px를 **18px로 맞춤**(상자 56 유지). `InputGroupText`는 자기 글자 크기 없이 감싸는 addon을 따름 |
 | `InputGroup type="btnType"` | 입력값은 다른 Input과 같은 `body-large-bold`(16px · 700, 입력 칸 높이 34 그대로). 그 밖의 글자는 Figma에 없어 `body-medium`(14px · 400) |
@@ -79,7 +85,7 @@ import {
 
 ## 접근성
 
-- **라벨을 반드시 연결합니다.** 컴포넌트에 라벨 기능이 없으므로 페이지에서 `useId()`로 만든 id를 `<label htmlFor>`와 `Input id`에 함께 넣습니다. `placeholder`를 라벨 대신 쓰지 않습니다.
+- **라벨을 반드시 연결합니다.** 상자 안 왼쪽 레이블은 `label`을 쓰면 자동으로 연결됩니다. 상자 밖에 라벨을 두면 페이지에서 `useId()`로 만든 id를 `<label htmlFor>`와 `Input id`에 함께 넣습니다. 레이블이 화면에 없으면 `aria-label`을 줍니다. `placeholder`를 라벨 대신 쓰지 않습니다.
 - 오류는 `aria-invalid="true"`와 함께 오류 문구를 화면에 보이게 쓰고, `aria-describedby`로 입력창에 연결합니다. 빨간 테두리만으로 오류를 알리지 않습니다.
 - 안내 문구(입력 형식 등)도 `aria-describedby`로 연결합니다.
 - 숫자 입력(금액·나이)은 `inputMode="numeric"`, 개인정보는 알맞은 `autoComplete`(`name`, `bday`, `tel`)를 지정합니다.

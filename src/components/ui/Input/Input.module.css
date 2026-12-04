@@ -45,6 +45,24 @@
   }
 }
 
+/* 상자 안 왼쪽 레이블: Figma input/text (너비 80, 레이블과 값 사이 16, body/medium-compact) */
+.label {
+  flex: 0 0 80px;
+  min-width: 0;
+  margin-left: 15px;
+  color: var(--font-g);
+  font-size: var(--text-body-medium-compact);
+  line-height: var(--text-body-medium-compact--line-height);
+  letter-spacing: var(--text-body-medium-compact--letter-spacing);
+  font-weight: var(--text-body-medium-compact--font-weight);
+  cursor: text;
+  user-select: none;
+
+  & + .inputControl {
+    padding-left: 16px;
+  }
+}
+
 .inputControl {
   flex: 1 1 auto;
   min-width: 0;
