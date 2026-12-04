@@ -25,6 +25,8 @@ export type ChartLibraryInfo = {
   reason: string;
   /** 이 프로젝트에서 쓸 때 주의할 점 */
   caution?: string;
+  /** 커스텀 자유도 순위 (10개 라이브러리 중 3위까지만 표시) */
+  customizeRank?: { rank: number; reason: string };
   stars: string;
   starRank: number;
   weeklyDownloads: string;
@@ -85,6 +87,10 @@ export const CHART_LIBRARY_INFO: Record<ChartLibraryId, ChartLibraryInfo> = {
     reason:
       "차트 종류가 가장 많고, 모바일 터치 확대·이동과 큰 데이터 처리가 기본으로 들어 있음. Apache 재단 프로젝트라 오래 유지될 가능성이 높음.",
     caution: "전체를 불러오면 번들이 큼. 실제 화면에서는 필요한 차트만 불러와야 함.",
+    customizeRank: {
+      rank: 3,
+      reason: "설정 객체(option) 방식이지만 옵션이 가장 많고, custom 시리즈(renderItem)로 원하는 모양을 직접 그릴 수 있음.",
+    },
     stars: "67,861",
     starRank: 2,
     weeklyDownloads: "1,063만",
@@ -121,6 +127,10 @@ export const CHART_LIBRARY_INFO: Record<ChartLibraryId, ChartLibraryInfo> = {
     reason:
       "Airbnb가 만든 React + D3 조합. 완성된 차트가 아니라 부품을 조립하는 방식이라, 디자인 시안의 모양을 그대로 구현하기 좋음.",
     caution: "범례·툴팁을 직접 만들어야 해서 코드가 길어짐.",
+    customizeRank: {
+      rank: 2,
+      reason: "D3만큼 자유롭지만 축·격자 같은 부품을 React 컴포넌트로 줘서 조립하기가 덜 번거로움.",
+    },
     stars: "21,130",
     starRank: 5,
     weeklyDownloads: "1,072만",
@@ -140,6 +150,10 @@ export const CHART_LIBRARY_INFO: Record<ChartLibraryId, ChartLibraryInfo> = {
       "대부분의 차트 라이브러리가 바탕으로 쓰는 도구. 차트를 직접 그려야 해서 손이 많이 가지만, 표현하지 못하는 모양이 없음.",
     caution:
       "다운로드 수에는 다른 라이브러리가 내부에서 같이 설치한 수가 포함되어 있음. 이 샘플은 D3로 계산만 하고 그리기는 React(SVG)로 함.",
+    customizeRank: {
+      rank: 1,
+      reason: "완성된 차트 없이 좌표만 계산하고 SVG를 직접 그려서, 표현하지 못하는 모양이 없음.",
+    },
     stars: "114,072",
     starRank: 1,
     weeklyDownloads: "3,376만",

@@ -34,6 +34,12 @@ function GuideChartLibraryInfo({ id }: GuideChartLibraryInfoProps) {
       aria-label={`${info.name} 정보`}
       className="flex flex-col gap-4 rounded-xl border bg-box p-4"
     >
+      {/* 커스텀 자유도 3위까지만 맨 위에 굵게 표시 */}
+      {info.customizeRank ? (
+        <p className="font-bold text-font-b">
+          커스텀 자유도 {info.customizeRank.rank}위 · {info.customizeRank.reason}
+        </p>
+      ) : null}
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         <dt className="font-semibold text-font-b">정보</dt>
         <dd className="text-font-b">{info.reason}</dd>
