@@ -31,6 +31,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 드래그 앤 드롭 | `@dnd-kit/core` 6·`@dnd-kit/sortable` 10·`@dnd-kit/utilities` 3, `@minoru/react-dnd-treeview` 3 + `react-dnd` 16 | SortableList, TreeView |
 | 토스트 | `sonner` 2 | Toast |
 | 코드 하이라이트 | `shiki` 4 | 가이드 `GuideBox` |
+| 에이전트 UI (a2ui 데모) | `@a2ui/react` 0.17 + `@a2ui/web_core` 0.17 (Apache-2.0), `zod` 3.25 (a2ui peer) | 에이전트가 보낸 A2UI JSON을 화면으로 그리는 렌더러. 실제 에이전트 연결 없이 목업 JSON으로 데모만 작성(브랜치 `component/v2-a2ui`) |
 | 상태·데이터·목업 | `zustand` 5, `@tanstack/react-query` 5, `msw` 2 | `msw`는 `vitest.setup.ts`에서 사용, `public/`에 워커. 나머지는 현재 `src`에서 미사용 |
 | 기타 포함 라이브러리 | `lucide-react` 0.576, `react-icons` 5, `@mui/material` 7, `@emotion/react`·`@emotion/styled` 11, `next-themes`, `@tanstack/react-table` 8, `ag-grid-community`·`ag-grid-react` 35, `@react-pdf-viewer/*` 3, `pdfjs-dist` 3, `axios`·`form-data`·`js-yaml`(dev) | 아이콘 2종은 기존 코드에서만 사용, 나머지는 현재 `src`에서 미사용. 아이콘·MUI·Emotion은 아래 사용 금지 참고 |
 | 테스트 | Vitest 3, `@testing-library/react` 16·`jest-dom` 6·`user-event` 14, `jsdom` 26 | `vitest.setup.ts` |

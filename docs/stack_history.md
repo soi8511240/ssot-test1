@@ -9,3 +9,4 @@
 | 2026-12-03 | 3장 폴더 구조 `fonts/` 설명을 `PretendardVariable.woff2` → `NanumSquareNeo-bRg/cBd/dEb.ttf (400·700·800)`로 변경 | 글꼴을 Figma 기준 NanumSquare Neo로 바꾸고 Pretendard 파일을 지움(사용자 승인) | 46adaa5 | soi8511240 |
 | 2026-12-07 | 1장 기술 스택 표에 "글꼴"(`@fontsource-variable/noto-sans-kr` 5.3) 행 추가, 3장 폴더 구조에서 `fonts/` 줄 삭제(NanumSquare Neo TTF 3개 삭제) | 디자인 원본 Figma `Test-AI-Native-Sales`의 글꼴 Noto Sans KR을 패키지로 설치(라이브러리 추가·stack.md 갱신 사용자 승인) | ee23922 | soi8511240 |
 | 2026-12-07 | 3장 폴더 구조에 `components/patterns/`(Figma Patterns 공통 컴포넌트)와 `assets/images/`(아이콘이 아닌 그림 에셋) 추가, `ui/` 설명에 Figma Primitives 포함 표기 | 새 디자인 원본 적용 5번에서 두 폴더를 만듦(새 폴더·확정 문서 수정 사용자 승인) | ae78085 | soi8511240 |
+| 2026-12-07 | 1장 기술 스택 표에 "에이전트 UI (a2ui 데모)" 행 추가 (`@a2ui/react`·`@a2ui/web_core` 0.17, `zod` 3.25) | a2ui 데모를 위해 공식 React 렌더러 설치, `zod`는 a2ui peer 의존성(라이브러리 추가·확정 문서 수정 사용자 승인) | 미커밋 | soi8511240 |
