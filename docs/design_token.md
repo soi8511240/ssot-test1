@@ -201,5 +201,5 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 - 토큰 값·이름을 바꾸거나 추가할 때는 이 문서를 먼저 고치고(수정 수준은 이 문서의 상태에 따름, `docs/phase.md` 4.2), 같은 작업에서 `_color.css`·`_font.css`와 가이드(`/guide/color`, `/guide/font`)를 맞춥니다. (`AGENTS.md` 5장)
 - Figma에서 토큰을 다시 내보내면 이 문서와 대조해 차이를 보고하고, 승인받은 뒤 반영합니다.
-- 색이 바뀌어 컴포넌트 토큰(`docs/component_token.md` 2장 color)의 의미에 영향이 있으면 같은 작업에서 그 문서도 맞춥니다.
+- 색이 바뀌어 컴포넌트 토큰(`docs/component_token.md` 3장 tone)의 의미에 영향이 있으면 같은 작업에서 그 문서도 맞춥니다.
 - 결정 기록은 `AGENTS.md` 5장을 따릅니다.
