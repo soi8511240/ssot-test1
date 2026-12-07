@@ -77,11 +77,13 @@ src/
 │   └── theme-context.ts         # 테마 Context, useTheme()
 ├── components/
 │   ├── layout/                  # RootLayout, DefaultLayout, pageLayoutBasic/
-│   └── ui/                      # 공통 UI: {Name}/{Name}.tsx + 스타일 파일, index.ts에서 export
+│   ├── ui/                      # 공통 UI(Figma Primitives 포함): {Name}/{Name}.tsx + 스타일 파일, index.ts에서 export
+│   └── patterns/                # Figma Patterns: ui 컴포넌트를 조합한 공통 컴포넌트, 구조는 ui와 같음, index.ts에서 export
 ├── hooks/                       # 공통 커스텀 훅 (useXxx.ts)
 ├── lib/utils.ts                 # cn() 등 공통 유틸
 ├── assets/
 │   ├── icons/                   # SVG 아이콘 (kebab-case)
+│   ├── images/                  # 아이콘이 아닌 그림 에셋 (일러스트·로고 등, kebab-case)
 │   └── styles/                  # global.css, _font/_color/_base/_layout.css, _mixin/common/contents.scss
 └── publish/
     ├── pages/                   # 퍼블리싱 페이지 (자동 라우팅)
