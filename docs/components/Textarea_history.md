@@ -4,4 +4,4 @@
 
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 |---|---|---|---|---|
-| 2026-12-07 | 본문의 `Input`·`InputGroup*`·`docs/components/Input.md` 참조를 `TextField`·`TextFieldGroup*`·`docs/components/TextField.md`로 바꿈 | Input → TextField 이름 변경(새 디자인 원본 적용 순서 5번, 사용자 승인)에 맞춤 | 미커밋 | soi8511240 |
+| 2026-12-07 | 본문의 `Input`·`InputGroup*`·`docs/components/Input.md` 참조를 `TextField`·`TextFieldGroup*`·`docs/components/TextField.md`로 바꿈 | Input → TextField 이름 변경(새 디자인 원본 적용 순서 5번, 사용자 승인)에 맞춤 | 7056bdb | soi8511240 |

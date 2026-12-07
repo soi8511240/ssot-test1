@@ -4,4 +4,4 @@
 
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 |---|---|---|---|---|
-| 2026-12-07 | Figma `Test-AI-Native-Sales` Chip(node `127:8126`) 32px 선택 칩으로 전면 교체: `<button aria-pressed>` 토글, `selected`·`defaultSelected`·`onSelectedChange` 추가. 상태 꼬리표 variant(`tint`·`solid`·`stateYes`·`stateNo`·`iconData`)·`color`·`asChild` 삭제, 기존 사용처는 Badge(`tone`·`shape`)로 옮김 | "Chip은 Figma 선택 칩만, 상태·분류는 Badge로" 결정(사용자 결정) | 미커밋 | soi8511240 |
+| 2026-12-07 | Figma `Test-AI-Native-Sales` Chip(node `127:8126`) 32px 선택 칩으로 전면 교체: `<button aria-pressed>` 토글, `selected`·`defaultSelected`·`onSelectedChange` 추가. 상태 꼬리표 variant(`tint`·`solid`·`stateYes`·`stateNo`·`iconData`)·`color`·`asChild` 삭제, 기존 사용처는 Badge(`tone`·`shape`)로 옮김 | "Chip은 Figma 선택 칩만, 상태·분류는 Badge로" 결정(사용자 결정) | 7056bdb | soi8511240 |
