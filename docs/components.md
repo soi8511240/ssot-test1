@@ -101,6 +101,11 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | PriorityCard | `../patterns/PriorityCard/` | `/guide/patterns/priority-card` | [PriorityCard.md](components/PriorityCard.md) | 초안 | Figma Patterns. 브리핑 우선순위 카드(순번 + 할 일 + 바로가기). CountBadge·LinkButton 사용 |
 | SuggestionHeader | `../patterns/SuggestionHeader/` | `/guide/patterns/suggestion-header` | [SuggestionHeader.md](components/SuggestionHeader.md) | 초안 | Figma Patterns. AI 제안 카드 머리(브랜드 아이콘 + 질문 + AI 제안 배지) |
 | InfoRow | `../patterns/InfoRow/` | `/guide/patterns/info-row` | [InfoRow.md](components/InfoRow.md) | 초안 | Figma Patterns. 키-값 정보 행(키 폭 고정). 제안 카드·상세 패널 |
+| Row | `Row/` | — | — | 임시 | a2ui 전용(a2ui 기본 카탈로그 `Row` 매핑). 가로 배치 틀. 연결할 기존 컴포넌트 없음 |
+| Column | `Column/` | — | — | 임시 | a2ui 전용(`Column` 매핑). 세로 배치 틀. 연결할 기존 컴포넌트 없음 |
+| List | `List/` | — | — | 임시 | a2ui 전용(`List` 매핑). 반복 항목 목록. 기존 TextList와 용도가 다른지 승인 때 확인 |
+| Divider | `Divider/` | — | — | 임시 | a2ui 전용(`Divider` 매핑). 구분선. 연결할 기존 컴포넌트 없음 |
+| Image | `Image/` | — | — | 임시 | a2ui 전용(`Image` 매핑). 이미지 표시. 연결할 기존 컴포넌트 없음 |
 
 > `비고`: 검증에 실패하면 실패한 검사와 이유를 적습니다(`AGENTS.md` 6장 7번). 없으면 `—`.
 >
