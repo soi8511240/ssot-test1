@@ -6,7 +6,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 > 이 문서는 프로젝트의 **공통 컴포넌트 전체 목록과 상태**를 관리합니다. 공통 훅 목록은 `docs/hooks.md`를 따릅니다.
 > 컴포넌트별 사용 규칙(Props, variant, 접근성, 금지 사항)은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
-> 마지막 수정: 2026-12-04
+> 마지막 수정: 2026-12-07
 
 ---
 
@@ -24,14 +24,20 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | Accordion | `Accordion/` | `/guide/accordion` | [Accordion.md](components/Accordion.md) | 임시 | — |
 | AlertDialog | `AlertDialog/` | `/guide/alert-dialog` | [AlertDialog.md](components/AlertDialog.md) | 임시 | — |
 | Button | `Button/` | `/guide/button` | [Button.md](components/Button.md) | 초안 | — |
+| Button: Figma variant·size | `Button/` | — | — | 초안 | Figma Button. `variant` `solid`·`outline`·`soft`·`ghost`, `size` `lg` 44·`md` 36·`sm` 32, `icon`(앞 아이콘). 기존 `color`·`shape`·`iconSize`·`text`·`underline` 정리는 `component_token.md` 8장 대응대로 |
 | Card | `Card/` | `/guide/card` | [Card.md](components/Card.md) | 임시 | — |
 | Chart | `Chart/` | `/guide/chart` | [Chart.md](components/Chart.md) | 임시 | — |
 | Checkbox, CheckboxGroup | `Checkbox/` | `/guide/checkbox` | [Checkbox.md](components/Checkbox.md) | 임시 | — |
+| Checkbox: Figma 모양 | `Checkbox/` | — | — | 초안 | Figma Checkbox 20px. `checked`, `disabled` |
 | Chip | `Chip/` | `/guide/chip` | [Chip.md](components/Chip.md) | 임시 | — |
+| Chip: Figma 선택 칩 | `Chip/` | — | — | 초안 | Figma Chip 32px 선택형(`selected`, `label`). 기존 상태 꼬리표 variant(`tint`·`solid`·`stateYes`·`stateNo`·`iconData`)는 Badge로 옮길지 5번 작업 전 결정 |
 | Collapsible | `Collapsible/` | `/guide/collapsible` | [Collapsible.md](components/Collapsible.md) | 임시 | — |
 | DatePicker, DateRangePicker | `DatePicker/` | `/guide/datepicker` | [DatePicker.md](components/DatePicker.md) | 초안 | — |
+| DatePicker: Figma 필드 모양 | `DatePicker/` | — | — | 초안 | Figma `state` → `invalid`·`disabled`·`readOnly`(`component_token.md` 7.1). 달력 팝업은 Figma에 디자인 없음 → 기존 모양 유지 |
 | Icon | `Icon/` | `/guide/icon` | [Icon.md](components/Icon.md) | 임시 | — |
+| Icon: Figma 아이콘 교체 | `Icon/` | — | — | 초안 | Figma 기본 아이콘 41개(24px) + Plump 7개(16·44px)로 교체. `size` 값(기존 16·24·48)을 Figma 크기와 맞출지 5번 작업 전 결정 |
 | Input | `Input/` | `/guide/input` | [Input.md](components/Input.md) | 초안 | — |
+| Input: 이름 TextField로 변경 | `Input/` → `TextField/` | — | — | 초안 | Figma TextField. `type` `basic`·`suffix`·`search`. `type`이 HTML `input`의 `type` 속성과 이름이 겹침 → 처리 방식 5번 작업 전 결정. 쓰는 곳 이름도 함께 바꿈 |
 | InputStepper | `InputStepper/` | `/guide/input-stepper` | [InputStepper.md](components/InputStepper.md) | 임시 | — |
 | Loading | `Loading/` | `/guide/loading` | [Loading.md](components/Loading.md) | 임시 | — |
 | Modal | `Modal/` | `/guide/modal` | [Modal.md](components/Modal.md) | 임시 | — |
@@ -42,12 +48,15 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | Radio | `Radio/` | `/guide/radio` | [Radio.md](components/Radio.md) | 임시 | — |
 | ScrollArea | `ScrollArea/` | `/guide/scrollarea` | [ScrollArea.md](components/ScrollArea.md) | 임시 | — |
 | Select | `Select/` | `/guide/select` | [Select.md](components/Select.md) | 초안 | — |
+| Select: Figma 필드 모양 | `Select/` | — | — | 초안 | Figma `state` → `invalid`·`disabled`·`readOnly`. 옵션 목록은 Figma에 디자인 없음 → 기존 모양 유지 |
 | Skeleton | `Skeleton/` | `/guide/skeleton` | [Skeleton.md](components/Skeleton.md) | 임시 | — |
 | Slider | `Slider/` | `/guide/slider` | [Slider.md](components/Slider.md) | 임시 | — |
 | SortableList | `SortableList/` | `/guide/sortable-list` | [SortableList.md](components/SortableList.md) | 임시 | — |
 | Swiper (SwiperCustom) | `SwiperCustom/` | `/guide/swiper` | [Swiper.md](components/Swiper.md) | 임시 | — |
 | Switch | `Switch/` | `/guide/switch` | [Switch.md](components/Switch.md) | 임시 | — |
+| Switch: Figma 모양 | `Switch/` | — | — | 초안 | Figma Switch. `checked` |
 | Table | `Table/` | `/guide/table` | [Table.md](components/Table.md) | 초안 | — |
+| Table: Figma TableCell 모양 | `Table/` | — | — | 초안 | Figma TableCell. `type` `header`·`body`·`body-strong`, `align`. 기존 `TableHead`·`TableCell` 모양을 맞춤(새 컴포넌트 아님) |
 | Tabs | `Tabs/` | `/guide/tabs` | [Tabs.md](components/Tabs.md) | 임시 | — |
 | Textarea | `TextArea/` | `/guide/textarea` | [Textarea.md](components/Textarea.md) | 임시 | — |
 | TextList | `TextList/` | `/guide/text-list` | [TextList.md](components/TextList.md) | 임시 | — |
@@ -55,6 +64,43 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | Tooltip | `Tooltip/` | `/guide/tooltip` | [Tooltip.md](components/Tooltip.md) | 임시 | — |
 | TreeView | `TreeView/` | `/guide/tree-view` | [TreeView.md](components/TreeView.md) | 임시 | — |
 | EmptyState | `EmptyState/` | `/guide/empty-state` | [EmptyState.md](components/EmptyState.md) | 임시 | — |
+| IconButton | `IconButton/` | — | — | 초안 | Figma Primitives. 아이콘만 있는 버튼. `variant` `ghost`·`solid`, `size` `sm`·`md`. 기존 Button `iconSize`(아이콘 전용) 대체 |
+| LinkButton | `LinkButton/` | — | — | 초안 | Figma Primitives. 글자 링크 버튼(뒤 chevron). `tone` `neutral`·`brand`. 기존 Button `variant="text"` 대체 |
+| CapsuleButton | `CapsuleButton/` | — | — | 초안 | Figma Primitives. 알약형 버튼(앞 아이콘 + 라벨). 헤더의 다시 브리핑·업무로 전환 |
+| MenuButton | `MenuButton/` | — | — | 초안 | Figma Primitives. 알약형 메뉴 열기 버튼(라벨 + chevron). 펼쳐지는 메뉴는 Figma에 디자인 없음 |
+| CountButton | `CountButton/` | — | — | 초안 | Figma Primitives. 라벨 + 숫자 배지 버튼 (설계이력 2) |
+| RemoveButton | `RemoveButton/` | — | — | 초안 | Figma Primitives. 20px 삭제(×) 버튼. 탭 닫기 |
+| AiButton | `AiButton/` | — | — | 초안 | Figma Primitives. AI 호출 버튼. `type` `ai`·`brief`, `state` `active` → `aria-pressed` |
+| IconToggle | `IconToggle/` | — | — | 초안 | Figma Primitives. 원형 아이콘 토글 (음성 AI 켜기). `checked` |
+| Badge | `Badge/` | — | — | 초안 | Figma Primitives. 상태·유형 배지. `tone` 6개, `shape` `capsule`·`box` |
+| CountBadge | `CountBadge/` | — | — | 초안 | Figma Primitives. 20px 숫자 배지. `tone` `brand`·`brand-strong`·`brand-subtle` |
+| StatusDot | `StatusDot/` | — | — | 초안 | Figma Primitives. 8px 상태 점. `status` `active`·`warning`·`success` |
+| ConditionChip | `ConditionChip/` | — | — | 초안 | Figma Primitives. 조건 칩(라벨 + 값). `status` `default`·`attention` |
+| Avatar | `Avatar/` | — | — | 초안 | Figma Primitives. 32px 사용자 아바타. `type` `initial`·`image` |
+| CustomerAvatar | `CustomerAvatar/` | — | — | 초안 | Figma Primitives. 44px 고객 아바타 일러스트. `gender`·`outfit` (man + casual 조합 없음) |
+| BrandMark | `BrandMark/` | — | — | 초안 | Figma Primitives. 브랜드 마크. `type` `ai`·`work` |
+| AiMessage | `AiMessage/` | — | — | 초안 | Figma Primitives. AI 응답 텍스트 블록. `variant` `title-lg`~`caption`. Figma 설명상 컴포넌트보다 글자 스타일 조합에 가까움 → 컴포넌트로 만들지 5번 작업 전 결정 |
+| GlobalNav | `../patterns/GlobalNav/` (새 폴더) | — | — | 초안 | Figma Patterns. 상단 GNB(로고 + 사용자 메뉴). BrandMark·UserProfile 사용 |
+| NavItem | `../patterns/NavItem/` (새 폴더) | — | — | 초안 | Figma Patterns. 사이드바 1차 메뉴. `state` `active` → `aria-current` |
+| SectionLabel | `../patterns/SectionLabel/` (새 폴더) | — | — | 초안 | Figma Patterns. 사이드바 그룹 제목 |
+| QuickItem | `../patterns/QuickItem/` (새 폴더) | — | — | 초안 | Figma Patterns. 사이드바 최근 빠른 대화 항목 |
+| WorkItem | `../patterns/WorkItem/` (새 폴더) | — | — | 초안 | Figma Patterns. 사이드바 진행 중인 업무 항목. StatusDot 사용 |
+| UserProfile | `../patterns/UserProfile/` (새 폴더) | — | — | 초안 | Figma Patterns. GNB 사용자 메뉴(아바타 + 이름 + chevron). 펼쳐지는 메뉴는 Figma에 디자인 없음 |
+| WorkspaceTab | `../patterns/WorkspaceTab/` (새 폴더) | — | — | 초안 | Figma Patterns. 워크스페이스 문서 탭. `type` `tab`·`add`. RemoveButton 사용. 기존 Tabs와 모양·용도가 달라 따로 둠 |
+| ConversationHeader | `../patterns/ConversationHeader/` (새 폴더) | — | — | 초안 | Figma Patterns. 대화 화면 상단 헤더(68px) |
+| CanvasHeader | `../patterns/CanvasHeader/` (새 폴더) | — | — | 초안 | Figma Patterns. 캔버스 화면 상단 헤더(68px). PanelControls 사용 |
+| PanelControls | `../patterns/PanelControls/` (새 폴더) | — | — | 초안 | Figma Patterns. 패널 확대·닫기 아이콘 버튼 묶음 |
+| Composer | `../patterns/Composer/` (새 폴더) | — | — | 초안 | Figma Patterns. 하단 입력창(첨부·입력·음성·전송). `state` `active`는 입력값이 있으면 자동 |
+| ChatMessage | `../patterns/ChatMessage/` (새 폴더) | — | — | 초안 | Figma Patterns. 사용자 말풍선. `role` `user`만 있음 |
+| SuggestedAction | `../patterns/SuggestedAction/` (새 폴더) | — | — | 초안 | Figma Patterns. AI 추천 다음 행동 버튼 |
+| QuickPrompt | `../patterns/QuickPrompt/` (새 폴더) | — | — | 초안 | Figma Patterns. 새 업무 화면의 빠른 프롬프트 버튼 |
+| PromptCard | `../patterns/PromptCard/` (새 폴더) | — | — | 초안 | Figma Patterns. 새 업무 시작 화면의 추천 프롬프트 카드 (2열, 간격 12) |
+| WorkCard | `../patterns/WorkCard/` (새 폴더) | — | — | 초안 | Figma Patterns. 업무 카드(고객·업무명, 상태·날짜, 이어서 진행 버튼). 기존 Card로 조합할지 5번 작업 전 결정 |
+| InteractiveCard | `../patterns/InteractiveCard/` (새 폴더) | — | — | 초안 | Figma Patterns. 선택형 결과 카드(설계안 등). `state` `active` → 선택됨 |
+| EvidenceCard | `../patterns/EvidenceCard/` (새 폴더) | — | — | 초안 | Figma Patterns. AI 판단 근거 카드(근거 문장 + 펼치기). 기존 Collapsible 사용 검토 |
+| PriorityCard | `../patterns/PriorityCard/` (새 폴더) | — | — | 초안 | Figma Patterns. 브리핑 우선순위 카드(순번 + 할 일 + 바로가기). CountBadge·LinkButton 사용 |
+| SuggestionHeader | `../patterns/SuggestionHeader/` (새 폴더) | — | — | 초안 | Figma Patterns. AI 제안 카드 머리(브랜드 아이콘 + 질문 + AI 제안 배지) |
+| InfoRow | `../patterns/InfoRow/` (새 폴더) | — | — | 초안 | Figma Patterns. 키-값 정보 행(키 폭 고정). 제안 카드·상세 패널 |
 
 > `비고`: 검증에 실패하면 실패한 검사와 이유를 적습니다(`AGENTS.md` 6장 7번). 없으면 `—`.
 >

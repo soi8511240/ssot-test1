@@ -5,6 +5,23 @@
 
 ---
 
+## 2026-12-07 (월)
+
+### 1. 새 디자인 원본 적용 (Figma `Test-AI-Native-Sales`)
+
+- [x] 1) 디자인 원본 지정 — `docs/requirements.md` 2장
+- [x] 2) 토큰 — `design_token.md` → `_color.css`·`_font.css` → 가이드
+- [x] 3) `component_token.md`를 새 Props 이름 체계(tone·variant·size·shape, Figma state → 코드 처리)로 정리
+- [x] 4) 화면 분석 — `components.md`에 `임시` 행 추가 → 12-07 전부 승인, `초안`
+- [ ] 5) 공통 컴포넌트 + 가이드
+- [ ] 6) 페이지
+
+> **원칙:** 순서대로 한 개씩 진행. Figma에서 내보낸 4개 파일(`components.manifest.json`·`components.md`·`tokens.json`·`tokens.md`, 다운로드 폴더 `20261207_121934`)은 참고 자료로만 쓰고, 공식 원본(SSOT)은 지금의 md 문서 체계를 유지
+>
+> **12-07 진행:** 1)은 한 번 작성했다가 되돌림. 2·3·5를 함께 하기로 하고 질문으로 정한 것: 범위 Primitives+Patterns 45개, 이름은 Figma 이름으로 교체(쓰는 곳도 수정), 다크모드는 보류(라이트만), 폰트는 `@fontsource-variable/noto-sans-kr` 설치, 에셋은 Figma 것으로 교체, Figma에 없는 기존 컴포넌트 25개는 새 토큰으로 맞춤. 남은 질문: 간격 규칙(3단계 ↔ Figma 12단계)
+>
+> **12-07 3) 완료:** Figma에 없는 기존 토큰은 `component_token.md` 8장 별도 표로 분리, 문서만 수정(코드 Props·`docs/components/*.md`는 5)에서)
+
 ## 2026-12-03 (목)
 
 ### 1. 프롬프트 가이드 작성
