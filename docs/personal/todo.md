@@ -28,7 +28,7 @@
 - [x] 1) 패키지 조사 — 공식 패키지 이름·버전, React 렌더러 여부, React 19·Vite 7 호환 → 설치 이유·영향 정리, 승인
 - [x] 2) 설치 — `pnpm add`, `docs/stack.md` 1장 표 갱신 + history 기록 → 빌드·린트 → 커밋
 - [x] 3) 폴더 위치 — 어댑터·카탈로그·목업 JSON 둘 곳 (새 폴더는 승인) → 12-07 A안: `src/a2ui/`(catalog·A2uiView·mocks) + `src/publish/pages/a2ui/demo.tsx`
-- [ ] 4) 화면 분석(매핑) — a2ui 컴포넌트 ↔ 기존 공통 컴포넌트 대조표, 부족한 것 `components.md`에 `임시` (코드 없음) → 승인 후 `초안`
+- [x] 4) 화면 분석(매핑) — a2ui 컴포넌트 ↔ 기존 공통 컴포넌트 대조표, 부족한 것 `components.md`에 `임시` (코드 없음) → 승인 후 `초안`
 - [ ] 5) 구현 — 카탈로그 매핑, 목업 JSON으로 그리는 데모 페이지, 퍼블리싱 목록·가이드 등록, `docs/components/{이름}.md`
 - [ ] 6) 검증·커밋 — 빌드·린트, 7.2 수동 검수, 작업 단위로 커밋 (푸시는 요청 시)
 
@@ -48,6 +48,8 @@
 > - 대조표는 `docs/a2ui.md`(새 문서, `임시`)에 작성
 > - `a2ui.md` 3장 Props 대응(Button·TextField) 제안대로 확인
 > - 남은 것: Patterns 1~2개 고르기, `임시` 5행 승인, `AGENTS.md` 5장 SSOT 표에 `a2ui.md` 추가 여부
+>
+> **12-07 4) 완료:** Patterns는 PriorityCard·SuggestedAction 2개(데모 시나리오: AI 브리핑), a2ui 전용 5행 전부 승인 → `초안`(List는 TextList와 따로 둠), `AGENTS.md` 5장 SSOT 표에는 `a2ui.md`를 추가하지 않음 (데모 실험이라 `AGENTS.md`는 그대로, `components.md` Row 비고에서 `a2ui.md`를 가리킴)
 >
 > **12-07 1) 조사 결과 (승인, 2) 설치 완료):** `@a2ui/react` + `@a2ui/web_core` 0.17.0 (12-01 배포, Google a2ui-project, Apache-2.0)
 >
