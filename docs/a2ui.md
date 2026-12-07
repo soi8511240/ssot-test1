@@ -32,11 +32,11 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 | Tabs | Tabs | 그대로 | 임시 |
 | Text | AiMessage | `variant: body` → `body`, `caption` → `caption`. 마크다운 제목은 AiMessage 제목 variant로 | 초안 |
 | TextField | TextField / Textarea | 3장 Props 대응 | 초안 / 임시 |
-| Row | Row (a2ui 전용, 새로) | 가로 배치. `justify`·`align` 전달 | 임시 |
-| Column | Column (a2ui 전용, 새로) | 세로 배치. `justify`·`align` 전달 | 임시 |
-| List | List (a2ui 전용, 새로) | 반복 항목. `direction`·`align` 전달 | 임시 |
-| Divider | Divider (a2ui 전용, 새로) | `axis` `horizontal`·`vertical` | 임시 |
-| Image | Image (a2ui 전용, 새로) | `fit`(object-fit)·`variant`(크기) 전달 | 임시 |
+| Row | Row (a2ui 전용, 새로) | 가로 배치. `justify`·`align` 전달 | 초안 |
+| Column | Column (a2ui 전용, 새로) | 세로 배치. `justify`·`align` 전달 | 초안 |
+| List | List (a2ui 전용, 새로) | 반복 항목. `direction`·`align` 전달. 기존 TextList(마커가 붙는 글 목록)와 용도가 달라 따로 둠 | 초안 |
+| Divider | Divider (a2ui 전용, 새로) | `axis` `horizontal`·`vertical` | 초안 |
+| Image | Image (a2ui 전용, 새로) | `fit`(object-fit)·`variant`(크기) 전달 | 초안 |
 | AudioPlayer | — | **데모에서 제외** (디자인 원본에 없음) | — |
 | Video | — | **데모에서 제외** (디자인 원본에 없음) | — |
 
@@ -54,5 +54,12 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 
 ## 4. 커스텀 카탈로그 (Figma Patterns)
 
-- 기본 카탈로그 밖의 Figma Patterns는 **1~2개만** 커스텀 컴포넌트로 등록합니다.
-- 후보: PriorityCard, SuggestedAction (미정, 데모 시나리오를 정할 때 고름)
+- 기본 카탈로그 밖의 Figma Patterns는 아래 **2개만** 커스텀 컴포넌트로 등록합니다.
+- 데모 시나리오: AI 브리핑. 에이전트가 우선순위 카드 목록과 다음 행동 버튼을 보냅니다.
+
+| 커스텀 컴포넌트 | 공통 컴포넌트 | 쓰임 | 공통 컴포넌트 상태 |
+| --- | --- | --- | --- |
+| PriorityCard | PriorityCard (Figma Patterns) | 브리핑 우선순위 카드(순번 + 할 일 + 바로가기) | 초안 |
+| SuggestedAction | SuggestedAction (Figma Patterns) | AI 추천 다음 행동 버튼 | 초안 |
+
+- Props(Zod 스키마) 대응은 5번 구현 때 이 장에 적습니다.
