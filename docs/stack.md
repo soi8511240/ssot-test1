@@ -80,6 +80,10 @@ src/
 │   ├── layout/                  # RootLayout, DefaultLayout, pageLayoutBasic/
 │   ├── ui/                      # 공통 UI(Figma Primitives 포함): {Name}/{Name}.tsx + 스타일 파일, index.ts에서 export
 │   └── patterns/                # Figma Patterns: ui 컴포넌트를 조합한 공통 컴포넌트, 구조는 ui와 같음, index.ts에서 export
+├── a2ui/                        # a2ui 데모 전용 (공통 컴포넌트 아님)
+│   ├── catalog/                 # a2ui 컴포넌트 ↔ 공통 컴포넌트 매핑 (커스텀 카탈로그)
+│   ├── A2uiView.tsx             # 어댑터: MessageProcessor + A2uiSurface 연결
+│   └── mocks/                   # 목업 에이전트 메시지 JSON
 ├── hooks/                       # 공통 커스텀 훅 (useXxx.ts)
 ├── lib/utils.ts                 # cn() 등 공통 유틸
 ├── assets/
@@ -88,6 +92,7 @@ src/
 │   └── styles/                  # global.css, _font/_color/_base/_layout.css, _mixin/common/contents.scss
 └── publish/
     ├── pages/                   # 퍼블리싱 페이지 (자동 라우팅)
+    │   └── a2ui/                # a2ui 데모 페이지 (demo.tsx → /publish/a2ui/demo)
     └── guide/                   # 퍼블리싱 가이드
         ├── Guide.tsx            # 가이드 셸 (헤더·검색·사이드바·다크모드)
         ├── PublishingList.tsx   # 퍼블리싱 목록 화면 (/guide/ialist)
