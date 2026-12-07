@@ -13,7 +13,7 @@
 - [x] 2) 토큰 — `design_token.md` → `_color.css`·`_font.css` → 가이드
 - [x] 3) `component_token.md`를 새 Props 이름 체계(tone·variant·size·shape, Figma state → 코드 처리)로 정리
 - [x] 4) 화면 분석 — `components.md`에 `임시` 행 추가 → 12-07 전부 승인, `초안`
-- [ ] 5) 공통 컴포넌트 + 가이드
+- [x] 5) 공통 컴포넌트 + 가이드 — Primitives 16·Patterns 21 추가, 기존 9개 수정 (7.2 수동 검수 남음)
 - [ ] 6) 페이지
 
 > **원칙:** 순서대로 한 개씩 진행. Figma에서 내보낸 4개 파일(`components.manifest.json`·`components.md`·`tokens.json`·`tokens.md`, 다운로드 폴더 `20261207_121934`)은 참고 자료로만 쓰고, 공식 원본(SSOT)은 지금의 md 문서 체계를 유지
