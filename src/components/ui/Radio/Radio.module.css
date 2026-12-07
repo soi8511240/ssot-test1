@@ -24,9 +24,9 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  border: 1px solid var(--line02);
+  border: 1px solid var(--color-border-default);
   border-radius: 9999px;
-  background-color: var(--font-w);
+  background-color: var(--color-bg-canvas);
   color: transparent;
   outline: none;
   cursor: pointer;
@@ -37,47 +37,47 @@
     box-shadow 150ms ease;
 
   &:hover {
-    border-color: var(--font-b);
+    border-color: var(--color-border-active);
   }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 3px 2px color-mix(in srgb, var(--primary) 60%, transparent);
+    box-shadow: 0 0 3px 2px color-mix(in srgb, var(--color-border-brand) 60%, transparent);
   }
 
   &[aria-invalid="true"] {
-    border-color: var(--red);
+    border-color: var(--color-border-error);
   }
 
   &[data-state="checked"] {
-    border-color: var(--font-b);
-    background-color: var(--font-b);
-    color: var(--font-w);
+    border-color: var(--color-border-active);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
   }
 
   &[data-state="checked"]:hover {
-    border-color: var(--font-b);
-    background-color: var(--font-b);
+    border-color: var(--color-border-active);
+    background-color: var(--color-bg-inverse);
   }
 
   &[data-state="checked"][aria-invalid="true"] {
-    border-color: var(--red);
-    background-color: var(--red);
-    color: var(--font-w);
+    border-color: var(--color-border-error);
+    background-color: var(--color-status-danger-base);
+    color: var(--color-text-inverse);
   }
 
   &:disabled,
   &[data-disabled] {
     cursor: not-allowed;
-    border-color: var(--line02);
-    background-color: var(--line01);
+    border-color: var(--color-border-default);
+    background-color: var(--color-bg-neutral);
   }
 
   &[data-state="checked"]:disabled,
   &[data-state="checked"][data-disabled] {
-    border-color: var(--btn-g);
-    background-color: var(--btn-g);
-    color: var(--font-w);
+    border-color: var(--color-border-strong);
+    background-color: var(--color-bg-disabled);
+    color: var(--color-text-inverse);
   }
 }
 
@@ -96,7 +96,7 @@
 }
 
 .radioLabel {
-  color: var(--font-b);
+  color: var(--color-text-primary);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;

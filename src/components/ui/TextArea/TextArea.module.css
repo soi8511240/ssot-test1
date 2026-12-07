@@ -3,10 +3,10 @@
   width: 100%;
   min-height: 64px;
   padding: 8px 12px;
-  border: 1px solid var(--line02, #d1d5db);
+  border: 1px solid var(--color-border-default);
   border-radius: 8px;
   background-color: transparent;
-  color: var(--font-b, #111827);
+  color: var(--color-text-primary);
   font-size: 14px;
   line-height: 20px;
   outline: none;
@@ -15,17 +15,17 @@
     background-color 150ms ease, color 150ms ease;
 
   &::placeholder {
-    color: var(--font-g, #6b7280);
+    color: var(--color-text-placeholder);
   }
 
   &:focus-visible {
-    border-color: var(--primary, #2563eb);
+    border-color: var(--color-border-brand);
     box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.75),
       0 0 0 3px rgba(37, 99, 235, 0.18);
   }
 
   &[aria-invalid="true"] {
-    border-color: var(--red, #dc2626);
+    border-color: var(--color-border-error);
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
   }
 

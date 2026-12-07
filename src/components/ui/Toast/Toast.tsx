@@ -39,9 +39,9 @@ const Toast = React.forwardRef<HTMLElement, ToastProps>(
         }}
         style={
           {
-            "--normal-bg": "var(--bg-base)",
-            "--normal-text": "var(--font-b)",
-            "--normal-border": "var(--line02)",
+            "--normal-bg": "var(--color-bg-canvas)",
+            "--normal-text": "var(--color-text-primary)",
+            "--normal-border": "var(--color-border-default)",
             "--border-radius": "8px",
           } as React.CSSProperties
         }

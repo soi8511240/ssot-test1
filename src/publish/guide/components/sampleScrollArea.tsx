@@ -76,7 +76,7 @@ function buildPlaygroundCode(
     : "";
 
   return `// items: 항목 ${itemCount}개
-<ScrollArea${typeProp}${delayProp} className="h-64 w-full max-w-md rounded-lg border bg-base">
+<ScrollArea${typeProp}${delayProp} className="h-64 w-full max-w-md rounded-sm border bg-bg-canvas">
   <div className="${innerClass}">
     {items.map((item) => (
       <div key={item} className="${rowClass}">
@@ -196,7 +196,7 @@ function ScrollAreaPlayground() {
       <ScrollArea
         type={scrollType}
         scrollHideDelay={scrollHideDelayNumber}
-        className="h-64 w-full max-w-md rounded-lg border bg-base"
+        className="h-64 w-full max-w-md rounded-sm border bg-bg-canvas"
       >
         <div className={hasHorizontalBar ? "w-max p-4" : "p-4"}>
           {items.map((item) => (
@@ -204,8 +204,8 @@ function ScrollAreaPlayground() {
               key={item}
               className={
                 hasHorizontalBar
-                  ? "whitespace-nowrap border-b py-2 text-sm text-font-b last:border-0"
-                  : "border-b py-2 text-sm text-font-b last:border-0"
+                  ? "whitespace-nowrap border-b py-2 text-sm text-text-primary last:border-0"
+                  : "border-b py-2 text-sm text-text-primary last:border-0"
               }
             >
               {hasHorizontalBar ? `${item} · ${LONG_ROW_SUFFIX}` : item}
@@ -229,7 +229,7 @@ function SampleScrollAreaPage() {
           title="Vertical Scroll"
           description="컨테이너 높이를 초과하는 목록에 수직 스크롤을 적용합니다."
           code={`
-  <ScrollArea className="h-64 rounded-lg border bg-base">
+  <ScrollArea className="h-64 rounded-sm border bg-bg-canvas">
     <div className="p-4">
       {items.map((item, index) => (
         <div key={index} className="border-b  py-2 text-sm last:border-0">
@@ -240,7 +240,7 @@ function SampleScrollAreaPage() {
   </ScrollArea>
           `}
         >
-          <ScrollArea className="h-64 rounded-lg border bg-base">
+          <ScrollArea className="h-64 rounded-sm border bg-bg-canvas">
             <div className="p-4">
               {loremItems.map((item, index) => (
                 <div
@@ -262,10 +262,10 @@ function SampleScrollAreaPage() {
           title="Horizontal Scroll"
           description="컨테이너 너비를 초과하는 콘텐츠에 수평 스크롤을 적용합니다."
           code={`
-  <ScrollArea className="w-full rounded-lg border bg-base">
+  <ScrollArea className="w-full rounded-sm border bg-bg-canvas">
     <div className="flex gap-4 p-4" style={{ width:"max-content" }}>
       {cards.map((card) => (
-        <div key={card} className="w-40 shrink-0 rounded-lg border p-4">
+        <div key={card} className="w-40 shrink-0 rounded-sm border p-4">
           {card}
         </div>
       ))}
@@ -274,12 +274,12 @@ function SampleScrollAreaPage() {
   </ScrollArea>
           `}
         >
-          <ScrollArea className="w-full rounded-lg border bg-base">
+          <ScrollArea className="w-full rounded-sm border bg-bg-canvas">
             <div className="flex gap-4 p-4" style={{ width: "max-content" }}>
               {Array.from({ length: 12 }, (_, i) => (
                 <div
                   key={i}
-                  className="flex h-24 w-40 shrink-0 flex-col items-center justify-center rounded-lg border  bg-box p-4"
+                  className="flex h-24 w-40 shrink-0 flex-col items-center justify-center rounded-sm border  bg-bg-subtle p-4"
                 >
                   <div className="text-xs font-medium text-slate-500">카드</div>
                   <div className="mt-1 text-lg font-semibold text-slate-800">
@@ -297,15 +297,15 @@ function SampleScrollAreaPage() {
           title="Text Content"
           description="긴 텍스트 블록을 고정 높이 영역 안에서 스크롤하여 확인합니다."
           code={`
-  <ScrollArea className="h-40 rounded-lg border bg-base">
-    <p className="p-4 text-sm leading-7 text-font-g whitespace-pre-line">
+  <ScrollArea className="h-40 rounded-sm border bg-bg-canvas">
+    <p className="p-4 text-sm leading-7 text-text-tertiary whitespace-pre-line">
       {longText}
     </p>
   </ScrollArea>
           `}
         >
-          <ScrollArea className="h-40 rounded-lg border bg-base">
-            <p className="whitespace-pre-line p-4 text-sm leading-7 text-font-g">
+          <ScrollArea className="h-40 rounded-sm border bg-bg-canvas">
+            <p className="whitespace-pre-line p-4 text-sm leading-7 text-text-tertiary">
               {loremText}
             </p>
           </ScrollArea>
@@ -316,7 +316,7 @@ function SampleScrollAreaPage() {
           title="Both Directions"
           description="수직, 수평 스크롤을 모두 사용하는 넓은 콘텐츠 영역 예시입니다."
           code={`
-  <ScrollArea className="h-52 w-full rounded-lg border">
+  <ScrollArea className="h-52 w-full rounded-sm border">
     <div className="p-4" style={{ width:"1400px" }}>
       {rows.map((row, i) => (
         <div key={i} className="flex gap-4 border-b  py-2 last:border-0">
@@ -330,7 +330,7 @@ function SampleScrollAreaPage() {
   </ScrollArea>
           `}
         >
-          <ScrollArea className="h-52 w-full rounded-lg border bg-base">
+          <ScrollArea className="h-52 w-full rounded-sm border bg-bg-canvas">
             <div className="p-4" style={{ width: "1400px" }}>
               <div className="mb-2 flex gap-4 border-b  pb-2">
                 {["번호", "이름", "부서", "직급", "이메일", "상태"].map(
@@ -349,20 +349,20 @@ function SampleScrollAreaPage() {
                   key={i}
                   className="flex gap-4 border-b  py-2 last:border-0"
                 >
-                  <div className="w-32 shrink-0 text-sm text-font-g">
+                  <div className="w-32 shrink-0 text-sm text-text-tertiary">
                     {String(i + 1).padStart(3, "0")}
                   </div>
                   <div className="w-32 shrink-0 text-sm text-slate-800">
                     홍길동 {i + 1}
                   </div>
-                  <div className="w-32 shrink-0 text-sm text-font-g">
+                  <div className="w-32 shrink-0 text-sm text-text-tertiary">
                     {
                       ["개발팀", "기획팀", "디자인팀", "QA팀", "인프라팀"][
                         i % 5
                       ]
                     }
                   </div>
-                  <div className="w-32 shrink-0 text-sm text-font-g">
+                  <div className="w-32 shrink-0 text-sm text-text-tertiary">
                     {["사원", "대리", "과장", "차장", "부장"][i % 5]}
                   </div>
                   <div className="w-32 shrink-0 text-sm text-slate-500">
@@ -375,7 +375,7 @@ function SampleScrollAreaPage() {
                           ? "bg-green-100 text-green-700"
                           : i % 3 === 1
                             ? "bg-yellow-100 text-yellow-700"
-                            : "bg-slate-100 text-font-g"
+                            : "bg-slate-100 text-text-tertiary"
                       }`}
                     >
                       {i % 3 === 0 ? "활성" : i % 3 === 1 ? "대기" : "비활성"}

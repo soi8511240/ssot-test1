@@ -9,9 +9,9 @@
 .guide-title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--font-b);
+  color: var(--color-text-primary);
   padding: 0.75rem;
-  border-bottom: 1px solid var(--line01);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .guide-content {
@@ -22,13 +22,13 @@
   margin-bottom: 0.75rem;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
-  background-color: var(--bg-base);
+  background-color: var(--color-bg-canvas);
   overflow-y: auto;
   flex: 1;
 }
 
 /* Hooks 샘플: useHtmlRootClass — <html>에 붙는 클래스 시각 확인 */
 html.publish-template-html-root-demo {
-  outline: 3px solid var(--color-primary, #3b82f6);
+  outline: 3px solid var(--color-border-brand);
   outline-offset: -3px;
 }

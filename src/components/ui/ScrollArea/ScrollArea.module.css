@@ -39,5 +39,5 @@
   position: relative;
   flex: 1;
   border-radius: 9999px;
-  background-color: var(--line02, #e2e8f0);
+  background-color: var(--color-border-default);
 }

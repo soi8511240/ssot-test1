@@ -53,7 +53,7 @@ const yScale = scaleLinear({
 /** 범례 (visx는 범례를 기본으로 주지 않아 직접 만듭니다) */
 function ChartLegend({ items }: { items: readonly { name: string; color: string }[] }) {
   return (
-    <ul className="flex flex-wrap justify-center gap-4 text-sm text-font-g">
+    <ul className="flex flex-wrap justify-center gap-4 text-sm text-text-tertiary">
       {items.map((item) => (
         <li key={item.name} className="flex items-center gap-2">
           <svg width="12" height="12" aria-hidden="true">

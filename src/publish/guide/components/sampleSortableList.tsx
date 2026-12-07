@@ -44,7 +44,7 @@ ${itemLines}
   onReorder={setItems}
   className="w-full max-w-md"
   renderItem={({ item, dragHandleProps }) => (
-    <div className="flex items-center gap-2 rounded-md border border-line02 bg-base px-4 py-2">
+    <div className="flex items-center gap-2 rounded-xs border border-border-default bg-bg-canvas px-4 py-2">
       <button
         type="button"
         className={sortableListDragHandleClassName}
@@ -53,7 +53,7 @@ ${itemLines}
       >
         <GripVertical size={18} aria-hidden />
       </button>
-      <span className="text-sm font-medium text-font-b">{item.label}</span>
+      <span className="text-sm font-medium text-text-primary">{item.label}</span>
     </div>
   )}
 />`;
@@ -129,7 +129,7 @@ function SortableListPlayground() {
           onReorder={handleReorderList}
           className="w-full max-w-md"
           renderItem={({ item, dragHandleProps }) => (
-            <div className="flex items-center gap-2 rounded-md border border-line02 bg-base px-4 py-2">
+            <div className="flex items-center gap-2 rounded-xs border border-border-default bg-bg-canvas px-4 py-2">
               <button
                 type="button"
                 className={sortableListDragHandleClassName}
@@ -138,14 +138,14 @@ function SortableListPlayground() {
               >
                 <GripVertical size={18} aria-hidden />
               </button>
-              <span className="text-sm font-medium text-font-b">
+              <span className="text-sm font-medium text-text-primary">
                 {item.label}
               </span>
             </div>
           )}
         />
       ) : (
-        <p className="text-sm text-font-g">
+        <p className="text-sm text-text-tertiary">
           표시할 항목이 없습니다. Controls에서 items를 켜 주세요.
         </p>
       )}
@@ -204,7 +204,7 @@ const [items, setItems] = useState<Task[]>([...]);
   items={items}
   onReorder={setItems}
   renderItem={({ item, dragHandleProps, isDragging }) => (
-    <div className={cn("flex items-center gap-2 rounded border p-3", isDragging && "bg-muted")}>
+    <div className={cn("flex items-center gap-2 rounded-2xs border p-3", isDragging && "bg-muted")}>
       <button
         type="button"
         className={sortableListDragHandleClassName}
@@ -255,10 +255,10 @@ const [items, setItems] = useState<Task[]>([...]);
                 return (
                   <div
                     className={
-                      "bg-card flex items-center gap-3 rounded-md border px-3 py-2.5 shadow-sm " +
-                      (isDragging ? "ring-primary ring-2 ring-offset-2 " : "") +
+                      "bg-card flex items-center gap-3 rounded-xs border px-3 py-2.5 shadow-sm " +
+                      (isDragging ? "ring-border-brand ring-2 ring-offset-2 " : "") +
                       (isSelected && !isDragging
-                        ? "bg-muted/60 ring-primary ring-2 ring-offset-2 "
+                        ? "bg-muted/60 ring-border-brand ring-2 ring-offset-2 "
                         : "")
                     }
                     aria-selected={isSelected}
@@ -267,7 +267,7 @@ const [items, setItems] = useState<Task[]>([...]);
                       type="button"
                       className={
                         sortableListDragHandleClassName +
-                        " text-muted-foreground hover:text-foreground inline-flex shrink-0 rounded p-1"
+                        " text-muted-foreground hover:text-foreground inline-flex shrink-0 rounded-2xs p-1"
                       }
                       {...dragHandleProps}
                       aria-label={`${item.label} 순서 변경`}
@@ -276,7 +276,7 @@ const [items, setItems] = useState<Task[]>([...]);
                     </button>
                     <button
                       type="button"
-                      className="hover:bg-muted/80 flex items-center min-h-9 min-w-0 flex-1 rounded px-1 py-0.5 text-left text-sm font-medium"
+                      className="hover:bg-muted/80 flex items-center min-h-9 min-w-0 flex-1 rounded-2xs px-1 py-0.5 text-left text-sm font-medium"
                       onClick={() => setSelectedId(item.id)}
                       aria-pressed={isSelected}
                       aria-label={`${item.label} 선택`}

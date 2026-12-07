@@ -7,3 +7,4 @@
 | 2026-12-02 | 상태를 `초안` → `확정`으로 올림. 걸린 보류: P13(반응형 기준 폭) | 1단계 기반 구축 완료 조건(`docs/phase.md` 5.1)의 확정 대상 문서(사용자 결정) | 96e5cf4 | soi8511240 |
 | 2026-12-03 | 1장 기술 스택 표에 "차트 비교 샘플 (가이드 전용)" 행 추가 (d3, chart.js, visx, echarts, highcharts, apexcharts, nivo, lightweight-charts, victory 및 React 래퍼) | 97be0c3에서 가이드 차트 라이브러리 비교 샘플용으로 `package.json`에 추가된 라이브러리 반영 (사용자 요청) | 46adaa5 | soi8511240 |
 | 2026-12-03 | 3장 폴더 구조 `fonts/` 설명을 `PretendardVariable.woff2` → `NanumSquareNeo-bRg/cBd/dEb.ttf (400·700·800)`로 변경 | 글꼴을 Figma 기준 NanumSquare Neo로 바꾸고 Pretendard 파일을 지움(사용자 승인) | 46adaa5 | soi8511240 |
+| 2026-12-07 | 1장 기술 스택 표에 "글꼴"(`@fontsource-variable/noto-sans-kr` 5.3) 행 추가, 3장 폴더 구조에서 `fonts/` 줄 삭제(NanumSquare Neo TTF 3개 삭제) | 디자인 원본 Figma `Test-AI-Native-Sales`의 글꼴 Noto Sans KR을 패키지로 설치(라이브러리 추가·stack.md 갱신 사용자 승인) | 미커밋 | soi8511240 |

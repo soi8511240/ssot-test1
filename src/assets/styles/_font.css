@@ -1,123 +1,89 @@
 /*
- * 글꼴: Figma Design-test 기준 NanumSquare Neo (네이버 공식 배포본, © NAVER Corp.).
- * 굵기 400·700·800 세 개만 둡니다 (docs/design_token.md 2장).
+ * 글꼴: Figma Test-AI-Native-Sales 기준 Noto Sans KR (docs/design_token.md 2장).
+ * 가변 글꼴 패키지 @fontsource-variable/noto-sans-kr (SIL OFL). 글자 범위별 woff2라 필요한 부분만 받습니다.
+ * 굵기는 350·400·500·700 네 단계만 씁니다.
  */
-@font-face {
-  font-family: "NanumSquare Neo";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("@/assets/fonts/NanumSquareNeo-bRg.ttf") format("truetype");
-}
-@font-face {
-  font-family: "NanumSquare Neo";
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url("@/assets/fonts/NanumSquareNeo-cBd.ttf") format("truetype");
-}
-@font-face {
-  font-family: "NanumSquare Neo";
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  src: url("@/assets/fonts/NanumSquareNeo-dEb.ttf") format("truetype");
-}
-/* static: CSS module에서 var()로 읽으므로 쓰이지 않아도 항상 출력 */
-@theme static {
-  --font-ai: "NanumSquare Neo", -apple-system,
-    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji",
+@import "@fontsource-variable/noto-sans-kr";
+
+:root {
+  --font-family-base: "Noto Sans KR Variable", "Noto Sans KR", -apple-system,
+    BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Segoe UI", Roboto, "Helvetica Neue", "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
 
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-24: 24px;
+  --font-size-32: 32px;
+}
+
+/* static: CSS module에서 var()로 읽으므로 쓰이지 않아도 항상 출력 */
+@theme static {
+  /* 굵기 (Tailwind font-demilight · font-regular · font-medium · font-bold) */
+  --font-weight-demilight: 350;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
   /*
-   * 텍스트 스타일 (Figma 로컬 텍스트 스타일 20개, 이름의 "/"를 "-"로).
-   * Tailwind: text-body-large-bold → 크기·줄 높이·자간·굵기를 한 번에 적용.
-   * CSS module: font-size: var(--text-X); line-height: var(--text-X--line-height);
-   *             letter-spacing: var(--text-X--letter-spacing); font-weight: var(--text-X--font-weight);
-   * 굵기는 400(Regular)·700(Bold)·800(ExtraBold) 세 단계만 씁니다.
-   * 자간 -0.02em = Figma -2% (Figma 글자 폭과 비교해 확정).
+   * 텍스트 스타일 17개 (Figma 이름 "그룹/크기-굵기"의 "/"를 "-"로).
+   * Tailwind: text-body-md-strong → 크기·줄 높이·굵기를 한 번에 적용. 자간은 모두 0.
+   * CSS module: font-size: var(--text-X); line-height: var(--text-X--line-height); font-weight: var(--text-X--font-weight);
    */
-  --text-display-large: 44px;
-  --text-display-large--line-height: 1.4;
-  --text-display-large--letter-spacing: 0;
-  --text-display-large--font-weight: 800;
-  --text-display-medium: 32px;
-  --text-display-medium--line-height: 1.4;
-  --text-display-medium--letter-spacing: 0;
-  --text-display-medium--font-weight: 800;
-  --text-display-small: 28px;
-  --text-display-small--line-height: 1.4;
-  --text-display-small--letter-spacing: 0;
-  --text-display-small--font-weight: 800;
+  --text-display-md-regular: var(--font-size-32);
+  --text-display-md-regular--line-height: 1.3;
+  --text-display-md-regular--font-weight: var(--font-weight-regular);
+  --text-display-md-heavy: var(--font-size-32);
+  --text-display-md-heavy--line-height: 1.3;
+  --text-display-md-heavy--font-weight: var(--font-weight-bold);
+  --text-display-sm-strong: var(--font-size-24);
+  --text-display-sm-strong--line-height: 1.4;
+  --text-display-sm-strong--font-weight: var(--font-weight-medium);
 
-  --text-heading-xlarge: 24px;
-  --text-heading-xlarge--line-height: 1.4;
-  --text-heading-xlarge--letter-spacing: 0;
-  --text-heading-xlarge--font-weight: 800;
-  --text-heading-large: 20px;
-  --text-heading-large--line-height: 1.5;
-  --text-heading-large--letter-spacing: 0;
-  --text-heading-large--font-weight: 800;
-  --text-heading-medium: 18px;
-  --text-heading-medium--line-height: 1.5;
-  --text-heading-medium--letter-spacing: 0;
-  --text-heading-medium--font-weight: 800;
-  --text-heading-small: 16px;
-  --text-heading-small--line-height: 1.5;
-  --text-heading-small--letter-spacing: 0;
-  --text-heading-small--font-weight: 800;
-  --text-heading-xsmall: 14px;
-  --text-heading-xsmall--line-height: 1.5;
-  --text-heading-xsmall--letter-spacing: 0;
-  --text-heading-xsmall--font-weight: 800;
+  --text-heading-md-light: var(--font-size-18);
+  --text-heading-md-light--line-height: 1.42;
+  --text-heading-md-light--font-weight: var(--font-weight-demilight);
+  --text-heading-md-strong: var(--font-size-18);
+  --text-heading-md-strong--line-height: 1.42;
+  --text-heading-md-strong--font-weight: var(--font-weight-medium);
+  --text-heading-md-heavy: var(--font-size-18);
+  --text-heading-md-heavy--line-height: 1.42;
+  --text-heading-md-heavy--font-weight: var(--font-weight-bold);
 
-  --text-body-xlarge: 20px;
-  --text-body-xlarge--line-height: 1.5;
-  --text-body-xlarge--letter-spacing: 0;
-  --text-body-xlarge--font-weight: 400;
-  --text-body-xlarge-bold: 20px;
-  --text-body-xlarge-bold--line-height: 1.5;
-  --text-body-xlarge-bold--letter-spacing: 0;
-  --text-body-xlarge-bold--font-weight: 700;
-  --text-body-large: 16px;
-  --text-body-large--line-height: 1.5;
-  --text-body-large--letter-spacing: -0.02em;
-  --text-body-large--font-weight: 400;
-  --text-body-large-bold: 16px;
-  --text-body-large-bold--line-height: 1.5;
-  --text-body-large-bold--letter-spacing: -0.02em;
-  --text-body-large-bold--font-weight: 700;
-  --text-body-medium: 14px;
-  --text-body-medium--line-height: 1.5;
-  --text-body-medium--letter-spacing: -0.02em;
-  --text-body-medium--font-weight: 400;
-  --text-body-medium-bold: 14px;
-  --text-body-medium-bold--line-height: 1.5;
-  --text-body-medium-bold--letter-spacing: -0.02em;
-  --text-body-medium-bold--font-weight: 700;
-  --text-body-medium-compact: 14px;
-  --text-body-medium-compact--line-height: 1.3;
-  --text-body-medium-compact--letter-spacing: -0.02em;
-  --text-body-medium-compact--font-weight: 400;
-  --text-body-medium-bold-compact: 14px;
-  --text-body-medium-bold-compact--line-height: 1.3;
-  --text-body-medium-bold-compact--letter-spacing: -0.02em;
-  --text-body-medium-bold-compact--font-weight: 700;
-  --text-body-small: 13px;
-  --text-body-small--line-height: 1.5;
-  --text-body-small--letter-spacing: -0.02em;
-  --text-body-small--font-weight: 400;
-  --text-body-small-bold: 13px;
-  --text-body-small-bold--line-height: 1.5;
-  --text-body-small-bold--letter-spacing: -0.02em;
-  --text-body-small-bold--font-weight: 700;
-  --text-body-xsmall: 12px;
-  --text-body-xsmall--line-height: 1.5;
-  --text-body-xsmall--letter-spacing: -0.02em;
-  --text-body-xsmall--font-weight: 400;
-  --text-body-xsmall-bold: 12px;
-  --text-body-xsmall-bold--line-height: 1.5;
-  --text-body-xsmall-bold--letter-spacing: -0.02em;
-  --text-body-xsmall-bold--font-weight: 700;
+  --text-body-lg-light: var(--font-size-16);
+  --text-body-lg-light--line-height: 1.6;
+  --text-body-lg-light--font-weight: var(--font-weight-demilight);
+  --text-body-lg-strong: var(--font-size-16);
+  --text-body-lg-strong--line-height: 1.6;
+  --text-body-lg-strong--font-weight: var(--font-weight-medium);
+  --text-body-md-regular: var(--font-size-14);
+  --text-body-md-regular--line-height: 1.6;
+  --text-body-md-regular--font-weight: var(--font-weight-regular);
+  --text-body-md-strong: var(--font-size-14);
+  --text-body-md-strong--line-height: 1.6;
+  --text-body-md-strong--font-weight: var(--font-weight-medium);
+
+  --text-label-lg-regular: var(--font-size-16);
+  --text-label-lg-regular--line-height: 1.4;
+  --text-label-lg-regular--font-weight: var(--font-weight-regular);
+  --text-label-lg-strong: var(--font-size-16);
+  --text-label-lg-strong--line-height: 1.4;
+  --text-label-lg-strong--font-weight: var(--font-weight-medium);
+  --text-label-md-regular: var(--font-size-14);
+  --text-label-md-regular--line-height: 1.4;
+  --text-label-md-regular--font-weight: var(--font-weight-regular);
+  --text-label-md-strong: var(--font-size-14);
+  --text-label-md-strong--line-height: 1.4;
+  --text-label-md-strong--font-weight: var(--font-weight-medium);
+  --text-label-md-heavy: var(--font-size-14);
+  --text-label-md-heavy--line-height: 1.4;
+  --text-label-md-heavy--font-weight: var(--font-weight-bold);
+  --text-label-sm-regular: var(--font-size-13);
+  --text-label-sm-regular--line-height: 1.4;
+  --text-label-sm-regular--font-weight: var(--font-weight-regular);
+  --text-label-sm-strong: var(--font-size-13);
+  --text-label-sm-strong--line-height: 1.4;
+  --text-label-sm-strong--font-weight: var(--font-weight-medium);
 }

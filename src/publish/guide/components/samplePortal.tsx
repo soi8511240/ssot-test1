@@ -132,7 +132,7 @@ function PortalPlayground() {
         </div>
         <div
           id={PLAYGROUND_TARGET_ID}
-          className="min-h-24 rounded-lg border border-dashed p-4 text-sm text-font-g"
+          className="min-h-24 rounded-sm border border-dashed p-4 text-sm text-text-tertiary"
         >
           id="{PLAYGROUND_TARGET_ID}" 컨테이너
         </div>
@@ -140,8 +140,8 @@ function PortalPlayground() {
           <div
             className={
               isBody
-                ? "fixed right-6 bottom-6 z-50 flex flex-col gap-2 rounded-lg border bg-base p-4 text-font-b"
-                : "mt-2 flex flex-col gap-2 rounded-lg border bg-base p-4 text-font-b"
+                ? "fixed right-6 bottom-6 z-50 flex flex-col gap-2 rounded-sm border bg-bg-canvas p-4 text-text-primary"
+                : "mt-2 flex flex-col gap-2 rounded-sm border bg-bg-canvas p-4 text-text-primary"
             }
           >
             <p>{portalText}</p>
@@ -224,7 +224,7 @@ function SamplePortalPage() {
                   }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <p className="text-font-b font-semibold mb-4">
+                  <p className="text-text-primary font-semibold mb-4">
                     document.body에 마운트된 포탈 콘텐츠입니다.
                   </p>
                   <Button onClick={() => setShowDefault(false)}>닫기</Button>
@@ -257,11 +257,11 @@ function SamplePortalPage() {
             {/* 포탈 타깃 영역 */}
             <div
               id="portal-target-id"
-              className="min-h-10 flex-1 rounded-lg border-2 border-dashed border-blue-300 bg-blue-50 p-3 text-sm text-blue-500"
+              className="min-h-10 flex-1 rounded-sm border-2 border-dashed border-blue-300 bg-status-info-bg p-3 text-sm text-blue-500"
             >
               ← id="portal-target-id" 컨테이너 (여기에 렌더링됩니다)
               <Portal container="#portal-target-id" enabled={showById}>
-                <span className="ml-2 rounded bg-blue-500 px-2 py-0.5 text-xs text-white">
+                <span className="ml-2 rounded-2xs bg-blue-500 px-2 py-0.5 text-xs text-white">
                   #id 포탈 콘텐츠 ✓
                 </span>
               </Portal>
@@ -292,7 +292,7 @@ function SamplePortalPage() {
             {/* 포탈 타깃 영역 */}
             <div
               ref={byClassContainerRef}
-              className="sample-portal-class-target min-h-10 flex-1 rounded-lg border-2 border-dashed border-green-300 bg-green-50 p-3 text-sm text-green-600"
+              className="sample-portal-class-target min-h-10 flex-1 rounded-sm border-2 border-dashed border-green-300 bg-status-success-bg p-3 text-sm text-green-600"
             >
               ← class="sample-portal-class-target" 컨테이너 (여기에
               렌더링됩니다)
@@ -300,7 +300,7 @@ function SamplePortalPage() {
                 container=".sample-portal-class-target"
                 enabled={showByClass}
               >
-                <span className="ml-2 rounded bg-green-500 px-2 py-0.5 text-xs text-white">
+                <span className="ml-2 rounded-2xs bg-green-500 px-2 py-0.5 text-xs text-white">
                   .class 포탈 콘텐츠 ✓
                 </span>
               </Portal>
@@ -379,7 +379,7 @@ const [isOpen, setIsOpen] = useState(false);
                 ? "비활성화 (enabled=false)"
                 : "활성화 (enabled=true)"}
             </Button>
-            <span className="text-sm text-font-g">
+            <span className="text-sm text-text-tertiary">
               현재 상태: enabled=
               <strong
                 className={showDisabled ? "text-green-600" : "text-red-500"}

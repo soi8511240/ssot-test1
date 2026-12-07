@@ -214,8 +214,8 @@ function SampleTextListPage() {
           `}
           >
             <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-lg border border-line01 bg-base p-4">
-                <div className="mb-3 text-sm font-semibold text-font-b">
+              <div className="rounded-sm border border-border-subtle bg-bg-canvas p-4">
+                <div className="mb-3 text-sm font-semibold text-text-primary">
                   dot · sm · gap=12
                 </div>
                 <TextList
@@ -227,8 +227,8 @@ function SampleTextListPage() {
                 />
               </div>
 
-              <div className="rounded-lg border border-line01 bg-base p-4">
-                <div className="mb-3 text-sm font-semibold text-font-b">
+              <div className="rounded-sm border border-border-subtle bg-bg-canvas p-4">
+                <div className="mb-3 text-sm font-semibold text-text-primary">
                   decimal · start=3
                 </div>
                 <TextList
@@ -347,8 +347,8 @@ function SampleTextListPage() {
             description="대형 마커를 사용해 리스트의 시각적 구분을 강화합니다."
           >
             <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-lg border border-line01 bg-base p-4">
-                <div className="mb-3 text-sm font-semibold text-font-b">
+              <div className="rounded-sm border border-border-subtle bg-bg-canvas p-4">
+                <div className="mb-3 text-sm font-semibold text-text-primary">
                   star · lg
                 </div>
                 <TextList
@@ -358,8 +358,8 @@ function SampleTextListPage() {
                   items={["중요 1", "중요 2", "중요 3"]}
                 />
               </div>
-              <div className="rounded-lg border border-line01 bg-base p-4">
-                <div className="mb-3 text-sm font-semibold text-font-b">
+              <div className="rounded-sm border border-border-subtle bg-bg-canvas p-4">
+                <div className="mb-3 text-sm font-semibold text-text-primary">
                   square · lg
                 </div>
                 <TextList

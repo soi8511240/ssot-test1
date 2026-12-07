@@ -9,7 +9,7 @@ export default function SampleFolderStructurePage() {
           title="권장 기본 구조"
           description="트리 구조에서 각 폴더의 역할을 함께 볼 수 있도록 정리했습니다. 폴더 구조만 표시합니다."
         >
-          <pre className="rounded-lg border border-line01 bg-box p-4 text-sm text-font-b leading-7 overflow-x-auto">
+          <pre className="rounded-sm border border-border-subtle bg-bg-subtle p-4 text-sm text-text-primary leading-7 overflow-x-auto">
             {`src/
 ├─ assets/                  # 아이콘, 폰트, 이미지, 스타일 등 정적 리소스
 │  ├─ icons/                # SVG/아이콘 파일

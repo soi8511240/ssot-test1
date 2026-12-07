@@ -9,7 +9,7 @@ function SampleTailwindStrategyPage() {
           title="핵심 원칙"
           description="프로젝트는 SCSS 기반 컴포넌트 스타일을 기본으로 사용하고, 페이지에서 유동성이 큰 표현만 Tailwind 유틸리티 클래스로 보조합니다."
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>`ui/components` 내부 스타일은 기본적으로 SCSS(`.scss`)로 관리합니다.</li>
             <li>
               기존 `module.css` 사용 구간은 점진적으로 일반 SCSS 구조로 통일하는 것을
@@ -36,12 +36,12 @@ function SampleTailwindStrategyPage() {
 }
 
 .buttonPrimary {
-  background: var(--primary);
-  color: var(--font-w);
+  background: var(--color-bg-brand);
+  color: var(--color-text-inverse);
 }
           `}
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>컴포넌트 기본 스타일, variant, size, 상태 스타일</li>
             <li>디자인 토큰(`var(--...)`)과 연동되는 공통 UI 규칙</li>
             <li>여러 페이지에서 재사용되는 클래스</li>
@@ -53,13 +53,13 @@ function SampleTailwindStrategyPage() {
           description="페이지 문맥에 따라 자주 바뀌는 레이아웃/간격/정렬은 JSX className에서 빠르게 조합합니다."
           code={`
 <section className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-  <div className="rounded-lg border border-line01 bg-base p-4">
+  <div className="rounded-sm border border-border-subtle bg-bg-canvas p-4">
     ...
   </div>
 </section>
           `}
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>페이지 단위 레이아웃, 반응형 그리드/간격, 임시 정렬 조정</li>
             <li>컴포넌트 내부가 아닌 화면 조합 레벨의 빠른 스타일링</li>
             <li>한 번성 표현이거나 재사용 가능성이 낮은 스타일</li>
@@ -80,7 +80,7 @@ function SampleTailwindStrategyPage() {
 </div>
           `}
         >
-          <div className="rounded border border-line01 bg-box p-3 text-sm text-font-b">
+          <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3 text-sm text-text-primary">
             정리: <strong>컴포넌트 규칙은 SCSS</strong>,{" "}
             <strong>페이지 유동 배치는 Tailwind className</strong>으로 혼용합니다.
           </div>

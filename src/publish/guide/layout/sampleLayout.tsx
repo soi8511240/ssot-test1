@@ -80,7 +80,7 @@ function ActiveAwareCard3({ label }: { label: string }) {
 function SampleTabContent({ align }: { align?: string }) {
   return (
     <Tabs defaultValue="tab1" type="line">
-      <TabsList className="sticky! top-0 z-10 bg-base">
+      <TabsList className="sticky! top-0 z-10 bg-bg-canvas">
         <TabsTrigger value="tab1">Tab 1</TabsTrigger>
         <TabsTrigger value="tab2">Tab 2</TabsTrigger>
         <TabsTrigger value="tab3">Tab 3</TabsTrigger>
@@ -122,7 +122,7 @@ function SampleLayout() {
             <div className="contentBox flex-1">
               <ScrollArea className="contentBoxScrollArea">
                 <Tabs defaultValue="tab1" type="line">
-                  <TabsList className="sticky! top-0 z-10 bg-base">
+                  <TabsList className="sticky! top-0 z-10 bg-bg-canvas">
                     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
                     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
                     <TabsTrigger value="tab3">Tab 3</TabsTrigger>

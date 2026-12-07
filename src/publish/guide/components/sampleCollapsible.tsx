@@ -341,7 +341,7 @@ const [open, setOpen] = React.useState(false);
               >
                 접기
               </Button>
-              <span className="self-center text-xs text-font-g">
+              <span className="self-center text-xs text-text-tertiary">
                 현재: {controlledOpen ? "열림" : "닫힘"}
               </span>
             </div>

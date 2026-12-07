@@ -291,9 +291,9 @@ function SwiperPlayground() {
         >
           {PLAYGROUND_SLIDES.map((slide, index) => (
             <SwiperSlide key={slide.id}>
-              <div className="bg-container flex h-44 flex-col items-center justify-center rounded-md border border-line02 p-6 text-center">
-                <p className="text-font-g text-xs">#{index}</p>
-                <h3 className="text-font-b text-xl font-bold">{slide.title}</h3>
+              <div className="bg-bg-subtle flex h-44 flex-col items-center justify-center rounded-xs border border-border-default p-6 text-center">
+                <p className="text-text-tertiary text-xs">#{index}</p>
+                <h3 className="text-text-primary text-xl font-bold">{slide.title}</h3>
               </div>
             </SwiperSlide>
           ))}
@@ -472,15 +472,15 @@ import {
                 loop
                 spaceBetween={16}
                 slidesPerView={1}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {slides.map((slide) => (
                   <SwiperSlide key={slide.id}>
-                    <div className="bg-container flex h-56 flex-col items-center justify-center rounded-md border border-line02 p-6 text-center">
-                      <h2 className="text-font-b mb-2 text-xl font-bold">
+                    <div className="bg-bg-subtle flex h-56 flex-col items-center justify-center rounded-xs border border-border-default p-6 text-center">
+                      <h2 className="text-text-primary mb-2 text-xl font-bold">
                         {slide.title}
                       </h2>
-                      <p className="text-font-g text-sm">{slide.desc}</p>
+                      <p className="text-text-tertiary text-sm">{slide.desc}</p>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -539,18 +539,18 @@ import {
                 pagination={{ clickable: true }}
                 spaceBetween={16}
                 slidesPerView={1}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {slides.map((slide) => (
                   <SwiperSlide key={`${slide.id}-autoplay`}>
-                    <div className="bg-container flex h-48 flex-col items-center justify-center rounded-md border border-line02 p-6 text-center">
-                      <p className="text-font-g mb-1 text-xs font-medium uppercase tracking-wide">
+                    <div className="bg-bg-subtle flex h-48 flex-col items-center justify-center rounded-xs border border-border-default p-6 text-center">
+                      <p className="text-text-tertiary mb-1 text-xs font-medium uppercase tracking-wide">
                         Autoplay
                       </p>
-                      <h2 className="text-font-b mb-2 text-xl font-bold">
+                      <h2 className="text-text-primary mb-2 text-xl font-bold">
                         {slide.title}
                       </h2>
-                      <p className="text-font-g text-sm">{slide.desc}</p>
+                      <p className="text-text-tertiary text-sm">{slide.desc}</p>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -612,7 +612,7 @@ const [autoplayRunning, setAutoplayRunning] = useState(true);
             <div className="mb-3 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                className="text-font-b inline-flex h-10 w-10 items-center justify-center rounded-md border border-line02 bg-container hover:bg-base"
+                className="text-text-primary inline-flex h-10 w-10 items-center justify-center rounded-xs border border-border-default bg-bg-subtle hover:bg-bg-canvas"
                 aria-label={
                   autoplayExternalRunning ? "자동재생 정지" : "자동재생 시작"
                 }
@@ -629,7 +629,7 @@ const [autoplayRunning, setAutoplayRunning] = useState(true);
                   <Play className="h-5 w-5" aria-hidden />
                 )}
               </button>
-              <span className="text-font-g text-sm">
+              <span className="text-text-tertiary text-sm">
                 {autoplayExternalRunning
                   ? "재생 중 — 정지하려면 버튼"
                   : "정지됨 — 재생하려면 버튼"}
@@ -650,18 +650,18 @@ const [autoplayRunning, setAutoplayRunning] = useState(true);
                 }}
                 onAutoplayStart={() => setAutoplayExternalRunning(true)}
                 onAutoplayStop={() => setAutoplayExternalRunning(false)}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {slides.map((slide) => (
                   <SwiperSlide key={`${slide.id}-autoplay-toggle`}>
-                    <div className="bg-container flex h-44 flex-col items-center justify-center rounded-md border border-line02 p-6 text-center">
-                      <p className="text-font-g mb-1 text-xs font-medium uppercase tracking-wide">
+                    <div className="bg-bg-subtle flex h-44 flex-col items-center justify-center rounded-xs border border-border-default p-6 text-center">
+                      <p className="text-text-tertiary mb-1 text-xs font-medium uppercase tracking-wide">
                         Autoplay 외부 제어
                       </p>
-                      <h2 className="text-font-b mb-2 text-xl font-bold">
+                      <h2 className="text-text-primary mb-2 text-xl font-bold">
                         {slide.title}
                       </h2>
-                      <p className="text-font-g text-sm">{slide.desc}</p>
+                      <p className="text-text-tertiary text-sm">{slide.desc}</p>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -714,20 +714,20 @@ import {
                   768: { slidesPerView: 2, spaceBetween: 16 },
                   1200: { slidesPerView: 3, spaceBetween: 20 },
                 }}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {productSlides.map((item) => (
                   <SwiperSlide key={item.id}>
-                    <div className="flex h-44 flex-col justify-between rounded-md border border-line02 bg-container p-4">
+                    <div className="flex h-44 flex-col justify-between rounded-xs border border-border-default bg-bg-subtle p-4">
                       <span
                         className={`inline-flex w-fit rounded-full px-2 py-1 text-xs font-semibold ${item.color}`}
                       >
                         PRODUCT
                       </span>
-                      <p className="text-font-b text-lg font-semibold">
+                      <p className="text-text-primary text-lg font-semibold">
                         {item.name}
                       </p>
-                      <p className="text-font-g text-sm">
+                      <p className="text-text-tertiary text-sm">
                         반응형 카드 슬라이드 + autoplay + keyboard 예시
                       </p>
                     </div>
@@ -770,26 +770,26 @@ const [controlledSwiper, setControlledSwiper] =
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                className="rounded-md border border-line02 px-3 py-1.5 text-sm font-medium"
+                className="rounded-xs border border-border-default px-3 py-1.5 text-sm font-medium"
                 onClick={() => controlledSwiper?.slidePrev()}
               >
                 이전
               </button>
               <button
                 type="button"
-                className="rounded-md border border-line02 px-3 py-1.5 text-sm font-medium"
+                className="rounded-xs border border-border-default px-3 py-1.5 text-sm font-medium"
                 onClick={() => controlledSwiper?.slideNext()}
               >
                 다음
               </button>
               <button
                 type="button"
-                className="rounded-md border border-line02 px-3 py-1.5 text-sm font-medium"
+                className="rounded-xs border border-border-default px-3 py-1.5 text-sm font-medium"
                 onClick={() => controlledSwiper?.slideTo(0)}
               >
                 첫 슬라이드
               </button>
-              <span className="text-font-g ml-2 text-sm">
+              <span className="text-text-tertiary ml-2 text-sm">
                 현재 인덱스: {controlledIndex + 1} / {slides.length}
               </span>
             </div>
@@ -802,17 +802,17 @@ const [controlledSwiper, setControlledSwiper] =
                 pagination={{ clickable: true }}
                 spaceBetween={16}
                 slidesPerView={1}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {slides.map((slide, index) => (
                   <SwiperSlide key={`${slide.id}-controlled`}>
-                    <div className="bg-container flex h-44 items-center justify-center rounded-md border border-line02 p-6 text-center">
+                    <div className="bg-bg-subtle flex h-44 items-center justify-center rounded-xs border border-border-default p-6 text-center">
                       <div>
-                        <p className="text-font-g text-xs">#{index + 1}</p>
-                        <h3 className="text-font-b text-xl font-bold">
+                        <p className="text-text-tertiary text-xs">#{index + 1}</p>
+                        <h3 className="text-text-primary text-xl font-bold">
                           {slide.title}
                         </h3>
-                        <p className="text-font-g text-sm">{slide.desc}</p>
+                        <p className="text-text-tertiary text-sm">{slide.desc}</p>
                       </div>
                     </div>
                   </SwiperSlide>
@@ -917,37 +917,37 @@ const [externalSwiper, setExternalSwiper] =
                 }}
                 spaceBetween={16}
                 slidesPerView={1}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {slides.map((slide) => (
                   <SwiperSlide key={`${slide.id}-external-controls`}>
-                    <div className="bg-container flex h-44 flex-col items-center justify-center rounded-md border border-line02 p-6 text-center">
-                      <h3 className="text-font-b text-xl font-bold">
+                    <div className="bg-bg-subtle flex h-44 flex-col items-center justify-center rounded-xs border border-border-default p-6 text-center">
+                      <h3 className="text-text-primary text-xl font-bold">
                         {slide.title}
                       </h3>
-                      <p className="text-font-g text-sm">{slide.desc}</p>
+                      <p className="text-text-tertiary text-sm">{slide.desc}</p>
                     </div>
                   </SwiperSlide>
                 ))}
               </Swiper>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-md border border-line02 bg-container p-2">
+            <div className="mt-3 flex items-center justify-between gap-2 rounded-xs border border-border-default bg-bg-subtle p-2">
               <button
                 ref={externalPrevRef}
                 type="button"
-                className="rounded-md border border-line02 px-3 py-1.5 text-sm font-medium"
+                className="rounded-xs border border-border-default px-3 py-1.5 text-sm font-medium"
               >
                 이전
               </button>
               <div
                 ref={externalPaginationRef}
-                className="[&_.swiper-pagination-bullet]:mx-1 [&_.swiper-pagination-bullet]:h-2 [&_.swiper-pagination-bullet]:w-2 [&_.swiper-pagination-bullet-active]:bg-font-b"
+                className="[&_.swiper-pagination-bullet]:mx-1 [&_.swiper-pagination-bullet]:h-2 [&_.swiper-pagination-bullet]:w-2 [&_.swiper-pagination-bullet-active]:bg-bg-inverse"
               />
               <button
                 ref={externalNextRef}
                 type="button"
-                className="rounded-md border border-line02 px-3 py-1.5 text-sm font-medium"
+                className="rounded-xs border border-border-default px-3 py-1.5 text-sm font-medium"
               >
                 다음
               </button>
@@ -987,19 +987,19 @@ import {
                 autoHeight
                 spaceBetween={16}
                 slidesPerView={1}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {variableHeightSlides.map((slide) => (
                   <SwiperSlide key={slide.id}>
-                    <div className="rounded-md border border-line02 bg-container p-5">
-                      <h3 className="text-font-b mb-3 text-lg font-semibold">
+                    <div className="rounded-xs border border-border-default bg-bg-subtle p-5">
+                      <h3 className="text-text-primary mb-3 text-lg font-semibold">
                         {slide.title}
                       </h3>
                       <div className="space-y-2">
                         {slide.lines.map((line, index) => (
                           <p
                             key={`${slide.id}-${index}`}
-                            className="text-font-g text-sm"
+                            className="text-text-tertiary text-sm"
                           >
                             {line}
                           </p>
@@ -1047,15 +1047,15 @@ import {
                 grabCursor
                 slidesPerView={1.2}
                 spaceBetween={16}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {peekSlides.map((slide) => (
                   <SwiperSlide key={slide.id}>
-                    <div className="rounded-md border border-line02 bg-container p-5">
-                      <h3 className="text-font-b text-lg font-semibold">
+                    <div className="rounded-xs border border-border-default bg-bg-subtle p-5">
+                      <h3 className="text-text-primary text-lg font-semibold">
                         {slide.title}
                       </h3>
-                      <p className="mt-2 text-font-g text-sm">{slide.desc}</p>
+                      <p className="mt-2 text-text-tertiary text-sm">{slide.desc}</p>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -1096,15 +1096,15 @@ import {
                 grabCursor
                 slidesPerView={1.2}
                 spaceBetween={16}
-                className="w-full min-w-0 rounded-lg border border-line02 bg-base p-2"
+                className="w-full min-w-0 rounded-sm border border-border-default bg-bg-canvas p-2"
               >
                 {peekSlides.map((slide) => (
                   <SwiperSlide key={`${slide.id}-right-peek`}>
-                    <div className="rounded-md border border-line02 bg-container p-5">
-                      <h3 className="text-font-b text-lg font-semibold">
+                    <div className="rounded-xs border border-border-default bg-bg-subtle p-5">
+                      <h3 className="text-text-primary text-lg font-semibold">
                         {slide.title}
                       </h3>
-                      <p className="mt-2 text-font-g text-sm">{slide.desc}</p>
+                      <p className="mt-2 text-text-tertiary text-sm">{slide.desc}</p>
                     </div>
                   </SwiperSlide>
                 ))}

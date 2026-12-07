@@ -397,7 +397,7 @@ const [controlled, setControlled] = useState([40]);
     step={1}
     aria-label="제어 슬라이더"
   />
-  <span className="text-sm font-medium text-font-b">
+  <span className="text-sm font-medium text-text-primary">
     값: {controlled[0]}
   </span>
 </div>
@@ -411,7 +411,7 @@ const [controlled, setControlled] = useState([40]);
                 step={1}
                 aria-label="제어 슬라이더"
               />
-              <span className="text-sm font-medium text-font-b">
+              <span className="text-sm font-medium text-text-primary">
                 값: {controlled[0]}
               </span>
             </div>

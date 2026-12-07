@@ -3,5 +3,5 @@
 }
 
 .mixinMaskIconPrimary {
-  @include svg-mask-icon("../icons/close-circle.svg", 20px, var(--primary));
+  @include svg-mask-icon("../icons/close-circle.svg", 20px, var(--color-icon-brand));
 }

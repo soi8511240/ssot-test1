@@ -85,13 +85,13 @@ const handleJumpToSection = (id: string) => {
 </div>
             `}
         >
-          <div className="rounded-lg border border-line02 bg-container/50 p-3">
+          <div className="rounded-sm border border-border-default bg-bg-subtle/50 p-3">
             <div className="flex flex-wrap gap-2">
               {SECTIONS.map((s) => (
                 <button
                   key={`jump-${s.id}`}
                   type="button"
-                  className="rounded-md border border-line02 bg-base px-2.5 py-1 text-xs text-font-b hover:bg-line01"
+                  className="rounded-xs border border-border-default bg-bg-canvas px-2.5 py-1 text-xs text-text-primary hover:bg-bg-neutral"
                   onClick={() => handleJumpToSection(s.id)}
                 >
                   {s.label}으로 이동
@@ -110,7 +110,7 @@ const handleJumpToSection = (id: string) => {
           variant="default"
           size="sm"
         >
-          <TabsList className="sticky top-0 bg-base mb-4 pt-2">
+          <TabsList className="sticky top-0 bg-bg-canvas mb-4 pt-2">
             {SECTIONS.map((s) => (
               <TabsTrigger key={s.id} value={s.id}>
                 <span>{s.label}</span>
@@ -125,19 +125,19 @@ const handleJumpToSection = (id: string) => {
               panelId={s.id}
               className={clsx(
                 SECTION_SCROLL_MARGIN,
-                "rounded-xl border border-line02 bg-container/40 p-6",
+                "rounded-md border border-border-default bg-bg-subtle/40 p-6",
                 i < SECTIONS.length - 1 ? "mb-16" : "pb-24",
               )}
               aria-labelledby={`${s.id}-heading`}
             >
               <h2
                 id={`${s.id}-heading`}
-                className="text-font-b mb-3 text-lg font-bold"
+                className="text-text-primary mb-3 text-lg font-bold"
               >
                 {s.title}
               </h2>
-              <p className="text-font-b/90 leading-relaxed">{s.body}</p>
-              <div className="bg-line01/60 mt-6 h-40 rounded-lg" aria-hidden />
+              <p className="text-text-primary/90 leading-relaxed">{s.body}</p>
+              <div className="bg-bg-neutral/60 mt-6 h-40 rounded-sm" aria-hidden />
             </TabsScrollSpyPanel>
           ))}
         </Tabs>

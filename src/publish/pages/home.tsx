@@ -14,7 +14,7 @@ function Home() {
     <main style={{ display: "grid", gap: 20, padding: 16 }}>
       <section>
         <h1 style={{ margin: "0 0 8px", fontSize: 24, fontWeight: 700 }}>Home</h1>
-        <p style={{ margin: 0, fontSize: 14, color: "var(--font-g)" }}>
+        <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-tertiary)" }}>
           메인 영역에 Swiper 슬라이드 샘플을 적용한 페이지입니다.
         </p>
       </section>
@@ -28,7 +28,7 @@ function Home() {
           spaceBetween={16}
           slidesPerView={1}
           style={{
-            border: "1px solid var(--line02)",
+            border: "1px solid var(--color-border-default)",
             borderRadius: 12,
             background: "var(--base)",
             padding: 8,
@@ -39,7 +39,7 @@ function Home() {
               <article
                 style={{
                   minHeight: 220,
-                  border: "1px solid var(--line02)",
+                  border: "1px solid var(--color-border-default)",
                   borderRadius: 8,
                   background: "var(--container)",
                   display: "grid",
@@ -49,11 +49,11 @@ function Home() {
                 }}
               >
                 <div>
-                  <p style={{ margin: "0 0 8px", fontSize: 12, color: "var(--font-g)" }}>
+                  <p style={{ margin: "0 0 8px", fontSize: 12, color: "var(--color-text-tertiary)" }}>
                     MAIN SWIPER SAMPLE
                   </p>
                   <h2 style={{ margin: "0 0 8px", fontSize: 22 }}>{slide.title}</h2>
-                  <p style={{ margin: 0, fontSize: 14, color: "var(--font-g)" }}>
+                  <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-tertiary)" }}>
                     {slide.desc}
                   </p>
                 </div>

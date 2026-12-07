@@ -16,8 +16,8 @@ function Guide() {
   const guideOutletRef = useRef<HTMLDivElement | null>(null);
   return (
     <div className="flex h-screen flex-col">
-      <header className="flex items-center justify-between gap-4 border-b border-gr01 bg-base px-4 py-3">
-        <NavLink to="/guide/ialist" className="text-primary font-bold shrink-0">
+      <header className="flex items-center justify-between gap-4 border-b border-border-brand bg-bg-canvas px-4 py-3">
+        <NavLink to="/guide/ialist" className="text-text-brand font-bold shrink-0">
           Publish Guide
         </NavLink>
 
@@ -26,22 +26,22 @@ function Guide() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="text-font-b text-sm">다크모드 설정</span>
+          <span className="text-text-primary text-sm">다크모드 설정</span>
           <Switch
             aria-label="다크모드 설정"
             onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
           />
         </div>
       </header>
-      <main className="flex-1 flex gap-4 p-4 bg-line01 overflow-hidden">
-        <aside className="flex flex-col bg-base rounded-2xl w-60">
+      <main className="flex-1 flex gap-4 p-4 bg-bg-neutral overflow-hidden">
+        <aside className="flex flex-col bg-bg-canvas rounded-lg w-60">
           <div className="guide-title">
             <NavLink
               to="/guide/ialist"
               className={({ isActive }) =>
                 [
-                  "rounded px-2 py-1 text-sm flex items-center font-bold justify-between",
-                  isActive ? "bg-primary text-font-w" : "hover:bg-container",
+                  "rounded-2xs px-2 py-1 text-sm flex items-center font-bold justify-between",
+                  isActive ? "bg-bg-brand text-text-inverse" : "hover:bg-bg-subtle",
                 ]
                   .filter(Boolean)
                   .join(" ")
@@ -64,7 +64,7 @@ function Guide() {
                     }`}
                   >
                     {section.label}
-                    <span className="ml-1 text-font-b">({items.length})</span>
+                    <span className="ml-1 text-text-primary">({items.length})</span>
                   </div>
                   {items.map((item, itemIndex) => {
                     // 묶음(navGroup)의 첫 항목 위에 선택되지 않는 묶음 제목을 그립니다.
@@ -74,9 +74,9 @@ function Guide() {
                     return (
                       <div key={item.id} className="contents">
                         {isGroupStart ? (
-                          <div className="flex items-center gap-2 px-2 pt-2 text-sm font-bold text-font-b">
+                          <div className="flex items-center gap-2 px-2 pt-2 text-sm font-bold text-text-primary">
                             <span
-                              className="h-4 w-1 rounded bg-primary"
+                              className="h-4 w-1 rounded-2xs bg-bg-brand"
                               aria-hidden
                             />
                             {item.navGroup}
@@ -91,14 +91,14 @@ function Guide() {
                           }
                           className={({ isActive }) =>
                             [
-                              "rounded px-2 py-1 text-sm text-font-b",
+                              "rounded-2xs px-2 py-1 text-sm text-text-primary",
                               item.navGroup ? "ml-4" : "",
                               item.showExternalIcon
                                 ? "flex items-center justify-between"
                                 : "",
                               isActive
-                                ? "bg-primary text-font-w"
-                                : "hover:bg-container",
+                                ? "bg-bg-brand text-text-inverse"
+                                : "hover:bg-bg-subtle",
                             ]
                               .filter(Boolean)
                               .join(" ")
@@ -120,7 +120,7 @@ function Guide() {
 
         <div
           ref={guideOutletRef}
-          className="relative flex-1 rounded-2xl border border-line02 bg-base overflow-hidden"
+          className="relative flex-1 rounded-lg border border-border-default bg-bg-canvas overflow-hidden"
         >
           <GuideScrollToSearchMatch />
           <Outlet />

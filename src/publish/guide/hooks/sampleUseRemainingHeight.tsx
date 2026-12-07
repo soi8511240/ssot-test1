@@ -38,18 +38,18 @@ const {
 </button>
 <div
   ref={remainingContainerRef}
-  className="rounded-lg border border-line overflow-hidden flex flex-col bg-base"
+  className="rounded-sm border border-line overflow-hidden flex flex-col bg-bg-canvas"
   style={{ height: 320 }}
 >
   <div
     ref={remainingTopRef}
-    className="shrink-0 border-b border-line px-3 flex items-center text-sm text-font-b bg-surface"
+    className="shrink-0 border-b border-line px-3 flex items-center text-sm text-text-primary bg-surface"
     style={{ height: tallHeader ? 72 : 40 }}
   >
     상단 (remainingHeight: {Math.round(remainingHeight)}px)
   </div>
   <div
-    className="min-h-0 overflow-auto p-3 text-sm text-font-g"
+    className="min-h-0 overflow-auto p-3 text-sm text-text-tertiary"
     style={{ height: remainingHeight }}
   >
     {/* 스크롤 본문 */}
@@ -68,18 +68,18 @@ const {
         </Button>
         <div
           ref={remainingContainerRef}
-          className="rounded-lg border border-line overflow-hidden flex flex-col bg-base"
+          className="rounded-sm border border-line overflow-hidden flex flex-col bg-bg-canvas"
           style={{ height: 320 }}
         >
           <div
             ref={remainingTopRef}
-            className="shrink-0 border-b border-line px-3 flex items-center text-sm text-font-b bg-surface"
+            className="shrink-0 border-b border-line px-3 flex items-center text-sm text-text-primary bg-surface"
             style={{ height: tallHeader ? 72 : 40 }}
           >
             상단 (remainingHeight: {Math.round(remainingHeight)}px)
           </div>
           <div
-            className="min-h-0 overflow-auto p-3 text-sm text-font-g"
+            className="min-h-0 overflow-auto p-3 text-sm text-text-tertiary"
             style={{ height: remainingHeight }}
           >
             {Array.from({ length: 40 }, (_, i) => (
@@ -110,15 +110,15 @@ const {
   remainingHeight: viewportRemainingHeight,
 } = useRemainingHeight({ gap: 24, useViewport: true });
 
-<div className="rounded-lg border border-line overflow-hidden flex flex-col bg-base">
+<div className="rounded-sm border border-line overflow-hidden flex flex-col bg-bg-canvas">
   <div
     ref={viewportTopRef}
-    className="shrink-0 border-b border-line px-3 py-3 text-sm text-font-b bg-surface"
+    className="shrink-0 border-b border-line px-3 py-3 text-sm text-text-primary bg-surface"
   >
     뷰포트 기준 상단 (remainingHeight: {Math.round(viewportRemainingHeight)}px)
   </div>
   <div
-    className="min-h-0 overflow-auto p-3 text-sm text-font-g"
+    className="min-h-0 overflow-auto p-3 text-sm text-text-tertiary"
     style={{ height: viewportRemainingHeight }}
   >
     {/* 메인 스크롤 영역 */}
@@ -126,16 +126,16 @@ const {
 </div>
       `}
     >
-      <div className="rounded-lg border border-line overflow-hidden flex flex-col bg-base">
+      <div className="rounded-sm border border-line overflow-hidden flex flex-col bg-bg-canvas">
         <div
           ref={viewportTopRef}
-          className="shrink-0 border-b border-line px-3 py-3 text-sm text-font-b bg-surface"
+          className="shrink-0 border-b border-line px-3 py-3 text-sm text-text-primary bg-surface"
         >
           뷰포트 기준 상단 (remainingHeight:{" "}
           {Math.round(viewportRemainingHeight)}px)
         </div>
         <div
-          className="min-h-0 overflow-auto p-3 text-sm text-font-g"
+          className="min-h-0 overflow-auto p-3 text-sm text-text-tertiary"
           style={{ height: viewportRemainingHeight }}
         >
           {Array.from({ length: 30 }, (_, i) => (

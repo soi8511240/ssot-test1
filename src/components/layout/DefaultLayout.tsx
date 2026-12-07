@@ -137,7 +137,7 @@ export function DefaultLayout() {
           {isCollapsed && (
             <Button
               variant="ghost"
-              className={`${styles.optionsBtn}, rounded-full hover:bg-box size-12`}
+              className={`${styles.optionsBtn}, rounded-full hover:bg-bg-subtle size-12`}
               onClick={() => setIsCollapsed((prev) => !prev)}
             >
               <Icon name="options" />

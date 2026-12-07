@@ -1,129 +1,150 @@
-@theme {
-  --color-*: initial;
+/*
+ * 디자인 토큰: Figma Test-AI-Native-Sales 변수·스타일 (docs/design_token.md).
+ * 이름 = Figma 이름의 "/"를 "-"로 (color/bg/brand → --color-bg-brand).
+ * 색상 모드는 라이트 하나입니다. 다크 값이 없어 .dark 클래스가 붙어도 색이 바뀌지 않습니다.
+ * 이 파일에는 색상 외에 간격·모서리·크기·효과 토큰도 둡니다 (폰트는 _font.css).
+ */
 
-  --primary: #00997a;
+/* primitive: 원래 색 값. 화면·컴포넌트에서 직접 쓰지 않고 semantic이 참조합니다 (Tailwind 클래스 없음) */
+:root {
+  --color-gray-0: #ffffff;
+  --color-gray-50: #f5f7fa;
+  --color-gray-75: #eaeff5;
+  --color-gray-100: #e1e8f2;
+  --color-gray-200: #cad6e2;
+  --color-gray-300: #a2adb8;
+  --color-gray-400: #8c98a3;
+  --color-gray-500: #6d7882;
+  --color-gray-700: #464c53;
+  --color-gray-900: #1e2124;
 
-  /* text */
-  --font-b: #1f2533;
-  --font-g: #7a8599;
-  --font-lg: #aab2bd;
-  --font-w: #ffffff;
+  --color-blue-50: #ebf5ff;
+  --color-blue-300: #5fa1f7;
+  --color-blue-500: #2378e7;
+  --color-blue-700: #235fad;
+  --color-blue-900: #053961;
 
-  /* background */
-  --bg-base: #ffffff;
-  --bg-container: #ebf0f5;
-  --bg-box: #f5f8fa;
-  --bg-row: #ffffff;
+  --color-green-50: #effaf4;
+  --color-green-300: #4aac7b;
+  --color-green-400: #08cc6a;
+  --color-green-500: #0d9f65;
+  --color-green-700: #087a4c;
 
-  /* status */
-  --blue: #2b7bd6;
-  --red: #e73434;
-  --purple: #a63ac0;
-  --yellow: #ad7f23;
+  --color-amber-50: #fff7e0;
+  --color-amber-500: #f5a300;
+  --color-amber-700: #965900;
 
-  /* status bg */
-  --green-50: #e6faf3;
-  --blue-50: #ebf5ff;
-  --red-50: #ffebeb;
-  --purple-50: #faebff;
-  --yellow-50: #faf7e6;
-  --gray-50: #f0f6fa;
+  --color-red-50: #fbeff0;
+  --color-red-500: #d63d4c;
+  --color-red-700: #7a1f28;
 
-  /* border */
-  --line01: #ebf0f5;
-  --line02: #dde4eb;
-
-  /* button */
-  --btn-b: #1f2533;
-  --btn-g: #b8c2cc;
-
-  /* gradient */
-  --gr01: #0aada3;
-  --gr02: #04bc90;
-  --gradient: linear-gradient(90deg, var(--gr01) 0%, var(--gr02) 100%);
-}
-.dark {
-  /* primary */
-  --primary: #04bc90;
-
-  /* text */
-  --font-b: #ffffff;
-  --font-g: #8d9199;
-  --font-lg: #5e6166;
-  --font-w: #17181a;
-
-  /* background */
-  --bg-base: #17181a;
-  --bg-container: #000000;
-  --bg-box: #222426;
-  --bg-row: #222426;
-
-  /* status */
-  --blue: #3794ff;
-  --red: #fa4646;
-  --purple: #c348e0;
-  --yellow: #d7a645;
-
-  /* status bg */
-  --green-50: #253d35;
-  --blue-50: #28364c;
-  --red-50: #472b2b;
-  --purple-50: #422b47;
-  --yellow-50: #403e32;
-  --gray-50: #363a40;
-
-  /* border */
-  --line01: #2d2f33;
-  --line02: #363940;
-
-  /* button */
-  --btn-b: #ffffff;
-  --btn-g: #767980;
+  --color-alpha-black-10: rgb(0 0 0 / 0.1);
 }
 
-/* alias */
-@theme inline {
+/*
+ * semantic: 화면·컴포넌트는 이 토큰만 씁니다.
+ * Tailwind 클래스는 --color- 다음 이름을 그대로 씁니다 (bg-bg-canvas, text-text-primary, border-border-default).
+ * static: CSS module에서 var()로 읽으므로 쓰이지 않아도 항상 출력
+ */
+@theme static {
   --color-*: initial;
 
-  /* primary */
-  --color-primary: var(--primary);
+  /* 배경 */
+  --color-bg-canvas: var(--color-gray-0);
+  --color-bg-subtle: var(--color-gray-50);
+  --color-bg-neutral: var(--color-gray-75);
+  --color-bg-disabled: var(--color-gray-200);
+  --color-bg-brand: var(--color-blue-500);
+  --color-bg-brand-strong: var(--color-blue-700);
+  --color-bg-brand-subtle: var(--color-blue-50);
+  --color-bg-inverse: var(--color-gray-900);
+  --color-bg-hover-overlay: var(--color-alpha-black-10);
 
-  /* text */
-  --color-font-b: var(--font-b);
-  --color-font-g: var(--font-g);
-  --color-font-lg: var(--font-lg);
-  --color-font-w: var(--font-w);
+  /* 글자 */
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-tertiary: var(--color-gray-500);
+  --color-text-placeholder: var(--color-gray-400);
+  --color-text-brand: var(--color-blue-700);
+  --color-text-on-brand-subtle: var(--color-blue-900);
+  --color-text-inverse: var(--color-gray-0);
+  --color-text-inverse-accent: var(--color-green-400);
 
-  /* background */
-  --color-base: var(--bg-base);
-  --color-container: var(--bg-container);
-  --color-box: var(--bg-box);
-  --color-row: var(--bg-row);
+  /* 테두리 */
+  --color-border-subtle: var(--color-gray-75);
+  --color-border-default: var(--color-gray-100);
+  --color-border-strong: var(--color-gray-200);
+  --color-border-brand: var(--color-blue-500);
+  --color-border-active: var(--color-gray-700);
+  --color-border-error: var(--color-red-500);
 
-  /* status */
-  --color-blue: var(--blue);
-  --color-red: var(--red);
-  --color-purple: var(--purple);
-  --color-yellow: var(--yellow);
+  /* 아이콘 */
+  --color-icon-primary: var(--color-gray-900);
+  --color-icon-default: var(--color-gray-700);
+  --color-icon-subtle: var(--color-gray-400);
+  --color-icon-faint: var(--color-gray-200);
+  --color-icon-brand: var(--color-blue-700);
+  --color-icon-inverse: var(--color-gray-0);
 
-  /* status bg */
-  --color-green-50: var(--green-50);
-  --color-blue-50: var(--blue-50);
-  --color-red-50: var(--red-50);
-  --color-purple-50: var(--purple-50);
-  --color-yellow-50: var(--yellow-50);
-  --color-gray-50: var(--gray-50);
+  /* 상태 */
+  --color-status-success-base: var(--color-green-500);
+  --color-status-success-text: var(--color-green-700);
+  --color-status-success-bg: var(--color-green-50);
+  --color-status-success-chart: var(--color-green-300);
+  --color-status-warning-base: var(--color-amber-500);
+  --color-status-warning-text: var(--color-amber-700);
+  --color-status-warning-bg: var(--color-amber-50);
+  --color-status-danger-base: var(--color-red-500);
+  --color-status-danger-text: var(--color-red-700);
+  --color-status-danger-bg: var(--color-red-50);
+  --color-status-info-base: var(--color-blue-500);
+  --color-status-info-text: var(--color-blue-700);
+  --color-status-info-bg: var(--color-blue-50);
 
-  /* border */
-  --color-line01: var(--line01);
-  --color-line02: var(--line02);
+  /* 모서리: Tailwind 기본 단계를 지우고 Figma 8단계만 둡니다 (rounded-md = 12px) */
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-2xs: 4px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
 
-  /* button */
-  --color-btn-b: var(--btn-b);
-  --color-btn-g: var(--btn-g);
+  /* 그림자 (Tailwind shadow-composer 등) */
+  --shadow-composer: 0 4px 12px 0 rgb(61 88 143 / 0.12);
+  --shadow-brand: 0 2px 4px 0 rgb(35 95 173 / 0.12);
+  --shadow-neutral: 0 2px 4px 0 rgb(25 30 38 / 0.04);
+}
 
-  /* gradient */
-  --color-gr01: var(--gr01);
-  --color-gr02: var(--gr02);
-  --color-gradient: var(--gradient);
+/*
+ * 간격·크기·그라데이션: CSS 파일에서 var()로만 씁니다.
+ * 간격은 Tailwind 간격 단위(--spacing, 4px)를 바꾸지 않으려고 @theme에 넣지 않습니다 (--spacing-16 = p-4).
+ */
+:root {
+  --spacing-0: 0px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+
+  --size-sidebar: 280px;
+  --size-header: 68px;
+  --size-content: 760px;
+  --size-control-lg: 44px;
+  --size-control-md: 36px;
+  --size-control-sm: 32px;
+  --size-element-lg: 24px;
+  --size-element-md: 20px;
+  --size-number: 16px;
+
+  --gradient-brand: linear-gradient(135deg, #02d3c4 0%, #30a7f6 50%, #4985fd 100%);
 }

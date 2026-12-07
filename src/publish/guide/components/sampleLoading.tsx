@@ -46,9 +46,9 @@ function buildPlaygroundCode({
   return `const [loading, setLoading] = useState(false);
 
 <Loading fullscreen={false} loading={loading}${labelProp}${sizeProp}>
-  <div className="rounded-xl border border-line02 bg-base p-4">
-    <p className="font-medium text-font-b">주문 목록</p>
-    <p className="mt-2 text-sm text-font-g">총 3건의 데이터가 있습니다.</p>
+  <div className="rounded-md border border-border-default bg-bg-canvas p-4">
+    <p className="font-medium text-text-primary">주문 목록</p>
+    <p className="mt-2 text-sm text-text-tertiary">총 3건의 데이터가 있습니다.</p>
   </div>
 </Loading>`;
 }
@@ -165,9 +165,9 @@ function LoadingPlayground() {
             label={loadingLabel}
             size={size}
           >
-            <div className="rounded-xl border border-line02 bg-base p-4">
-              <p className="font-medium text-font-b">주문 목록</p>
-              <p className="mt-2 text-sm text-font-g">
+            <div className="rounded-md border border-border-default bg-bg-canvas p-4">
+              <p className="font-medium text-text-primary">주문 목록</p>
+              <p className="mt-2 text-sm text-text-tertiary">
                 총 3건의 데이터가 있습니다.
               </p>
             </div>
@@ -219,7 +219,7 @@ useEffect(() => {
               <Button type="button" onClick={() => setScreenLoading(true)}>
                 전체 로딩 시작
               </Button>
-              <span className="text-sm text-font-g">
+              <span className="text-sm text-text-tertiary">
                 로딩 중에는 화면이 잠시 비활성화됩니다.
               </span>
             </div>
@@ -233,9 +233,9 @@ useEffect(() => {
 const [loading, setLoading] = useState(false);
 
 <Loading fullscreen={false} loading={loading} label="목록 불러오는 중...">
-  <div className="rounded-xl border border-line02 bg-base p-4">
-    <p className="font-medium text-font-b">주문 목록</p>
-    <p className="mt-2 text-sm text-font-g">총 3건의 데이터가 있습니다.</p>
+  <div className="rounded-md border border-border-default bg-bg-canvas p-4">
+    <p className="font-medium text-text-primary">주문 목록</p>
+    <p className="mt-2 text-sm text-text-tertiary">총 3건의 데이터가 있습니다.</p>
   </div>
 </Loading>
           `}
@@ -248,7 +248,7 @@ const [loading, setLoading] = useState(false);
               >
                 영역 로딩 시작
               </Button>
-              <span className="text-sm text-font-g">
+              <span className="text-sm text-text-tertiary">
                 2초 후 자동으로 해제됩니다.
               </span>
             </div>
@@ -258,12 +258,12 @@ const [loading, setLoading] = useState(false);
               loading={areaLoading}
               label="목록 불러오는 중..."
             >
-              <div className="rounded-xl border border-line02 bg-base p-4">
-                <p className="font-medium text-font-b">주문 목록</p>
-                <p className="mt-2 text-sm text-font-g">
+              <div className="rounded-md border border-border-default bg-bg-canvas p-4">
+                <p className="font-medium text-text-primary">주문 목록</p>
+                <p className="mt-2 text-sm text-text-tertiary">
                   총 3건의 데이터가 있습니다.
                 </p>
-                <ul className="mt-3 list-disc pl-5 text-sm text-font-b">
+                <ul className="mt-3 list-disc pl-5 text-sm text-text-primary">
                   <li>주문번호 #A-1024</li>
                   <li>주문번호 #A-1025</li>
                   <li>주문번호 #A-1026</li>

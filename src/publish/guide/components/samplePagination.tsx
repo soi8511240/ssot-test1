@@ -152,9 +152,9 @@ function PaginationPlayground() {
       onReset={handleClickReset}
     >
       <div className="flex w-full flex-col items-center gap-4">
-        <p className="text-sm text-font-g">
+        <p className="text-sm text-text-tertiary">
           현재 페이지:{" "}
-          <span className="font-semibold text-font-b">{current}</span> /{" "}
+          <span className="font-semibold text-text-primary">{current}</span> /{" "}
           {total}
         </p>
         <Pagination
@@ -204,9 +204,9 @@ function SamplePaginationPage() {
           `}
           >
             <div className="flex flex-col items-center gap-4">
-              <p className="text-sm text-font-g">
+              <p className="text-sm text-text-tertiary">
                 현재 페이지:{" "}
-                <span className="font-semibold text-font-b">{page1}</span> / 10
+                <span className="font-semibold text-text-primary">{page1}</span> / 10
               </p>
               <Pagination total={10} current={page1} onPageChange={setPage1} />
             </div>
@@ -225,13 +225,13 @@ function SamplePaginationPage() {
           `}
           >
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-font-g text-center">
+              <p className="text-sm text-text-tertiary text-center">
                 현재 페이지:{" "}
-                <span className="font-semibold text-font-b">{page2}</span> / 10
+                <span className="font-semibold text-text-primary">{page2}</span> / 10
               </p>
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=true, max=5
                   </span>
                   <Pagination
@@ -243,7 +243,7 @@ function SamplePaginationPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=false (기본), max=5
                   </span>
                   <Pagination
@@ -273,13 +273,13 @@ function SamplePaginationPage() {
           `}
           >
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-font-g text-center">
+              <p className="text-sm text-text-tertiary text-center">
                 현재 페이지:{" "}
-                <span className="font-semibold text-font-b">{page3}</span> / 10
+                <span className="font-semibold text-text-primary">{page3}</span> / 10
               </p>
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=false, max=3 (점프 3)
                   </span>
                   <Pagination
@@ -290,7 +290,7 @@ function SamplePaginationPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=false, max=5 (점프 5)
                   </span>
                   <Pagination
@@ -301,7 +301,7 @@ function SamplePaginationPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=true, max=5 (그룹화 + 점프 5)
                   </span>
                   <Pagination
@@ -327,14 +327,14 @@ function SamplePaginationPage() {
           `}
           >
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-font-g text-center">
+              <p className="text-sm text-text-tertiary text-center">
                 현재 페이지:{" "}
-                <span className="font-semibold text-font-b">{page4}</span> / 10
+                <span className="font-semibold text-text-primary">{page4}</span> / 10
               </p>
               <div className="flex flex-col gap-4">
                 {([3, 5, 7] as const).map((m) => (
                   <div key={m} className="flex flex-col gap-1">
-                    <span className="text-xs font-medium text-font-g">
+                    <span className="text-xs font-medium text-text-tertiary">
                       max={m}
                     </span>
                     <Pagination
@@ -367,7 +367,7 @@ function SamplePaginationPage() {
                 ] as const
               ).map(({ label, page, setPage }) => (
                 <div key={label} className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     {label} (current={page})
                   </span>
                   <Pagination
@@ -401,13 +401,13 @@ function SamplePaginationPage() {
           >
             <div className="flex flex-col items-center gap-4">
               <div className="flex items-center gap-3">
-                <p className="text-sm text-font-g">
+                <p className="text-sm text-text-tertiary">
                   현재 페이지:{" "}
-                  <span className="font-semibold text-font-b">{page6}</span> / 10
+                  <span className="font-semibold text-text-primary">{page6}</span> / 10
                 </p>
                 <button
                   type="button"
-                  className="rounded border border-line02 px-3 py-1 text-xs text-font-g transition-colors hover:bg-box"
+                  className="rounded-2xs border border-border-default px-3 py-1 text-xs text-text-tertiary transition-colors hover:bg-bg-subtle"
                   onClick={() => setEllipsis6((v) => !v)}
                 >
                   ellipsis: {ellipsis6 ? "ON" : "OFF"}
@@ -436,13 +436,13 @@ function SamplePaginationPage() {
           `}
           >
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-font-g text-center">
+              <p className="text-sm text-text-tertiary text-center">
                 현재 페이지:{" "}
-                <span className="font-semibold text-font-b">{page7}</span> / 50
+                <span className="font-semibold text-text-primary">{page7}</span> / 50
               </p>
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=true, max=5 (그룹화 + 점프 5)
                   </span>
                   <Pagination
@@ -454,7 +454,7 @@ function SamplePaginationPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-font-g">
+                  <span className="text-xs font-medium text-text-tertiary">
                     ellipsis=false, max=5 (5개 표시 + 점프 5)
                   </span>
                   <Pagination
@@ -482,9 +482,9 @@ function SamplePaginationPage() {
           `}
           >
             <div className="flex flex-col items-center gap-4">
-              <p className="text-sm text-font-g">
+              <p className="text-sm text-text-tertiary">
                 현재 페이지:{" "}
-                <span className="font-semibold text-font-b">{page8}</span> / 10
+                <span className="font-semibold text-text-primary">{page8}</span> / 10
               </p>
               <Pagination
                 total={10}

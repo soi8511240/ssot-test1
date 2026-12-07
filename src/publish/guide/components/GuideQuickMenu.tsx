@@ -24,8 +24,8 @@ export function GuideQuickMenu({
 }: GuideQuickMenuProps) {
   return (
     <div className={className}>
-      <div className="w-44 rounded-lg border border-line bg-base shadow-sm">
-        <div className="border-b border-line px-3 py-2 text-xs font-bold text-font-b">
+      <div className="w-44 rounded-sm border border-line bg-bg-canvas shadow-sm">
+        <div className="border-b border-line px-3 py-2 text-xs font-bold text-text-primary">
           {title}
         </div>
         <div className="flex flex-col gap-1 p-2">
@@ -37,10 +37,10 @@ export function GuideQuickMenu({
                 type="button"
                 onClick={() => onSelectSection(section.id)}
                 className={[
-                  "rounded px-2 py-1 text-left text-xs transition-colors",
+                  "rounded-2xs px-2 py-1 text-left text-xs transition-colors",
                   isActive
-                    ? "bg-primary text-font-w"
-                    : "text-font-b hover:bg-container",
+                    ? "bg-bg-brand text-text-inverse"
+                    : "text-text-primary hover:bg-bg-subtle",
                 ].join(" ")}
               >
                 {section.label}

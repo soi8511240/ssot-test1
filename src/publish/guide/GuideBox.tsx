@@ -43,19 +43,19 @@ function GuideBox({
   return (
     <section className="flex flex-col gap-2">
       <div>
-        <h2 className="text-lg font-semibold text-font-b">{title}</h2>
+        <h2 className="text-lg font-semibold text-text-primary">{title}</h2>
         {description ? (
-          <div className="text-sm text-font-g [&_code]:text-font-b space-y-1">
+          <div className="text-sm text-text-tertiary [&_code]:text-text-primary space-y-1">
             {description}
           </div>
         ) : null}
       </div>
 
-      <div className="rounded-xl border flex flex-col gap-4 bg-base p-4">
+      <div className="rounded-md border flex flex-col gap-4 bg-bg-canvas p-4">
         {children}
       </div>
       {code && (
-        <div className="rounded-lg border overflow-x-auto">
+        <div className="rounded-sm border overflow-x-auto">
           <div
             className="[&>pre]:p-4 [&>pre]:text-sm"
             dangerouslySetInnerHTML={{ __html: html }}

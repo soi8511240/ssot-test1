@@ -194,7 +194,7 @@ function SampleRadioPage() {
     <Radio.item />
     <Radio.label>
       <div className="flex flex-col">
-        <span className="text-sm font-medium text-font-b">custom label</span>
+        <span className="text-sm font-medium text-text-primary">custom label</span>
         <span className="text-xs text-font-gray">
           children으로 라벨과 설명을 함께 렌더링
         </span>
@@ -220,7 +220,7 @@ function SampleRadioPage() {
               <Radio.item />
               <Radio.label>
                 <div className="flex flex-col">
-                  <span className="text-sm font-medium text-font-b">
+                  <span className="text-sm font-medium text-text-primary">
                     custom label
                   </span>
                   <span className="text-xs text-font-gray">

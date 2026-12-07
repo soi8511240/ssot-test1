@@ -22,7 +22,7 @@ function ColorPickerButtons({
         <button
           key={color}
           type="button"
-          className="h-8 w-8 rounded-full border border-line02"
+          className="h-8 w-8 rounded-full border border-border-default"
           style={{ backgroundColor: color }}
           aria-label={`색상 ${color}`}
           onClick={() => onChange(color)}
@@ -60,7 +60,7 @@ import ArrowDownSvg from "@/assets/icons/arrow-down.svg?react";
               className="**:fill-current"
               style={{ color: componentColor }}
             />
-            <div className="text-sm text-font-b">현재 색상: {componentColor}</div>
+            <div className="text-sm text-text-primary">현재 색상: {componentColor}</div>
           </div>
           <ColorPickerButtons onChange={setComponentColor} />
         </GuideBox>
@@ -95,7 +95,7 @@ import closeCircleSvgUrl from "@/assets/icons/close-circle.svg";
                 maskSize: "contain",
               }}
             />
-            <div className="text-sm text-font-b">현재 색상: {fileColor}</div>
+            <div className="text-sm text-text-primary">현재 색상: {fileColor}</div>
           </div>
           <ColorPickerButtons onChange={setFileColor} />
         </GuideBox>
@@ -135,7 +135,7 @@ import closeCircleSvgUrl from "@/assets/icons/close-circle.svg";
               className="mixinMaskIcon"
               style={{ "--svg-color": mixinColor } as CSSProperties}
             />
-            <div className="text-sm text-font-b">현재 색상: {mixinColor}</div>
+            <div className="text-sm text-text-primary">현재 색상: {mixinColor}</div>
           </div>
           <ColorPickerButtons onChange={setMixinColor} />
         </GuideBox>

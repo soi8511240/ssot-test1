@@ -213,7 +213,7 @@ function ChartPlayground() {
       type: "ChartSeries[]",
       description: "그릴 값 목록 (하나 이상). ChartPie는 series가 객체 하나라 고를 수 없습니다",
       control: isPie ? (
-        <span className="text-sm text-font-g">
+        <span className="text-sm text-text-tertiary">
           {'{ dataKey: "value", nameKey: "name" } (고정)'}
         </span>
       ) : (

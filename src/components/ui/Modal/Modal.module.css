@@ -60,7 +60,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 50;
-  background-color: var(--bg-base);
+  background-color: var(--color-bg-canvas);
   border-radius: 12px;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
   outline: none;
@@ -131,7 +131,7 @@
 .modalTitle {
   font-size: 24px;
   font-weight: 700;
-  color: var(--font-b);
+  color: var(--color-text-primary);
   line-height: 1;
 }
 
@@ -139,13 +139,13 @@
 .modalBody {
   font-size: 16px;
   line-height: 1.6;
-  color: var(--font-b);
+  color: var(--color-text-primary);
 }
 
 .modalDescription {
   font-size: 16px;
   line-height: 1.6;
-  color: var(--font-b);
+  color: var(--color-text-primary);
 }
 /* ───────── Footer ───────── */
 .modalFooter {
@@ -182,12 +182,12 @@
   height: 32px;
   z-index: 1;
   border-radius: 100%;
-  color: var(--font-g, #666);
+  color: var(--color-text-tertiary);
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease;
 
   &:hover {
-    color: var(--font-b, #1a1a1a);
-    background-color: var(--bg-box, #f5f5f5);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-subtle);
   }
 }

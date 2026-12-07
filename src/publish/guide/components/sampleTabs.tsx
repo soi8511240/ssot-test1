@@ -265,7 +265,7 @@ function TabsPlayground() {
         </TabsList>
         {PLAYGROUND_TABS.map((tab) => (
           <TabsContent key={tab.value} value={tab.value}>
-            <div className="rounded-md bg-base p-4">{tab.content}</div>
+            <div className="rounded-xs bg-bg-canvas p-4">{tab.content}</div>
           </TabsContent>
         ))}
       </Tabs>
@@ -284,11 +284,11 @@ function ActiveAwareCard({ label }: { label: string }) {
   const isActive = useTabActive();
   return (
     <div
-      className="rounded-md p-4 transition-all"
+      className="rounded-xs p-4 transition-all"
       style={{
         background: isActive
-          ? "var(--color-primary, #3b82f6)"
-          : "var(--color-base, #f1f5f9)",
+          ? "var(--color-bg-brand)"
+          : "var(--color-bg-canvas)",
         color: isActive ? "#fff" : "inherit",
       }}
     >
@@ -307,7 +307,7 @@ function ScrollSpyTabsDemo() {
   return (
     <div
       ref={scrollRef}
-      className="border-line02 bg-base max-h-[min(420px,55vh)] overflow-y-auto rounded-lg border p-3 pt-0"
+      className="border-border-default bg-bg-canvas max-h-[min(420px,55vh)] overflow-y-auto rounded-sm border p-3 pt-0"
     >
       <Tabs
         scrollSpy={{
@@ -319,7 +319,7 @@ function ScrollSpyTabsDemo() {
         variant="default"
         size="sm"
       >
-        <TabsList className="bg-base sticky top-0 z-[1] px-1 pt-3">
+        <TabsList className="bg-bg-canvas sticky top-0 z-[1] px-1 pt-3">
           <TabsTrigger value={SCROLL_SPY_DEMO_IDS[0]}>
             <span>섹션 A</span>
           </TabsTrigger>
@@ -336,17 +336,17 @@ function ScrollSpyTabsDemo() {
             key={id}
             value={id}
             panelId={id}
-            className="scroll-mt-14 border-line02 bg-container/40 mb-6 rounded-md border p-4 last:mb-0"
+            className="scroll-mt-14 border-border-default bg-bg-subtle/40 mb-6 rounded-xs border p-4 last:mb-0"
           >
-            <p className="text-font-b text-sm font-semibold">
+            <p className="text-text-primary text-sm font-semibold">
               스크롤 스파이 패널 {i + 1}
             </p>
-            <p className="text-font-b/85 mt-2 text-sm leading-relaxed">
-              <code className="text-font-b">TabsContent</code>와 달리 비활성
+            <p className="text-text-primary/85 mt-2 text-sm leading-relaxed">
+              <code className="text-text-primary">TabsContent</code>와 달리 비활성
               탭도 DOM에 남습니다. 아래로 스크롤하면 활성 탭이 바뀌고, 탭을
               누르면 이 박스만 스크롤됩니다.
             </p>
-            <div className="bg-line01/60 mt-4 h-28 rounded-md" aria-hidden />
+            <div className="bg-bg-neutral/60 mt-4 h-28 rounded-xs" aria-hidden />
           </TabsScrollSpyPanel>
         ))}
       </Tabs>
@@ -381,17 +381,17 @@ function SampleTabsPage() {
                 <TabsTrigger value="tab3">Tab 3</TabsTrigger>
               </TabsList>
               <TabsContent value="tab1">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / default · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / default · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / default · Tab 3 내용
                 </div>
               </TabsContent>
@@ -418,17 +418,17 @@ function SampleTabsPage() {
                 <TabsTrigger value="tab3">Tab 3</TabsTrigger>
               </TabsList>
               <TabsContent value="tab1">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / default · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / default · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / default · Tab 3 내용
                 </div>
               </TabsContent>
@@ -474,17 +474,17 @@ function SampleTabsPage() {
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="tab1">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / btn · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / btn · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
-                <div className="rounded-md bg-base">
+                <div className="rounded-xs bg-bg-canvas">
                   Horizontal / btn · Tab 3 내용
                 </div>
               </TabsContent>
@@ -518,17 +518,17 @@ function SampleTabsPage() {
                 <TabsTrigger value="tab3">Tab 3</TabsTrigger>
               </TabsList>
               <TabsContent value="tab1">
-                <div className="rounded-md bg-base w-64">
+                <div className="rounded-xs bg-bg-canvas w-64">
                   Vertical / default · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
-                <div className="rounded-md bg-base w-64">
+                <div className="rounded-xs bg-bg-canvas w-64">
                   Vertical / default · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
-                <div className="rounded-md bg-base w-64">
+                <div className="rounded-xs bg-bg-canvas w-64">
                   Vertical / default · Tab 3 내용
                 </div>
               </TabsContent>
@@ -564,17 +564,17 @@ function SampleTabsPage() {
                 <TabsTrigger value="tab3">Tab 3</TabsTrigger>
               </TabsList>
               <TabsContent value="tab1">
-                <div className="rounded-md bg-base w-64">
+                <div className="rounded-xs bg-bg-canvas w-64">
                   Vertical / btn · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
-                <div className="rounded-md bg-base w-64">
+                <div className="rounded-xs bg-bg-canvas w-64">
                   Vertical / btn · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
-                <div className="rounded-md bg-base w-64">
+                <div className="rounded-xs bg-bg-canvas w-64">
                   Vertical / btn · Tab 3 내용
                 </div>
               </TabsContent>
@@ -589,12 +589,12 @@ function SampleTabsPage() {
                 <strong>TabsScrollSpyPanel</strong>을 쓰면 패널을 모두 펼쳐 두고,
                 지정한 스크롤 컨테이너 안에서만 스크롤합니다. 스크롤 위치에 맞춰
                 활성 탭이 바뀌고, 탭 클릭 시{" "}
-                <code className="text-font-b">scrollIntoView</code> 대신 컨테이너
-                <code className="text-font-b"> scrollTo</code>로 해당 섹션으로
+                <code className="text-text-primary">scrollIntoView</code> 대신 컨테이너
+                <code className="text-text-primary"> scrollTo</code>로 해당 섹션으로
                 이동해 레이아웃이 흔들리지 않습니다.{" "}
-                <code className="text-font-b">useScrollSpy</code>는 Tabs 내부에
+                <code className="text-text-primary">useScrollSpy</code>는 Tabs 내부에
                 포함되어 있습니다. 자세한 예는{" "}
-                <code className="text-font-b">/guide/page-scroll-spy</code>, Hooks
+                <code className="text-text-primary">/guide/page-scroll-spy</code>, Hooks
                 샘플을 참고하세요.
               </>
             }
@@ -613,7 +613,7 @@ const sectionIds = ["a", "b", "c"] as const;
     variant="default"
     size="sm"
   >
-    <TabsList className="sticky top-0 bg-base">
+    <TabsList className="sticky top-0 bg-bg-canvas">
       <TabsTrigger value="a"><span>A</span></TabsTrigger>
       <TabsTrigger value="b"><span>B</span></TabsTrigger>
       <TabsTrigger value="c"><span>C</span></TabsTrigger>

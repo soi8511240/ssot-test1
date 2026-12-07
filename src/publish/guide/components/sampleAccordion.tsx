@@ -464,7 +464,7 @@ function SampleAccordionPage() {
   <div>
     <h3 className="text-sm font-medium mb-2">컴팩트 스타일</h3>
     <Accordion type="single" collapsible className="w-full max-w-md border-none">
-      <AccordionItem value="item-1" className="border-b border-line02 last:border-b-0">
+      <AccordionItem value="item-1" className="border-b border-border-default last:border-b-0">
         <AccordionTrigger className="py-2 text-sm hover:no-underline">
           컴팩트 헤더
         </AccordionTrigger>
@@ -472,7 +472,7 @@ function SampleAccordionPage() {
           컴팩트한 스타일의 내용입니다.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="item-2" className="border-b border-line02 last:border-b-0">
+      <AccordionItem value="item-2" className="border-b border-border-default last:border-b-0">
         <AccordionTrigger className="py-2 text-sm hover:no-underline">
           또 다른 컴팩트 헤더
         </AccordionTrigger>
@@ -485,17 +485,17 @@ function SampleAccordionPage() {
 
   <div>
     <h3 className="text-sm font-medium mb-2">강조 스타일</h3>
-    <Accordion type="single" collapsible className="w-full max-w-md bg-bg-box rounded-lg p-2">
-      <AccordionItem value="item-1" className="bg-bg-base rounded-lg mb-2 last:mb-0">
-        <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-lg">
+    <Accordion type="single" collapsible className="w-full max-w-md bg-bg-box rounded-sm p-2">
+      <AccordionItem value="item-1" className="bg-bg-base rounded-sm mb-2 last:mb-0">
+        <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-sm">
           강조된 헤더
         </AccordionTrigger>
         <AccordionContent className="px-4 pb-3">
           배경색이 강조된 내용 영역입니다.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="item-2" className="bg-bg-base rounded-lg mb-2 last:mb-0">
-        <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-lg">
+      <AccordionItem value="item-2" className="bg-bg-base rounded-sm mb-2 last:mb-0">
+        <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-sm">
           두 번째 강조 헤더
         </AccordionTrigger>
         <AccordionContent className="px-4 pb-3">
@@ -517,7 +517,7 @@ function SampleAccordionPage() {
                 >
                   <AccordionItem
                     value="item-1"
-                    className="border-b border-line02 last:border-b-0"
+                    className="border-b border-border-default last:border-b-0"
                   >
                     <AccordionTrigger className="py-2 text-sm hover:no-underline">
                       컴팩트 헤더
@@ -528,7 +528,7 @@ function SampleAccordionPage() {
                   </AccordionItem>
                   <AccordionItem
                     value="item-2"
-                    className="border-b border-line02 last:border-b-0"
+                    className="border-b border-border-default last:border-b-0"
                   >
                     <AccordionTrigger className="py-2 text-sm hover:no-underline">
                       또 다른 컴팩트 헤더
@@ -545,13 +545,13 @@ function SampleAccordionPage() {
                 <Accordion
                   type="single"
                   collapsible
-                  className="w-full max-w-md bg-bg-box rounded-lg p-2"
+                  className="w-full max-w-md bg-bg-box rounded-sm p-2"
                 >
                   <AccordionItem
                     value="item-1"
-                    className="bg-bg-base rounded-lg mb-2 last:mb-0"
+                    className="bg-bg-base rounded-sm mb-2 last:mb-0"
                   >
-                    <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-lg">
+                    <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-sm">
                       강조된 헤더
                     </AccordionTrigger>
                     <AccordionContent className="px-4 pb-3">
@@ -560,9 +560,9 @@ function SampleAccordionPage() {
                   </AccordionItem>
                   <AccordionItem
                     value="item-2"
-                    className="bg-bg-base rounded-lg mb-2 last:mb-0"
+                    className="bg-bg-base rounded-sm mb-2 last:mb-0"
                   >
-                    <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-lg">
+                    <AccordionTrigger className="px-4 py-3 hover:bg-bg-box rounded-sm">
                       두 번째 강조 헤더
                     </AccordionTrigger>
                     <AccordionContent className="px-4 pb-3">

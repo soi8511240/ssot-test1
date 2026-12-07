@@ -93,8 +93,8 @@ function SkeletonFourSecondDemo() {
   }, [loading]);
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-line02 bg-base p-4">
-      <p className="mb-3 min-h-10 text-sm leading-snug text-font-g">
+    <div className="w-full max-w-md rounded-md border border-border-default bg-bg-canvas p-4">
+      <p className="mb-3 min-h-10 text-sm leading-snug text-text-tertiary">
         {loading
           ? "4초 후 스켈레톤이 사라지고 본문이 표시됩니다."
           : "로딩이 끝났습니다."}
@@ -115,14 +115,14 @@ function SkeletonFourSecondDemo() {
           </>
         ) : (
           <>
-            <p className="h-7 shrink-0 font-semibold leading-7 text-font-b">
+            <p className="h-7 shrink-0 font-semibold leading-7 text-text-primary">
               제목이 여기에 표시됩니다
             </p>
             <div className="flex min-h-18 flex-col justify-center gap-2 text-sm">
-              <p className="leading-snug text-font-b">
+              <p className="leading-snug text-text-primary">
                 데이터를 불러온 뒤에는 스켈레톤 대신 실제 콘텐츠로 바꿉니다.
               </p>
-              <p className="leading-snug text-font-g">
+              <p className="leading-snug text-text-tertiary">
                 레이아웃은 위 스켈레톤과 같은 행 높이를 유지합니다.
               </p>
             </div>
@@ -205,14 +205,14 @@ useEffect(() => {
     </>
   ) : (
     <>
-      <p className="h-7 shrink-0 font-semibold leading-7 text-font-b">
+      <p className="h-7 shrink-0 font-semibold leading-7 text-text-primary">
         제목이 여기에 표시됩니다
       </p>
       <div className="flex min-h-18 flex-col justify-center gap-2 text-sm">
-        <p className="leading-snug text-font-b">
+        <p className="leading-snug text-text-primary">
           데이터를 불러온 뒤에는 스켈레톤 대신 실제 콘텐츠로 바꿉니다.
         </p>
-        <p className="leading-snug text-font-g">
+        <p className="leading-snug text-text-tertiary">
           레이아웃은 위 스켈레톤과 같은 행 높이를 유지합니다.
         </p>
       </div>
@@ -239,7 +239,7 @@ useEffect(() => {
             title="카드형 레이아웃"
             description="아바타·텍스트·이미지 영역을 고정 높이·min-w-0으로 잡아 넘침을 줄입니다."
             code={`
-<div className="flex max-w-md flex-col gap-4 rounded-xl border p-4">
+<div className="flex max-w-md flex-col gap-4 rounded-md border p-4">
   <div className="flex gap-3">
     <Skeleton className="h-12 w-12 shrink-0" rounded="lg" />
     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -251,7 +251,7 @@ useEffect(() => {
 </div>
             `}
           >
-            <div className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-line02 bg-base p-4">
+            <div className="flex w-full max-w-md flex-col gap-4 rounded-md border border-border-default bg-bg-canvas p-4">
               <div className="flex items-start gap-3">
                 <Skeleton className="h-12 w-12 shrink-0" rounded="lg" />
                 <div className="flex min-h-13 min-w-0 flex-1 flex-col justify-center gap-2">

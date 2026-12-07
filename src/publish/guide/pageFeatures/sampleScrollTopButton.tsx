@@ -64,10 +64,10 @@ function ScrollTopDemo({
   };
 
   return (
-    <div className="relative rounded-lg border border-line02 bg-base">
+    <div className="relative rounded-sm border border-border-default bg-bg-canvas">
       <div
         ref={scrollerRef}
-        className="max-h-[360px] overflow-y-auto p-4 pb-20 text-sm text-font-b/90"
+        className="max-h-[360px] overflow-y-auto p-4 pb-20 text-sm text-text-primary/90"
       >
         {Array.from({ length: 36 }, (_, i) => (
           <p key={i} className="mb-3">
@@ -80,7 +80,7 @@ function ScrollTopDemo({
       {footerSafe ? (
         <div
           ref={footerRef}
-          className="border-t border-line02 bg-surface px-4 py-3 text-xs text-font-g"
+          className="border-t border-border-default bg-surface px-4 py-3 text-xs text-text-tertiary"
         >
           Footer 영역 (Top 버튼은 이 영역 아래로 내려가지 않음)
         </div>

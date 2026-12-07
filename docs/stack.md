@@ -22,6 +22,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 라우팅 | React Router 7 (`react-router-dom`) | `src/routes/routes.tsx` |
 | 스타일 | Tailwind CSS 4.2, CSS/SCSS(`sass-embedded` 1.97), CSS Modules, `tw-animate-css` 1.4 | 10장 |
 | 공통 UI 기반 | Radix UI(`radix-ui` 1.4, `@radix-ui/react-slot` 1.2), `class-variance-authority` 0.7, `clsx` 2, `tailwind-merge` 3 (`cn()` in `src/lib/utils.ts`) | shadcn CLI(`shadcn` 3, dev) 설정은 `components.json` |
+| 글꼴 | Noto Sans KR 가변 글꼴 (`@fontsource-variable/noto-sans-kr` 5.3, SIL OFL) | `src/assets/styles/_font.css`에서 import. 폰트 파일을 저장소에 따로 두지 않음 (`docs/design_token.md` 2장) |
 | 아이콘 | `src/assets/icons/*.svg` + `Icon` 컴포넌트 | 아이콘은 이것만 사용. `lucide-react`·`react-icons`는 아래 사용 금지 참고 |
 | 슬라이드 | Swiper 12 (`swiper`) | `src/components/ui/SwiperCustom/` |
 | 날짜 | `react-day-picker` 9, `date-fns` 4 | DatePicker |
@@ -81,7 +82,6 @@ src/
 ├── lib/utils.ts                 # cn() 등 공통 유틸
 ├── assets/
 │   ├── icons/                   # SVG 아이콘 (kebab-case)
-│   ├── fonts/                   # NanumSquareNeo-bRg/cBd/dEb.ttf (400·700·800)
 │   └── styles/                  # global.css, _font/_color/_base/_layout.css, _mixin/common/contents.scss
 └── publish/
     ├── pages/                   # 퍼블리싱 페이지 (자동 라우팅)

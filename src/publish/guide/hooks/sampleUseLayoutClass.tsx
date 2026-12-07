@@ -24,7 +24,7 @@ function SomeOutletPage() {
 }
       `}
     >
-      <p className="text-sm text-font-g mb-3">
+      <p className="text-sm text-text-tertiary mb-3">
         위 페이지에서는 훅을 호출만 해 두었습니다(루트 없음 → no-op).
       </p>
       <Button variant="outline" size="md" asChild>

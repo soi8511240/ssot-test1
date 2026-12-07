@@ -32,37 +32,37 @@ function GuideChartLibraryInfo({ id }: GuideChartLibraryInfoProps) {
   return (
     <section
       aria-label={`${info.name} 정보`}
-      className="flex flex-col gap-4 rounded-xl border bg-box p-4"
+      className="flex flex-col gap-4 rounded-md border bg-bg-subtle p-4"
     >
       {/* 커스텀 자유도 3위까지만 맨 위에 굵게 표시 */}
       {info.customizeRank ? (
-        <p className="font-bold text-font-b">
+        <p className="font-bold text-text-primary">
           커스텀 자유도 {info.customizeRank.rank}위 · {info.customizeRank.reason}
         </p>
       ) : null}
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-        <dt className="font-semibold text-font-b">정보</dt>
-        <dd className="text-font-b">{info.reason}</dd>
+        <dt className="font-semibold text-text-primary">정보</dt>
+        <dd className="text-text-primary">{info.reason}</dd>
 
-        <dt className="font-semibold text-font-b">GitHub 인기</dt>
-        <dd className="text-font-b">
+        <dt className="font-semibold text-text-primary">GitHub 인기</dt>
+        <dd className="text-text-primary">
           {info.starRank}위 · Star {info.stars}개
         </dd>
 
-        <dt className="font-semibold text-font-b">사용 수</dt>
-        <dd className="text-font-b">
+        <dt className="font-semibold text-text-primary">사용 수</dt>
+        <dd className="text-text-primary">
           {info.downloadRank}위 · 주간 {info.weeklyDownloads}회
         </dd>
 
-        <dt className="font-semibold text-font-b">라이선스</dt>
-        <dd className={info.isPaid ? "text-red" : "text-font-b"}>
+        <dt className="font-semibold text-text-primary">라이선스</dt>
+        <dd className={info.isPaid ? "text-status-danger-base" : "text-text-primary"}>
           <span className="flex flex-wrap items-center gap-2">
             {info.isPaid ? (
-              <span className="rounded border border-red px-2 text-sm font-semibold text-red">
+              <span className="rounded-2xs border border-border-error px-2 text-sm font-semibold text-status-danger-base">
                 유료
               </span>
             ) : (
-              <span className="rounded border border-primary px-2 text-sm font-semibold text-primary">
+              <span className="rounded-2xs border border-border-brand px-2 text-sm font-semibold text-text-brand">
                 무료
               </span>
             )}
@@ -73,18 +73,18 @@ function GuideChartLibraryInfo({ id }: GuideChartLibraryInfoProps) {
 
         {info.caution ? (
           <>
-            <dt className="font-semibold text-font-b">주의할 점</dt>
-            <dd className="text-font-b">{info.caution}</dd>
+            <dt className="font-semibold text-text-primary">주의할 점</dt>
+            <dd className="text-text-primary">{info.caution}</dd>
           </>
         ) : null}
 
-        <dt className="font-semibold text-font-b">설치 패키지</dt>
-        <dd className="text-font-b">{info.packages.join(", ")}</dd>
+        <dt className="font-semibold text-text-primary">설치 패키지</dt>
+        <dd className="text-text-primary">{info.packages.join(", ")}</dd>
 
-        <dt className="font-semibold text-font-b">링크</dt>
+        <dt className="font-semibold text-text-primary">링크</dt>
         <dd className="flex flex-wrap gap-4">
           <a
-            className="text-blue underline"
+            className="text-status-info-text underline"
             href={info.githubUrl}
             target="_blank"
             rel="noreferrer"
@@ -92,7 +92,7 @@ function GuideChartLibraryInfo({ id }: GuideChartLibraryInfoProps) {
             GitHub
           </a>
           <a
-            className="text-blue underline"
+            className="text-status-info-text underline"
             href={info.docsUrl}
             target="_blank"
             rel="noreferrer"
@@ -114,7 +114,7 @@ type GuideChartNotSupportedProps = {
 /** 라이브러리가 지원하지 않는 차트 칸에 넣는 안내 (다른 페이지와 칸 순서를 맞추기 위해 둡니다) */
 function GuideChartNotSupported({ reason }: GuideChartNotSupportedProps) {
   return (
-    <div className="flex h-70 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-sm text-font-b">
+    <div className="flex h-70 w-full flex-col items-center justify-center gap-2 rounded-sm border border-dashed text-sm text-text-primary">
       <p className="font-semibold">이 라이브러리는 지원하지 않음</p>
       <p>{reason}</p>
     </div>

@@ -76,7 +76,7 @@ const xBandScale = scaleBand<string>()
 /** 범례 (SVG 밖 HTML) */
 function ChartLegend({ items }: { items: readonly { name: string; color: string }[] }) {
   return (
-    <ul className="flex flex-wrap justify-center gap-4 text-sm text-font-g">
+    <ul className="flex flex-wrap justify-center gap-4 text-sm text-text-tertiary">
       {items.map((item) => (
         <li key={item.name} className="flex items-center gap-2">
           <svg width="12" height="12" aria-hidden="true">
@@ -642,7 +642,7 @@ function RichTooltipChart() {
           ref={tooltipRef}
           // 위치는 useLayoutEffect에서 크기를 잰 뒤 정합니다. 그 전에는 보이지 않게 둡니다.
           style={{ visibility: "hidden", left: 0, top: 0 }}
-          className="pointer-events-none absolute z-10 flex max-w-56 flex-col gap-2 rounded-lg border bg-box p-2 text-sm text-font-b shadow-md"
+          className="pointer-events-none absolute z-10 flex max-w-56 flex-col gap-2 rounded-sm border bg-bg-subtle p-2 text-sm text-text-primary shadow-md"
           aria-hidden="true"
         >
           <p className="font-semibold">{item.month} 실적</p>
@@ -663,7 +663,7 @@ function RichTooltipChart() {
             <dt>Revenue 달성률</dt>
             <dd className="text-right">{Math.round((item.revenue / REVENUE_TARGET) * 100)}%</dd>
           </dl>
-          <p className="text-font-g">{TOOLTIP_MEMOS[item.month]}</p>
+          <p className="text-text-tertiary">{TOOLTIP_MEMOS[item.month]}</p>
         </div>
       ) : null}
     </div>

@@ -12,9 +12,9 @@
   /* body가 overflow: hidden이라, 높이를 화면에 고정해야 .viewport 안에서 본문이 스크롤됩니다. */
   height: 100vh;
   height: 100dvh;
-  background: var(--bg-base);
+  background: var(--color-bg-canvas);
   &.type2 {
-    background: var(--bg-container);
+    background: var(--color-bg-subtle);
   }
 }
 
@@ -27,8 +27,8 @@
   width: 100%;
   min-width: 0;
   padding: 12px 20px;
-  border-bottom: 1px solid var(--line02);
-  background: var(--bg-base);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-canvas);
 
   .inner {
     display: flex;
@@ -44,7 +44,7 @@
     margin: 0;
     font-size: 16px;
     font-weight: 700;
-    color: var(--font-b);
+    color: var(--color-text-primary);
     min-width: 0;
   }
 
@@ -87,6 +87,6 @@
   flex-shrink: 0;
   width: 100%;
   padding: 12px 20px;
-  border-top: 1px solid var(--line02);
-  background: var(--bg-base);
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-bg-canvas);
 }

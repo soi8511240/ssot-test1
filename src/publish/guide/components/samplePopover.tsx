@@ -369,9 +369,9 @@ import {
 } from "@/components/ui";
 
 <div
-  className="relative min-h-48 overflow-auto rounded-xl border border-line02 bg-container p-4"
+  className="relative min-h-48 overflow-auto rounded-md border border-border-default bg-bg-subtle p-4"
 >
-  <p className="mb-3 text-sm text-font-g">
+  <p className="mb-3 text-sm text-text-tertiary">
     아래 버튼의 Popover는 이 박스 DOM 안에만 Portal 됩니다.
   </p>
   <Popover>
@@ -398,8 +398,8 @@ import {
           `}
         >
           <div className="flex max-w-4xl flex-col gap-4" id="aaa">
-            <div className="relative min-h-48 overflow-auto rounded-xl border border-line02 bg-container p-4">
-              <p className="mb-3 text-sm text-font-g">
+            <div className="relative min-h-48 overflow-auto rounded-md border border-border-default bg-bg-subtle p-4">
+              <p className="mb-3 text-sm text-text-tertiary">
                 아래 버튼의 Popover는 이 박스 DOM 안에만 Portal 됩니다.
               </p>
               <Popover>

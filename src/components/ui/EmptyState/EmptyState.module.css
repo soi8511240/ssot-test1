@@ -17,13 +17,13 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
-  color: var(--font-b);
+  color: var(--color-text-primary);
 }
 
 .desc {
   font-size: 14px;
   line-height: 20px;
-  color: var(--font-b);
+  color: var(--color-text-primary);
 }
 
 .action {

@@ -9,7 +9,7 @@ export default function SampleNamingConventionPage() {
           title="기본 원칙"
           description="프로젝트 전반에서 가장 보편적으로 쓰는 camelCase 중심으로 이름을 통일합니다."
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>변수/함수/객체 key: camelCase (`userName`, `fetchUserList`)</li>
             <li>이벤트 핸들러: `handle + 대상 + 동사` (`handleSubmitForm`)</li>
             <li>boolean: `is/has/can/should` 접두어 (`isOpen`, `hasError`)</li>
@@ -39,7 +39,7 @@ function useMediaDevice() {}
 className="items-center gap-2 swiper-slide"
           `}
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>컴포넌트 함수명: PascalCase</li>
             <li>샘플 페이지 파일명: camelCase (`sampleButton.tsx`)</li>
             <li>커스텀 훅: `use` + camelCase (`useScrollSpy`)</li>
@@ -69,7 +69,7 @@ const User_Profile_Image_URL = "";
 function click_save() {}
           `}
         >
-          <div className="rounded border border-line01 bg-box p-3 text-sm text-font-b">
+          <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3 text-sm text-text-primary">
             축약어는 팀에서 공통으로 쓰는 경우만 허용하고, 임의 축약은 지양합니다.
             (예: `cnt`보다 `count`)
           </div>
@@ -87,41 +87,41 @@ titleBox
 formFieldList
           `}
         >
-          <div className="grid grid-cols-1 gap-2 text-sm text-font-b sm:grid-cols-2">
-            <div className="rounded border border-line01 bg-box p-3">
+          <div className="grid grid-cols-1 gap-2 text-sm text-text-primary sm:grid-cols-2">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>icon</strong>: 아이콘 요소
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>btn</strong>: 버튼 요소/영역
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>inner</strong>: 내부 컨텐츠 래퍼
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>area</strong>: 기능/의미 단위 영역
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>wrap</strong>: 바깥 감싸는 래퍼
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>box</strong>: 시각적 그룹 박스
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>list / item</strong>: 목록 / 목록 아이템
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>title / desc</strong>: 제목 / 설명 텍스트
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>thumb</strong>: 썸네일 이미지
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>content</strong>: 본문 컨텐츠
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>header / body / footer</strong>: 섹션 구조 분리
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>form / field</strong>: 폼 / 입력 단위
             </div>
           </div>

@@ -89,7 +89,7 @@ function ChartContainer({
 }: ChartContainerProps) {
   return (
     <div
-      className={`rounded-lg border border-line01 bg-base p-3 ${className}`.trim()}
+      className={`rounded-sm border border-border-subtle bg-bg-canvas p-3 ${className}`.trim()}
       style={{ height }}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -122,7 +122,7 @@ function ChartLine<T extends Record<string, unknown>>({
             type="monotone"
             dataKey={item.dataKey}
             name={item.name}
-            stroke={item.color ?? "var(--primary)"}
+            stroke={item.color ?? "var(--color-icon-brand)"}
             strokeWidth={item.strokeWidth ?? 2}
             dot={false}
           />
@@ -155,8 +155,8 @@ function ChartArea<T extends Record<string, unknown>>({
             type="monotone"
             dataKey={item.dataKey}
             name={item.name}
-            stroke={item.color ?? "var(--primary)"}
-            fill={item.color ?? "var(--primary)"}
+            stroke={item.color ?? "var(--color-icon-brand)"}
+            fill={item.color ?? "var(--color-icon-brand)"}
             fillOpacity={0.2}
           />
         ))}
@@ -186,7 +186,7 @@ function ChartBar<T extends Record<string, unknown>>({
             key={item.dataKey}
             dataKey={item.dataKey}
             name={item.name}
-            fill={item.color ?? "var(--primary)"}
+            fill={item.color ?? "var(--color-icon-brand)"}
           />
         ))}
       </BarChart>
@@ -242,8 +242,8 @@ function ChartRadar<T extends Record<string, unknown>>({
             key={item.dataKey}
             dataKey={item.dataKey}
             name={item.name}
-            stroke={item.color ?? "var(--primary)"}
-            fill={item.color ?? "var(--primary)"}
+            stroke={item.color ?? "var(--color-icon-brand)"}
+            fill={item.color ?? "var(--color-icon-brand)"}
             fillOpacity={0.2}
           />
         ))}

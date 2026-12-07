@@ -9,8 +9,8 @@ function SampleBasePage() {
           title="0) 프로젝트 기본 정보"
           description="퍼블리싱 시작 전에 합의해야 하는 기준입니다. 아래 값은 가이드 템플릿 예시이며 프로젝트에 맞게 조정해서 사용합니다."
         >
-          <div className="grid grid-cols-1 gap-2 text-sm text-font-b">
-            <div className="rounded border border-line01 bg-box p-3">
+          <div className="grid grid-cols-1 gap-2 text-sm text-text-primary">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>프로젝트 타입/해상도</strong>
               <div className="mt-1">
                 Responsive Web 기준. 브레이크포인트: Tablet `768~1023`, Desktop
@@ -21,21 +21,21 @@ function SampleBasePage() {
                 페이지를 줄이는 타입
               </div>
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>언어/기술 스택</strong>
               <div className="mt-1">
                 TypeScript + React + tailwindcss 4.2 + Vite, Styling은 CSS/SCSS
                 + 디자인 토큰 (`_color.css`, `_font.css`) 사용.
               </div>
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>타겟 디바이스/OS</strong>
               <div className="mt-1">
                 Tablet + PC 대응 (Mobile 구간 없음, 반응형 기준은
                 `docs/stack.md` 13장).
               </div>
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               <strong>타겟 브라우저</strong>
               <div className="mt-1">
                 최신 Chrome, Safari, Edge (원본은 `docs/stack.md` 13장).
@@ -57,7 +57,7 @@ function SampleBasePage() {
 @import "./contents.scss";
           `}
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>reset/normalize는 가장 먼저 적용합니다.</li>
             <li>
               토큰(`_color.css`, `_font.css`)은 컴포넌트보다 먼저 정의합니다.
@@ -71,22 +71,22 @@ function SampleBasePage() {
           description="하드코딩 대신 CSS 변수 기반 토큰(`var(--...)`)을 우선 사용합니다."
           code={`
 .title {
-  color: var(--font-b);
+  color: var(--color-text-primary);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .card {
-  background: var(--bg-box);
-  border: 1px solid var(--line01);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
 }
           `}
         >
-          <div className="grid grid-cols-1 gap-2 text-sm text-font-b">
-            <div className="rounded border border-line01 bg-box p-3">
+          <div className="grid grid-cols-1 gap-2 text-sm text-text-primary">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               색상은 `--font-*`, `--bg-*`, `--line*`, `--primary`를 우선
               사용합니다.
             </div>
-            <div className="rounded border border-line01 bg-box p-3">
+            <div className="rounded-2xs border border-border-subtle bg-bg-subtle p-3">
               다크모드 대응을 위해 컴포넌트 내부 hex 값 직접 사용은
               최소화합니다.
             </div>
@@ -103,7 +103,7 @@ function SampleBasePage() {
 <label htmlFor="email">이메일</label>
           `}
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>버튼에는 `type`을 명시합니다.</li>
             <li>이미지에는 의미에 맞는 `alt`를 제공합니다.</li>
             <li>폼 컨트롤과 라벨을 연결합니다(`id`/`htmlFor`).</li>
@@ -126,7 +126,7 @@ publish/guide/components/
   sampleBase.tsx
           `}
         >
-          <ul className="list-disc pl-5 text-sm text-font-b space-y-1">
+          <ul className="list-disc pl-5 text-sm text-text-primary space-y-1">
             <li>재사용 컴포넌트는 `components/ui`에 둡니다.</li>
             <li>
               가이드 예제 페이지는 `publish/guide/.../sample*.tsx` 패턴을

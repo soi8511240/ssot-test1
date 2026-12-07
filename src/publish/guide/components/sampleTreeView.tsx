@@ -107,7 +107,7 @@ function TreeNodeChrome({
       {showDragHandle ? (
         <div
           ref={handleRef}
-          className="cursor-grab text-font-g/70 hover:text-font-b"
+          className="cursor-grab text-text-tertiary/70 hover:text-text-primary"
           aria-label="drag handle"
           role="button"
           tabIndex={0}
@@ -123,7 +123,7 @@ function TreeNodeChrome({
           type="button"
           onClick={onToggle}
           aria-label={isOpen ? "접기" : "펼치기"}
-          className="text-font-b hover:text-font-b"
+          className="text-text-primary hover:text-text-primary"
         >
           {isOpen ? (
             <ChevronDown size={16} aria-hidden />
@@ -152,7 +152,7 @@ function TreeNodeChrome({
 
 function ReadOnlyTree() {
   return (
-    <div className="rounded-lg border-line02 border bg-base p-3">
+    <div className="rounded-sm border-border-default border bg-bg-canvas p-3">
       <TreeView
         treeData={initialData}
         withDndProvider={false}
@@ -177,7 +177,7 @@ function DragReorderTree() {
   );
 
   return (
-    <div className="rounded-lg border-line02 border bg-base p-3">
+    <div className="rounded-sm border-border-default border bg-bg-canvas p-3">
       <TreeView
         treeData={treeData}
         dragEnabled
@@ -211,7 +211,7 @@ function MultiCheckTree() {
   }, [checkedIds, treeData]);
 
   return (
-    <div className="rounded-lg border-line02 border bg-base p-3">
+    <div className="rounded-sm border-border-default border bg-bg-canvas p-3">
       <TreeView
         treeData={treeData}
         withDndProvider={false}
@@ -241,9 +241,9 @@ function MultiCheckTree() {
         )}
       />
 
-      <p className="mt-3 text-xs text-font-g">
+      <p className="mt-3 text-xs text-text-tertiary">
         선택 {checkedIds.length}개:{" "}
-        <span className="text-font-b">{checkedLabels.join(", ")}</span>
+        <span className="text-text-primary">{checkedLabels.join(", ")}</span>
       </p>
     </div>
   );
@@ -275,7 +275,7 @@ function EditableTree() {
   };
 
   return (
-    <div className="rounded-lg border-line02 border bg-base p-3">
+    <div className="rounded-sm border-border-default border bg-bg-canvas p-3">
       <TreeView
         treeData={treeData}
         withDndProvider={false}
@@ -296,13 +296,13 @@ function EditableTree() {
                     type="text"
                     value={draftText}
                     onChange={(e) => setDraftText(e.target.value)}
-                    className="h-7 w-44 rounded-md border border-line02 bg-base px-2 text-sm"
+                    className="h-7 w-44 rounded-xs border border-border-default bg-bg-canvas px-2 text-sm"
                   />
                   <button
                     type="button"
                     onClick={saveEdit}
                     aria-label="save"
-                    className="text-font-b hover:text-font-b"
+                    className="text-text-primary hover:text-text-primary"
                   >
                     <Check size={16} aria-hidden />
                   </button>
@@ -310,7 +310,7 @@ function EditableTree() {
                     type="button"
                     onClick={cancelEdit}
                     aria-label="cancel"
-                    className="text-font-b hover:text-font-b"
+                    className="text-text-primary hover:text-text-primary"
                   >
                     <X size={16} aria-hidden />
                   </button>
@@ -322,7 +322,7 @@ function EditableTree() {
                     type="button"
                     onClick={() => startEdit(n)}
                     aria-label="edit"
-                    className="text-font-b hover:text-font-b"
+                    className="text-text-primary hover:text-text-primary"
                   >
                     <Pencil size={16} aria-hidden />
                   </button>
@@ -403,7 +403,7 @@ function AddDeleteTree() {
   };
 
   return (
-    <div className="rounded-lg border-line02 border bg-base p-3">
+    <div className="rounded-sm border-border-default border bg-bg-canvas p-3">
       <TreeView
         treeData={treeData}
         withDndProvider={false}
@@ -427,7 +427,7 @@ function AddDeleteTree() {
                       type="button"
                       onClick={() => setNewChildType("folder")}
                       aria-label="new folder"
-                      className="text-font-b hover:text-font-b"
+                      className="text-text-primary hover:text-text-primary"
                     >
                       <Folder size={16} aria-hidden />
                     </button>
@@ -435,7 +435,7 @@ function AddDeleteTree() {
                       type="button"
                       onClick={() => setNewChildType("file")}
                       aria-label="new file"
-                      className="text-font-b hover:text-font-b"
+                      className="text-text-primary hover:text-text-primary"
                     >
                       <File size={16} aria-hidden />
                     </button>
@@ -446,14 +446,14 @@ function AddDeleteTree() {
                     value={newChildText}
                     onChange={(e) => setNewChildText(e.target.value)}
                     placeholder="새 노드 이름"
-                    className="h-7 w-44 rounded-md border border-line02 bg-base px-2 text-sm"
+                    className="h-7 w-44 rounded-xs border border-border-default bg-bg-canvas px-2 text-sm"
                   />
 
                   <button
                     type="button"
                     onClick={() => addNode(n.id)}
                     aria-label="add"
-                    className="text-font-b hover:text-font-b"
+                    className="text-text-primary hover:text-text-primary"
                   >
                     <Plus size={16} aria-hidden />
                   </button>
@@ -461,7 +461,7 @@ function AddDeleteTree() {
                     type="button"
                     onClick={cancelAdd}
                     aria-label="cancel"
-                    className="text-font-b hover:text-font-b"
+                    className="text-text-primary hover:text-text-primary"
                   >
                     <X size={16} aria-hidden />
                   </button>
@@ -475,7 +475,7 @@ function AddDeleteTree() {
                       type="button"
                       onClick={() => startAdd(n.id)}
                       aria-label="add child"
-                      className="text-font-b hover:text-font-b"
+                      className="text-text-primary hover:text-text-primary"
                     >
                       <Plus size={16} aria-hidden />
                     </button>
@@ -485,7 +485,7 @@ function AddDeleteTree() {
                     type="button"
                     onClick={() => deleteNode(n.id)}
                     aria-label="delete"
-                    className="text-font-b hover:text-font-b"
+                    className="text-text-primary hover:text-text-primary"
                   >
                     <Trash2 size={16} aria-hidden />
                   </button>
@@ -554,8 +554,8 @@ const AreaPanel = ({
   treeData: TreeNodeShape[];
   onTreeDataChange: (tree: TreeNodeShape[]) => void;
 }) => (
-    <div className="rounded-lg border border-line02 bg-base p-3">
-      <h4 className="mb-2 text-sm font-semibold text-font-b">{title}</h4>
+    <div className="rounded-sm border border-border-default bg-bg-canvas p-3">
+      <h4 className="mb-2 text-sm font-semibold text-text-primary">{title}</h4>
       <TreeView
         treeData={treeData}
         rootId={rootId}
@@ -770,7 +770,7 @@ function TreeViewPlayground() {
       eventLogs={eventLogs}
       onReset={handleClickReset}
     >
-      <div className="w-full max-w-md rounded-lg border-line02 border bg-base p-4">
+      <div className="w-full max-w-md rounded-sm border-border-default border bg-bg-canvas p-4">
         <TreeView
           treeData={treeData}
           onTreeDataChange={handleChangeTreeData}
@@ -883,7 +883,7 @@ export default function DragTreeViewExample() {
       onTreeDataChange={setTreeData}
       renderNode={(node, { depth, isOpen, onToggle, handleRef }) => (
         <div style={{ marginLeft: depth * 10 }} className="flex items-center gap-2">
-          <div ref={handleRef} className="cursor-grab text-font-g/70 hover:text-font-b">
+          <div ref={handleRef} className="cursor-grab text-text-tertiary/70 hover:text-text-primary">
             <GripVertical size={16} />
           </div>
           {node.droppable ? (

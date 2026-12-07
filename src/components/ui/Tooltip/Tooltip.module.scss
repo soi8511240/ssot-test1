@@ -11,7 +11,7 @@
   outline: none;
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--color-border-brand);
     outline-offset: 2px;
   }
 }
@@ -20,8 +20,8 @@
   z-index: 50;
   width: fit-content;
   border-radius: 8px;
-  background: var(--bg-base);
-  color: var(--font-b);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
   padding: 12px 16px;
   font-size: 14px;
   font-weight: 400;
@@ -33,39 +33,39 @@
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 
   &.variantDefault {
-    background: var(--bg-base);
-    color: var(--font-b);
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
   }
 
   &.variantLight {
-    background: var(--bg-base);
-    color: var(--font-b);
-    border: 1px solid var(--line02);
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-default);
   }
 
   &.variantDark {
-    background: var(--font-b);
-    color: var(--font-w);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
   }
 
   &.variantWarning {
-    background: var(--yellow);
-    color: var(--font-w);
+    background: var(--color-status-warning-base);
+    color: var(--color-text-inverse);
   }
 
   &.variantError {
-    background: var(--red);
-    color: var(--font-w);
+    background: var(--color-status-danger-base);
+    color: var(--color-text-inverse);
   }
 
   &.variantSuccess {
-    background: var(--primary);
-    color: var(--font-w);
+    background: var(--color-status-success-base);
+    color: var(--color-text-inverse);
   }
 
   &.variantInfo {
-    background: var(--font-b);
-    color: var(--font-w);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
   }
 
   // Sizes
@@ -116,30 +116,30 @@
 }
 
 .tooltipArrow {
-  fill: var(--bg-base);
+  fill: var(--color-bg-canvas);
 
   .variantLight & {
-    fill: var(--bg-base);
+    fill: var(--color-bg-canvas);
   }
 
   .variantDark & {
-    fill: var(--font-b);
+    fill: var(--color-bg-inverse);
   }
 
   .variantWarning & {
-    fill: var(--yellow);
+    fill: var(--color-status-warning-base);
   }
 
   .variantError & {
-    fill: var(--red);
+    fill: var(--color-status-danger-base);
   }
 
   .variantSuccess & {
-    fill: var(--primary);
+    fill: var(--color-status-success-base);
   }
 
   .variantInfo & {
-    fill: var(--font-b);
+    fill: var(--color-bg-inverse);
   }
 }
 
@@ -151,23 +151,23 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: var(--bg-base);
-  border: 1px solid var(--line01);
+  background-color: var(--color-bg-canvas);
+  border: 1px solid var(--color-border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   line-height: 1;
   cursor: pointer;
-  color: var(--font-b);
+  color: var(--color-text-primary);
   transition: background-color 0.2s ease;
   
   &:hover {
-    background-color: var(--line01);
+    background-color: var(--color-bg-neutral);
   }
   
   &:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--color-border-brand);
     outline-offset: 2px;
   }
 }

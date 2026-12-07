@@ -214,7 +214,7 @@ function PageChangePanelPlayground() {
       eventLogs={eventLogs}
       onReset={handleClickReset}
     >
-      <p className="text-sm text-font-g">
+      <p className="text-sm text-text-tertiary">
         패널은 화면 위에 떠 있습니다. 손잡이를 끌어 옮길 수 있습니다.
       </p>
       <PageChangePanel
