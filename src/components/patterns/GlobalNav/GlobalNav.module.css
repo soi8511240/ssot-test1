@@ -1,0 +1,37 @@
+/* Figma GlobalNav (Patterns 81:1596): 1440 × 60. 폭은 부모에 맞춰 100% */
+.globalNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  width: 100%;
+  /* 60px: 맞는 크기 토큰이 없어 간격 토큰 48 + 12로 계산 */
+  height: calc(var(--spacing-48) + var(--spacing-12));
+  padding: 0 var(--spacing-8) 0 var(--spacing-16);
+  border-bottom: 1px solid var(--color-border-default);
+  background-color: var(--color-bg-canvas);
+}
+
+/* 로고: BrandMark 36 + 서비스 이름 (Figma 로고 196 × 36, 글자 시작 x=44 → 간격 8) */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+}
+
+/* Figma 로고 글자는 벡터라 글자 스타일이 없어, 가장 가까운 heading/md-heavy(18·700)를 씀 */
+.title {
+  color: var(--color-text-primary);
+  font-size: var(--text-heading-md-heavy);
+  line-height: var(--text-heading-md-heavy--line-height);
+  font-weight: var(--text-heading-md-heavy--font-weight);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+}

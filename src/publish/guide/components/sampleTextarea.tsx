@@ -1,11 +1,11 @@
 import * as React from "react";
 import {
   Icon,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupText,
-  InputGroupTextarea,
+  TextFieldGroup,
+  TextFieldGroupAddon,
+  TextFieldGroupButton,
+  TextFieldGroupText,
+  TextFieldGroupTextarea,
   Textarea,
 } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -214,7 +214,7 @@ function TextareaPlayground() {
         isInvalid,
       })}
       controls={controls}
-      controlsNote="Textarea는 variant·size가 없는 기본 textarea 래퍼라, 모양 관련 Props는 없습니다. 상·하단 안내·버튼이 필요하면 InputGroupTextarea를 씁니다(Samples 탭 참고)."
+      controlsNote="Textarea는 variant·size가 없는 기본 textarea 래퍼라, 모양 관련 Props는 없습니다. 상·하단 안내·버튼이 필요하면 TextFieldGroupTextarea를 씁니다(Samples 탭 참고)."
       state={{
         value,
         length: value.length,
@@ -299,12 +299,12 @@ const len = value.length;
     aria-describedby="textarea-hint textarea-count"
   />
   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-    <span id="textarea-hint" className="text-font-g">
+    <span id="textarea-hint" className="text-text-tertiary">
       제목·본문 요약 등은 최대 {MAX}자를 넘기지 않도록 해 주세요.
     </span>
     <span
       id="textarea-count"
-      className={len >= MAX * 0.9 ? "font-medium text-red" : "text-font-g"}
+      className={len >= MAX * 0.9 ? "font-medium text-status-danger-base" : "text-text-tertiary"}
       aria-live="polite"
     >
       {len} / {MAX}
@@ -323,7 +323,7 @@ const len = value.length;
                 aria-describedby="textarea-hint textarea-count"
               />
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span id="textarea-hint" className="text-font-g">
+                <span id="textarea-hint" className="text-text-tertiary">
                   제목·본문 요약 등은 최대 {SUGGESTED_MAX}자를 넘기지 않도록 해
                   주세요.
                 </span>
@@ -331,8 +331,8 @@ const len = value.length;
                   id="textarea-count"
                   className={cn(
                     nearLimit(basicLen, SUGGESTED_MAX)
-                      ? "font-medium text-red"
-                      : "text-font-g",
+                      ? "font-medium text-status-danger-base"
+                      : "text-text-tertiary",
                   )}
                   aria-live="polite"
                 >
@@ -343,89 +343,85 @@ const len = value.length;
           </GuideBox>
 
           <GuideBox
-            title="Input group · Textarea"
-            description="Textarea와 상·하단 가이드·액션을 InputGroup으로 묶는 패턴입니다."
+            title="TextField group · Textarea"
+            description="Textarea와 상·하단 가이드·액션을 TextFieldGroup으로 묶는 패턴입니다."
             code={`
 <div className="grid max-w-4xl gap-4 md:grid-cols-2">
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">with top guide</div>
-    <InputGroup>
-      <InputGroupAddon align="block-start">
-        <InputGroupText>상세 설명</InputGroupText>
-      </InputGroupAddon>
-      <InputGroupTextarea placeholder="계약 관련 요청사항을 입력하세요" />
-    </InputGroup>
+    <div className="text-sm text-text-tertiary">with top guide</div>
+    <TextFieldGroup>
+      <TextFieldGroupAddon align="block-start">
+        <TextFieldGroupText>상세 설명</TextFieldGroupText>
+      </TextFieldGroupAddon>
+      <TextFieldGroupTextarea placeholder="계약 관련 요청사항을 입력하세요" />
+    </TextFieldGroup>
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">with bottom action</div>
-    <InputGroup>
-      <InputGroupTextarea placeholder="첨부파일과 함께 메모를 남겨보세요" />
-      <InputGroupAddon align="block-end">
-        <InputGroupText>
+    <div className="text-sm text-text-tertiary">with bottom action</div>
+    <TextFieldGroup>
+      <TextFieldGroupTextarea placeholder="첨부파일과 함께 메모를 남겨보세요" />
+      <TextFieldGroupAddon align="block-end">
+        <TextFieldGroupText>
           <Icon name="attachment" />
           첨부 2건
-        </InputGroupText>
-        <InputGroupButton
+        </TextFieldGroupText>
+        <TextFieldGroupButton
           variant="outline"
           size="sm"
-          shape="square"
-          color="gray"
         >
           업로드
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+        </TextFieldGroupButton>
+      </TextFieldGroupAddon>
+    </TextFieldGroup>
   </div>
 </div>
           `}
           >
             <div className="grid max-w-4xl gap-4 md:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">with top guide</div>
-                <InputGroup>
-                  <InputGroupAddon align="block-start">
-                    <InputGroupText>상세 설명</InputGroupText>
-                  </InputGroupAddon>
-                  <InputGroupTextarea placeholder="계약 관련 요청사항을 입력하세요" />
-                </InputGroup>
+                <div className="text-sm text-text-tertiary">with top guide</div>
+                <TextFieldGroup>
+                  <TextFieldGroupAddon align="block-start">
+                    <TextFieldGroupText>상세 설명</TextFieldGroupText>
+                  </TextFieldGroupAddon>
+                  <TextFieldGroupTextarea placeholder="계약 관련 요청사항을 입력하세요" />
+                </TextFieldGroup>
               </div>
 
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">with bottom action</div>
-                <InputGroup>
-                  <InputGroupTextarea placeholder="첨부파일과 함께 메모를 남겨보세요" />
-                  <InputGroupAddon align="block-end">
-                    <InputGroupText>
+                <div className="text-sm text-text-tertiary">with bottom action</div>
+                <TextFieldGroup>
+                  <TextFieldGroupTextarea placeholder="첨부파일과 함께 메모를 남겨보세요" />
+                  <TextFieldGroupAddon align="block-end">
+                    <TextFieldGroupText>
                       <Icon name="attachment" />
                       첨부 2건
-                    </InputGroupText>
-                    <InputGroupButton
+                    </TextFieldGroupText>
+                    <TextFieldGroupButton
                       variant="outline"
                       size="sm"
-                      shape="square"
-                      color="gray"
                     >
                       업로드
-                    </InputGroupButton>
-                  </InputGroupAddon>
-                </InputGroup>
+                    </TextFieldGroupButton>
+                  </TextFieldGroupAddon>
+                </TextFieldGroup>
               </div>
             </div>
           </GuideBox>
 
           <GuideBox
-            title="Input group + 하단 글자 수"
+            title="TextField group + 하단 글자 수"
             description="block-end 영역에 최대 글자 안내와 카운터를 함께 두는 폼 패턴입니다."
             code={`
 const MAX = 300;
 const [value, setValue] = useState("");
 const len = value.length;
 
-<InputGroup>
-  <InputGroupAddon align="block-start">
-    <InputGroupText>메모</InputGroupText>
-  </InputGroupAddon>
-  <InputGroupTextarea
+<TextFieldGroup>
+  <TextFieldGroupAddon align="block-start">
+    <TextFieldGroupText>메모</TextFieldGroupText>
+  </TextFieldGroupAddon>
+  <TextFieldGroupTextarea
     value={value}
     onChange={(e) => setValue(e.target.value)}
     maxLength={MAX}
@@ -433,26 +429,26 @@ const len = value.length;
     placeholder="최대 300자"
     aria-describedby="group-count"
   />
-  <InputGroupAddon align="block-end">
-    <InputGroupText className="flex w-full flex-wrap justify-between gap-2">
-      <span className="text-font-g">내부 공유용 (최대 {MAX}자)</span>
+  <TextFieldGroupAddon align="block-end">
+    <TextFieldGroupText className="flex w-full flex-wrap justify-between gap-2">
+      <span className="text-text-tertiary">내부 공유용 (최대 {MAX}자)</span>
       <span
         id="group-count"
-        className={len >= MAX * 0.9 ? "font-medium text-red" : ""}
+        className={len >= MAX * 0.9 ? "font-medium text-status-danger-base" : ""}
       >
         {len} / {MAX}
       </span>
-    </InputGroupText>
-  </InputGroupAddon>
-</InputGroup>
+    </TextFieldGroupText>
+  </TextFieldGroupAddon>
+</TextFieldGroup>
           `}
           >
             <div className="max-w-2xl">
-              <InputGroup>
-                <InputGroupAddon align="block-start">
-                  <InputGroupText>메모</InputGroupText>
-                </InputGroupAddon>
-                <InputGroupTextarea
+              <TextFieldGroup>
+                <TextFieldGroupAddon align="block-start">
+                  <TextFieldGroupText>메모</TextFieldGroupText>
+                </TextFieldGroupAddon>
+                <TextFieldGroupTextarea
                   value={groupCount}
                   onChange={(e) => setGroupCount(e.target.value)}
                   maxLength={300}
@@ -460,23 +456,23 @@ const len = value.length;
                   placeholder="최대 300자"
                   aria-describedby="group-count"
                 />
-                <InputGroupAddon align="block-end">
-                  <InputGroupText className="flex w-full flex-wrap justify-between gap-2">
-                    <span className="text-font-g">
+                <TextFieldGroupAddon align="block-end">
+                  <TextFieldGroupText className="flex w-full flex-wrap justify-between gap-2">
+                    <span className="text-text-tertiary">
                       내부 공유용 (최대 300자 권장)
                     </span>
                     <span
                       id="group-count"
                       className={cn(
-                        nearLimit(groupLen, 300) ? "font-medium text-red" : "",
+                        nearLimit(groupLen, 300) ? "font-medium text-status-danger-base" : "",
                       )}
                       aria-live="polite"
                     >
                       {groupLen} / 300
                     </span>
-                  </InputGroupText>
-                </InputGroupAddon>
-              </InputGroup>
+                  </TextFieldGroupText>
+                </TextFieldGroupAddon>
+              </TextFieldGroup>
             </div>
           </GuideBox>
         </GuideSampleTabs>

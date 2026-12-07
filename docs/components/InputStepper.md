@@ -7,7 +7,7 @@
 import { InputStepper } from "@/components/ui";
 ```
 
-입력창 양옆에 −/+ (또는 ‹/›) 버튼이 붙어 숫자나 날짜를 한 단계씩 올리고 내립니다. `InputGroup`으로 만들어져 `Input`과 테두리·포커스 모양이 같습니다.
+입력창 양옆에 −/+ (또는 ‹/›) 버튼이 붙어 숫자나 날짜를 한 단계씩 올리고 내립니다. `TextFieldGroup`으로 만들어져 `TextField`과 테두리·포커스 모양이 같습니다.
 
 ## Props
 
@@ -19,7 +19,7 @@ import { InputStepper } from "@/components/ui";
 | `min` / `max` | 숫자 또는 `"yyyy-MM-dd"` | — | 범위. 끝에 닿으면 해당 버튼이 비활성 |
 | `value` / `onValueChange` | `string` / `(value) => void` | — | 제어형 (값은 **문자열**) |
 | `defaultValue` | `string` | `""` | 처음 값 (비제어형) |
-| `inputGroupType` | `default` · `btnType` | `default` | 바깥 `InputGroup` 모양 |
+| `inputGroupType` | `default` · `btnType` | `default` | 바깥 `TextFieldGroup` 모양 |
 | `inputGroupClassName` | `string` | — | 바깥 묶음의 배치용 className |
 | 그 외 | `id`, `name`, `disabled`, `readOnly`, `aria-*` 등 `<input>` 속성 | | 입력창에 전달 |
 

@@ -1,0 +1,41 @@
+/* Figma AiMessage (Primitives 19:480): AI 응답 글자. 글자 스타일 토큰만 씁니다 */
+.aiMessage {
+  margin: 0;
+  color: var(--color-text-primary);
+  word-break: break-word;
+
+  /* title-lg: display/sm-strong 24·500 */
+  &.variantTitleLg {
+    font-size: var(--text-display-sm-strong);
+    line-height: var(--text-display-sm-strong--line-height);
+    font-weight: var(--text-display-sm-strong--font-weight);
+  }
+  /* title-md: heading/md-strong 18·500 */
+  &.variantTitleMd {
+    font-size: var(--text-heading-md-strong);
+    line-height: var(--text-heading-md-strong--line-height);
+    font-weight: var(--text-heading-md-strong--font-weight);
+  }
+  /* title-sm: label/md-strong 14·500, 브랜드 글자색, 앞에 16px 아이콘(간격 8) */
+  &.variantTitleSm {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    color: var(--color-text-brand);
+    font-size: var(--text-label-md-strong);
+    line-height: var(--text-label-md-strong--line-height);
+    font-weight: var(--text-label-md-strong--font-weight);
+  }
+  /* body: body/lg-light 16·350 */
+  &.variantBody {
+    font-size: var(--text-body-lg-light);
+    line-height: var(--text-body-lg-light--line-height);
+    font-weight: var(--text-body-lg-light--font-weight);
+  }
+  /* caption: body/md-regular 14·400 */
+  &.variantCaption {
+    font-size: var(--text-body-md-regular);
+    line-height: var(--text-body-md-regular--line-height);
+    font-weight: var(--text-body-md-regular--font-weight);
+  }
+}

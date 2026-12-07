@@ -28,7 +28,7 @@ useHtmlRootClass("publish-template-html-root-demo", {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-3">
           <Button
-            variant={injectHtmlClass ? "default" : "outline"}
+            variant={injectHtmlClass ? "solid" : "outline"}
             size="sm"
             type="button"
             onClick={() => setInjectHtmlClass((v) => !v)}
@@ -36,9 +36,9 @@ useHtmlRootClass("publish-template-html-root-demo", {
             &lt;html&gt;에 class {injectHtmlClass ? "제거" : "추가"}
           </Button>
         </div>
-        <p className="text-sm text-font-g">
+        <p className="text-sm text-text-tertiary">
           ON이면 뷰포트 가장자리에 파란 outline이 보이고,{" "}
-          <code className="text-font-b">publish-template-html-root-demo</code>
+          <code className="text-text-primary">publish-template-html-root-demo</code>
           클래스가 붙습니다.
         </p>
       </div>

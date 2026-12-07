@@ -1,0 +1,63 @@
+/* Figma Badge (Primitives 7:47) */
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-4);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+  /* 글자 label/sm-regular */
+  font-size: var(--text-label-sm-regular);
+  line-height: var(--text-label-sm-regular--line-height);
+  font-weight: var(--text-label-sm-regular--font-weight);
+
+  /* 배지 안 아이콘은 글자 색을 따름 */
+  & svg {
+    flex-shrink: 0;
+    color: currentColor;
+  }
+
+  /* ---------- tone ---------- */
+  /* ai: 흰 배경 + 브랜드 그라데이션 테두리 (Figma gradient/brand) */
+  &.toneAi {
+    background:
+      linear-gradient(var(--color-bg-canvas), var(--color-bg-canvas)) padding-box,
+      var(--gradient-brand) border-box;
+    color: var(--color-text-brand);
+  }
+  &.toneNeutral {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-tertiary);
+  }
+  &.toneBrand {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
+  }
+  &.toneDanger {
+    background-color: var(--color-status-danger-bg);
+    color: var(--color-status-danger-text);
+  }
+  &.toneWarning {
+    background-color: var(--color-status-warning-bg);
+    color: var(--color-status-warning-text);
+  }
+  &.toneSuccess {
+    background-color: var(--color-status-success-bg);
+    color: var(--color-status-success-text);
+  }
+
+  /* ---------- shape ---------- */
+  /* capsule: 높이 24, 좌우 8, 끝까지 둥긂 */
+  &.shapeCapsule {
+    height: 24px;
+    padding: 0 var(--spacing-8);
+    border-radius: var(--radius-full);
+  }
+  /* box: 높이 20, 좌우 6, 모서리 4 */
+  &.shapeBox {
+    height: 20px;
+    padding: 0 var(--spacing-6);
+    border-radius: var(--radius-2xs);
+  }
+}

@@ -1,0 +1,322 @@
+/* Figma TextField (Primitives 2008:1702)
+ * 높이 32, 왼 12 · 오 8, 간격 8 (suffix는 4), 모서리 6, 글자 label/md-regular
+ * state: default·filled 테두리 strong / focused 테두리 active / error 테두리 error / disabled·readonly 배경 subtle
+ */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  min-width: 0;
+  height: var(--size-control-sm);
+  padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-size: var(--text-label-md-regular);
+  line-height: var(--text-label-md-regular--line-height);
+  font-weight: var(--text-label-md-regular--font-weight);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+
+  /* focused */
+  &:focus-within {
+    border-color: var(--color-border-active);
+  }
+
+  /* error (포커스 중에도 유지) */
+  &:has(.control[aria-invalid="true"]) {
+    border-color: var(--color-border-error);
+  }
+
+  /* disabled · readonly: 배경 subtle, 테두리 strong */
+  &:has(.control:disabled),
+  &:has(.control:read-only) {
+    background-color: var(--color-bg-subtle);
+    border-color: var(--color-border-strong);
+  }
+
+  /* disabled: 글자·단위 tertiary */
+  &:has(.control:disabled) {
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+  }
+
+  /* suffix: 값과 단위 사이 4, 값 오른쪽 정렬 (Figma focused만 왼쪽 정렬) */
+  &[data-suffix] {
+    gap: var(--spacing-4);
+
+    .control {
+      text-align: right;
+    }
+
+    &:focus-within .control {
+      text-align: left;
+    }
+  }
+}
+
+/* 상자 안 왼쪽 레이블 (Figma에 없음, 기존 기능 유지). 너비 80, Select·DatePicker label과 같은 모양 */
+.label {
+  flex: 0 0 80px;
+  min-width: 0;
+  color: var(--color-text-tertiary);
+  cursor: text;
+  user-select: none;
+}
+
+.control {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--color-text-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* 값 뒤 단위 글자 (Figma type=suffix) */
+.suffix {
+  flex: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* 검색 아이콘 (Figma type=search). disabled·readonly는 흐린 아이콘 */
+.field .searchIcon,
+.groupInnerWrapper .searchIcon {
+  flex: none;
+  color: var(--color-icon-default);
+}
+
+.field:has(.control:disabled) .searchIcon,
+.field:has(.control:read-only) .searchIcon {
+  color: var(--color-icon-subtle);
+}
+
+/* 리셋 버튼: 아이콘 16 (Figma icon/cross-circle) */
+.resetButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-icon-subtle);
+  cursor: pointer;
+
+  & svg {
+    color: currentColor;
+  }
+
+  &:hover {
+    color: var(--color-icon-default);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 1px;
+  }
+}
+
+/* ─── TextFieldGroup ─────────────────────────────────────────── */
+
+.group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-control-sm);
+  color: var(--color-text-primary);
+  font-size: var(--text-label-md-regular);
+  line-height: var(--text-label-md-regular--line-height);
+  font-weight: var(--text-label-md-regular--font-weight);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  &:has(> .alignBlockStart),
+  &:has(> .alignBlockEnd) {
+    flex-direction: column;
+    align-items: stretch;
+    /* 세로 배치에서 입력 칸이 줄어들지 않게 */
+    .groupInnerWrapper {
+      flex: none;
+    }
+  }
+
+  /* 앞뒤 addon이 있으면 그쪽 입력 여백을 줄임 */
+  &:has(> .alignInlineStart) .groupInnerWrapper {
+    padding-left: var(--spacing-8);
+  }
+
+  &:has(> .alignInlineEnd) .groupInnerWrapper {
+    padding-right: var(--spacing-8);
+  }
+}
+
+/* 기본: TextField와 같은 테두리·상태 */
+.typeDefault {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-canvas);
+
+  &:focus-within {
+    border-color: var(--color-border-active);
+  }
+
+  &:has(:global([data-slot="input-group-control"][aria-invalid="true"])) {
+    border-color: var(--color-border-error);
+  }
+
+  &:has(:global([data-slot="input-group-control"]:disabled)),
+  &:has(:global([data-slot="input-group-control"]:read-only)) {
+    background-color: var(--color-bg-subtle);
+    border-color: var(--color-border-strong);
+  }
+
+  &:has(:global([data-slot="input-group-control"]:disabled)) {
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+
+    .groupAddon {
+      pointer-events: none;
+    }
+  }
+}
+
+/* 테두리 없는 분리형 (Figma에 없음, 기존 기능 유지) */
+.typeBtnType {
+  border: 0;
+  background-color: transparent;
+
+  &:has(:global([data-slot="input-group-control"][aria-invalid="true"])) {
+    box-shadow: inset 0 0 0 1px var(--color-border-error);
+    border-radius: var(--radius-xs);
+  }
+
+  &:has(:global([data-slot="input-group-control"]:disabled)) {
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+
+    .groupAddon {
+      pointer-events: none;
+    }
+  }
+}
+
+.groupAddon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  cursor: text;
+  color: var(--color-text-tertiary);
+  user-select: none;
+
+  & svg {
+    flex-shrink: 0;
+  }
+
+  /* 앞뒤 addon 안 버튼: 상자 높이(32) 안에 들어가도록 24 */
+  & :global([data-slot="button"]) {
+    height: var(--size-element-lg);
+    min-width: var(--size-element-lg);
+    padding: 0 var(--spacing-4);
+  }
+
+  & kbd {
+    border-radius: var(--radius-2xs);
+    padding: 0 var(--spacing-4);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-primary);
+    font-size: var(--text-label-sm-regular);
+    line-height: var(--text-label-sm-regular--line-height);
+  }
+}
+
+.alignInlineStart {
+  order: -1;
+  padding-left: var(--spacing-12);
+}
+
+.alignInlineEnd {
+  order: 1;
+  padding-right: var(--spacing-8);
+}
+
+.alignBlockStart {
+  order: -1;
+  width: 100%;
+  justify-content: flex-start;
+  padding: var(--spacing-8) var(--spacing-12) 0;
+}
+
+.alignBlockEnd {
+  order: 1;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 var(--spacing-12) var(--spacing-8);
+}
+
+.groupText {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-text-tertiary);
+
+  & svg {
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+}
+
+/* 묶음 안 TextField: 테두리·배경은 묶음이 가짐 */
+.groupInnerWrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  height: calc(var(--size-control-sm) - 2px);
+  padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  background-color: transparent;
+  border: 0;
+}
+
+.groupControl {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  &:focus-visible {
+    box-shadow: none;
+  }
+}
+
+.groupTextarea {
+  min-height: 64px;
+  padding: var(--spacing-8) var(--spacing-12);
+  resize: none;
+}

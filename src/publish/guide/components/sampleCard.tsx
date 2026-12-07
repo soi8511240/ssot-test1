@@ -9,7 +9,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-  Input,
+  TextField,
 } from "@/components/ui";
 import { GuideBox } from "@/publish/guide/GuideBox";
 import {
@@ -231,8 +231,8 @@ function SampleCardPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-2">
-                <Input placeholder="프로젝트명" />
-                <Input placeholder="담당자 이메일" />
+                <TextField placeholder="프로젝트명" />
+                <TextField placeholder="담당자 이메일" />
               </CardContent>
               <CardFooter className="justify-end">
                 <Button size="sm">저장</Button>
@@ -264,7 +264,7 @@ function SampleCardPage() {
                   </Button>
                 </CardAction>
               </CardHeader>
-              <CardContent className="grid gap-2 text-sm text-font-g">
+              <CardContent className="grid gap-2 text-sm text-text-tertiary">
                 <p>신규 댓글이 등록되었습니다.</p>
                 <p>배포 작업이 완료되었습니다.</p>
                 <p>팀 초대 요청이 도착했습니다.</p>

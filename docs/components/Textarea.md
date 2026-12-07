@@ -5,8 +5,8 @@
 
 ```tsx
 import { Textarea } from "@/components/ui";
-// 위·아래에 글자·버튼을 붙일 때 (Input 문서 참고)
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupButton, InputGroupTextarea } from "@/components/ui";
+// 위·아래에 글자·버튼을 붙일 때 (TextField 문서 참고)
+import { TextFieldGroup, TextFieldGroupAddon, TextFieldGroupText, TextFieldGroupButton, TextFieldGroupTextarea } from "@/components/ui";
 ```
 
 기본 `<textarea>`에 공통 모양만 입힌 컴포넌트입니다. 폴더 이름은 `TextArea/`, 컴포넌트 이름은 `Textarea`입니다.
@@ -24,7 +24,7 @@ import { InputGroup, InputGroupAddon, InputGroupText, InputGroupButton, InputGro
 
 - variant·size Props는 없습니다.
 
-**InputGroupTextarea** — `InputGroup` 안에서 쓰는 Textarea (`Textarea`와 같은 Props). 묶음 안 모양(위아래 여백 12px, 크기 조절 손잡이 없음)이 붙습니다. 묶음 구성은 `docs/components/Input.md`를 따릅니다.
+**TextFieldGroupTextarea** — `TextFieldGroup` 안에서 쓰는 Textarea (`Textarea`와 같은 Props). 묶음 안 모양(위아래 여백 12px, 크기 조절 손잡이 없음)이 붙습니다. 묶음 구성은 `docs/components/TextField.md`를 따릅니다.
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
@@ -32,8 +32,8 @@ import { InputGroup, InputGroupAddon, InputGroupText, InputGroupButton, InputGro
 | --- | --- | --- |
 | 기본 | `<Textarea rows={4} />` | 상담 메모 |
 | 글자 수 표시 | `maxLength` + 아래에 안내 문구·`{길이} / {최대}` 카운터 | 요청사항 (최대 500자) |
-| 위 안내 | `InputGroup` + `InputGroupAddon align="block-start"` + `InputGroupTextarea` | "상세 설명" 제목 |
-| 아래 동작 | `InputGroupAddon align="block-end"` + `InputGroupText` · `InputGroupButton` | 첨부 개수 + 업로드 버튼 |
+| 위 안내 | `TextFieldGroup` + `TextFieldGroupAddon align="block-start"` + `TextFieldGroupTextarea` | "상세 설명" 제목 |
+| 아래 동작 | `TextFieldGroupAddon align="block-end"` + `TextFieldGroupText` · `TextFieldGroupButton` | 첨부 개수 + 업로드 버튼 |
 | 묶음 + 글자 수 | `block-end`에 안내 문구와 카운터 | 내부 공유 메모 (최대 300자) |
 | 상태 | `disabled`, `readOnly`, `aria-invalid="true"`(빨간 테두리) | |
 
@@ -48,7 +48,7 @@ import { InputGroup, InputGroupAddon, InputGroupText, InputGroupButton, InputGro
 | 안쪽 여백 | 위아래 8px · 좌우 12px |
 | 글자 크기 / 줄 높이 | 14px / 20px |
 | 테두리 / 모서리 | 1px `--line02` / 8px |
-| 크기 조절 | 세로만 (`resize: vertical`). `InputGroupTextarea`는 조절 안 됨 |
+| 크기 조절 | 세로만 (`resize: vertical`). `TextFieldGroupTextarea`는 조절 안 됨 |
 
 ## 접근성
 
@@ -81,8 +81,8 @@ const countId = useId();
 ## 하면 안 되는 것
 
 - `className`으로 높이·테두리·글자 크기·색 바꾸기 → 필요한 모양은 variant로 추가합니다. 높이는 `rows`로 정합니다.
-- `InputGroup` 안에서 `Textarea`를 직접 쓰기 → `InputGroupTextarea`를 씁니다.
-- 한 줄 입력에 Textarea 쓰기 → `Input`을 씁니다.
+- `TextFieldGroup` 안에서 `Textarea`를 직접 쓰기 → `TextFieldGroupTextarea`를 씁니다.
+- 한 줄 입력에 Textarea 쓰기 → `TextField`을 씁니다.
 
 ## 알려진 제약
 

@@ -1,5 +1,5 @@
 import { useLayoutClass } from "@/hooks/useLayoutClass";
-import { Button, Card, CardContent, CardHeader, CardTitle, Checkbox, Input } from "@/components/ui";
+import { Button, Card, CardContent, CardHeader, CardTitle, Checkbox, TextField } from "@/components/ui";
 import { useState, type FormEvent } from "react";
 
 function Login() {
@@ -31,7 +31,7 @@ function Login() {
       <Card style={{ width: "100%", maxWidth: 420 }}>
         <CardHeader>
           <CardTitle>로그인</CardTitle>
-          <p style={{ margin: 0, fontSize: 14, color: "var(--font-g)" }}>
+          <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-tertiary)" }}>
             UI 컴포넌트 기반 샘플 로그인 화면입니다.
           </p>
         </CardHeader>
@@ -42,7 +42,7 @@ function Login() {
           >
             <label style={{ display: "grid", gap: 6 }}>
               <span style={{ fontSize: 14 }}>이메일</span>
-              <Input
+              <TextField
                 type="email"
                 placeholder="example@company.com"
                 value={email}
@@ -53,7 +53,7 @@ function Login() {
 
             <label style={{ display: "grid", gap: 6 }}>
               <span style={{ fontSize: 14 }}>비밀번호</span>
-              <Input
+              <TextField
                 type="password"
                 placeholder="비밀번호를 입력하세요"
                 value={password}

@@ -1,0 +1,41 @@
+/* Figma ConditionChip (Primitives 43:2196): 라벨 + 값, 높이 32 알약형 */
+.conditionChip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: var(--size-control-sm);
+  padding: 0 var(--spacing-12);
+  gap: var(--spacing-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-canvas);
+  white-space: nowrap;
+
+  /* 확인 필요: warning 테두리 + 앞에 6px 점 */
+  &.statusAttention {
+    border-color: var(--color-status-warning-base);
+  }
+}
+
+/* 라벨: label/sm-regular, tertiary */
+.label {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-label-sm-regular);
+  line-height: var(--text-label-sm-regular--line-height);
+  font-weight: var(--text-label-sm-regular--font-weight);
+}
+
+/* 값: label/md-strong, primary */
+.value {
+  color: var(--color-text-primary);
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+}
+
+/* ConditionChip 안의 StatusDot은 Figma대로 6px */
+.dot {
+  width: var(--spacing-6);
+  height: var(--spacing-6);
+}

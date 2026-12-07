@@ -1,0 +1,40 @@
+/* Figma CanvasHeader (Patterns 82:1985): 1440 × 68. 폭은 부모(패널)에 맞춰 100% */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 100%;
+  height: var(--size-header);
+  padding: var(--spacing-16);
+  background-color: var(--color-bg-canvas);
+}
+
+/* 제목 + 배지: 왼쪽 여백 8, 간격 8 */
+.titleWrap {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  padding-left: var(--spacing-8);
+}
+
+/* label/lg-strong, text/primary. 넘치면 말줄임 */
+.title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-strong);
+  line-height: var(--text-label-lg-strong--line-height);
+  font-weight: var(--text-label-lg-strong--font-weight);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+}

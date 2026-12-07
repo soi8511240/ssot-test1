@@ -30,33 +30,78 @@ const statusOptions = [
   { value: "rejected", label: "반려" },
 ];
 
-type SelectTriggerSize = "default" | "sm";
+const channelOptions = [
+  { value: "email", label: "이메일" },
+  { value: "sms", label: "문자" },
+  { value: "push", label: "앱 알림" },
+  { value: "call", label: "전화" },
+];
 
 const STATUS_VALUES = statusOptions.map((option) => option.value);
-const NONE_VALUE = "__none__";
 const DEFAULT_VARIANT_VALUE = "(없음)";
-const DEFAULT_PLACEHOLDER = "상태를 선택하세요";
+const DEFAULT_PLACEHOLDER = "선택하세요";
+
+/** 상태 목록 (샘플 공용) */
+function StatusItems() {
+  return (
+    <>
+      {statusOptions.map((option) => (
+        <SelectItem key={option.value} value={option.value}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </>
+  );
+}
+
+/** 샘플 칸 하나: 위에 상태 이름, 아래에 컴포넌트 (Figma 160×32) */
+function StateCell({
+  name,
+  children,
+}: {
+  name: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex w-40 flex-col gap-2">
+      <div className="text-sm text-text-tertiary">{name}</div>
+      {children}
+    </div>
+  );
+}
+
+type SelectPlaygroundOptions = {
+  selectedValue: string;
+  isDisabled: boolean;
+  isReadOnly: boolean;
+  isInvalid: boolean;
+  isResetEnabled: boolean;
+  hasBtnType: boolean;
+  placeholder: string;
+  disabledValues: string[];
+};
 
 /** 현재 컨트롤 값으로 사용 코드를 만듭니다. */
-function buildPlaygroundCode(
-  selectedValue: string,
-  isDisabled: boolean,
-  isResetEnabled: boolean,
-  size: SelectTriggerSize,
-  hasBtnType: boolean,
-  placeholder: string,
-  disabledValues: string[],
-) {
+function buildPlaygroundCode({
+  selectedValue,
+  isDisabled,
+  isReadOnly,
+  isInvalid,
+  isResetEnabled,
+  hasBtnType,
+  placeholder,
+  disabledValues,
+}: SelectPlaygroundOptions) {
   const rootProps = [
-    isDisabled ? "\n  disabled" : "",
-    isResetEnabled
-      ? '\n  resetEnabled\n  onResetValue={() => setValue("")}'
-      : "",
-  ].join("");
-  const triggerProps = [
-    size !== "default" ? ` size="${size}"` : "",
-    hasBtnType ? ' variant="btnType"' : "",
-  ].join("");
+    isDisabled ? "disabled" : "",
+    isReadOnly ? "readOnly" : "",
+    isInvalid ? "invalid" : "",
+    isResetEnabled ? "resetEnabled" : "",
+  ]
+    .filter(Boolean)
+    .map((prop) => `\n  ${prop}`)
+    .join("");
+  const triggerProps = hasBtnType ? ' variant="btnType"' : "";
 
   const items = statusOptions
     .map((option) => {
@@ -76,7 +121,7 @@ const [open, setOpen] = useState(false);
   open={open}
   onOpenChange={setOpen}${rootProps}
 >
-  <SelectTrigger${triggerProps} className="w-full max-w-xs">
+  <SelectTrigger${triggerProps} aria-label="상태" className="w-40">
     <SelectValue placeholder="${placeholder}" />
   </SelectTrigger>
   <SelectContent>
@@ -90,8 +135,9 @@ function SelectPlayground() {
   const [selectedValue, setSelectedValue] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);
   const [isDisabled, setIsDisabled] = React.useState(false);
+  const [isReadOnly, setIsReadOnly] = React.useState(false);
+  const [isInvalid, setIsInvalid] = React.useState(false);
   const [isResetEnabled, setIsResetEnabled] = React.useState(false);
-  const [size, setSize] = React.useState<SelectTriggerSize>("default");
   const [hasBtnType, setHasBtnType] = React.useState(false);
   const [placeholder, setPlaceholder] = React.useState(DEFAULT_PLACEHOLDER);
   const [disabledValues, setDisabledValues] = React.useState<string[]>([]);
@@ -107,21 +153,19 @@ function SelectPlayground() {
     addEventLog("onOpenChange", nextOpen);
   };
 
+  // 제어형 + resetValue 기본(undefined)이면 onValueChange가 불리지 않아 onResetValue에서 값을 비웁니다.
   const handleResetSelectValue = (nextValue: string | undefined) => {
     setSelectedValue(nextValue ?? "");
     addEventLog("onResetValue", nextValue);
-  };
-
-  const handleChangeSelectedValue = (nextValue: string) => {
-    setSelectedValue(nextValue === NONE_VALUE ? "" : nextValue);
   };
 
   const handleClickReset = () => {
     setSelectedValue("");
     setIsOpen(false);
     setIsDisabled(false);
+    setIsReadOnly(false);
+    setIsInvalid(false);
     setIsResetEnabled(false);
-    setSize("default");
     setHasBtnType(false);
     setPlaceholder(DEFAULT_PLACEHOLDER);
     setDisabledValues([]);
@@ -130,35 +174,21 @@ function SelectPlayground() {
 
   const controls: GuidePlaygroundControl[] = [
     {
-      name: "value",
-      type: "string",
-      description: '선택 값 (onValueChange와 함께 제어형). ""이면 placeholder 표시',
-      control: (
-        <PlaygroundRadioControl
-          label="value"
-          value={selectedValue || NONE_VALUE}
-          options={[{ value: NONE_VALUE, label: "없음" }, ...STATUS_VALUES]}
-          onValueChange={handleChangeSelectedValue}
-        />
-      ),
-    },
-    {
-      name: "open",
+      name: "invalid",
       type: "boolean",
-      description: "목록 열림 여부 (onOpenChange와 함께 제어형)",
+      description: "오류 상태 (Figma state=error). 트리거에 aria-invalid가 붙습니다",
       control: (
         <PlaygroundSwitchControl
-          label="open"
-          checked={isOpen}
-          onCheckedChange={setIsOpen}
-          disabled={isDisabled}
+          label="invalid"
+          checked={isInvalid}
+          onCheckedChange={setIsInvalid}
         />
       ),
     },
     {
       name: "disabled",
       type: "boolean",
-      description: "Select 전체 비활성화",
+      description: "사용할 수 없는 상태 (Figma state=disabled)",
       control: (
         <PlaygroundSwitchControl
           label="disabled"
@@ -168,10 +198,21 @@ function SelectPlayground() {
       ),
     },
     {
+      name: "readOnly",
+      type: "boolean",
+      description: "읽기전용 (Figma state=readonly). 목록이 열리지 않습니다",
+      control: (
+        <PlaygroundSwitchControl
+          label="readOnly"
+          checked={isReadOnly}
+          onCheckedChange={setIsReadOnly}
+        />
+      ),
+    },
+    {
       name: "resetEnabled",
       type: "boolean",
-      description:
-        "값이 있을 때 트리거 오른쪽에 리셋 버튼 표시 (onResetValue로 값 비우기)",
+      description: "값이 있을 때 트리거 오른쪽에 리셋 버튼 표시",
       control: (
         <PlaygroundSwitchControl
           label="resetEnabled"
@@ -181,22 +222,9 @@ function SelectPlayground() {
       ),
     },
     {
-      name: "SelectTrigger size",
-      type: '"default" | "sm"',
-      description: "트리거 높이",
-      control: (
-        <PlaygroundRadioControl
-          label="size"
-          value={size}
-          options={["default", "sm"]}
-          onValueChange={(next) => setSize(next as SelectTriggerSize)}
-        />
-      ),
-    },
-    {
       name: "SelectTrigger variant",
       type: '"btnType"',
-      description: "테두리 없는 버튼형 트리거",
+      description: "화살표를 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능)",
       control: (
         <PlaygroundRadioControl
           label="variant"
@@ -236,23 +264,25 @@ function SelectPlayground() {
   return (
     <GuidePlayground
       description="Controls에서 Props를 바꾸면 미리보기와 코드가 바로 바뀝니다. 미리보기에서 열고 고르면 Controls의 value·open이 함께 바뀝니다(제어형)."
-      code={buildPlaygroundCode(
+      code={buildPlaygroundCode({
         selectedValue,
         isDisabled,
+        isReadOnly,
+        isInvalid,
         isResetEnabled,
-        size,
         hasBtnType,
         placeholder,
         disabledValues,
-      )}
+      })}
       controls={controls}
-      controlsNote="여러 개 선택(SelectMultiple)·한 줄 구성(SelectSimple)은 다른 컴포넌트라 Samples 탭을 참고하세요. resetValue는 기본값(undefined, placeholder 표시)으로 두었습니다."
+      controlsNote="focused·filled는 Prop이 아닙니다(포커스·열림, 값 선택 시 자동). 여러 개 선택(SelectMultiple)·한 줄 구성(SelectSimple)은 Samples 탭을 참고하세요. resetValue는 기본값(undefined, placeholder 표시)으로 두었습니다."
       state={{
         value: selectedValue,
         open: isOpen,
+        invalid: isInvalid,
         disabled: isDisabled,
+        readOnly: isReadOnly,
         resetEnabled: isResetEnabled,
-        size,
         variant: hasBtnType ? "btnType" : null,
         placeholder,
         disabledItems: disabledValues,
@@ -266,13 +296,15 @@ function SelectPlayground() {
         open={isOpen}
         onOpenChange={handleChangeSelectOpen}
         disabled={isDisabled}
+        readOnly={isReadOnly}
+        invalid={isInvalid}
         resetEnabled={isResetEnabled}
         onResetValue={handleResetSelectValue}
       >
         <SelectTrigger
-          size={size}
           variant={hasBtnType ? "btnType" : undefined}
-          className="w-full max-w-xs"
+          aria-label="상태"
+          className="w-40"
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
@@ -295,657 +327,239 @@ function SelectPlayground() {
 function SampleSelectPage() {
   const [selectedChannels, setSelectedChannels] = React.useState<string[]>([
     "email",
-    "push",
   ]);
 
   return (
-    <div className="guide-layout">
+    <div>
       <h1 className="guide-title">Select Samples</h1>
-
       <div className="guide-content">
         <GuideSampleTabs playground={<SelectPlayground />}>
-        <GuideBox
-          title="label · 상자 안 왼쪽 레이블 (Figma 기본형)"
-          description="현재 Figma 드롭다운의 기본 모양입니다. SelectSimple 또는 SelectTrigger에 label을 주면 상자 안 왼쪽에 레이블(너비 80)이 붙고, aria-labelledby로 트리거의 읽기 이름이 됩니다."
-          code={`
-const statusOptions = [
-  { value: "pending", label: "대기" },
-  { value: "reviewing", label: "심사중" },
-  { value: "approved", label: "승인" },
-];
+          <GuideBox
+            title="Figma state"
+            description="높이 32 트리거입니다. focused는 키보드 포커스(:focus-visible)·목록 열림, filled는 값이 있으면 자동, error는 invalid, disabled·readonly는 disabled·readOnly로 표현합니다. state Prop은 없습니다. 펼쳐지는 목록은 Figma 디자인이 없어 기존 모양입니다."
+            code={`<Select>                                  {/* default · Tab/클릭하면 focused */}
+  <SelectTrigger aria-label="상태"><SelectValue placeholder="선택하세요" /></SelectTrigger>
+  <SelectContent>…</SelectContent>
+</Select>
+<Select defaultValue="approved">…</Select>          {/* filled */}
+<Select defaultValue="approved" invalid>…</Select>  {/* error */}
+<Select disabled>…</Select>                         {/* disabled */}
+<Select defaultValue="approved" readOnly>…</Select> {/* readonly */}`}
+          >
+            <div className="flex flex-wrap gap-4">
+              {(
+                [
+                  { name: "default", props: {} },
+                  { name: "focused (Tab·열기)", props: {} },
+                  { name: "filled", props: { defaultValue: "approved" } },
+                  {
+                    name: "error",
+                    props: { defaultValue: "approved", invalid: true },
+                  },
+                  { name: "disabled", props: { disabled: true } },
+                  {
+                    name: "readonly",
+                    props: { defaultValue: "approved", readOnly: true },
+                  },
+                ] as const
+              ).map(({ name, props }) => (
+                <StateCell key={name} name={name}>
+                  <Select {...props}>
+                    <SelectTrigger aria-label="상태">
+                      <SelectValue placeholder="선택하세요" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <StatusItems />
+                    </SelectContent>
+                  </Select>
+                </StateCell>
+              ))}
+            </div>
+          </GuideBox>
 
-<div className="grid max-w-4xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">default</div>
-    <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">completed</div>
-    <SelectSimple label="상태" options={statusOptions} defaultValue="reviewing" />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">error</div>
-    <Select>
-      <SelectTrigger label="상태" aria-invalid="true">
-        <SelectValue placeholder="선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="pending">대기</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">disabled</div>
-    <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" disabled />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">readOnly</div>
-    <SelectSimple label="상태" options={statusOptions} defaultValue="approved" readOnly />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">조각 구성 (SelectTrigger label)</div>
-    <Select defaultValue="pending">
-      <SelectTrigger label="상태">
-        <SelectValue placeholder="선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="pending">대기</SelectItem>
-        <SelectItem value="reviewing">심사중</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-</div>
-          `}
-        >
-          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default</div>
-              <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">completed</div>
-              <SelectSimple label="상태" options={statusOptions} defaultValue="reviewing" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">error</div>
-              <Select>
-                <SelectTrigger label="상태" aria-invalid="true">
-                  <SelectValue placeholder="선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">대기</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">disabled</div>
-              <SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" disabled />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">readOnly</div>
-              <SelectSimple label="상태" options={statusOptions} defaultValue="approved" readOnly />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">조각 구성 (SelectTrigger label)</div>
+          <GuideBox
+            title="label · 상자 안 왼쪽 레이블"
+            description="Figma Select에는 없지만 기존 기능을 유지합니다. SelectTrigger에 label을 주면 상자 안 왼쪽(너비 80)에 레이블을 두고 aria-labelledby로 트리거 이름이 됩니다."
+            code={`<Select defaultValue="pending">
+  <SelectTrigger label="상태">
+    <SelectValue placeholder="선택하세요" />
+  </SelectTrigger>
+  <SelectContent>…</SelectContent>
+</Select>`}
+          >
+            <div className="max-w-xs">
               <Select defaultValue="pending">
                 <SelectTrigger label="상태">
                   <SelectValue placeholder="선택하세요" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="pending">대기</SelectItem>
-                  <SelectItem value="reviewing">심사중</SelectItem>
+                  <StatusItems />
                 </SelectContent>
               </Select>
             </div>
-          </div>
-        </GuideBox>
+          </GuideBox>
 
-        <GuideBox
-          title="Basic select"
-          description="기본값, placeholder, disabled, invalid 등 폼 기본 패턴을 확인합니다."
-          code={`
-<div className="grid max-w-3xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">default</div>
-    <Select defaultValue="reviewing">
-      <SelectTrigger>
-        <SelectValue placeholder="상태를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        {statusOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">placeholder</div>
-    <Select>
-      <SelectTrigger>
-        <SelectValue placeholder="담당자를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="hong">홍길동</SelectItem>
-        <SelectItem value="kim">김영희</SelectItem>
-        <SelectItem value="lee">이민수</SelectItem>
-        <SelectItem value="disabled" disabled>disabled</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">disabled</div>
-    <Select defaultValue="approved" disabled>
-      <SelectTrigger>
-        <SelectValue placeholder="선택 불가" />
-      </SelectTrigger>
-      <SelectContent>
-        {statusOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">invalid</div>
-    <Select>
-      <SelectTrigger aria-invalid="true">
-        <SelectValue placeholder="필수 값을 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        {statusOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-</div>
-        `}
-        >
-          <div className="grid max-w-3xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default</div>
-              <Select defaultValue="reviewing">
-                <SelectTrigger>
-                  <SelectValue placeholder="상태를 선택하세요" />
+          <GuideBox
+            title="resetEnabled"
+            description="값이 있을 때만 트리거 오른쪽에 리셋 버튼(cross-circle 16)이 보입니다. 누르면 resetValue(기본 undefined → placeholder)로 돌아갑니다. disabled·readOnly에서는 보이지 않습니다."
+            code={`<Select resetEnabled resetLabel="상태 선택 지우기" defaultValue="reviewing">
+  <SelectTrigger aria-label="상태" className="w-40">
+    <SelectValue placeholder="선택하세요" />
+  </SelectTrigger>
+  <SelectContent>…</SelectContent>
+</Select>`}
+          >
+            <div className="w-40">
+              <Select
+                resetEnabled
+                resetLabel="상태 선택 지우기"
+                defaultValue="reviewing"
+              >
+                <SelectTrigger aria-label="상태">
+                  <SelectValue placeholder="선택하세요" />
                 </SelectTrigger>
                 <SelectContent>
-                  {statusOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
+                  <StatusItems />
                 </SelectContent>
               </Select>
             </div>
+          </GuideBox>
 
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">placeholder</div>
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="담당자를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="hong">홍길동</SelectItem>
-                  <SelectItem value="kim">김영희</SelectItem>
-                  <SelectItem value="lee">이민수</SelectItem>
-                  <SelectItem value="disabled" disabled>
-                    disabled
-                  </SelectItem>
-                </SelectContent>
-              </Select>
+          <GuideBox
+            title="SelectSimple (label + options)"
+            description="options 배열만 넘겨 트리거·목록을 한 번에 구성합니다. Select(Root) Props(invalid·disabled·readOnly 등)를 그대로 받습니다."
+            code={`<SelectSimple label="상태" options={statusOptions} placeholder="선택하세요" defaultValue="pending" />
+<SelectSimple label="심사 결과" options={statusOptions} placeholder="선택하세요" invalid />`}
+          >
+            <div className="grid max-w-xl gap-4 md:grid-cols-2">
+              <SelectSimple
+                label="상태"
+                options={statusOptions}
+                placeholder="선택하세요"
+                defaultValue="pending"
+              />
+              <SelectSimple
+                label="심사 결과"
+                options={statusOptions}
+                placeholder="선택하세요"
+                invalid
+              />
             </div>
+          </GuideBox>
 
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">disabled</div>
-              <Select defaultValue="approved" disabled>
-                <SelectTrigger>
-                  <SelectValue placeholder="선택 불가" />
-                </SelectTrigger>
-                <SelectContent>
-                  {statusOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">invalid</div>
-              <Select>
-                <SelectTrigger aria-invalid="true">
-                  <SelectValue placeholder="필수 값을 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  {statusOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="resetEnabled"
-          description="선택 값이 있을 때만 트리거 우측에 리셋 버튼을 표시합니다."
-          code={`
-<div className="grid max-w-3xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">value exists</div>
-    <Select resetEnabled defaultValue="reviewing">
-      <SelectTrigger>
-        <SelectValue placeholder="상태를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        {statusOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">empty (reset hidden)</div>
-    <Select resetEnabled>
-      <SelectTrigger>
-        <SelectValue placeholder="상태를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        {statusOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-</div>
-          `}
-        >
-          <div className="grid max-w-3xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">value exists</div>
-              <Select resetEnabled defaultValue="reviewing">
-                <SelectTrigger>
-                  <SelectValue placeholder="상태를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  {statusOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">empty (reset hidden)</div>
-              <Select resetEnabled>
-                <SelectTrigger>
-                  <SelectValue placeholder="상태를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  {statusOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="multiple select"
-          description="한 개가 아닌 여러 항목을 동시에 선택할 수 있는 SelectMultiple 사용 예시입니다."
-          code={`
-const channelOptions = [
-  { value: "email", label: "이메일" },
-  { value: "sms", label: "SMS" },
-  { value: "push", label: "푸시 알림" },
-  { value: "kakao", label: "카카오 알림톡" },
-];
-
-const [selectedChannels, setSelectedChannels] = React.useState<string[]>([
-  "email",
-  "push",
-]);
+          <GuideBox
+            title="SelectMultiple"
+            description="여러 값을 고르는 선택 필드입니다. 트리거 모양은 Select와 같고, 고른 개수가 오른쪽에 표시됩니다."
+            code={`const [selectedChannels, setSelectedChannels] = useState<string[]>(["email"]);
 
 <SelectMultiple
-  label="알림 채널"
   options={channelOptions}
   value={selectedChannels}
   onValueChange={setSelectedChannels}
-  placeholder="채널을 선택하세요"
-/>
-          `}
-        >
-          <div className="max-w-xl space-y-3">
-            <SelectMultiple
-              label="알림 채널"
-              options={[
-                { value: "email", label: "이메일" },
-                { value: "sms", label: "SMS" },
-                { value: "push", label: "푸시 알림" },
-                { value: "kakao", label: "카카오 알림톡" },
-                { value: "kakao1", label: "카카오 알림톡1" },
-                { value: "kakao2", label: "카카오 알림톡2" },
-                { value: "kakao3", label: "카카오 알림톡3" },
-                { value: "kakao4", label: "카카오 알림톡4" },
-              ]}
-              value={selectedChannels}
-              onValueChange={setSelectedChannels}
-              placeholder="채널을 선택하세요"
-            />
-            <div className="text-sm text-font-g">
-              선택값:{" "}
-              {selectedChannels.length > 0
-                ? selectedChannels.join(", ")
-                : "선택된 항목 없음"}
+  placeholder="알림 채널 선택"
+  resetEnabled
+/>`}
+          >
+            <div className="max-w-xs">
+              <SelectMultiple
+                options={channelOptions}
+                value={selectedChannels}
+                onValueChange={setSelectedChannels}
+                placeholder="알림 채널 선택"
+                resetEnabled
+              />
             </div>
-          </div>
-        </GuideBox>
+          </GuideBox>
 
-        <GuideBox
-          title="SelectSimple (label + options)"
-          description="`label`과 `options`만 넘기면 트리거·SelectContent·SelectItem을 내부에서 구성합니다. label은 상자 안 왼쪽에 붙습니다. Root의 value·defaultValue·onValueChange·disabled 등은 그대로 전달됩니다."
-          code={`
-const statusOptions = [
-  { value: "pending", label: "대기" },
-  { value: "reviewing", label: "심사중" },
-  { value: "approved", label: "승인" },
-];
-
-<SelectSimple
-  label="상태"
-  options={statusOptions}
-  placeholder="상태를 선택하세요"
-  defaultValue="reviewing"
-/>
-        `}
-        >
-          <div className="max-w-xl space-y-4">
-            <SelectSimple
-              label="상태"
-              options={statusOptions}
-              placeholder="상태를 선택하세요"
-              defaultValue="reviewing"
-            />
-            <SelectSimple
-              label="우선순위"
-              options={[
-                { value: "low", label: "낮음" },
-                { value: "mid", label: "보통" },
-                { value: "high", label: "높음" },
-              ]}
-              placeholder="선택"
-              size="sm"
-            />
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="readOnly"
-          description="값은 보이지만 목록이 열리지 않습니다(포커스는 됨). 배경은 Input readOnly와 같습니다. Select(Root)·SelectSimple에 readOnly를 넘깁니다."
-          code={`
-<SelectSimple
-  label="가입 상태"
-  options={statusOptions}
-  defaultValue="approved"
-  readOnly
-/>
-        `}
-        >
-          <div className="max-w-xl">
-            <SelectSimple
-              label="가입 상태"
-              options={statusOptions}
-              defaultValue="approved"
-              readOnly
-            />
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="Size"
-          description="트리거 크기 조절과 popper 위치 지정처럼 자주 쓰는 옵션을 보여줍니다."
-          code={`
-<div className="grid max-w-3xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">default</div>
-    <Select defaultValue="pending">
-      <SelectTrigger>
-        <SelectValue placeholder="우선순위를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="pending">보통</SelectItem>
-        <SelectItem value="reviewing">중요</SelectItem>
-        <SelectItem value="approved">긴급</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">sm</div>
-    <Select defaultValue="reviewing">
-      <SelectTrigger size="sm">
-        <SelectValue placeholder="우선순위를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent position="popper">
-        <SelectItem value="pending">보통</SelectItem>
-        <SelectItem value="reviewing">중요</SelectItem>
-        <SelectItem value="approved">긴급</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-</div>
-        `}
-        >
-          <div className="grid max-w-3xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default</div>
-              <Select defaultValue="pending">
-                <SelectTrigger>
-                  <SelectValue placeholder="우선순위를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">보통</SelectItem>
-                  <SelectItem value="reviewing">중요</SelectItem>
-                  <SelectItem value="approved">긴급</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">sm</div>
-              <Select defaultValue="reviewing">
-                <SelectTrigger size="sm">
-                  <SelectValue placeholder="우선순위를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  <SelectItem value="pending">보통</SelectItem>
-                  <SelectItem value="reviewing">중요</SelectItem>
-                  <SelectItem value="approved">긴급</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="Group and separator"
-          description="레이블과 구분선을 포함한 구조화된 옵션 목록 예시입니다."
-          code={`
-<div className="grid max-w-3xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">with label</div>
-    <Select>
-      <SelectTrigger>
-        <SelectValue placeholder="카테고리를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>업무 상태</SelectLabel>
-          <SelectItem value="requested">접수</SelectItem>
-          <SelectItem value="processing">진행중</SelectItem>
-          <SelectItem value="done">완료</SelectItem>
-        </SelectGroup>
-        <SelectSeparator />
-        <SelectGroup>
-          <SelectLabel>보관 상태</SelectLabel>
-          <SelectItem value="archived">보관</SelectItem>
-          <SelectItem value="deleted" disabled>삭제됨</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">long list</div>
-    <Select defaultValue="team-3">
-      <SelectTrigger>
-        <SelectValue placeholder="소속 팀을 선택하세요" />
-      </SelectTrigger>
-      <SelectContent position="popper">
-        {Array.from({ length: 12 }, (_, index) => (
-          <SelectItem key={\`team-\${index + 1}\`} value={\`team-\${index + 1}\`}>
-            운영팀 {index + 1}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-</div>
-        `}
-        >
-          <div className="grid max-w-3xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">with label</div>
+          <GuideBox
+            title="Group and separator"
+            description="목록 안에서 항목을 묶을 때 SelectGroup·SelectLabel·SelectSeparator를 씁니다."
+            code={`<Select>
+  <SelectTrigger aria-label="담당 부서" className="w-40">
+    <SelectValue placeholder="선택하세요" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>영업</SelectLabel>
+      <SelectItem value="sales1">영업 1팀</SelectItem>
+      <SelectItem value="sales2">영업 2팀</SelectItem>
+    </SelectGroup>
+    <SelectSeparator />
+    <SelectGroup>
+      <SelectLabel>지원</SelectLabel>
+      <SelectItem value="cs">고객지원팀</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>`}
+          >
+            <div className="w-40">
               <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="카테고리를 선택하세요" />
+                <SelectTrigger aria-label="담당 부서">
+                  <SelectValue placeholder="선택하세요" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>업무 상태</SelectLabel>
-                    <SelectItem value="requested">접수</SelectItem>
-                    <SelectItem value="processing">진행중</SelectItem>
-                    <SelectItem value="done">완료</SelectItem>
+                    <SelectLabel>영업</SelectLabel>
+                    <SelectItem value="sales1">영업 1팀</SelectItem>
+                    <SelectItem value="sales2">영업 2팀</SelectItem>
                   </SelectGroup>
                   <SelectSeparator />
                   <SelectGroup>
-                    <SelectLabel>보관 상태</SelectLabel>
-                    <SelectItem value="archived">보관</SelectItem>
-                    <SelectItem value="deleted" disabled>
-                      삭제됨
-                    </SelectItem>
+                    <SelectLabel>지원</SelectLabel>
+                    <SelectItem value="cs">고객지원팀</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             </div>
+          </GuideBox>
 
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">long list</div>
-              <Select defaultValue="team-3">
-                <SelectTrigger>
-                  <SelectValue placeholder="소속 팀을 선택하세요" />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  {Array.from({ length: 12 }, (_, index) => (
-                    <SelectItem
-                      key={`team-${index + 1}`}
-                      value={`team-${index + 1}`}
-                    >
-                      운영팀 {index + 1}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+          <GuideBox
+            title="btnType (분리형)"
+            description="Figma에는 없지만 기존 기능을 유지합니다. 화살표를 32×32 별도 칸으로 분리하고, 상태 테두리는 화살표 칸에 표시됩니다."
+            code={`<Select defaultValue="approved">
+  <SelectTrigger variant="btnType" aria-label="상태" className="w-40">
+    <SelectValue placeholder="선택하세요" />
+  </SelectTrigger>
+  <SelectContent>…</SelectContent>
+</Select>`}
+          >
+            <div className="flex flex-wrap gap-4">
+              <StateCell name="default">
+                <Select>
+                  <SelectTrigger variant="btnType" aria-label="상태">
+                    <SelectValue placeholder="선택하세요" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <StatusItems />
+                  </SelectContent>
+                </Select>
+              </StateCell>
+              <StateCell name="error">
+                <Select defaultValue="approved" invalid>
+                  <SelectTrigger variant="btnType" aria-label="상태">
+                    <SelectValue placeholder="선택하세요" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <StatusItems />
+                  </SelectContent>
+                </Select>
+              </StateCell>
+              <StateCell name="disabled">
+                <Select disabled>
+                  <SelectTrigger variant="btnType" aria-label="상태">
+                    <SelectValue placeholder="선택하세요" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <StatusItems />
+                  </SelectContent>
+                </Select>
+              </StateCell>
             </div>
-          </div>
-        </GuideBox>
-
-        <GuideBox
-          title="btnType"
-          description="버튼형 트리거 스타일을 적용한 Select 사용 예시입니다."
-          code={`
-<div className="grid max-w-3xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">with label</div>
-    <Select>
-      <SelectTrigger variant="btnType">
-        <SelectValue placeholder="카테고리를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="pending">보통</SelectItem>
-        <SelectItem value="reviewing">중요</SelectItem>
-        <SelectItem value="approved">긴급</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">long list</div>
-    <Select disabled>
-      <SelectTrigger variant="btnType">
-        <SelectValue placeholder="카테고리를 선택하세요" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="pending">보통</SelectItem>
-        <SelectItem value="reviewing">중요</SelectItem>
-        <SelectItem value="approved">긴급</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-</div>
-        `}
-        >
-          <div className="grid max-w-3xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">with label</div>
-              <Select>
-                <SelectTrigger variant="btnType">
-                  <SelectValue placeholder="카테고리를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">보통</SelectItem>
-                  <SelectItem value="reviewing">중요</SelectItem>
-                  <SelectItem value="approved">긴급</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">long list</div>
-              <Select disabled>
-                <SelectTrigger variant="btnType">
-                  <SelectValue placeholder="카테고리를 선택하세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">보통</SelectItem>
-                  <SelectItem value="reviewing">중요</SelectItem>
-                  <SelectItem value="approved">긴급</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </GuideBox>
+          </GuideBox>
         </GuideSampleTabs>
       </div>
     </div>
   );
 }
 
-export { SampleSelectPage };
 export default SampleSelectPage;

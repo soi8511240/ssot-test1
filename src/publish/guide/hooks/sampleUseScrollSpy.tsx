@@ -25,7 +25,7 @@ function UseScrollSpyDemo() {
   };
 
   return (
-    <div className="rounded-lg border border-line02 bg-base p-3">
+    <div className="rounded-sm border border-border-default bg-bg-canvas p-3">
       <div className="mb-3 flex flex-wrap gap-2">
         {INNER_SCROLL_SPY_IDS.map((id, index) => {
           const isActive = activeId === id;
@@ -34,7 +34,7 @@ function UseScrollSpyDemo() {
               key={id}
               type="button"
               size="sm"
-              variant={isActive ? "default" : "outline"}
+              variant={isActive ? "solid" : "outline"}
               onClick={() => handleMove(id)}
             >
               구역 {index + 1}
@@ -45,19 +45,19 @@ function UseScrollSpyDemo() {
 
       <div
         ref={innerScrollRef}
-        className="max-h-[260px] overflow-y-auto rounded-md border border-line p-3"
+        className="max-h-[260px] overflow-y-auto rounded-xs border border-line p-3"
       >
         {INNER_SCROLL_SPY_IDS.map((id, index) => (
           <section
             key={id}
             id={id}
-            className="scroll-mt-10 mb-10 rounded-md border border-line02 bg-container/40 p-4 last:mb-0"
+            className="scroll-mt-10 mb-10 rounded-xs border border-border-default bg-bg-subtle/40 p-4 last:mb-0"
           >
-            <h3 className="mb-2 text-sm font-semibold text-font-b">
+            <h3 className="mb-2 text-sm font-semibold text-text-primary">
               스크롤 구역 {index + 1}
             </h3>
             {Array.from({ length: 7 }, (_, i) => (
-              <p key={i} className="mb-2 text-sm text-font-g">
+              <p key={i} className="mb-2 text-sm text-text-tertiary">
                 useScrollSpy 데모 콘텐츠 {index + 1}-{i + 1}
               </p>
             ))}
@@ -65,9 +65,9 @@ function UseScrollSpyDemo() {
         ))}
       </div>
 
-      <p className="mt-3 text-xs text-font-g">
+      <p className="mt-3 text-xs text-text-tertiary">
         현재 활성 id:{" "}
-        <code className="text-font-b">{activeId || "(none)"}</code>
+        <code className="text-text-primary">{activeId || "(none)"}</code>
       </p>
     </div>
   );

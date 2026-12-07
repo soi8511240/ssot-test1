@@ -1,0 +1,83 @@
+/* Figma InteractiveCard (Patterns 82:2121) */
+/* 가로 배치, 여백 20, 간격 16, 높이 84(최소), 모서리 16.
+   기본: 테두리 border/default + shadow/neutral, 선택됨: 테두리 border/brand + shadow/brand.
+   Figma 폭 718 → 부모 폭을 따름(최대 --size-content) */
+.interactiveCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--size-content);
+  min-height: 84px;
+  padding: var(--spacing-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-canvas);
+  box-shadow: var(--shadow-neutral);
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+
+  & > svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--color-border-brand);
+    box-shadow: var(--shadow-brand);
+  }
+}
+
+/* 글자 묶음: 세로, 간격 4 */
+.wrap {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+/* 레이블: label/sm-regular text/secondary */
+.label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-sm-regular);
+  line-height: var(--text-label-sm-regular--line-height);
+  font-weight: var(--text-label-sm-regular--font-weight);
+}
+
+/* 본문: label/lg-strong text/primary */
+.text {
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-strong);
+  line-height: var(--text-label-lg-strong--line-height);
+  font-weight: var(--text-label-lg-strong--font-weight);
+}
+
+/* 동작 글자: 높이 36, 좌우 16, label/md-strong. 기본 text/tertiary, 선택됨 text/brand */
+.action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-16);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+  white-space: nowrap;
+
+  [aria-pressed="true"] > & {
+    color: var(--color-text-brand);
+  }
+}

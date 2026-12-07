@@ -7,7 +7,7 @@ import {
 import * as React from "react";
 import { format, isValid, parse } from "date-fns";
 
-import { Input } from "@/components/ui";
+import { TextField } from "@/components/ui";
 import { GuideBox } from "@/publish/guide/GuideBox";
 import {
   GuidePlayground,
@@ -25,9 +25,9 @@ type DatePickerSide = "top" | "right" | "bottom" | "left";
 type DisabledDaysPreset = "none" | "beforeToday" | "weekend";
 
 const VALUE_FORMAT = "yyyy-MM-dd";
-const DEFAULT_PLACEHOLDER = "날짜를 선택하세요";
-const DEFAULT_FORMAT_STRING = "yyyy.MM.dd";
-const FORMAT_STRINGS = ["yyyy.MM.dd", "yyyy-MM-dd", "yyyy년 MM월 dd일"];
+const DEFAULT_PLACEHOLDER = "YYYY-MM-DD";
+const DEFAULT_FORMAT_STRING = "yyyy-MM-dd";
+const FORMAT_STRINGS = ["yyyy-MM-dd", "yyyy.MM.dd", "yyyy년 MM월 dd일"];
 
 const DISABLED_DAYS_OPTIONS = [
   { value: "none", label: "없음" },
@@ -65,6 +65,7 @@ type DatePickerPlaygroundOptions = {
   placeholder: string;
   formatString: string;
   isDisabled: boolean;
+  isReadOnly: boolean;
   isInvalid: boolean;
   isResetEnabled: boolean;
   disabledDays: DisabledDaysPreset;
@@ -79,6 +80,7 @@ function buildPlaygroundCode({
   placeholder,
   formatString,
   isDisabled,
+  isReadOnly,
   isInvalid,
   isResetEnabled,
   disabledDays,
@@ -99,7 +101,8 @@ function buildPlaygroundCode({
       ? ""
       : `formatString="${formatString}"`,
     isDisabled ? "disabled" : "",
-    isInvalid ? 'aria-invalid="true"' : "",
+    isReadOnly ? "readOnly" : "",
+    isInvalid ? "invalid" : "",
     isResetEnabled ? "resetEnabled" : "",
     DISABLED_DAYS_CODE[disabledDays],
     align === "start" ? "" : `align="${align}"`,
@@ -131,6 +134,7 @@ function DatePickerPlayground() {
     DEFAULT_FORMAT_STRING,
   );
   const [isDisabled, setIsDisabled] = React.useState(false);
+  const [isReadOnly, setIsReadOnly] = React.useState(false);
   const [isInvalid, setIsInvalid] = React.useState(false);
   const [isResetEnabled, setIsResetEnabled] = React.useState(true);
   const [disabledDays, setDisabledDays] =
@@ -172,6 +176,7 @@ function DatePickerPlayground() {
     setPlaceholder(DEFAULT_PLACEHOLDER);
     setFormatString(DEFAULT_FORMAT_STRING);
     setIsDisabled(false);
+    setIsReadOnly(false);
     setIsInvalid(false);
     setIsResetEnabled(true);
     setDisabledDays("none");
@@ -199,7 +204,7 @@ function DatePickerPlayground() {
       type: "Date | null",
       description: "선택한 날짜 (onValueChange와 함께 제어형)",
       control: (
-        <Input
+        <TextField
           type="date"
           value={formatValue(selectedDate) ?? ""}
           onChange={handleChangeValueControl}
@@ -246,12 +251,24 @@ function DatePickerPlayground() {
       ),
     },
     {
-      name: "aria-invalid",
-      type: '"true"',
-      description: "오류 테두리 (오류 문구와 aria-describedby를 함께 씀)",
+      name: "readOnly",
+      type: "boolean",
+      description: "읽기전용 (Figma state=readonly). 달력이 열리지 않습니다",
       control: (
         <PlaygroundSwitchControl
-          label="aria-invalid"
+          label="readOnly"
+          checked={isReadOnly}
+          onCheckedChange={setIsReadOnly}
+        />
+      ),
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      description: "오류 상태 (Figma state=error). aria-invalid가 붙습니다. 오류 문구는 aria-describedby로 연결",
+      control: (
+        <PlaygroundSwitchControl
+          label="invalid"
           checked={isInvalid}
           onCheckedChange={setIsInvalid}
         />
@@ -321,6 +338,7 @@ function DatePickerPlayground() {
         placeholder,
         formatString,
         isDisabled,
+        isReadOnly,
         isInvalid,
         isResetEnabled,
         disabledDays,
@@ -335,7 +353,8 @@ function DatePickerPlayground() {
         placeholder,
         formatString,
         disabled: isDisabled,
-        "aria-invalid": isInvalid,
+        readOnly: isReadOnly,
+        invalid: isInvalid,
         resetEnabled: isResetEnabled,
         calendarDisabled: disabledDays,
         align,
@@ -345,7 +364,7 @@ function DatePickerPlayground() {
       onReset={handleClickReset}
     >
       <div className="flex w-full max-w-md flex-col gap-2">
-        <span id={labelId} className="text-sm text-font-g">
+        <span id={labelId} className="text-sm text-text-tertiary">
           보험 시작일
         </span>
         <DatePicker
@@ -357,7 +376,8 @@ function DatePickerPlayground() {
           placeholder={placeholder}
           formatString={formatString}
           disabled={isDisabled}
-          aria-invalid={isInvalid ? "true" : undefined}
+          readOnly={isReadOnly}
+          invalid={isInvalid}
           resetEnabled={isResetEnabled}
           onResetValue={handleResetDatePickerValue}
           calendarProps={getCalendarProps(disabledDays)}
@@ -381,54 +401,40 @@ function SampleDatePickerPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<DatePickerPlayground />}>
         <GuideBox
-          title="label · 상자 안 왼쪽 레이블 (Figma 기본형)"
-          description="현재 Figma 날짜 입력의 기본 모양입니다. label을 주면 상자 안 왼쪽에 레이블(너비 80)이 붙고, 트리거 버튼의 읽기 이름에 함께 들어갑니다."
-          code={`
-<div className="grid max-w-4xl gap-4 md:grid-cols-2">
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">default</div>
-    <DatePicker label="시작일" placeholder="YYYY-MM-DD" />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">completed</div>
-    <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} resetEnabled />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">error</div>
-    <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} aria-invalid="true" />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">disabled</div>
-    <DatePicker label="시작일" placeholder="YYYY-MM-DD" disabled />
-  </div>
-  <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">readOnly</div>
-    <DatePicker label="계약일" defaultValue={new Date(2026, 11, 4)} readOnly />
-  </div>
-</div>
-          `}
+          title="Figma state"
+          description="높이 32 트리거입니다. focused는 키보드 포커스(:focus-visible)·달력 열림, filled는 값이 있으면 자동, error는 invalid, disabled·readonly는 disabled·readOnly로 표현합니다. state Prop은 없습니다. 달력 팝업은 Figma 디자인이 없어 기존 모양입니다."
+          code={`<DatePicker aria-label="시작일" />                                        {/* default · Tab/클릭하면 focused */}
+<DatePicker aria-label="시작일" defaultValue={new Date(2026, 11, 4)} />          {/* filled */}
+<DatePicker aria-label="시작일" defaultValue={new Date(2026, 11, 4)} invalid />  {/* error */}
+<DatePicker aria-label="시작일" disabled />                               {/* disabled */}
+<DatePicker aria-label="시작일" defaultValue={new Date(2026, 11, 4)} readOnly /> {/* readonly */}`}
         >
-          <div className="grid max-w-4xl gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default</div>
-              <DatePicker label="시작일" placeholder="YYYY-MM-DD" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">completed</div>
-              <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} resetEnabled />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">error</div>
-              <DatePicker label="시작일" defaultValue={new Date(2026, 11, 4)} aria-invalid="true" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">disabled</div>
-              <DatePicker label="시작일" placeholder="YYYY-MM-DD" disabled />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">readOnly</div>
-              <DatePicker label="계약일" defaultValue={new Date(2026, 11, 4)} readOnly />
-            </div>
+          <div className="flex flex-wrap gap-4">
+            {[
+                { name: "default", props: {} },
+                { name: "focused (Tab·열기)", props: {} },
+                { name: "filled", props: { defaultValue: new Date(2026, 11, 4) } },
+                { name: "error", props: { defaultValue: new Date(2026, 11, 4), invalid: true } },
+                { name: "disabled", props: { disabled: true } },
+                { name: "readonly", props: { defaultValue: new Date(2026, 11, 4), readOnly: true } },
+              ].map(({ name, props }) => (
+              <div key={name} className="flex w-40 flex-col gap-2">
+                <div className="text-sm text-text-tertiary">{name}</div>
+                <DatePicker aria-label="시작일" {...props} />
+              </div>
+            ))}
+          </div>
+        </GuideBox>
+
+        <GuideBox
+          title="label · 상자 안 왼쪽 레이블"
+          description="Figma DatePicker에는 없지만 기존 기능을 유지합니다. label을 주면 상자 안 왼쪽에 레이블(너비 80)이 붙고, 트리거 버튼의 읽기 이름에 함께 들어갑니다."
+          code={`<DatePicker label="시작일" />
+<DatePicker label="계약일" defaultValue={new Date(2026, 11, 4)} resetEnabled />`}
+        >
+          <div className="grid max-w-xl gap-4 md:grid-cols-2">
+            <DatePicker label="시작일" />
+            <DatePicker label="계약일" defaultValue={new Date(2026, 11, 4)} resetEnabled />
           </div>
         </GuideBox>
 
@@ -436,32 +442,32 @@ function SampleDatePickerPage() {
           title="Basic date picker"
           description="기본 placeholder, 기본값, 비활성화 상태를 한 번에 확인합니다."
           code={`
-  <DatePicker placeholder="YYYY.MM.DD" />
+  <DatePicker placeholder="YYYY-MM-DD" />
   <DatePicker defaultValue={new Date(2026, 2, 7)} />
   <DatePicker disabled defaultValue={new Date(2026, 2, 15)} />
-  <DatePicker defaultValue={new Date(2026, 2, 15)} aria-invalid="true" />
+  <DatePicker defaultValue={new Date(2026, 2, 15)} invalid />
           `}
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">placeholder</div>
-              <DatePicker placeholder="YYYY.MM.DD" />
+              <div className="text-sm text-text-tertiary">placeholder</div>
+              <DatePicker placeholder="YYYY-MM-DD" />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default value</div>
+              <div className="text-sm text-text-tertiary">default value</div>
               <DatePicker defaultValue={new Date(2026, 2, 7)} />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">disabled</div>
+              <div className="text-sm text-text-tertiary">disabled</div>
               <DatePicker disabled defaultValue={new Date(2026, 2, 15)} />
             </div>
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">error</div>
+              <div className="text-sm text-text-tertiary">error</div>
               <DatePicker
                 defaultValue={new Date(2026, 2, 15)}
-                aria-invalid="true"
+                invalid
               />
             </div>
           </div>
@@ -471,19 +477,19 @@ function SampleDatePickerPage() {
           title="Basic date picker (btnType)"
           description="btnType"
           code={`
-  <DatePicker variant="btnType" placeholder="YYYY.MM.DD" />
+  <DatePicker variant="btnType" placeholder="YYYY-MM-DD" />
   <DatePicker variant="btnType" defaultValue={new Date(2026, 2, 7)} />
   <DatePicker variant="btnType" disabled defaultValue={new Date(2026, 2, 15)} />
-  <DatePicker variant="btnType" defaultValue={new Date(2026, 2, 15)} aria-invalid="true" />`}
+  <DatePicker variant="btnType" defaultValue={new Date(2026, 2, 15)} invalid />`}
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">placeholder</div>
-              <DatePicker variant="btnType" placeholder="YYYY.MM.DD" />
+              <div className="text-sm text-text-tertiary">placeholder</div>
+              <DatePicker variant="btnType" placeholder="YYYY-MM-DD" />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default value</div>
+              <div className="text-sm text-text-tertiary">default value</div>
               <DatePicker
                 variant="btnType"
                 defaultValue={new Date(2026, 2, 7)}
@@ -491,7 +497,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">disabled</div>
+              <div className="text-sm text-text-tertiary">disabled</div>
               <DatePicker
                 variant="btnType"
                 disabled
@@ -499,11 +505,11 @@ function SampleDatePickerPage() {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">error</div>
+              <div className="text-sm text-text-tertiary">error</div>
               <DatePicker
                 variant="btnType"
                 defaultValue={new Date(2026, 2, 15)}
-                aria-invalid="true"
+                invalid
               />
             </div>
           </div>
@@ -511,14 +517,14 @@ function SampleDatePickerPage() {
 
         <GuideBox
           title="readOnly"
-          description="값은 보이지만 달력이 열리지 않습니다(포커스는 됨). 배경은 Input readOnly와 같습니다. DateRangePicker·DateRangePickerTwoPickers도 같은 Prop을 받습니다."
+          description="값은 보이지만 달력이 열리지 않습니다(포커스는 됨). 배경은 TextField readOnly와 같습니다. DateRangePicker·DateRangePickerTwoPickers도 같은 Prop을 받습니다."
           code={`
 <DatePicker readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />
 <DatePicker variant="btnType" readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />`}
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default</div>
+              <div className="text-sm text-text-tertiary">default</div>
               <DatePicker
                 readOnly
                 defaultValue={new Date(2026, 2, 7)}
@@ -526,7 +532,7 @@ function SampleDatePickerPage() {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">btnType</div>
+              <div className="text-sm text-text-tertiary">btnType</div>
               <DatePicker
                 variant="btnType"
                 readOnly
@@ -543,37 +549,37 @@ function SampleDatePickerPage() {
           code={`
 <div className="grid max-w-3xl gap-4 md:grid-cols-2">
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">default (value exists)</div>
+    <div className="text-sm text-text-tertiary">default (value exists)</div>
     <DatePicker resetEnabled defaultValue={new Date(2026, 2, 7)} />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">default (empty)</div>
-    <DatePicker resetEnabled placeholder="YYYY.MM.DD" />
+    <div className="text-sm text-text-tertiary">default (empty)</div>
+    <DatePicker resetEnabled placeholder="YYYY-MM-DD" />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">btnType (value exists)</div>
+    <div className="text-sm text-text-tertiary">btnType (value exists)</div>
     <DatePicker variant="btnType" resetEnabled defaultValue={new Date(2026, 2, 15)} />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">btnType (empty)</div>
-    <DatePicker variant="btnType" resetEnabled placeholder="YYYY.MM.DD" />
+    <div className="text-sm text-text-tertiary">btnType (empty)</div>
+    <DatePicker variant="btnType" resetEnabled placeholder="YYYY-MM-DD" />
   </div>
 </div>
           `}
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default (value exists)</div>
+              <div className="text-sm text-text-tertiary">default (value exists)</div>
               <DatePicker resetEnabled defaultValue={new Date(2026, 2, 7)} />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default (empty)</div>
-              <DatePicker resetEnabled placeholder="YYYY.MM.DD" />
+              <div className="text-sm text-text-tertiary">default (empty)</div>
+              <DatePicker resetEnabled placeholder="YYYY-MM-DD" />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">btnType (value exists)</div>
+              <div className="text-sm text-text-tertiary">btnType (value exists)</div>
               <DatePicker
                 variant="btnType"
                 resetEnabled
@@ -582,11 +588,11 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">btnType (empty)</div>
+              <div className="text-sm text-text-tertiary">btnType (empty)</div>
               <DatePicker
                 variant="btnType"
                 resetEnabled
-                placeholder="YYYY.MM.DD"
+                placeholder="YYYY-MM-DD"
               />
             </div>
           </div>
@@ -603,7 +609,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">controlled</div>
+              <div className="text-sm text-text-tertiary">controlled</div>
               <DatePicker
                 value={selectedDate}
                 onValueChange={setSelectedDate}
@@ -611,11 +617,11 @@ function SampleDatePickerPage() {
               />
             </div>
 
-            <div className="rounded-xl border  bg-box p-4">
+            <div className="rounded-md border  bg-bg-subtle p-4">
               <div className="text-sm font-medium text-slate-700">
                 selected value
               </div>
-              <div className="mt-2 text-sm text-font-g">
+              <div className="mt-2 text-sm text-text-tertiary">
                 {selectedDate
                   ? selectedDate.toLocaleDateString("ko-KR")
                   : "선택된 날짜가 없습니다."}
@@ -639,7 +645,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">range limited</div>
+              <div className="text-sm text-text-tertiary">range limited</div>
               <DatePicker
                 defaultValue={new Date(2026, 2, 10)}
                 placeholder="3월 내 날짜만 선택"
@@ -651,7 +657,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">custom format</div>
+              <div className="text-sm text-text-tertiary">custom format</div>
               <DatePicker
                 defaultValue={new Date(2026, 2, 21)}
                 formatString="yyyy년 MM월 dd일"
@@ -690,7 +696,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">오늘 이전 비활성화</div>
+              <div className="text-sm text-text-tertiary">오늘 이전 비활성화</div>
               <DatePicker
                 placeholder="오늘 이후만 선택"
                 calendarProps={{ disabled: { before: new Date() } }}
@@ -698,7 +704,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">3/10 ~ 3/20 구간만 선택</div>
+              <div className="text-sm text-text-tertiary">3/10 ~ 3/20 구간만 선택</div>
               <DatePicker
                 placeholder="3/10 ~ 3/20만 선택"
                 calendarProps={{
@@ -711,7 +717,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">주말(토·일) 비활성화</div>
+              <div className="text-sm text-text-tertiary">주말(토·일) 비활성화</div>
               <DatePicker
                 placeholder="평일만 선택"
                 calendarProps={{
@@ -722,7 +728,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">특정 날짜들 비활성화</div>
+              <div className="text-sm text-text-tertiary">특정 날짜들 비활성화</div>
               <DatePicker
                 placeholder="3/5·3/15·3/25 불가"
                 calendarProps={{
@@ -758,12 +764,12 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">placeholder</div>
+              <div className="text-sm text-text-tertiary">placeholder</div>
               <DateRangePicker placeholder="기간을 선택하세요" />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">default value</div>
+              <div className="text-sm text-text-tertiary">default value</div>
               <DateRangePicker
                 defaultValue={{
                   from: new Date(2026, 2, 5),
@@ -773,7 +779,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">disabled</div>
+              <div className="text-sm text-text-tertiary">disabled</div>
               <DateRangePicker
                 disabled
                 defaultValue={{
@@ -796,7 +802,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">controlled</div>
+              <div className="text-sm text-text-tertiary">controlled</div>
               <DateRangePicker
                 value={selectedRange}
                 onValueChange={setSelectedRange}
@@ -804,11 +810,11 @@ function SampleDatePickerPage() {
               />
             </div>
 
-            <div className="rounded-xl border  bg-box p-4">
+            <div className="rounded-md border  bg-bg-subtle p-4">
               <div className="text-sm font-medium text-slate-700">
                 selected range
               </div>
-              <div className="mt-2 space-y-1 text-sm text-font-g">
+              <div className="mt-2 space-y-1 text-sm text-text-tertiary">
                 <div>
                   <span className="font-medium">from: </span>
                   {selectedRange?.from
@@ -838,7 +844,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">start/end (default)</div>
+              <div className="text-sm text-text-tertiary">start/end (default)</div>
               <DateRangePickerTwoPickers
                 defaultValue={{
                   from: new Date(2026, 2, 5),
@@ -847,7 +853,7 @@ function SampleDatePickerPage() {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">start/end (empty)</div>
+              <div className="text-sm text-text-tertiary">start/end (empty)</div>
               <DateRangePickerTwoPickers
                 startPlaceholder="시작일"
                 endPlaceholder="종료일"
@@ -877,7 +883,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">range limited (3월만)</div>
+              <div className="text-sm text-text-tertiary">range limited (3월만)</div>
               <DateRangePicker
                 placeholder="3월 내 기간만 선택"
                 calendarProps={{
@@ -890,7 +896,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">custom format (MM/dd)</div>
+              <div className="text-sm text-text-tertiary">custom format (MM/dd)</div>
               <DateRangePicker
                 defaultValue={{
                   from: new Date(2026, 2, 1),
@@ -929,7 +935,7 @@ function SampleDatePickerPage() {
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">오늘 이전 비활성화</div>
+              <div className="text-sm text-text-tertiary">오늘 이전 비활성화</div>
               <DateRangePicker
                 placeholder="오늘 이후 기간만 선택"
                 calendarProps={{ disabled: { before: new Date() } }}
@@ -937,7 +943,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">3/10 ~ 3/20 구간만 선택</div>
+              <div className="text-sm text-text-tertiary">3/10 ~ 3/20 구간만 선택</div>
               <DateRangePicker
                 placeholder="3/10 ~ 3/20 사이만"
                 calendarProps={{
@@ -950,7 +956,7 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-font-g">주말(토·일) 비활성화</div>
+              <div className="text-sm text-text-tertiary">주말(토·일) 비활성화</div>
               <DateRangePicker
                 placeholder="평일 기간만 선택"
                 calendarProps={{

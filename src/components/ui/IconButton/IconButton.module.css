@@ -1,0 +1,72 @@
+/* Figma IconButton (Primitives 7:42) */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+
+  & svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  /* ---------- variant ---------- */
+  /* ghost: 배경 없음, 아이콘 icon/default, hover 시 bg/neutral */
+  &.variantGhost {
+    & svg {
+      color: var(--color-icon-default);
+    }
+    &:hover {
+      background-color: var(--color-bg-neutral);
+    }
+    &:disabled {
+      cursor: default;
+      background-color: transparent;
+      & svg {
+        color: var(--color-icon-faint);
+      }
+    }
+  }
+
+  /* solid: bg/brand, 아이콘 icon/inverse, hover 시 10% 검정 레이어, disabled 시 bg/disabled */
+  &.variantSolid {
+    background-color: var(--color-bg-brand);
+    & svg {
+      color: var(--color-icon-inverse);
+    }
+    &:hover {
+      background-image: linear-gradient(
+        var(--color-bg-hover-overlay),
+        var(--color-bg-hover-overlay)
+      );
+    }
+    &:disabled {
+      cursor: default;
+      background-color: var(--color-bg-disabled);
+      background-image: none;
+    }
+  }
+
+  /* ---------- size ---------- */
+  /* sm: 32 × 32, 여백 8, 아이콘 16 */
+  &.sizeSm {
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
+    padding: var(--spacing-8);
+  }
+  /* md: 36 × 36, 여백 6, 아이콘 24 */
+  &.sizeMd {
+    width: var(--size-control-md);
+    height: var(--size-control-md);
+    padding: var(--spacing-6);
+  }
+}

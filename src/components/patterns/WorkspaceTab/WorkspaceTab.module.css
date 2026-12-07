@@ -1,0 +1,109 @@
+/* Figma WorkspaceTab (Patterns 100:1112) */
+
+/* 탭 묶음: 간격 8 (Figma에 묶음 간격이 없어 정함) */
+.tabList {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+/* type=tab: 높이 36, 왼 12 · 오 8, 간격 8, 알약형 */
+.tab {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  /* active 테두리가 생길 때 크기가 바뀌지 않도록 항상 1px 투명 테두리 */
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-subtle);
+
+  & svg {
+    flex-shrink: 0;
+  }
+
+  /* state=hover */
+  &:hover {
+    background-color: var(--color-bg-neutral);
+  }
+
+  /* state=active: 흰 배경 + brand 테두리 + shadow/brand, 아이콘 icon/brand, 글자 label/md-strong */
+  &[data-active] {
+    background-color: var(--color-bg-canvas);
+    border-color: var(--color-border-brand);
+    box-shadow: var(--shadow-brand);
+
+    & .tabButton svg {
+      color: var(--color-icon-brand);
+    }
+    & .label {
+      font-size: var(--text-label-md-strong);
+      line-height: var(--text-label-md-strong--line-height);
+      font-weight: var(--text-label-md-strong--font-weight);
+    }
+  }
+
+  /* 탭 버튼의 포커스 표시는 탭 전체 모양에 그림 */
+  &:has(.tabButton:focus-visible) {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* 문서 아이콘 20 + 글자, 간격 4 */
+.tabButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+
+  & svg {
+    color: var(--color-icon-default);
+  }
+}
+
+/* label/md-regular, text/primary */
+.label {
+  color: var(--color-text-primary);
+  font-size: var(--text-label-md-regular);
+  line-height: var(--text-label-md-regular--line-height);
+  font-weight: var(--text-label-md-regular--font-weight);
+  white-space: nowrap;
+}
+
+/* type=add: 36 원형, 아이콘 add 20 */
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-subtle);
+  outline: none;
+  cursor: pointer;
+
+  & svg {
+    flex-shrink: 0;
+    color: var(--color-icon-default);
+  }
+
+  &:hover {
+    background-color: var(--color-bg-neutral);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+}

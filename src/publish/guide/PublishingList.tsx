@@ -2,7 +2,7 @@ import { publishingList } from "@/publish/guide/publishing";
 import { NavLink } from "react-router-dom";
 
 import {
-  Chip,
+  Badge,
   Table,
   TableBody,
   TableCell,
@@ -38,12 +38,12 @@ export default function PublishingList() {
             </TableCell>
             <TableCell className="text-center">{page.date}</TableCell>
             <TableCell className="text-center">
-              <Chip
-                variant="solid"
-                color={page.status === "완료" ? "green" : "gray"}
+              <Badge
+                tone={page.status === "완료" ? "success" : "neutral"}
+                shape="box"
               >
                 {page.status}
-              </Chip>
+              </Badge>
             </TableCell>
           </TableRow>
         ))}

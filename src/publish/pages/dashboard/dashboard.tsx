@@ -1,11 +1,11 @@
 import { useLayoutClass } from "@/hooks/useLayoutClass";
 import {
+  Badge,
   Button,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  Chip,
   Table,
   TableBody,
   TableCell,
@@ -15,10 +15,10 @@ import {
 } from "@/components/ui";
 
 const summaryCards = [
-  { label: "오늘 방문자", value: "2,431", change: "+12.4%", color: "green" },
-  { label: "신규 가입", value: "128", change: "+4.2%", color: "blue" },
-  { label: "활성 프로젝트", value: "37", change: "-1.1%", color: "yellow" },
-  { label: "오류 건수", value: "3", change: "-62.5%", color: "purple" },
+  { label: "오늘 방문자", value: "2,431", change: "+12.4%", tone: "success" },
+  { label: "신규 가입", value: "128", change: "+4.2%", tone: "brand" },
+  { label: "활성 프로젝트", value: "37", change: "-1.1%", tone: "warning" },
+  { label: "오류 건수", value: "3", change: "-62.5%", tone: "danger" },
 ] as const;
 
 const recentTasks = [
@@ -45,7 +45,7 @@ function Dashboard() {
           <h1 style={{ margin: "0 0 8px", fontSize: 24, fontWeight: 700 }}>
             Dashboard
           </h1>
-          <p style={{ margin: 0, fontSize: 14, color: "var(--font-g)" }}>
+          <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-tertiary)" }}>
             운영 현황을 한눈에 볼 수 있는 샘플 대시보드입니다.
           </p>
         </div>
@@ -70,9 +70,7 @@ function Dashboard() {
               <p style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 700 }}>
                 {card.value}
               </p>
-              <Chip variant="solid" color={card.color}>
-                {card.change}
-              </Chip>
+              <Badge tone={card.tone}>{card.change}</Badge>
             </CardContent>
           </Card>
         ))}
@@ -98,18 +96,18 @@ function Dashboard() {
                     <TableCell>{task.name}</TableCell>
                     <TableCell>{task.owner}</TableCell>
                     <TableCell>
-                      <Chip
-                        variant="solid"
-                        color={
+                      <Badge
+                        tone={
                           task.status === "완료"
-                            ? "green"
+                            ? "success"
                             : task.status === "진행중"
-                              ? "blue"
-                              : "gray"
+                              ? "brand"
+                              : "neutral"
                         }
+                        shape="box"
                       >
                         {task.status}
-                      </Chip>
+                      </Badge>
                     </TableCell>
                   </TableRow>
                 ))}

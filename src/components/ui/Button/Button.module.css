@@ -1,251 +1,111 @@
+/* Figma Button (Primitives 7:30) */
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  flex-shrink: 0;
   white-space: nowrap;
-  /* 글자: Figma Action Medium (body/large-bold) */
-  font-size: var(--text-body-large-bold);
-  line-height: var(--text-body-large-bold--line-height);
-  letter-spacing: var(--text-body-large-bold--letter-spacing);
-  font-weight: var(--text-body-large-bold--font-weight);
+  border: 1px solid transparent;
+  background-color: transparent;
   outline: none;
   cursor: pointer;
-  &[data-disabled="true"],
-  &:disabled {
+
+  /* 버튼 안 아이콘은 글자 색을 따름 */
+  & svg {
+    flex-shrink: 0;
+    color: currentColor;
+  }
+
+  &:disabled,
+  &[data-disabled="true"] {
     pointer-events: none;
     opacity: 0.4;
   }
-  &:active {
-    box-shadow: none;
-  }
-  /* 키보드 포커스 표시 (outline·text 등). ghost는 아래에서 링으로 따로 지정 */
+
   &:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--color-border-brand);
     outline-offset: 2px;
   }
 
-  /* Variants */
-  &.variantDefault {
-    background: var(--gradient);
-    color: var(--font-w);
-
-    &:hover {
-      box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.2);
-    }
-
-    /* 배경이 primary 계열이라 링을 버튼에서 띄워 보이게 함 */
-    &:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    &.colorBlack {
-      background: var(--font-b);
-      color: var(--font-w);
-    }
+  /* ---------- variant ---------- */
+  &.variantSolid {
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-inverse);
   }
-
   &.variantOutline {
-    background-color: var(--bg-base);
-    color: var(--primary);
-    border: 1px solid var(--primary);
-
-    &:hover {
-      box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.12);
-    }
-    &.colorGray {
-      background-color: var(--bg-base);
-      color: var(--font-g);
-      border: 1px solid var(--line02);
-    }
-    &.colorGrayBg {
-      background-color: var(--bg-box);
-      color: var(--font-g);
-      border: 1px solid var(--line02);
-    }
-    &:disabled {
-      pointer-events: none;
-      opacity: 0.6;
-    }
-    /* 버튼만 사용시 */
-    &:has(img:only-child, svg:only-child) {
-      min-width: auto;
-      &:hover {
-        box-shadow: none;
-        border: 1px solid var(--btn-g);
-      }
-      &:active,
-      &:focus-visible {
-        border: 1px solid var(--primary);
-      }
-    }
+    background-color: var(--color-bg-canvas);
+    border-color: var(--color-border-strong);
+    color: var(--color-text-secondary);
   }
-  /* 연한 채움 + 브랜드 글자 (Figma Soft) */
   &.variantSoft {
-    background-color: var(--green-50);
-    color: var(--primary);
-    &:hover {
-      box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.12);
-    }
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
   }
   &.variantGhost {
-    &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 3px 2px
-        color-mix(in srgb, var(--primary) 60%, transparent);
-    }
-    /* 글자가 있는 ghost 버튼 (Figma Ghost). 아이콘만 있는 ghost·링크(asChild)는 지금 모양 그대로 */
-    &:is(button):not(:has(img:only-child, svg:only-child)) {
-      color: var(--font-b);
-      &:hover {
-        background-color: var(--bg-box);
-      }
-    }
-  }
-  /* Sizes: ghost는 글자 버튼(<button>, 아이콘만 있는 경우 제외)일 때만 적용 */
-  &:not(.variantGhost),
-  &.variantGhost:is(button):not(:has(img:only-child, svg:only-child)) {
-    &.sizeDefault {
-      min-width: 104px;
-      height: 56px;
-      padding: 16px 24px;
-      border-radius: 56px;
-      font-size: var(--text-body-large-bold);
-      line-height: var(--text-body-large-bold--line-height);
-      letter-spacing: var(--text-body-large-bold--letter-spacing);
-      font-weight: var(--text-body-large-bold--font-weight);
-      &:has(img:only-child, svg:only-child) {
-        padding: 0;
-        width: 56px;
-      }
-      /* Figma CTA Large: heading/medium (18 ExtraBold) */
-      &.shapeRounded {
-        font-size: var(--text-heading-medium);
-        line-height: var(--text-heading-medium--line-height);
-        letter-spacing: var(--text-heading-medium--letter-spacing);
-        font-weight: var(--text-heading-medium--font-weight);
-      }
-    }
-    &.sizeLg {
-      min-width: 92px;
-      height: 36px;
-      padding: 12px 16px;
-      border-radius: 40px;
-      font-size: 14px;
-
-      &:has(img:only-child, svg:only-child) {
-        padding: 0;
-        width: 36px;
-      }
-    }
-    &.sizeMd {
-      min-width: 92px;
-      height: 48px;
-      padding: 14px 16px;
-      border-radius: 48px;
-      font-size: var(--text-body-large-bold);
-      line-height: var(--text-body-large-bold--line-height);
-      letter-spacing: var(--text-body-large-bold--letter-spacing);
-      font-weight: var(--text-body-large-bold--font-weight);
-      &:has(img:only-child, svg:only-child) {
-        padding: 0;
-        width: 48px;
-      }
-      /* Figma CTA Medium: heading/small (16 ExtraBold) */
-      &.shapeRounded {
-        font-size: var(--text-heading-small);
-        line-height: var(--text-heading-small--line-height);
-        letter-spacing: var(--text-heading-small--letter-spacing);
-        font-weight: var(--text-heading-small--font-weight);
-      }
-    }
-
-    &.sizeSm {
-      min-width: 69px;
-      height: 32px;
-      padding: 8px 12px;
-      border-radius: 32px;
-      /* Figma Action Small (body/small-bold) */
-      font-size: var(--text-body-small-bold);
-      line-height: var(--text-body-small-bold--line-height);
-      letter-spacing: var(--text-body-small-bold--letter-spacing);
-      font-weight: var(--text-body-small-bold--font-weight);
-
-      &:has(img:only-child, svg:only-child) {
-        padding: 0;
-        width: 32px;
-      }
-    }
+    color: var(--color-text-secondary);
   }
 
-  /* 아이콘 전용 (ghost 등 variantGhost와 함께 사용) */
-  &.sizeIcon {
-    min-width: auto;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 8px;
-  }
-  &.sizeIconMd {
-    min-width: auto;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border-radius: 8px;
-  }
-  &.sizeIconSm {
-    min-width: auto;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border-radius: 6px;
-  }
-
-  &.colorDefault {
-    /* cva 기본 color */
-  }
-
-  /* shape */
-  &.shapeCapsule {
-    /* cva 기본 shape: 끝까지 둥긂 (size별 border-radius 그대로) */
-  }
-  /* 둥근 사각 (Figma CTA). size default·md만 정의, sm은 Figma 값이 없어 쓰지 않음.
-     글자는 위 Sizes 블록 안 &.shapeRounded (선택자 우선순위 때문) */
-  &.shapeRounded {
-    &.sizeDefault {
-      border-radius: 16px !important;
-    }
-    &.sizeMd {
-      border-radius: 12px !important;
-    }
-  }
-  &.shapeSquare {
-    border-radius: 8px !important;
-  }
-
-  &.variantText {
-    color: var(--font-g);
-    height: auto !important;
-    padding: 0 !important;
-    gap: 4px;
+  /* hover: 배경 위에 10% 검정 레이어 (Figma color/bg/hover-overlay) */
+  &.variantSolid,
+  &.variantOutline,
+  &.variantSoft {
     &:hover {
-      :global(.text) {
-        text-decoration: underline;
-      }
+      background-image: linear-gradient(
+        var(--color-bg-hover-overlay),
+        var(--color-bg-hover-overlay)
+      );
     }
-    &:disabled {
-      pointer-events: none;
-      opacity: 0.6;
+  }
+  &.variantGhost:hover {
+    background-color: var(--color-bg-subtle);
+  }
+
+  /* ---------- size ---------- */
+  /* lg: 높이 44, 좌우 20(아이콘 있으면 16), 간격 8, 모서리 12, 글자 label/lg-strong */
+  &.sizeLg {
+    height: var(--size-control-lg);
+    padding: 0 var(--spacing-20);
+    gap: var(--spacing-8);
+    border-radius: var(--radius-md);
+    font-size: var(--text-label-lg-strong);
+    line-height: var(--text-label-lg-strong--line-height);
+    font-weight: var(--text-label-lg-strong--font-weight);
+    &[data-icon] {
+      padding: 0 var(--spacing-16);
     }
-    /* underline: 밑줄 항상 표시 */
-    &.underline {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      :global(.text) {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
+  }
+  /* md: 높이 36, 좌우 16(아이콘 있으면 왼 12·오 16), 간격 8, 모서리 8, 글자 label/md-strong */
+  &.sizeMd {
+    height: var(--size-control-md);
+    padding: 0 var(--spacing-16);
+    gap: var(--spacing-8);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-label-md-strong);
+    line-height: var(--text-label-md-strong--line-height);
+    font-weight: var(--text-label-md-strong--font-weight);
+    &[data-icon] {
+      padding: 0 var(--spacing-16) 0 var(--spacing-12);
     }
+  }
+  /* sm: 높이 32, 좌우 12(아이콘 있으면 8), 간격 6, 모서리 6, 글자 label/md-strong */
+  &.sizeSm {
+    height: var(--size-control-sm);
+    padding: 0 var(--spacing-12);
+    gap: var(--spacing-6);
+    border-radius: var(--radius-xs);
+    font-size: var(--text-label-md-strong);
+    line-height: var(--text-label-md-strong--line-height);
+    font-weight: var(--text-label-md-strong--font-weight);
+    &[data-icon] {
+      padding: 0 var(--spacing-8);
+    }
+  }
+
+  /* 아이콘만 있는 버튼(기존 사용처 호환): 높이와 같은 정사각형. 새 화면은 IconButton을 씁니다. */
+  &:has(> svg:only-child),
+  &:has(> img:only-child) {
+    padding: 0;
+    aspect-ratio: 1;
   }
 }

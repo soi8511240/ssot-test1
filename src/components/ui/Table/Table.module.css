@@ -1,3 +1,4 @@
+/* Figma TableCell (Primitives 8:900): type header · body · body-strong × align, 행 높이 44 */
 .tableContainer {
   position: relative;
   width: 100%;
@@ -9,98 +10,76 @@
   .tableCaption {
     display: none;
   }
-  .tableBody {
-    tr {
-      border-bottom: 1px solid var(--line01);
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-  }
+
+  /* 머리글 칸 (Figma type=header): 연한 배경, label/sm-strong 13·500, tertiary */
   .tableHead {
-    background-color: var(--bg-box);
-    padding: 8px 16px;
-    border-right: 1px solid var(--line01);
-    color: var(--font-g);
-    /* 글자: Figma cell title (body/medium-bold-compact) */
-    font-size: var(--text-body-medium-bold-compact);
-    line-height: var(--text-body-medium-bold-compact--line-height);
-    letter-spacing: var(--text-body-medium-bold-compact--letter-spacing);
-    font-weight: var(--text-body-medium-bold-compact--font-weight);
-    &:last-child {
-      border-right: none;
-    }
+    height: var(--size-control-lg);
+    padding: var(--spacing-12) var(--spacing-20);
+    border-bottom: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-tertiary);
+    vertical-align: middle;
+    font-size: var(--text-label-sm-strong);
+    line-height: var(--text-label-sm-strong--line-height);
+    font-weight: var(--text-label-sm-strong--font-weight);
   }
+
+  /* 내용 칸 (Figma type=body): 흰 배경, label/md-regular 14·400, primary */
   .tableCell {
-    background-color: var(--bg-base);
-    padding: 8px 16px;
-    border-right: 1px solid var(--line01);
-    color: var(--font-b);
-    /* 글자: Figma cell body (body/medium-compact) */
-    font-size: var(--text-body-medium-compact);
-    line-height: var(--text-body-medium-compact--line-height);
-    letter-spacing: var(--text-body-medium-compact--letter-spacing);
-    font-weight: var(--text-body-medium-compact--font-weight);
-    &:last-child {
-      border-right: none;
+    height: var(--size-control-lg);
+    padding: var(--spacing-12) var(--spacing-20);
+    border-bottom: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    vertical-align: middle;
+    font-size: var(--text-label-md-regular);
+    line-height: var(--text-label-md-regular--line-height);
+    font-weight: var(--text-label-md-regular--font-weight);
+
+    /* Figma type=body-strong: label/md-heavy 14·700 */
+    &.strong {
+      font-size: var(--text-label-md-heavy);
+      line-height: var(--text-label-md-heavy--line-height);
+      font-weight: var(--text-label-md-heavy--font-weight);
     }
   }
 
   &.typeHorizontal {
-    tr {
-      border-bottom: 1px solid var(--line01);
-      .tableHead {
-        text-align: left;
-      }
-      &:last-child {
-        border-bottom: none;
-      }
+    .tableHead {
+      text-align: left;
     }
   }
 
-  &.typeVertical {
-    .tableHeader {
-      tr {
-        border-bottom: 1px solid var(--line01);
-      }
-    }
-  }
-
+  /* default: 바깥 테두리 + 둥근 모서리. 칸 사이 세로선 없음 (Figma TableCell) */
   &.variantDefault {
-    border: 1px solid var(--line01);
-    border-radius: 8px;
-    .tableHead,
-    .tableCell {
-      height: 42px;
-    }
-    /* vertical의 위쪽 머리글 줄 */
-    &.typeVertical .tableHeader .tableHead {
-      height: 60px;
-    }
-  }
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
 
-  &.variantSub {
-    .tableHeader {
-      tr {
+    /* 바깥 테두리와 겹치지 않도록 마지막 행의 아래 선은 없앰 */
+    .tableBody tr:last-child,
+    &.typeHorizontal tr:last-child {
+      .tableHead,
+      .tableCell {
         border-bottom: none;
       }
     }
+  }
+
+  /* sub: Figma에 없는 기존 모양 (진한 회색 머리글, 칸 높이 40, 세로선) */
+  &.variantSub {
     .tableHead,
     .tableCell {
       height: 40px;
-      border-right: 1px solid var(--line02);
+      padding: var(--spacing-8) var(--spacing-16);
+      border-right: 1px solid var(--color-border-default);
       &:last-child {
         border-right: none;
       }
     }
     .tableHead {
-      background-color: var(--btn-g);
-      color: var(--font-w);
-    }
-    .tableBody {
-      tr {
-        border-bottom: 1px solid var(--line02);
-      }
+      border-bottom: none;
+      background-color: var(--color-bg-disabled);
+      color: var(--color-text-inverse);
     }
   }
 }

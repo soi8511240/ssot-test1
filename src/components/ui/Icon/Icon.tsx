@@ -20,7 +20,8 @@ const Icon = ({ name, size = "md", className, ...props }: IconProps) => {
     <SvgComponent
       width={iconSize}
       height={iconSize}
-      className={cn(styles.svgIcon, className, "text-font-g")}
+      // 기본 색은 Figma icon/default. 색을 바꿀 때는 className에 text-icon-* 토큰 클래스를 줌
+      className={cn(styles.svgIcon, "text-icon-default", className)}
       {...props}
     />
   );

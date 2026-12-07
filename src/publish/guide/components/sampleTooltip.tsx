@@ -373,7 +373,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           기본
         </Button>
       </TooltipTrigger>
@@ -386,7 +386,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="ghost" color="default">
+        <Button variant="ghost">
           라이트
         </Button>
       </TooltipTrigger>
@@ -399,7 +399,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="default" color="black">
+        <Button variant="solid">
           다크
         </Button>
       </TooltipTrigger>
@@ -412,7 +412,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="text" color="default">
+        <Button variant="ghost">
           에러
         </Button>
       </TooltipTrigger>
@@ -425,7 +425,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="default">
+        <Button variant="outline">
           성공
         </Button>
       </TooltipTrigger>
@@ -441,7 +441,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       기본
                     </Button>
                   </TooltipTrigger>
@@ -454,7 +454,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" color="default">
+                    <Button variant="ghost">
                       라이트
                     </Button>
                   </TooltipTrigger>
@@ -467,7 +467,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="default" color="black">
+                    <Button variant="solid">
                       다크
                     </Button>
                   </TooltipTrigger>
@@ -480,7 +480,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="text" color="default">
+                    <Button variant="ghost">
                       에러
                     </Button>
                   </TooltipTrigger>
@@ -493,7 +493,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="default">
+                    <Button variant="outline">
                       성공
                     </Button>
                   </TooltipTrigger>
@@ -513,7 +513,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           작은 툴팁
         </Button>
       </TooltipTrigger>
@@ -526,7 +526,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           중간 툴팁
         </Button>
       </TooltipTrigger>
@@ -539,7 +539,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           큰 툴팁
         </Button>
       </TooltipTrigger>
@@ -555,7 +555,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       작은 툴팁
                     </Button>
                   </TooltipTrigger>
@@ -568,7 +568,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       중간 툴팁
                     </Button>
                   </TooltipTrigger>
@@ -581,7 +581,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       큰 툴팁
                     </Button>
                   </TooltipTrigger>
@@ -601,7 +601,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           화살표 있음
         </Button>
       </TooltipTrigger>
@@ -614,7 +614,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           화살표 없음
         </Button>
       </TooltipTrigger>
@@ -630,7 +630,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       화살표 있음
                     </Button>
                   </TooltipTrigger>
@@ -643,7 +643,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       화살표 없음
                     </Button>
                   </TooltipTrigger>
@@ -663,7 +663,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="default" color="default">
+        <Button variant="solid">
           버튼
         </Button>
       </TooltipTrigger>
@@ -702,7 +702,7 @@ function SampleTooltipPage() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger asChild>
-        <div className="p-3 bg-gray-100 rounded-lg border cursor-pointer hover:bg-gray-200">
+        <div className="p-3 bg-gray-100 rounded-sm border cursor-pointer hover:bg-gray-200">
           <span className="text-sm">카드 요소</span>
         </div>
       </TooltipTrigger>
@@ -718,7 +718,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="default" color="default">
+                    <Button variant="solid">
                       버튼
                     </Button>
                   </TooltipTrigger>
@@ -757,7 +757,7 @@ function SampleTooltipPage() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="p-3 bg-gray-100 rounded-lg border cursor-pointer hover:bg-gray-200">
+                    <div className="p-3 bg-gray-100 rounded-sm border cursor-pointer hover:bg-gray-200">
                       <span className="text-sm">카드 요소</span>
                     </div>
                   </TooltipTrigger>
@@ -777,7 +777,7 @@ function SampleTooltipPage() {
   <TooltipProvider delay="fast">
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="ghost" color="gray">
+        <Button variant="ghost">
           빠른 툴팁
         </Button>
       </TooltipTrigger>
@@ -790,7 +790,7 @@ function SampleTooltipPage() {
   <TooltipProvider delay="default">
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="ghost" color="gray">
+        <Button variant="ghost">
           기본 툴팁
         </Button>
       </TooltipTrigger>
@@ -803,7 +803,7 @@ function SampleTooltipPage() {
   <TooltipProvider delay="slow">
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="ghost" color="gray">
+        <Button variant="ghost">
           느린 툴팁
         </Button>
       </TooltipTrigger>
@@ -819,7 +819,7 @@ function SampleTooltipPage() {
               <TooltipProvider delay="fast">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" color="gray">
+                    <Button variant="ghost">
                       빠른 툴팁
                     </Button>
                   </TooltipTrigger>
@@ -832,7 +832,7 @@ function SampleTooltipPage() {
               <TooltipProvider delay="default">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" color="gray">
+                    <Button variant="ghost">
                       기본 툴팁
                     </Button>
                   </TooltipTrigger>
@@ -845,7 +845,7 @@ function SampleTooltipPage() {
               <TooltipProvider delay="slow">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" color="gray">
+                    <Button variant="ghost">
                       느린 툴팁
                     </Button>
                   </TooltipTrigger>
@@ -864,7 +864,7 @@ function SampleTooltipPage() {
 <TooltipProvider>
   <Tooltip>
     <TooltipTrigger asChild>
-      <Button variant="default" size="md" color="default">
+      <Button variant="solid" size="md">
         정보 버튼
       </Button>
     </TooltipTrigger>
@@ -876,14 +876,14 @@ function SampleTooltipPage() {
           긴 설명이나 추가 정보를 표시할 때 유용합니다.
         </p>
         <div className="flex gap-2 mt-2">
-          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-2xs">
             태그 1
           </span>
-          <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">
+          <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-2xs">
             태그 2
           </span>
         </div>
-        <button className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600 transition-colors">
+        <button className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-2xs hover:bg-blue-600 transition-colors">
           액션 버튼
         </button>
       </div>
@@ -895,7 +895,7 @@ function SampleTooltipPage() {
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="default" size="md" color="default">
+                  <Button variant="solid" size="md">
                     정보 버튼
                   </Button>
                 </TooltipTrigger>
@@ -907,14 +907,14 @@ function SampleTooltipPage() {
                       있습니다. 긴 설명이나 추가 정보를 표시할 때 유용합니다.
                     </p>
                     <div className="flex gap-2 mt-2">
-                      <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                      <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-2xs">
                         태그 1
                       </span>
-                      <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">
+                      <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-2xs">
                         태그 2
                       </span>
                     </div>
-                    <button className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600 transition-colors">
+                    <button className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-2xs hover:bg-blue-600 transition-colors">
                       액션 버튼
                     </button>
                   </div>
@@ -931,7 +931,7 @@ function SampleTooltipPage() {
   <div className="flex gap-4">
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           첫 번째 버튼
         </Button>
       </TooltipTrigger>
@@ -942,7 +942,7 @@ function SampleTooltipPage() {
 
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           두 번째 버튼
         </Button>
       </TooltipTrigger>
@@ -953,7 +953,7 @@ function SampleTooltipPage() {
 
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" color="grayBg">
+        <Button variant="outline">
           세 번째 버튼
         </Button>
       </TooltipTrigger>
@@ -969,7 +969,7 @@ function SampleTooltipPage() {
               <div className="flex gap-4">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       첫 번째 버튼
                     </Button>
                   </TooltipTrigger>
@@ -980,7 +980,7 @@ function SampleTooltipPage() {
 
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       두 번째 버튼
                     </Button>
                   </TooltipTrigger>
@@ -991,7 +991,7 @@ function SampleTooltipPage() {
 
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" color="grayBg">
+                    <Button variant="outline">
                       세 번째 버튼
                     </Button>
                   </TooltipTrigger>
@@ -1011,7 +1011,7 @@ function SampleTooltipPage() {
 <TooltipProvider>
   <Tooltip>
     <TooltipTrigger asChild>
-      <Button variant="default" color="default">
+      <Button variant="solid">
         포탈 없이
       </Button>
     </TooltipTrigger>
@@ -1027,12 +1027,12 @@ const containerRef = useRef<HTMLDivElement>(null);
 return (
   <div 
     ref={containerRef}
-    className="relative border-2 border-dashed border-green-300 p-4 rounded-lg"
+    className="relative border-2 border-dashed border-green-300 p-4 rounded-sm"
   >
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="default" color="gray">
+          <Button variant="solid">
             컨테이너 안에
           </Button>
         </TooltipTrigger>
@@ -1050,7 +1050,7 @@ return (
 <TooltipProvider>
   <Tooltip>
     <TooltipTrigger asChild>
-      <Button variant="default" color="black">
+      <Button variant="solid">
         기본 포탈
       </Button>
     </TooltipTrigger>
@@ -1067,7 +1067,7 @@ return (
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button variant="default" color="default">
+                      <Button variant="solid">
                         포탈 없이
                       </Button>
                     </TooltipTrigger>
@@ -1083,12 +1083,12 @@ return (
 
               <div
                 ref={containerRef}
-                className="relative border-2 border-dashed border-green-300 p-4 rounded-lg"
+                className="relative border-2 border-dashed border-green-300 p-4 rounded-sm"
               >
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button variant="default" color="gray">
+                      <Button variant="solid">
                         컨테이너 안에
                       </Button>
                     </TooltipTrigger>
@@ -1108,7 +1108,7 @@ return (
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button variant="default" color="black">
+                      <Button variant="solid">
                         기본 포탈
                       </Button>
                     </TooltipTrigger>
@@ -1128,7 +1128,7 @@ return (
 <TooltipProvider>
   <Tooltip clickMode>
     <TooltipTrigger asChild>
-      <Button variant="default" size="md" color="default">
+      <Button variant="solid" size="md">
         클릭 모드 툴팁
       </Button>
     </TooltipTrigger>
@@ -1144,7 +1144,7 @@ return (
 <TooltipProvider>
   <Tooltip clickMode defaultOpen>
     <TooltipTrigger asChild>
-      <Button variant="default" size="md" color="black">
+      <Button variant="solid" size="md">
         기본 열린 클릭 모드
       </Button>
     </TooltipTrigger>
@@ -1158,7 +1158,7 @@ return (
 <TooltipProvider>
   <Tooltip clickMode>
     <TooltipTrigger asChild>
-      <Button variant="outline" size="md" color="default">
+      <Button variant="outline" size="md">
         닫기 버튼 있음
       </Button>
     </TooltipTrigger>
@@ -1172,7 +1172,7 @@ return (
 <TooltipProvider>
   <Tooltip defaultOpen>
     <TooltipTrigger asChild>
-      <Button variant="ghost" size="md" color="default">
+      <Button variant="ghost" size="md">
         hover + defaultOpen
       </Button>
     </TooltipTrigger>
@@ -1186,7 +1186,7 @@ return (
 <TooltipProvider>
   <Tooltip>
     <TooltipTrigger asChild>
-      <Button variant="text" size="md" color="default">
+      <Button variant="ghost" size="md">
         일반 hover
       </Button>
     </TooltipTrigger>
@@ -1206,7 +1206,7 @@ return (
                   <TooltipProvider>
                     <Tooltip clickMode>
                       <TooltipTrigger asChild>
-                        <Button variant="default" size="md" color="default">
+                        <Button variant="solid" size="md">
                           클릭 모드 툴팁
                         </Button>
                       </TooltipTrigger>
@@ -1228,7 +1228,7 @@ return (
                   <TooltipProvider>
                     <Tooltip clickMode defaultOpen>
                       <TooltipTrigger asChild>
-                        <Button variant="default" size="md" color="black">
+                        <Button variant="solid" size="md">
                           기본 열린 클릭 모드
                         </Button>
                       </TooltipTrigger>
@@ -1250,7 +1250,7 @@ return (
                 <TooltipProvider>
                   <Tooltip clickMode defaultOpen>
                     <TooltipTrigger asChild>
-                      <Button variant="outline" size="md" color="default">
+                      <Button variant="outline" size="md">
                         닫기 버튼 있음
                       </Button>
                     </TooltipTrigger>
@@ -1274,7 +1274,7 @@ return (
                 <TooltipProvider>
                   <Tooltip defaultOpen>
                     <TooltipTrigger asChild>
-                      <Button variant="ghost" size="md" color="default">
+                      <Button variant="ghost" size="md">
                         기본 열림 (hover)
                       </Button>
                     </TooltipTrigger>
@@ -1296,7 +1296,7 @@ return (
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button variant="text" size="md" color="default">
+                      <Button variant="ghost" size="md">
                         일반 hover 툴팁
                       </Button>
                     </TooltipTrigger>

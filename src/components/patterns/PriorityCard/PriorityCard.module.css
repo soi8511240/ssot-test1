@@ -1,0 +1,28 @@
+/* Figma PriorityCard (Patterns 23:1060) */
+/* 가로 배치, 높이 52(최소), 여백 왼 20·오 16·위아래 8, 간격 16, 모서리 16,
+   테두리 border/brand, 그림자 shadow/brand. Figma 폭 760 → 최대 폭 --size-content */
+.priorityCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--size-content);
+  min-height: 52px;
+  padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) var(--spacing-20);
+  border: 1px solid var(--color-border-brand);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-canvas);
+  box-shadow: var(--shadow-brand);
+}
+
+/* 할 일: label/lg-strong text/primary */
+.text {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-strong);
+  line-height: var(--text-label-lg-strong--line-height);
+  font-weight: var(--text-label-lg-strong--font-weight);
+}

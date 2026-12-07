@@ -1,0 +1,50 @@
+/* Figma IconToggle (Primitives 2008:1700): 36px 원형 아이콘 토글 */
+.iconToggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: var(--spacing-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-disabled);
+  outline: none;
+  cursor: pointer;
+
+  & svg {
+    flex-shrink: 0;
+  }
+
+  /* checked=false: 아이콘 흰색 (원본 아이콘의 그라데이션 칠을 덮어씀) */
+  &[aria-pressed="false"] svg path {
+    fill: var(--color-icon-inverse);
+  }
+
+  /* checked=true: 흰 배경 + 브랜드 그라데이션 테두리 + shadow/composer, 아이콘은 원본 그라데이션 */
+  &[aria-pressed="true"] {
+    background:
+      linear-gradient(var(--color-bg-canvas), var(--color-bg-canvas)) padding-box,
+      var(--gradient-brand) border-box;
+    box-shadow: var(--shadow-composer);
+  }
+
+  /* hover: Figma에 없음. 배경 위 10% 검정 레이어 (Button과 같은 토큰) */
+  &[aria-pressed="false"]:hover {
+    background-image: linear-gradient(
+      var(--color-bg-hover-overlay),
+      var(--color-bg-hover-overlay)
+    );
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}

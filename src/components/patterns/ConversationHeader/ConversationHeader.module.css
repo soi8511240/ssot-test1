@@ -1,0 +1,70 @@
+/* Figma ConversationHeader (Patterns 82:1822): 1440 × 68. 폭은 부모에 맞춰 100% */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 100%;
+  height: var(--size-header);
+  padding: var(--spacing-16);
+  /* Figma 배경은 흰색 이미지 + 흐림(backdrop-blur 2) 효과라, 같은 색 토큰으로 대신함 */
+  background-color: var(--color-bg-canvas);
+}
+
+/* 앞 버튼 + 제목, 간격 8 */
+.wrap {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+/* 제목 + 배지: 왼쪽 여백 8, 간격 8 */
+.titleWrap {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  padding-left: var(--spacing-8);
+}
+
+/* label/lg-strong, text/primary. 넘치면 말줄임 */
+.title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-strong);
+  line-height: var(--text-label-lg-strong--line-height);
+  font-weight: var(--text-label-lg-strong--font-weight);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+}
+
+/* HeaderSwitch: 높이 36, 좌우 8, 간격 8 */
+.headerSwitch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-8);
+}
+
+/* label/md-strong, text/secondary */
+.switchLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+  white-space: nowrap;
+  cursor: pointer;
+}

@@ -1,0 +1,23 @@
+/* Figma ChatMessage (Patterns 8:892) */
+/* 줄 전체 폭, 말풍선은 오른쪽 정렬. 최대 폭은 콘텐츠 폭(--size-content) 기준 */
+.chatMessage {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: var(--size-content);
+}
+
+/* 말풍선: bg/brand-subtle, 여백 12·16, 모서리 24, 글자 body/lg-light text/on-brand-subtle */
+.bubble {
+  max-width: 100%;
+  margin: 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-brand-subtle);
+  color: var(--color-text-on-brand-subtle);
+  font-size: var(--text-body-lg-light);
+  line-height: var(--text-body-lg-light--line-height);
+  font-weight: var(--text-body-lg-light--font-weight);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

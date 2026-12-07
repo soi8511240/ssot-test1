@@ -1,60 +1,52 @@
 # Chip
 
 > 파일: `src/components/ui/Chip/Chip.tsx` (+ `Chip.module.css`) · 가이드: `/guide/chip` (Samples · Playground 탭)
-> 기준: 컴포넌트 코드 (2026-11-25). 규칙: `docs/stack.md` 4장 className 사용 범위
+> 기준: Figma `Test-AI-Native-Sales` Primitives `Chip`(node `127:8126`), 2026-12-07. 토큰 이름: `docs/component_token.md`. 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
-import { Chip, Icon } from "@/components/ui";
+import { Chip } from "@/components/ui";
 ```
+
+눌러서 켜고 끄는 32px 선택 칩입니다(필터 등). `<button type="button" aria-pressed>` 토글 버튼으로 그려집니다.
+상태·분류를 **보여 주기만** 하는 꼬리표는 `Badge`를 씁니다.
 
 ## Props
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `variant` | `tint` · `solid` · `stateYes` · `stateNo` · `iconData` | `tint` | 모양 |
-| `color` | `blue` · `green` · `yellow` · `red` · `purple` · `gray` | 없음 | 색 (`tint`·`solid`에서만 씀) |
-| `asChild` | `boolean` | `false` | 자식 요소(예: 링크)에 칩 모양을 입힘 |
-| 그 외 | `title`, `aria-*` 등 `<span>` 속성 | | 그대로 전달 |
+| `selected` + `onSelectedChange` | `boolean` / `(selected: boolean) => void` | — | 제어형 (Figma `selected`) |
+| `defaultSelected` | `boolean` | `false` | 처음 선택 상태 (비제어형) |
+| `children` | 글자 | — | 칩 글자 (Figma `label`) |
+| `disabled` | `boolean` | `false` | 사용할 수 없는 상태 (투명도 40%) |
+| 그 외 | `onClick`, `aria-*` 등 `<button>` 속성 | | 그대로 전달. `type` 기본값 `button` |
 
-- 기본 태그는 `<span>`입니다. 누를 수 있는 기능은 없습니다.
+## 모양
 
-## 쓸 수 있는 조합 (가이드에 있는 것만)
-
-| variant | color | 구성 | 용도 (보험 설계 예) |
+| selected | 배경 | 테두리 | 글자 |
 | --- | --- | --- | --- |
-| `tint` | 6색 모두 | 글자만 | 연한 꼬리표 (상품 구분: 종신·건강·실손) |
-| `solid` | 6색 모두 | 글자만 | 눈에 띄어야 하는 꼬리표 (신상품, 추천) |
-| `stateYes` | — | `Icon name="checkbox-circle-fill"` + 글자 | 긍정 상태 (가입가능) |
-| `stateNo` | — | `Icon name="error-warning-fill"` + 글자 | 부정 상태 (판매중지) |
-| `iconData` | — | `Icon name="attachment"` + 글자/개수 | 첨부 파일 개수, 파일 이름 |
-| `iconData` + `asChild` | — | `<a>` + `Icon` + 글자 | 첨부 파일 내려받기 링크 |
+| `false` | `--color-bg-canvas` | `--color-border-strong` | `--color-text-tertiary` |
+| `true` | `--color-bg-canvas` | `--color-border-brand` | `--color-text-brand` |
 
-```tsx
-<Chip variant="stateYes">
-  <Icon name="checkbox-circle-fill" aria-hidden />
-  <span>가입가능</span>
-</Chip>
-<Chip variant="stateNo">
-  <Icon name="error-warning-fill" aria-hidden />
-  <span>판매중지</span>
-</Chip>
-```
+- 높이 32(`--size-control-sm`), 좌우 12, 끝까지 둥긂(`--radius-full`), 글자 `label/md-strong`(14·500).
+- Figma에 없는 상태: hover는 미선택 칩만 `--color-bg-subtle`, `disabled`는 투명도 40%.
 
-- 위 표에 없는 조합(예: `stateYes` + `color="red"`)은 쓰지 않습니다. 필요하면 가이드에 먼저 추가합니다.
+## 쓸 수 있는 형태 (가이드에 있는 것만)
+
+| 형태 | 구성 | 예 |
+| --- | --- | --- |
+| 기본 | `<Chip>레이블</Chip>` / `<Chip defaultSelected>` | — |
+| 필터 묶음 | `role="group"` + `aria-label` 부모 안에 여러 `Chip` (`selected`·`onSelectedChange`) | 상태 필터 (상담 예정·설계 완료) |
+| 비활성 | `disabled` | 고를 수 없는 필터 |
 
 ## 접근성
 
-- 상태는 **글자로** 적습니다. 색이나 아이콘만으로 "가입가능/판매중지"를 구분하지 않습니다.
-- 칩 안의 아이콘은 꾸밈이므로 `aria-hidden`을 붙입니다. 글자가 이미 뜻을 전달합니다.
-- 숫자만 있는 칩(예: 첨부 `2`)은 무엇의 개수인지 알 수 있게 `aria-label="첨부 파일 2개"`를 붙입니다.
-- 링크로 쓸 때는 `asChild`로 `<a href>`를 감쌉니다. 새 창으로 열면(`target="_blank"`) `rel="noreferrer"`를 함께 적고, 글자에 "(새 창)"을 알 수 있게 합니다.
-- 칩은 버튼이 아닙니다. `onClick`을 붙여 누르게 만들지 않습니다. 눌러야 하면 `Button`을 씁니다.
+- `aria-pressed`로 선택 상태가 전달됩니다. 색만으로 선택을 구분하지 않도록 글자를 꼭 넣습니다.
+- 여러 칩을 묶으면 부모에 `role="group"`과 `aria-label`(예: "상태 필터")을 붙입니다.
+- 키보드: Tab으로 이동, Enter·Space로 토글. 포커스 표시를 없애지 않습니다.
 
 ## 하면 안 되는 것
 
-- `className`으로 색·크기·모서리·글자 굵기 바꾸기 → `variant`·`color`를 쓰거나 새 variant를 추가합니다.
-    - 금지: `<Chip className="bg-red-100 text-red-600 text-xs rounded-none">`
-    - 허용: 여러 칩을 감싼 부모의 `flex flex-wrap gap-2`
-- 칩 사이 간격에 `gap-1`, `gap-3`, `ml-[5px]` 쓰기 → 간격은 `2`·`4`·`6`만 씁니다. (칩끼리는 보통 `gap-2`)
-- `<Chip onClick>`으로 필터 버튼 만들기 → `Button`이나 `Toggle`을 씁니다.
-- 긴 문장을 칩에 넣기 → 칩은 줄바꿈되지 않습니다(`nowrap`). 짧은 낱말만 넣습니다.
+- `className`으로 색·높이·모서리·글자 굵기 바꾸기
+- 누를 수 없는 상태 표시에 Chip 쓰기 → `Badge`
+- 하나만 고르는 선택을 Chip으로 흉내 내기 → `Radio`
+- 긴 문장 넣기 → 줄바꿈되지 않습니다(`nowrap`). 짧은 낱말만 넣습니다.

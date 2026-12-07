@@ -1,0 +1,67 @@
+/* Figma WorkItem (Patterns 7:88): 264 × 64. 폭은 부모에 맞춰 100%, 넘치는 글자는 말줄임 */
+.workItem {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--spacing-4);
+  width: 100%;
+  /* 64px: 맞는 크기 토큰이 없어 간격 토큰 48 + 16으로 계산 */
+  height: calc(var(--spacing-48) + var(--spacing-16));
+  padding: 0 var(--spacing-12);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  text-align: left;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-bg-subtle);
+  }
+
+  /* state=active: 현재 업무 */
+  &[aria-current="page"] {
+    background-color: var(--color-bg-brand-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: -2px;
+  }
+}
+
+/* 1줄: label/lg-regular, text/primary */
+.title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-regular);
+  line-height: var(--text-label-lg-regular--line-height);
+  font-weight: var(--text-label-lg-regular--font-weight);
+}
+
+/* 2줄: 상태 점 + 캡션, 간격 6 */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  min-width: 0;
+}
+
+/* label/sm-regular, text/secondary */
+.caption {
+  flex: 1 0 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-sm-regular);
+  line-height: var(--text-label-sm-regular--line-height);
+  font-weight: var(--text-label-sm-regular--font-weight);
+}

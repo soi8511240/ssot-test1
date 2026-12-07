@@ -18,7 +18,7 @@ import {
 
 type IconSizeMode = SizeToken | "number";
 
-const SIZE_MODES: IconSizeMode[] = ["sm", "md", "lg", "number"];
+const SIZE_MODES: IconSizeMode[] = ["xs", "sm", "md", "lg", "number"];
 const DEFAULT_ICON_NAME: IconName = "search";
 const DEFAULT_NUMBER_SIZE = "32";
 
@@ -86,8 +86,8 @@ function IconPlayground() {
     },
     {
       name: "size",
-      type: '"sm" | "md" | "lg" | number',
-      description: "sm(16) · md(24, 기본) · lg(48) 또는 숫자(px)",
+      type: '"xs" | "sm" | "md" | "lg" | number',
+      description: "xs(16) · sm(20) · md(24, 기본) · lg(44) 또는 숫자(px)",
       control: (
         <div className="flex flex-col gap-2">
           <PlaygroundRadioControl
@@ -159,7 +159,7 @@ function SampleIconPage() {
           title="전체 아이콘"
           description="src/assets/icons/ 폴더에 있는 모든 아이콘 목록입니다."
           code={`
-            sm / 16, md / 24, lg / 48 
+            xs / 16, sm / 20, md / 24, lg / 44 
 <Icon name="search" size="md" />
 <Icon name="search" size={16} />
           `}
@@ -168,10 +168,10 @@ function SampleIconPage() {
             {iconNames.map((name) => (
               <div
                 key={name}
-                className="flex flex-col items-center gap-2 p-3 rounded-lg bg-gray-50 border hover:border-line02"
+                className="flex flex-col items-center gap-2 p-3 rounded-sm bg-bg-neutral border hover:border-border-default"
               >
-                <Icon name={name} className="hover:text-primary" />
-                <span className="text-xs text-font-g font-mono">{name}</span>
+                <Icon name={name} className="hover:text-text-brand" />
+                <span className="text-xs text-text-tertiary font-mono">{name}</span>
               </div>
             ))}
           </div>

@@ -1,27 +1,21 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { Button } from "@/components/ui/Button/Button";
 import { Icon } from "@/components/ui/Icon/Icon";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover/Popover";
 import { Select as SelectPrimitive } from "radix-ui";
 import * as React from "react";
-import { IoMdArrowDropdown } from "react-icons/io";
 
 import { cn } from "@/lib/utils";
 import styles from "./Select.module.css";
 
+// Figma Select (Primitives 2008:1703): 트리거만 디자인이 있음 (높이 32). 펼쳐지는 목록은 디자인이 없어 기존 모양 유지
+// Figma state: focused → :focus-visible·열림, filled → 값이 있으면 자동, error → invalid, disabled → disabled, readonly → readOnly
 const selectTriggerVariants = cva(styles.trigger, {
   variants: {
-    size: {
-      default: styles.triggerSizeDefault,
-      sm: styles.triggerSizeSm,
-    },
+    // 화살표를 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능 유지)
     variant: {
       btnType: styles.variantBtnType,
     },
-  },
-  defaultVariants: {
-    size: "default",
   },
 });
 
@@ -30,8 +24,10 @@ type SelectGroupProps = React.ComponentProps<typeof SelectPrimitive.Group>;
 type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> &
   VariantProps<typeof selectTriggerVariants> & {
-    /** 상자 안 왼쪽 레이블 (Figma input/dropdown 기본형). 주면 aria-labelledby로 트리거 이름이 됨 */
+    /** 상자 안 왼쪽 레이블. 주면 aria-labelledby로 트리거 이름이 됨 */
     label?: React.ReactNode;
+    /** 오류 상태 (Figma state=error). 생략하면 Select(Root)의 invalid를 따름 */
+    invalid?: boolean;
   };
 type SelectContentProps = React.ComponentProps<typeof SelectPrimitive.Content>;
 type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>;
@@ -57,12 +53,14 @@ type SelectResetProps = {
   resetLabel?: string;
 };
 
-type SelectReadOnlyProps = {
+type SelectStateProps = {
   /** 읽기전용: 값은 보이지만 목록이 열리지 않고 값을 바꿀 수 없음 (포커스는 가능) */
   readOnly?: boolean;
+  /** 오류 상태 (Figma state=error). 트리거에 aria-invalid가 붙음 */
+  invalid?: boolean;
 };
 
-type SelectWithResetProps = SelectProps & SelectResetProps & SelectReadOnlyProps;
+type SelectWithResetProps = SelectProps & SelectResetProps & SelectStateProps;
 
 type SelectResetContextValue = {
   resetEnabled: boolean;
@@ -72,6 +70,7 @@ type SelectResetContextValue = {
   resetLabel: string;
   reset: () => void;
   readOnly: boolean;
+  invalid: boolean;
 };
 
 const SelectResetContext =
@@ -87,6 +86,7 @@ function Select({
   onResetValue,
   resetLabel = "리셋",
   readOnly = false,
+  invalid = false,
   ...props
 }: SelectWithResetProps) {
   const {
@@ -138,6 +138,7 @@ function Select({
     resetLabel,
     reset: handleReset,
     readOnly,
+    invalid,
   };
 
   return (
@@ -173,11 +174,41 @@ function SelectValue({ className, ...props }: SelectValueProps) {
   );
 }
 
+/** 트리거 안 리셋 버튼. 트리거(button) 안이라 span으로 두고 포인터로만 동작합니다 (Tab 순서에 넣지 않음). */
+function SelectResetButton({
+  label,
+  onReset,
+}: {
+  label: string;
+  onReset: () => void;
+}) {
+  return (
+    <span
+      role="button"
+      tabIndex={-1}
+      aria-label={label}
+      data-slot="select-reset"
+      className={styles.resetButton}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onReset();
+      }}
+    >
+      <Icon name="cross-circle" size="xs" aria-hidden />
+    </span>
+  );
+}
+
 function SelectTrigger({
   className,
-  size,
   variant,
   label,
+  invalid: invalidProp,
   children,
   disabled: triggerDisabled,
   ...props
@@ -187,6 +218,7 @@ function SelectTrigger({
   const hasLabel = label != null && label !== "";
   const effectiveDisabled = triggerDisabled ?? ctx?.disabled;
   const isReadOnly = Boolean(ctx?.readOnly);
+  const isInvalid = invalidProp ?? Boolean(ctx?.invalid);
   const showResetButton = Boolean(
     ctx?.resetEnabled && ctx?.hasValue && !effectiveDisabled && !isReadOnly
   );
@@ -194,11 +226,12 @@ function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      data-size={size}
       data-readonly={isReadOnly ? "" : undefined}
       aria-readonly={isReadOnly || undefined}
+      aria-invalid={isInvalid || undefined}
       aria-labelledby={hasLabel ? labelId : undefined}
-      className={cn(selectTriggerVariants({ size, variant }), className)}
+      className={cn(selectTriggerVariants({ variant }), className)}
+      disabled={triggerDisabled}
       {...props}
     >
       {hasLabel ? (
@@ -209,31 +242,13 @@ function SelectTrigger({
       {children}
       <span className={styles.triggerRight} data-slot="select-trigger-right">
         {showResetButton ? (
-          <Button
-            asChild
-            variant="ghost"
-            iconSize="sm"
-            shape="square"
-            color="gray"
-            aria-label={ctx?.resetLabel}
-            className={styles.resetButton}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-            }}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              ctx?.reset();
-            }}
-          >
-            <span>
-              <Icon name="btn-close" size={16} />
-            </span>
-          </Button>
+          <SelectResetButton
+            label={ctx?.resetLabel ?? "리셋"}
+            onReset={() => ctx?.reset()}
+          />
         ) : null}
         <SelectPrimitive.Icon className={styles.triggerIcon}>
-          <IoMdArrowDropdown />
+          <Icon name="chevron-down" size="xs" aria-hidden />
         </SelectPrimitive.Icon>
       </span>
     </SelectPrimitive.Trigger>
@@ -351,9 +366,8 @@ export interface SelectOption {
 }
 
 export type SelectSimpleProps = Omit<SelectProps, "children"> &
-  VariantProps<typeof selectTriggerVariants> & {
-    /** 읽기전용 (Select readOnly와 같음) */
-    readOnly?: boolean;
+  VariantProps<typeof selectTriggerVariants> &
+  SelectStateProps & {
     /** 상자 안 왼쪽 레이블 (SelectTrigger label과 같음) */
     label?: React.ReactNode;
     options: SelectOption[];
@@ -373,6 +387,8 @@ export type SelectMultipleProps = VariantProps<typeof selectTriggerVariants> & {
   onValueChange?: (nextValue: string[]) => void;
   placeholder?: string;
   disabled?: boolean;
+  /** 오류 상태 (Figma state=error). 트리거에 aria-invalid가 붙음 */
+  invalid?: boolean;
   className?: string;
   triggerClassName?: string;
   contentClassName?: string;
@@ -389,12 +405,12 @@ function SelectMultiple({
   onValueChange,
   placeholder = "선택",
   disabled = false,
+  invalid = false,
   className,
   triggerClassName,
   contentClassName,
   id: idProp,
   label,
-  size,
   variant,
   resetEnabled = false,
   resetLabel = "리셋",
@@ -456,7 +472,7 @@ function SelectMultiple({
       {label != null && label !== "" ? (
         <label
           htmlFor={triggerId}
-          className="shrink-0 text-body-medium-compact text-font-b"
+          className="shrink-0 text-label-md-regular text-text-primary"
         >
           {label}
         </label>
@@ -468,8 +484,9 @@ function SelectMultiple({
               id={triggerId}
               type="button"
               disabled={disabled}
+              aria-invalid={invalid || undefined}
               className={cn(
-                selectTriggerVariants({ size, variant }),
+                selectTriggerVariants({ variant }),
                 styles.multiTrigger,
                 selectedLabels.length === 0 && styles.multiTriggerPlaceholder,
                 triggerClassName
@@ -480,34 +497,16 @@ function SelectMultiple({
               </span>
               <span className={styles.triggerRight}>
                 {resetEnabled && hasValue && !disabled ? (
-                  <Button
-                    asChild
-                    variant="ghost"
-                    iconSize="sm"
-                    shape="square"
-                    color="gray"
-                    aria-label={resetLabel}
-                    className={styles.resetButton}
-                    onPointerDown={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                    }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setNextValue([]);
-                    }}
-                  >
-                    <span>
-                      <Icon name="btn-close" size={16} />
-                    </span>
-                  </Button>
+                  <SelectResetButton
+                    label={resetLabel}
+                    onReset={() => setNextValue([])}
+                  />
                 ) : null}
                 {hasValue ? (
                   <span className={styles.multiCount}>{selectedValues.length}개</span>
                 ) : null}
                 <span className={styles.triggerIcon}>
-                  <IoMdArrowDropdown />
+                  <Icon name="chevron-down" size="xs" aria-hidden />
                 </span>
               </span>
             </button>
@@ -558,7 +557,6 @@ function SelectSimple({
   placeholder,
   triggerClassName,
   contentClassName,
-  size,
   variant,
   className,
   id: idProp,
@@ -576,7 +574,6 @@ function SelectSimple({
         <SelectTrigger
           id={triggerId}
           label={label}
-          size={size}
           variant={variant}
           className={triggerClassName}
         >

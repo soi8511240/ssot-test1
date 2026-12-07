@@ -16,7 +16,7 @@ import SampleDatePickerPage from "@/publish/guide/components/sampleDatePicker";
 import SampleEmptyStatePage from "@/publish/guide/components/sampleEmptyState";
 import SampleModalPage from "@/publish/guide/components/sampleModal";
 import SampleIconPage from "@/publish/guide/components/SampleIcon";
-import SampleInputPage from "@/publish/guide/components/sampleInput";
+import SampleTextFieldPage from "@/publish/guide/components/sampleTextField";
 import SampleInputStepperPage from "@/publish/guide/components/sampleInputStepper";
 import SampleLoadingPage from "@/publish/guide/components/sampleLoading";
 import SampleTextareaPage from "@/publish/guide/components/sampleTextarea";
@@ -29,6 +29,43 @@ import SampleScrollAreaPage from "@/publish/guide/components/sampleScrollArea";
 import SampleSelectPage from "@/publish/guide/components/sampleSelect";
 import SampleSwitchPage from "@/publish/guide/components/sampleToggle";
 import SampleButtonPage from "@/publish/guide/components/sampleButton";
+import SampleIconButtonPage from "@/publish/guide/components/sampleIconButton";
+import SampleLinkButtonPage from "@/publish/guide/components/sampleLinkButton";
+import SampleCapsuleButtonPage from "@/publish/guide/components/sampleCapsuleButton";
+import SampleMenuButtonPage from "@/publish/guide/components/sampleMenuButton";
+import SampleCountButtonPage from "@/publish/guide/components/sampleCountButton";
+import SampleRemoveButtonPage from "@/publish/guide/components/sampleRemoveButton";
+import SampleAiButtonPage from "@/publish/guide/components/sampleAiButton";
+import SampleIconTogglePage from "@/publish/guide/components/sampleIconToggle";
+import SampleBadgePage from "@/publish/guide/components/sampleBadge";
+import SampleCountBadgePage from "@/publish/guide/components/sampleCountBadge";
+import SampleStatusDotPage from "@/publish/guide/components/sampleStatusDot";
+import SampleConditionChipPage from "@/publish/guide/components/sampleConditionChip";
+import SampleAvatarPage from "@/publish/guide/components/sampleAvatar";
+import SampleCustomerAvatarPage from "@/publish/guide/components/sampleCustomerAvatar";
+import SampleBrandMarkPage from "@/publish/guide/components/sampleBrandMark";
+import SampleAiMessagePage from "@/publish/guide/components/sampleAiMessage";
+import SampleGlobalNavPage from "@/publish/guide/components/sampleGlobalNav";
+import SampleNavItemPage from "@/publish/guide/components/sampleNavItem";
+import SampleSectionLabelPage from "@/publish/guide/components/sampleSectionLabel";
+import SampleQuickItemPage from "@/publish/guide/components/sampleQuickItem";
+import SampleWorkItemPage from "@/publish/guide/components/sampleWorkItem";
+import SampleUserProfilePage from "@/publish/guide/components/sampleUserProfile";
+import SampleWorkspaceTabPage from "@/publish/guide/components/sampleWorkspaceTab";
+import SampleConversationHeaderPage from "@/publish/guide/components/sampleConversationHeader";
+import SampleCanvasHeaderPage from "@/publish/guide/components/sampleCanvasHeader";
+import SamplePanelControlsPage from "@/publish/guide/components/samplePanelControls";
+import SampleComposerPage from "@/publish/guide/components/sampleComposer";
+import SampleChatMessagePage from "@/publish/guide/components/sampleChatMessage";
+import SampleSuggestedActionPage from "@/publish/guide/components/sampleSuggestedAction";
+import SampleQuickPromptPage from "@/publish/guide/components/sampleQuickPrompt";
+import SamplePromptCardPage from "@/publish/guide/components/samplePromptCard";
+import SampleWorkCardPage from "@/publish/guide/components/sampleWorkCard";
+import SampleInteractiveCardPage from "@/publish/guide/components/sampleInteractiveCard";
+import SampleEvidenceCardPage from "@/publish/guide/components/sampleEvidenceCard";
+import SamplePriorityCardPage from "@/publish/guide/components/samplePriorityCard";
+import SampleSuggestionHeaderPage from "@/publish/guide/components/sampleSuggestionHeader";
+import SampleInfoRowPage from "@/publish/guide/components/sampleInfoRow";
 import SampleCardPage from "@/publish/guide/components/sampleCard";
 import SampleChartPage from "@/publish/guide/components/sampleChart";
 import SampleTablePage from "@/publish/guide/components/sampleTable";
@@ -187,6 +224,191 @@ export const routes = [
         handle: { title: getGuideChildTitle("button") },
       },
       {
+        path: "icon-button",
+        element: <SampleIconButtonPage />,
+        handle: { title: getGuideChildTitle("icon-button") },
+      },
+      {
+        path: "link-button",
+        element: <SampleLinkButtonPage />,
+        handle: { title: getGuideChildTitle("link-button") },
+      },
+      {
+        path: "capsule-button",
+        element: <SampleCapsuleButtonPage />,
+        handle: { title: getGuideChildTitle("capsule-button") },
+      },
+      {
+        path: "menu-button",
+        element: <SampleMenuButtonPage />,
+        handle: { title: getGuideChildTitle("menu-button") },
+      },
+      {
+        path: "count-button",
+        element: <SampleCountButtonPage />,
+        handle: { title: getGuideChildTitle("count-button") },
+      },
+      {
+        path: "remove-button",
+        element: <SampleRemoveButtonPage />,
+        handle: { title: getGuideChildTitle("remove-button") },
+      },
+      {
+        path: "ai-button",
+        element: <SampleAiButtonPage />,
+        handle: { title: getGuideChildTitle("ai-button") },
+      },
+      {
+        path: "icon-toggle",
+        element: <SampleIconTogglePage />,
+        handle: { title: getGuideChildTitle("icon-toggle") },
+      },
+      {
+        path: "badge",
+        element: <SampleBadgePage />,
+        handle: { title: getGuideChildTitle("badge") },
+      },
+      {
+        path: "count-badge",
+        element: <SampleCountBadgePage />,
+        handle: { title: getGuideChildTitle("count-badge") },
+      },
+      {
+        path: "status-dot",
+        element: <SampleStatusDotPage />,
+        handle: { title: getGuideChildTitle("status-dot") },
+      },
+      {
+        path: "condition-chip",
+        element: <SampleConditionChipPage />,
+        handle: { title: getGuideChildTitle("condition-chip") },
+      },
+      {
+        path: "avatar",
+        element: <SampleAvatarPage />,
+        handle: { title: getGuideChildTitle("avatar") },
+      },
+      {
+        path: "customer-avatar",
+        element: <SampleCustomerAvatarPage />,
+        handle: { title: getGuideChildTitle("customer-avatar") },
+      },
+      {
+        path: "brand-mark",
+        element: <SampleBrandMarkPage />,
+        handle: { title: getGuideChildTitle("brand-mark") },
+      },
+      {
+        path: "ai-message",
+        element: <SampleAiMessagePage />,
+        handle: { title: getGuideChildTitle("ai-message") },
+      },
+      {
+        path: "patterns/global-nav",
+        element: <SampleGlobalNavPage />,
+        handle: { title: getGuideChildTitle("patterns/global-nav") },
+      },
+      {
+        path: "patterns/nav-item",
+        element: <SampleNavItemPage />,
+        handle: { title: getGuideChildTitle("patterns/nav-item") },
+      },
+      {
+        path: "patterns/section-label",
+        element: <SampleSectionLabelPage />,
+        handle: { title: getGuideChildTitle("patterns/section-label") },
+      },
+      {
+        path: "patterns/quick-item",
+        element: <SampleQuickItemPage />,
+        handle: { title: getGuideChildTitle("patterns/quick-item") },
+      },
+      {
+        path: "patterns/work-item",
+        element: <SampleWorkItemPage />,
+        handle: { title: getGuideChildTitle("patterns/work-item") },
+      },
+      {
+        path: "patterns/user-profile",
+        element: <SampleUserProfilePage />,
+        handle: { title: getGuideChildTitle("patterns/user-profile") },
+      },
+      {
+        path: "patterns/workspace-tab",
+        element: <SampleWorkspaceTabPage />,
+        handle: { title: getGuideChildTitle("patterns/workspace-tab") },
+      },
+      {
+        path: "patterns/conversation-header",
+        element: <SampleConversationHeaderPage />,
+        handle: { title: getGuideChildTitle("patterns/conversation-header") },
+      },
+      {
+        path: "patterns/canvas-header",
+        element: <SampleCanvasHeaderPage />,
+        handle: { title: getGuideChildTitle("patterns/canvas-header") },
+      },
+      {
+        path: "patterns/panel-controls",
+        element: <SamplePanelControlsPage />,
+        handle: { title: getGuideChildTitle("patterns/panel-controls") },
+      },
+      {
+        path: "patterns/composer",
+        element: <SampleComposerPage />,
+        handle: { title: getGuideChildTitle("patterns/composer") },
+      },
+      {
+        path: "patterns/chat-message",
+        element: <SampleChatMessagePage />,
+        handle: { title: getGuideChildTitle("patterns/chat-message") },
+      },
+      {
+        path: "patterns/suggested-action",
+        element: <SampleSuggestedActionPage />,
+        handle: { title: getGuideChildTitle("patterns/suggested-action") },
+      },
+      {
+        path: "patterns/quick-prompt",
+        element: <SampleQuickPromptPage />,
+        handle: { title: getGuideChildTitle("patterns/quick-prompt") },
+      },
+      {
+        path: "patterns/prompt-card",
+        element: <SamplePromptCardPage />,
+        handle: { title: getGuideChildTitle("patterns/prompt-card") },
+      },
+      {
+        path: "patterns/work-card",
+        element: <SampleWorkCardPage />,
+        handle: { title: getGuideChildTitle("patterns/work-card") },
+      },
+      {
+        path: "patterns/interactive-card",
+        element: <SampleInteractiveCardPage />,
+        handle: { title: getGuideChildTitle("patterns/interactive-card") },
+      },
+      {
+        path: "patterns/evidence-card",
+        element: <SampleEvidenceCardPage />,
+        handle: { title: getGuideChildTitle("patterns/evidence-card") },
+      },
+      {
+        path: "patterns/priority-card",
+        element: <SamplePriorityCardPage />,
+        handle: { title: getGuideChildTitle("patterns/priority-card") },
+      },
+      {
+        path: "patterns/suggestion-header",
+        element: <SampleSuggestionHeaderPage />,
+        handle: { title: getGuideChildTitle("patterns/suggestion-header") },
+      },
+      {
+        path: "patterns/info-row",
+        element: <SampleInfoRowPage />,
+        handle: { title: getGuideChildTitle("patterns/info-row") },
+      },
+      {
         path: "card",
         element: <SampleCardPage />,
         handle: { title: getGuideChildTitle("card") },
@@ -233,9 +455,9 @@ export const routes = [
         handle: { title: getGuideChildTitle("icon") },
       },
       {
-        path: "input",
-        element: <SampleInputPage />,
-        handle: { title: getGuideChildTitle("input") },
+        path: "text-field",
+        element: <SampleTextFieldPage />,
+        handle: { title: getGuideChildTitle("text-field") },
       },
       {
         path: "input-stepper",

@@ -76,7 +76,7 @@ function buildPlaygroundCode(values: InputStepperPlaygroundValues) {
 const [value, setValue] = useState("${value}");
 
 <div className="flex w-full max-w-xs flex-col gap-2">
-  <label htmlFor={inputId} className="text-sm text-font-b">
+  <label htmlFor={inputId} className="text-sm text-text-primary">
     ${MODE_DEFAULTS[mode].label}
   </label>
   <InputStepper
@@ -288,7 +288,7 @@ function InputStepperPlayground() {
       onReset={handleClickReset}
     >
       <div className="flex w-full max-w-xs flex-col gap-2">
-        <label htmlFor={inputId} className="text-sm text-font-b">
+        <label htmlFor={inputId} className="text-sm text-text-primary">
           {MODE_DEFAULTS[mode].label}
         </label>
         <InputStepper
@@ -317,15 +317,15 @@ function SampleInputStepperPage() {
         <GuideSampleTabs playground={<InputStepperPlayground />}>
           <GuideBox
             title="숫자 · + / −"
-            description="InputGroup과 동일한 테두리·포커스 스타일로 좌우 버튼으로 숫자를 증감합니다."
+            description="TextFieldGroup과 동일한 테두리·포커스 스타일로 좌우 버튼으로 숫자를 증감합니다."
             code={`
 <div className="grid max-w-3xl gap-6 md:grid-cols-2">
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">기본 (step 1)</div>
+    <div className="text-sm text-text-tertiary">기본 (step 1)</div>
     <InputStepper defaultValue="0" min={0} max={10} />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">step 0.5, min/max</div>
+    <div className="text-sm text-text-tertiary">step 0.5, min/max</div>
     <InputStepper defaultValue="1" step={0.5} min={0} max={5} />
   </div>
 </div>
@@ -333,11 +333,11 @@ function SampleInputStepperPage() {
           >
             <div className="grid max-w-3xl gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">기본 (step 1)</div>
+                <div className="text-sm text-text-tertiary">기본 (step 1)</div>
                 <InputStepper defaultValue="0" min={0} max={10} />
               </div>
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">step 0.5, min/max</div>
+                <div className="text-sm text-text-tertiary">step 0.5, min/max</div>
                 <InputStepper defaultValue="1" step={0.5} min={0} max={5} />
               </div>
             </div>
@@ -349,7 +349,7 @@ function SampleInputStepperPage() {
             code={`
 <div className="grid max-w-3xl gap-6 md:grid-cols-2">
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">chevron</div>
+    <div className="text-sm text-text-tertiary">chevron</div>
     <InputStepper
       stepperVariant="chevron"
       defaultValue="5"
@@ -362,7 +362,7 @@ function SampleInputStepperPage() {
           >
             <div className="grid max-w-3xl gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">chevron</div>
+                <div className="text-sm text-text-tertiary">chevron</div>
                 <InputStepper
                   stepperVariant="chevron"
                   defaultValue="5"
@@ -379,7 +379,7 @@ function SampleInputStepperPage() {
             code={`
 <div className="grid max-w-3xl gap-6 md:grid-cols-2">
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">date · plusMinus</div>
+    <div className="text-sm text-text-tertiary">date · plusMinus</div>
     <InputStepper
       mode="date"
       defaultValue="2025-06-15"
@@ -389,7 +389,7 @@ function SampleInputStepperPage() {
     />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-font-g">date · 7일 단위</div>
+    <div className="text-sm text-text-tertiary">date · 7일 단위</div>
     <InputStepper
       mode="date"
       stepperVariant="chevron"
@@ -404,7 +404,7 @@ function SampleInputStepperPage() {
           >
             <div className="grid max-w-3xl gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">date · plusMinus</div>
+                <div className="text-sm text-text-tertiary">date · plusMinus</div>
                 <InputStepper
                   mode="date"
                   defaultValue="2025-06-15"
@@ -414,7 +414,7 @@ function SampleInputStepperPage() {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-font-g">date · 7일 단위</div>
+                <div className="text-sm text-text-tertiary">date · 7일 단위</div>
                 <InputStepper
                   mode="date"
                   stepperVariant="chevron"
@@ -429,35 +429,35 @@ function SampleInputStepperPage() {
 
           <GuideBox
             title="상태: disabled · readOnly · error"
-            description="disabled는 전체 비활성, readOnly는 직접 입력만 막고 스테퍼 버튼도 비활성화됩니다. error는 aria-invalid로 테두리 강조(Input과 동일)입니다."
+            description="disabled는 전체 비활성, readOnly는 직접 입력만 막고 스테퍼 버튼도 비활성화됩니다. error는 aria-invalid로 테두리 강조(TextField와 동일)입니다."
             code={`
 <section className="flex max-w-5xl flex-col gap-8">
   <div>
-    <div className="mb-3 text-sm font-medium text-font-b">숫자</div>
+    <div className="mb-3 text-sm font-medium text-text-primary">숫자</div>
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">기본</div>
+        <div className="text-sm text-text-tertiary">기본</div>
         <InputStepper defaultValue="4" min={0} max={10} />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">disabled</div>
+        <div className="text-sm text-text-tertiary">disabled</div>
         <InputStepper defaultValue="3" min={0} max={10} disabled />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">readOnly</div>
+        <div className="text-sm text-text-tertiary">readOnly</div>
         <InputStepper defaultValue="7" min={0} max={10} readOnly />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">error (aria-invalid)</div>
+        <div className="text-sm text-text-tertiary">error (aria-invalid)</div>
         <InputStepper defaultValue="-1" min={0} max={10} aria-invalid />
       </div>
     </div>
   </div>
   <div>
-    <div className="mb-3 text-sm font-medium text-font-b">날짜</div>
+    <div className="mb-3 text-sm font-medium text-text-primary">날짜</div>
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">기본</div>
+        <div className="text-sm text-text-tertiary">기본</div>
         <InputStepper
           mode="date"
           defaultValue="2025-06-15"
@@ -466,7 +466,7 @@ function SampleInputStepperPage() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">disabled</div>
+        <div className="text-sm text-text-tertiary">disabled</div>
         <InputStepper
           mode="date"
           defaultValue="2025-03-01"
@@ -476,7 +476,7 @@ function SampleInputStepperPage() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">readOnly</div>
+        <div className="text-sm text-text-tertiary">readOnly</div>
         <InputStepper
           mode="date"
           defaultValue="2025-08-20"
@@ -486,7 +486,7 @@ function SampleInputStepperPage() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm text-font-g">error (aria-invalid)</div>
+        <div className="text-sm text-text-tertiary">error (aria-invalid)</div>
         <InputStepper
           mode="date"
           defaultValue="2024-06-01"
@@ -502,22 +502,22 @@ function SampleInputStepperPage() {
           >
             <section className="flex max-w-5xl flex-col gap-8">
               <div>
-                <div className="mb-3 text-sm font-medium text-font-b">숫자</div>
+                <div className="mb-3 text-sm font-medium text-text-primary">숫자</div>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">기본</div>
+                    <div className="text-sm text-text-tertiary">기본</div>
                     <InputStepper defaultValue="4" min={0} max={10} />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">disabled</div>
+                    <div className="text-sm text-text-tertiary">disabled</div>
                     <InputStepper defaultValue="3" min={0} max={10} disabled />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">readOnly</div>
+                    <div className="text-sm text-text-tertiary">readOnly</div>
                     <InputStepper defaultValue="7" min={0} max={10} readOnly />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">
+                    <div className="text-sm text-text-tertiary">
                       error (aria-invalid)
                     </div>
                     <InputStepper
@@ -530,10 +530,10 @@ function SampleInputStepperPage() {
                 </div>
               </div>
               <div>
-                <div className="mb-3 text-sm font-medium text-font-b">날짜</div>
+                <div className="mb-3 text-sm font-medium text-text-primary">날짜</div>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">기본</div>
+                    <div className="text-sm text-text-tertiary">기본</div>
                     <InputStepper
                       mode="date"
                       defaultValue="2025-06-15"
@@ -542,7 +542,7 @@ function SampleInputStepperPage() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">disabled</div>
+                    <div className="text-sm text-text-tertiary">disabled</div>
                     <InputStepper
                       mode="date"
                       defaultValue="2025-03-01"
@@ -552,7 +552,7 @@ function SampleInputStepperPage() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">readOnly</div>
+                    <div className="text-sm text-text-tertiary">readOnly</div>
                     <InputStepper
                       mode="date"
                       defaultValue="2025-08-20"
@@ -562,7 +562,7 @@ function SampleInputStepperPage() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <div className="text-sm text-font-g">
+                    <div className="text-sm text-text-tertiary">
                       error (aria-invalid)
                     </div>
                     <InputStepper

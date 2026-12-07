@@ -1,78 +1,42 @@
+/* Figma Chip (Primitives 127:8126): 32px 선택 칩 */
 .chip {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 500;
+  height: var(--size-control-sm);
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-tertiary);
   white-space: nowrap;
-  vertical-align: middle;
-  color: var(--font-b);
+  outline: none;
+  cursor: pointer;
+  /* 글자 label/md-strong */
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
 
-  svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-  }
-
-  /* Variants */
-  &.variantTint {
-    padding: 4px 8px;
-    border-radius: 4px;
-    &.colorBlue {
-      background-color: var(--blue-50);
-      color: var(--blue);
-    }
-    &.colorGreen {
-      background-color: var(--green-50);
-      color: var(--primary);
-    }
-    &.colorYellow {
-      background-color: var(--yellow-50);
-      color: var(--yellow);
-    }
-    &.colorRed {
-      background-color: var(--red-50);
-      color: var(--red);
-    }
-    &.colorPurple {
-      background-color: var(--purple-50);
-      color: var(--purple);
-    }
-    &.colorGray {
-      background-color: var(--gray-50);
-      color: var(--font-g);
-    }
+  /* hover: Figma에 없음. 미선택 칩만 연한 배경 (Button ghost와 같은 토큰) */
+  &:hover {
+    background-color: var(--color-bg-subtle);
   }
 
-  &.variantSolid {
-    padding: 4px 8px;
-    border-radius: 4px;
-    color: var(--font-w);
-    &.colorBlue {
-      background-color: var(--blue);
-    }
-    &.colorGreen {
-      background-color: var(--primary);
-    }
-    &.colorYellow {
-      background-color: var(--yellow);
-    }
-    &.colorRed {
-      background-color: var(--red);
-    }
-    &.colorPurple {
-      background-color: var(--purple);
-    }
-    &.colorGray {
-      background-color: var(--font-g);
-    }
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
   }
-  &.variantStateYes {
-    color: var(--primary);
+
+  /* selected=true */
+  &[aria-pressed="true"] {
+    border-color: var(--color-border-brand);
+    color: var(--color-text-brand);
+    background-color: var(--color-bg-canvas);
   }
-  &.variantStateNo {
-    color: var(--red);
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
   }
 }

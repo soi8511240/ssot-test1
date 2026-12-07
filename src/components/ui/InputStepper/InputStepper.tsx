@@ -2,11 +2,11 @@ import * as React from "react";
 
 import { Icon } from "@/components/ui/Icon/Icon";
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/Input/Input";
+  TextFieldGroup,
+  TextFieldGroupAddon,
+  TextFieldGroupButton,
+  TextFieldGroupInput,
+} from "@/components/ui/TextField/TextField";
 import { cn } from "@/lib/utils";
 
 import styles from "./InputStepper.module.css";
@@ -15,10 +15,10 @@ export type InputStepperMode = "number" | "date";
 
 export type InputStepperControlVariant = "plusMinus" | "chevron";
 
-type InputGroupType = React.ComponentProps<typeof InputGroup>["type"];
+type TextFieldGroupType = React.ComponentProps<typeof TextFieldGroup>["type"];
 
 export type InputStepperProps = Omit<
-  React.ComponentPropsWithoutRef<typeof InputGroupInput>,
+  React.ComponentPropsWithoutRef<typeof TextFieldGroupInput>,
   "type" | "step" | "min" | "max" | "onChange" | "value" | "defaultValue"
 > & {
   mode?: InputStepperMode;
@@ -32,7 +32,7 @@ export type InputStepperProps = Omit<
   onValueChange?: (value: string) => void;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   inputGroupClassName?: string;
-  inputGroupType?: InputGroupType;
+  inputGroupType?: TextFieldGroupType;
 };
 
 function padDate(d: Date): string {
@@ -222,17 +222,14 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
     const incLabel = mode === "date" ? "다음 날짜" : "값 증가";
 
     return (
-      <InputGroup type={inputGroupType} className={inputGroupClassName}>
-        <InputGroupAddon
+      <TextFieldGroup type={inputGroupType} className={inputGroupClassName}>
+        <TextFieldGroupAddon
           align="inline-start"
           className="p-0! gap-0! pl-2!"
         >
-          <InputGroupButton
+          <TextFieldGroupButton size="sm"
             type="button"
             variant="ghost"
-            iconSize="sm"
-            shape="square"
-            color="gray"
             disabled={decDisabled}
             aria-label={decLabel}
             onClick={() => stepValue(-1)}
@@ -242,9 +239,9 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
             ) : (
               <span className="text-sm font-semibold leading-none">−</span>
             )}
-          </InputGroupButton>
-        </InputGroupAddon>
-        <InputGroupInput
+          </TextFieldGroupButton>
+        </TextFieldGroupAddon>
+        <TextFieldGroupInput
           ref={ref}
           id={id}
           name={name}
@@ -259,13 +256,10 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
           className={cn(styles.stepperInput, className)}
           {...inputRest}
         />
-        <InputGroupAddon align="inline-end" className="p-0! gap-0! pr-2!">
-          <InputGroupButton
+        <TextFieldGroupAddon align="inline-end" className="p-0! gap-0! pr-2!">
+          <TextFieldGroupButton size="sm"
             type="button"
             variant="ghost"
-            iconSize="sm"
-            shape="square"
-            color="gray"
             disabled={incDisabled}
             aria-label={incLabel}
             onClick={() => stepValue(1)}
@@ -275,9 +269,9 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
             ) : (
               <span className="text-sm font-semibold leading-none">+</span>
             )}
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+          </TextFieldGroupButton>
+        </TextFieldGroupAddon>
+      </TextFieldGroup>
     );
   }
 );

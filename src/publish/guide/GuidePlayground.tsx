@@ -4,7 +4,7 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
-  Input,
+  TextField,
   Radio,
   RadioGroup,
   Switch,
@@ -104,7 +104,7 @@ function GuidePlayground({
 
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-font-b">Controls</h2>
+          <h2 className="text-lg font-semibold text-text-primary">Controls</h2>
           {onReset ? (
             <Button type="button" variant="outline" size="sm" onClick={onReset}>
               초기화
@@ -131,7 +131,7 @@ function GuidePlayground({
                   <div className="flex flex-col">
                     <span className="font-semibold">{item.name}</span>
                     {item.type ? (
-                      <code className="text-sm text-font-g">{item.type}</code>
+                      <code className="text-sm text-text-tertiary">{item.type}</code>
                     ) : null}
                   </div>
                 </TableCell>
@@ -142,24 +142,24 @@ function GuidePlayground({
           </TableBody>
         </Table>
         {controlsNote ? (
-          <p className="text-sm text-font-g">{controlsNote}</p>
+          <p className="text-sm text-text-tertiary">{controlsNote}</p>
         ) : null}
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-font-b">State</h2>
+        <h2 className="text-lg font-semibold text-text-primary">State</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <h3 className="text-sm font-semibold text-font-b">현재 상태값</h3>
-            <pre className="overflow-x-auto rounded-lg border bg-base p-4 text-sm text-font-b">
+            <h3 className="text-sm font-semibold text-text-primary">현재 상태값</h3>
+            <pre className="overflow-x-auto rounded-sm border bg-bg-canvas p-4 text-sm text-text-primary">
               {JSON.stringify(state, null, 2)}
             </pre>
           </div>
           {eventLogs ? (
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold text-font-b">이벤트 로그</h3>
+              <h3 className="text-sm font-semibold text-text-primary">이벤트 로그</h3>
               <pre
-                className="overflow-x-auto rounded-lg border bg-base p-4 text-sm text-font-b"
+                className="overflow-x-auto rounded-sm border bg-bg-canvas p-4 text-sm text-text-primary"
                 aria-live="polite"
               >
                 {eventLogs.length > 0
@@ -287,7 +287,7 @@ function PlaygroundTextControl({
   disabled,
 }: PlaygroundTextControlProps) {
   return (
-    <Input
+    <TextField
       type={type}
       value={value}
       onChange={(event) => onValueChange(event.target.value)}

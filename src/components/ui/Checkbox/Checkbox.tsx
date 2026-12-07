@@ -14,23 +14,18 @@ type CheckboxGroupProps = Omit<
   onValueChange?: (value: string[]) => void;
 };
 type CheckboxRootProps = React.ComponentProps<typeof CheckboxPrimitive.Root>;
-type CheckboxVariant = "default" | "spec" | "btn";
-type CheckboxCheckedState = "checked" | "indeterminate" | "unchecked";
 
 type CheckboxProps = CheckboxRootProps & {
   label?: React.ReactNode;
   wrapperClassName?: string;
   labelClassName?: string;
   children?: React.ReactNode;
-  variant?: CheckboxVariant;
 };
 
 type CheckboxContextValue = {
   rootProps: CheckboxRootProps;
   itemClassName?: string;
   labelClassName?: string;
-  variant: CheckboxVariant;
-  checkedState: CheckboxCheckedState;
 };
 
 type CheckboxGroupContextValue = {
@@ -41,16 +36,6 @@ type CheckboxGroupContextValue = {
 const CheckboxContext = React.createContext<CheckboxContextValue | null>(null);
 const CheckboxGroupContext =
   React.createContext<CheckboxGroupContextValue | null>(null);
-
-function getCheckboxState(
-  checked: CheckboxRootProps["checked"]
-): CheckboxCheckedState {
-  if (checked === "indeterminate") {
-    return "indeterminate";
-  }
-
-  return checked ? "checked" : "unchecked";
-}
 
 function CheckboxGroup({
   className,
@@ -96,56 +81,34 @@ function CheckboxGroup({
   );
 }
 
+/** 20px 체크 상자 (Figma Checkbox). 체크되면 12px 체크, indeterminate면 빼기 표시 */
 const CheckboxItem = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   CheckboxRootProps
 >(({ className, ...props }, ref) => {
   const context = React.useContext(CheckboxContext);
   const rootProps = context?.rootProps;
-  const variant = context?.variant ?? "default";
-  const isSpecVariant = variant === "spec";
-  const isBtnVariant = variant === "btn";
+  const checked = props.checked ?? rootProps?.checked;
 
   return (
     <CheckboxPrimitive.Root
       ref={ref}
       data-slot="checkbox"
-      data-variant={variant}
-      className={cn(
-        styles.checkboxRoot,
-        variant === "spec" && styles.checkboxRootVariantSpec,
-        variant === "btn" && styles.checkboxRootVariantBtn,
-        context?.itemClassName,
-        className
-      )}
+      className={cn(styles.checkboxRoot, context?.itemClassName, className)}
       {...rootProps}
       {...props}
     >
-      <span data-slot="checkbox-indicator" className={styles.checkboxIndicator}>
-        {isSpecVariant ? (
-          <Icon
-            name="arrow-left-line"
-            className={cn(styles.specArrow)}
-            aria-hidden="true"
-            focusable="false"
-          />
-        ) : null}
-        {isBtnVariant ? (
-          <Icon
-            name="check-line"
-            className={cn(styles.checkboxIcon, styles.checkIcon)}
-            aria-hidden="true"
-            focusable="false"
-          />
-        ) : (
-          <Icon
-            name="checkbox-circle-line"
-            className={cn(styles.checkboxIcon, styles.checkIcon)}
-            aria-hidden="true"
-            focusable="false"
-          />
-        )}
-      </span>
+      <CheckboxPrimitive.Indicator
+        data-slot="checkbox-indicator"
+        className={styles.checkboxIndicator}
+      >
+        <Icon
+          name={checked === "indeterminate" ? "minus" : "check-line"}
+          size={12}
+          aria-hidden="true"
+          focusable="false"
+        />
+      </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );
 });
@@ -157,18 +120,11 @@ function CheckboxLabel({
   children,
 }: React.HTMLAttributes<HTMLDivElement>) {
   const context = React.useContext(CheckboxContext);
-  const variant = context?.variant ?? "default";
 
   return (
     <div
       data-slot="checkbox-label"
-      data-variant={variant}
-      className={cn(
-        styles.checkboxLabel,
-        variant === "btn" && styles.checkboxLabelVariantBtn,
-        context?.labelClassName,
-        className
-      )}
+      className={cn(styles.checkboxLabel, context?.labelClassName, className)}
     >
       {children}
     </div>
@@ -200,7 +156,6 @@ const CheckboxBase = React.forwardRef<
       labelClassName,
       onCheckedChange,
       value,
-      variant = "default",
       wrapperClassName,
       ...props
     },
@@ -209,32 +164,18 @@ const CheckboxBase = React.forwardRef<
     const group = React.useContext(CheckboxGroupContext);
     const groupedValue = typeof value === "string" ? value : undefined;
     const isGrouped = Boolean(group && groupedValue);
-    const [visualChecked, setVisualChecked] = React.useState<
-      boolean | "indeterminate"
-    >(defaultChecked ?? false);
     const currentChecked =
       group && groupedValue ? group.value.includes(groupedValue) : checked;
-    const checkedState = getCheckboxState(
-      isGrouped || checked !== undefined ? currentChecked : visualChecked
-    );
-
-    React.useEffect(() => {
-      if (!isGrouped && checked === undefined) {
-        setVisualChecked(defaultChecked ?? false);
-      }
-    }, [defaultChecked, checked, isGrouped]);
 
     const handleCheckedChange = React.useCallback(
       (nextChecked: boolean | "indeterminate") => {
         if (group && groupedValue) {
           group.onItemCheckedChange(groupedValue, nextChecked === true);
-        } else if (checked === undefined) {
-          setVisualChecked(nextChecked);
         }
 
         onCheckedChange?.(nextChecked);
       },
-      [checked, group, groupedValue, onCheckedChange]
+      [group, groupedValue, onCheckedChange]
     );
 
     const contextValue = React.useMemo(
@@ -249,8 +190,6 @@ const CheckboxBase = React.forwardRef<
         },
         itemClassName: className,
         labelClassName,
-        variant,
-        checkedState,
       }),
       [
         className,
@@ -262,8 +201,6 @@ const CheckboxBase = React.forwardRef<
         labelClassName,
         props,
         value,
-        variant,
-        checkedState,
       ]
     );
 
@@ -278,12 +215,8 @@ const CheckboxBase = React.forwardRef<
       <CheckboxContext.Provider value={contextValue}>
         <label
           data-slot="checkbox-field"
-          data-variant={variant}
-          data-state={checkedState}
           className={cn(
             styles.checkboxField,
-            variant === "spec" && styles.checkboxFieldVariantSpec,
-            variant === "btn" && styles.checkboxFieldVariantBtn,
             disabled && styles.checkboxFieldDisabled,
             wrapperClassName
           )}

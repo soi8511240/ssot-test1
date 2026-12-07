@@ -324,7 +324,6 @@ toast.error("오류가 발생했습니다.");
               <Button
                 type="button"
                 variant="outline"
-                color="gray"
                 onClick={() => toast.error("요청을 처리하지 못했습니다.")}
               >
                 Error
@@ -351,7 +350,7 @@ toast("기본 위치에 표시됩니다.");
                     key={pos}
                     type="button"
                     size="sm"
-                    variant={toasterPosition === pos ? "default" : "outline"}
+                    variant={toasterPosition === pos ? "solid" : "outline"}
                     onClick={() => setToasterPosition(pos)}
                   >
                     {pos}

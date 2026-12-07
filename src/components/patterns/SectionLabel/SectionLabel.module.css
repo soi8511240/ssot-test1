@@ -1,0 +1,14 @@
+/* Figma SectionLabel (Patterns 8:543): 264 × 36. 폭은 부모에 맞춰 100% */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--size-control-md);
+  margin: 0;
+  padding: 0 var(--spacing-12);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-label-md-regular);
+  line-height: var(--text-label-md-regular--line-height);
+  font-weight: var(--text-label-md-regular--font-weight);
+  white-space: nowrap;
+}

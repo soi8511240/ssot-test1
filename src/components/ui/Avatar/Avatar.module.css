@@ -1,0 +1,48 @@
+/* Figma Avatar (Primitives 11:1432): 32px 원형 사용자 아바타 */
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--spacing-32);
+  height: var(--spacing-32);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  white-space: nowrap;
+
+  /* type=initial: 진한 배경 + 흰 글자 (label/md-strong) */
+  &.typeInitial {
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    font-size: var(--text-label-md-strong);
+    line-height: var(--text-label-md-strong--line-height);
+    font-weight: var(--text-label-md-strong--font-weight);
+  }
+
+  /* type=image: 사진이 원을 채움. 배경은 사진을 불러오기 전 자리 표시 */
+  &.typeImage {
+    background-color: var(--color-bg-neutral);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* 화면에는 숨기고 화면낭독기만 읽는 글자 (alt Prop, initial일 때) */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

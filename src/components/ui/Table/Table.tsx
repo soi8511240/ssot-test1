@@ -107,16 +107,25 @@ function TableHead({ className, align, ...props }: TableHeadProps) {
   );
 }
 
+// Figma TableCell type: header → TableHead, body → TableCell, body-strong → TableCell strong
 type TableCellProps = Omit<React.ComponentProps<"td">, "align"> & {
   align?: TableAlign;
+  /** 굵은 내용 칸 (Figma type=body-strong, label/md-heavy 14·700). 합계·핵심 값에 씁니다. */
+  strong?: boolean;
 };
 
-function TableCell({ className, align, ...props }: TableCellProps) {
+function TableCell({ className, align, strong, ...props }: TableCellProps) {
   return (
     <td
       data-slot="table-cell"
       data-align={align}
-      className={cn(styles.tableCell, align && alignClassName[align], className)}
+      data-strong={strong || undefined}
+      className={cn(
+        styles.tableCell,
+        strong && styles.strong,
+        align && alignClassName[align],
+        className,
+      )}
       {...props}
     />
   );

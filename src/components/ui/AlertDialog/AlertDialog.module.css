@@ -65,7 +65,7 @@
   gap: 1rem;
   text-align: center;
   border-radius: 16px;
-  background-color: var(--bg-base);
+  background-color: var(--color-bg-canvas);
   padding: 1.5rem;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
   &[data-state="open"] {
@@ -102,7 +102,7 @@
   margin-top: 32px;
   font-size: 16px;
   line-height: 1.6;
-  color: var(--font-b);
+  color: var(--color-text-primary);
 }
 
 .alertDialogMedia {
@@ -134,13 +134,13 @@
   height: 32px;
   z-index: 1;
   border-radius: 6px;
-  color: var(--font-g, #666);
+  color: var(--color-text-tertiary);
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease;
 
   &:hover {
-    color: var(--font-b, #1a1a1a);
-    background-color: var(--bg-box, #f5f5f5);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-subtle);
   }
 
   svg {

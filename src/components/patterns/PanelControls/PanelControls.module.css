@@ -1,0 +1,16 @@
+/* Figma PanelControls (Patterns 81:1682): 높이 36, 여백 2, 간격 4, 알약형, 흰 배경 + border/strong + shadow/composer */
+.panelControls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--spacing-4);
+  height: var(--size-control-md);
+  padding: var(--spacing-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-canvas);
+  /* Figma 테두리는 안쪽 선이라 크기에 넣지 않음: 안쪽 1px 그림자로 그려 36 높이를 유지 */
+  box-shadow:
+    inset 0 0 0 1px var(--color-border-strong),
+    var(--shadow-composer);
+}

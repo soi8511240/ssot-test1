@@ -1,7 +1,7 @@
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
+  TextFieldGroup,
+  TextFieldGroupAddon,
+  TextFieldGroupInput,
 } from "@/components/ui";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
@@ -237,11 +237,11 @@ function GuideSearch({ items }: { items: PublishGuideNavItem[] }) {
 
   return (
     <div ref={rootRef} className="relative w-full max-w-md min-w-[240px]">
-      <InputGroup className="w-full">
-        <InputGroupAddon align="inline-start" className="pl-2">
-          <Search className="size-4 text-font-g" aria-hidden />
-        </InputGroupAddon>
-        <InputGroupInput
+      <TextFieldGroup className="w-full">
+        <TextFieldGroupAddon align="inline-start" className="pl-2">
+          <Search className="size-4 text-text-tertiary" aria-hidden />
+        </TextFieldGroupAddon>
+        <TextFieldGroupInput
           type="search"
           autoComplete="off"
           placeholder="샘플 페이지·메타 검색…"
@@ -261,16 +261,16 @@ function GuideSearch({ items }: { items: PublishGuideNavItem[] }) {
           }}
           onKeyDown={onKeyDown}
         />
-      </InputGroup>
+      </TextFieldGroup>
 
       {open && query.trim() ? (
         <div
           id="guide-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-xl border border-line02 bg-base py-1 shadow-lg"
+          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-md border border-border-default bg-bg-canvas py-1 shadow-lg"
         >
           {hits.length === 0 ? (
-            <div className="px-3 py-2 text-sm text-font-g">
+            <div className="px-3 py-2 text-sm text-text-tertiary">
               검색 결과가 없습니다.
             </div>
           ) : (
@@ -282,15 +282,15 @@ function GuideSearch({ items }: { items: PublishGuideNavItem[] }) {
                 aria-selected={index === activeIndex}
                 className={[
                   "flex w-full flex-col gap-0.5 px-3 py-2 text-left text-sm",
-                  index === activeIndex ? "bg-container" : "hover:bg-container/80",
+                  index === activeIndex ? "bg-bg-subtle" : "hover:bg-bg-subtle/80",
                 ].join(" ")}
                 onMouseEnter={() => setActiveIndex(index)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => goTo(hit.item, query)}
               >
-                <span className="font-medium text-font-b">{hit.item.title}</span>
-                <span className="text-xs text-font-g">{hit.sectionLabel}</span>
-                <span className="line-clamp-2 text-xs text-font-g/90">
+                <span className="font-medium text-text-primary">{hit.item.title}</span>
+                <span className="text-xs text-text-tertiary">{hit.sectionLabel}</span>
+                <span className="line-clamp-2 text-xs text-text-tertiary/90">
                   {hit.snippet ?? hit.item.description}
                 </span>
               </button>

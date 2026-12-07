@@ -1,0 +1,32 @@
+/* Figma CountBadge (Primitives 23:1051): 20px 숫자 배지 */
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  /* 높이 20, 한 자리 숫자는 20×20 원. 두 자리 이상은 좌우로 늘어남 */
+  min-width: var(--size-element-md);
+  height: var(--size-element-md);
+  padding: 0 var(--spacing-6);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  font-size: var(--text-label-sm-strong);
+  line-height: var(--text-label-sm-strong--line-height);
+  font-weight: var(--text-label-sm-strong--font-weight);
+  text-align: center;
+
+  /* ---------- tone ---------- */
+  &.toneBrand {
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-inverse);
+  }
+  &.toneBrandStrong {
+    background-color: var(--color-bg-brand-strong);
+    color: var(--color-text-inverse);
+  }
+  &.toneBrandSubtle {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
+  }
+}

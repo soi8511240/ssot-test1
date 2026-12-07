@@ -1,56 +1,51 @@
-import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
 import styles from "./Chip.module.css";
 
-const chipVariants = cva(styles.chip, {
-  variants: {
-    variant: {
-      tint: styles.variantTint,
-      solid: styles.variantSolid,
-      stateYes: styles.variantStateYes,
-      stateNo: styles.variantStateNo,
-      iconData: styles.variantIconData,
-    },
-    color: {
-      blue: styles.colorBlue,
-      green: styles.colorGreen,
-      yellow: styles.colorYellow,
-      red: styles.colorRed,
-      purple: styles.colorPurple,
-      gray: styles.colorGray,
-    },
-  },
-  defaultVariants: {
-    variant: "tint",
-  },
-});
+type ChipProps = Omit<React.ComponentProps<"button">, "onChange"> & {
+  /** 선택 여부 (Figma selected). 주면 제어형 */
+  selected?: boolean;
+  /** 처음 선택 여부 (비제어형) */
+  defaultSelected?: boolean;
+  /** 눌렀을 때 바뀔 다음 선택 값 */
+  onSelectedChange?: (selected: boolean) => void;
+};
 
-type ChipProps = React.ComponentProps<"span"> &
-  VariantProps<typeof chipVariants> & {
-    asChild?: boolean;
-    color?: string;
-  };
-
+/** Figma Chip (Primitives 127:8126): 눌러서 켜고 끄는 32px 선택 칩 (필터 등) */
 function Chip({
   className,
-  variant = "tint",
-  asChild = false,
-  color,
+  selected,
+  defaultSelected = false,
+  onSelectedChange,
+  onClick,
+  type = "button",
   ...props
 }: ChipProps) {
-  const Comp = asChild ? Slot : "span";
+  const [innerSelected, setInnerSelected] = React.useState(defaultSelected);
+  const isControlled = selected !== undefined;
+  const isSelected = isControlled ? selected : innerSelected;
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+    const next = !isSelected;
+    if (!isControlled) setInnerSelected(next);
+    onSelectedChange?.(next);
+  };
 
   return (
-    <Comp
+    <button
       data-slot="chip"
-      data-variant={variant}
-      className={cn(chipVariants({ variant, color }), className)}
+      data-selected={isSelected}
+      type={type}
+      aria-pressed={isSelected}
+      className={cn(styles.chip, className)}
+      onClick={handleClick}
       {...props}
     />
   );
 }
 
 export { Chip };
+export type { ChipProps };

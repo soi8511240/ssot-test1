@@ -1,0 +1,44 @@
+/* Figma UserProfile (Patterns 81:1565): 높이 44, 좌우 8, 간격 8, 모서리 12 */
+.userProfile {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+  height: var(--size-control-lg);
+  padding: 0 var(--spacing-8);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+
+  /* state=hover */
+  &:hover {
+    background-color: var(--color-bg-neutral);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* 이름 + chevron-down 16, 간격 4 */
+.info {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+
+  & svg {
+    flex-shrink: 0;
+  }
+}
+
+/* label/md-strong, text/primary */
+.name {
+  color: var(--color-text-primary);
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+  white-space: nowrap;
+}

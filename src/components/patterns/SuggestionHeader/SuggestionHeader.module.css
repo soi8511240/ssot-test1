@@ -1,0 +1,24 @@
+/* Figma SuggestionHeader (Patterns 8:992) */
+/* 가로 배치, 간격 8. Figma 폭 440 → 부모 폭을 따름 */
+.suggestionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+
+  & > svg,
+  & > [data-slot="badge"] {
+    flex-shrink: 0;
+  }
+}
+
+/* 질문: label/md-strong text/brand */
+.title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-brand);
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+}

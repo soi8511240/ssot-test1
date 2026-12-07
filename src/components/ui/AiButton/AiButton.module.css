@@ -1,0 +1,74 @@
+/* Figma AiButton (Primitives 98:1023) */
+/* 높이 36, 왼 8 · 오 12, 간격 6, 모서리 full.
+   hover의 1px 그라데이션 테두리 자리를 항상 비워 두어(투명 테두리) 상태가 바뀌어도 크기가 같습니다. */
+.aiButton {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-6);
+  height: var(--size-control-md);
+  padding: calc(var(--spacing-8) - 1px) calc(var(--spacing-12) - 1px)
+    calc(var(--spacing-8) - 1px) calc(var(--spacing-8) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+
+  & svg,
+  & img {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* 글자 그림: 기본은 회색, 강조 상태에서 그라데이션으로 바꿈 */
+  & .labelGradient {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* ---------- variant ---------- */
+  /* ai: 기본 bg/brand-subtle, 켜짐(active) 배경 없음 + 그라데이션 글자 */
+  &.variantAi {
+    background-color: var(--color-bg-brand-subtle);
+
+    &[aria-pressed="true"] {
+      background-color: transparent;
+      & .label {
+        display: none;
+      }
+      & .labelGradient {
+        display: block;
+      }
+    }
+  }
+
+  /* brief: 기본 배경 없음, 켜짐(active) bg/brand-subtle + 회색 글자 */
+  &.variantBrief {
+    &[aria-pressed="true"] {
+      background-color: var(--color-bg-brand-subtle);
+    }
+  }
+
+  /* hover (켜짐이 아닐 때): bg/canvas + 1px 브랜드 그라데이션 테두리 + 그라데이션 글자 */
+  &:hover:not([aria-pressed="true"]) {
+    background:
+      linear-gradient(var(--color-bg-canvas), var(--color-bg-canvas)) padding-box,
+      var(--gradient-brand) border-box;
+    & .label {
+      display: none;
+    }
+    & .labelGradient {
+      display: block;
+    }
+  }
+}

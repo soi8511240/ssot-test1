@@ -3,103 +3,76 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
+import { Icon } from "../Icon/Icon";
+import type { IconName } from "../Icon/Icon.types";
 import styles from "./Button.module.css";
 
+// Figma Button (Primitives 7:30): variant 4 × size 3 × 아이콘 유무
 const buttonVariants = cva(styles.button, {
   variants: {
     variant: {
-      default: styles.variantDefault,
-      // destructive: styles.variantDestructive,
+      solid: styles.variantSolid,
       outline: styles.variantOutline,
-      // 연한 채움 + 브랜드 글자 (Figma Soft)
       soft: styles.variantSoft,
-      // secondary: styles.variantSecondary,
       ghost: styles.variantGhost,
-      // link: styles.variantLink,
-      text: styles.variantText,
     },
-    // 글자 버튼 크기 (높이 56 / 48 / 32)
+    // 높이 44 / 36 / 32 (--size-control-*)
     size: {
-      default: styles.sizeDefault,
+      lg: styles.sizeLg,
       md: styles.sizeMd,
       sm: styles.sizeSm,
     },
-    // 아이콘 전용 버튼 크기 (정사각형). 지정하면 size는 적용하지 않습니다.
-    iconSize: {
-      default: styles.sizeIcon,
-      md: styles.sizeIconMd,
-      sm: styles.sizeIconSm,
-    },
-    // capsule: 끝까지 둥긂(기본) / rounded: 둥근 사각 / square: 각진형(8px)
-    shape: {
-      capsule: styles.shapeCapsule,
-      rounded: styles.shapeRounded,
-      square: styles.shapeSquare,
-    },
-    color: {
-      default: styles.colorDefault,
-      gray: styles.colorGray,
-      black: styles.colorBlack,
-      grayBg: styles.colorGrayBg,
-    },
-    // variant="text"에서 밑줄 항상 표시
-    underline: {
-      true: styles.underline,
-      false: "",
-    },
   },
   defaultVariants: {
-    variant: "default",
-    size: "default",
-    shape: "capsule",
+    variant: "solid",
+    size: "lg",
   },
 });
 
+type ButtonProps = React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    /** 글자 앞 아이콘 (Figma hasIcon + icon). 있으면 좌우 여백이 줄어듭니다. */
+    icon?: IconName;
+    asChild?: boolean;
+  };
+
 function Button({
   className,
-  variant = "default",
-  size = "default",
-  iconSize,
-  shape = "capsule",
-  color = "default",
-  underline = false,
+  variant = "solid",
+  size = "lg",
+  icon,
   asChild = false,
   type,
+  children,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-    color?: string;
-  }) {
+}: ButtonProps) {
   const Comp = asChild ? Slot : "button";
-  // iconSize가 있으면 아이콘 전용 버튼: 글자 버튼 크기(size)는 무시
-  const textSize = iconSize ? null : size;
+  // 버튼 안 아이콘: lg·md 20px, sm 16px
+  const iconSize = size === "sm" ? "xs" : "sm";
 
   return (
     <Comp
       data-slot="button"
       data-variant={variant}
-      data-size={textSize ?? undefined}
-      data-icon-size={iconSize ?? undefined}
-      data-shape={shape}
-      data-underline={underline || undefined}
-      className={cn(
-        buttonVariants({
-          variant,
-          size: textSize,
-          iconSize,
-          color,
-          shape,
-          underline,
-        }),
-        className,
-      )}
+      data-size={size}
+      data-icon={icon ? true : undefined}
+      className={cn(buttonVariants({ variant, size }), className)}
       // 기본값 "button": 폼 안에서 실수로 제출되지 않도록. 제출 버튼은 type="submit"을 명시합니다.
       // asChild(링크 등)일 때는 type을 붙이지 않습니다.
       type={asChild ? type : (type ?? "button")}
       {...props}
-    />
+    >
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {icon && <Icon name={icon} size={iconSize} aria-hidden />}
+          {children}
+        </>
+      )}
+    </Comp>
   );
 }
 
 export { Button };
+export type { ButtonProps };

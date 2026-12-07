@@ -59,7 +59,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "button",
     title: "Button",
     path: "/guide/button",
-    description: "버튼의 variant, color, size, shape 조합을 확인합니다.",
+    description: "버튼의 variant, size, icon 조합을 확인합니다.",
     section: "components",
   },
   {
@@ -93,7 +93,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "chip",
     title: "Chip",
     path: "/guide/chip",
-    description: "Chip 색상, variant, 아이콘 조합 샘플을 비교합니다.",
+    description: "32px 선택 칩(selected)과 필터 묶음 샘플을 비교합니다.",
     section: "components",
   },
   {
@@ -171,10 +171,10 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     section: "components",
   },
   {
-    id: "input",
-    title: "Input",
-    path: "/guide/input",
-    description: "Input, InputGroup, 검색 패턴을 확인합니다.",
+    id: "textField",
+    title: "TextField",
+    path: "/guide/text-field",
+    description: "TextField(basic·suffix·search), TextFieldGroup, 상태별 모양을 확인합니다.",
     section: "components",
   },
   {
@@ -182,7 +182,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     title: "InputStepper",
     path: "/guide/input-stepper",
     description:
-      "숫자·날짜 증감, +/− 또는 chevron 버튼이 붙은 InputGroup 스타일 스테퍼입니다.",
+      "숫자·날짜 증감, +/− 또는 chevron 버튼이 붙은 TextFieldGroup 스타일 스테퍼입니다.",
     section: "components",
   },
   {
@@ -283,7 +283,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "switch",
     title: "Switch",
     path: "/guide/switch",
-    description: "Switch 기본 크기, small 크기, 제어 상태를 비교합니다.",
+    description: "Switch 켜짐·꺼짐, 비활성, 제어 상태를 확인합니다.",
     section: "components",
   },
   {
@@ -313,7 +313,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     title: "Textarea",
     path: "/guide/textarea",
     description:
-      "Textarea, InputGroup 조합, 최대 글자 수 안내·카운터 패턴을 확인합니다.",
+      "Textarea, TextFieldGroup 조합, 최대 글자 수 안내·카운터 패턴을 확인합니다.",
     section: "components",
   },
   {
@@ -347,6 +347,118 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
       "마커(•/★/■/1.2.3/①…) 타입을 `type`과 `items[]` 복합 패턴으로 제어하는 리스트 컴포넌트 샘플입니다.",
     section: "components",
   },
+  {
+    id: "iconButton",
+    title: "IconButton",
+    path: "/guide/icon-button",
+    description: "아이콘만 있는 버튼 (ghost·solid, sm·md)",
+    section: "components",
+  },
+  {
+    id: "linkButton",
+    title: "LinkButton",
+    path: "/guide/link-button",
+    description: "글자 링크 버튼 (뒤 chevron, tone neutral·brand)",
+    section: "components",
+  },
+  {
+    id: "capsuleButton",
+    title: "CapsuleButton",
+    path: "/guide/capsule-button",
+    description: "알약형 버튼 (앞 아이콘 + 라벨)",
+    section: "components",
+  },
+  {
+    id: "menuButton",
+    title: "MenuButton",
+    path: "/guide/menu-button",
+    description: "알약형 메뉴 열기 버튼 (라벨 + chevron)",
+    section: "components",
+  },
+  {
+    id: "countButton",
+    title: "CountButton",
+    path: "/guide/count-button",
+    description: "라벨 + 숫자 배지 버튼",
+    section: "components",
+  },
+  {
+    id: "removeButton",
+    title: "RemoveButton",
+    path: "/guide/remove-button",
+    description: "20px 삭제(×) 버튼",
+    section: "components",
+  },
+  {
+    id: "aiButton",
+    title: "AiButton",
+    path: "/guide/ai-button",
+    description: "AI 호출 버튼 (type ai·brief)",
+    section: "components",
+  },
+  {
+    id: "iconToggle",
+    title: "IconToggle",
+    path: "/guide/icon-toggle",
+    description: "원형 아이콘 토글 버튼",
+    section: "components",
+  },
+  {
+    id: "badge",
+    title: "Badge",
+    path: "/guide/badge",
+    description: "상태·유형 배지 (tone 6, shape capsule·box)",
+    section: "components",
+  },
+  {
+    id: "countBadge",
+    title: "CountBadge",
+    path: "/guide/count-badge",
+    description: "20px 숫자 배지",
+    section: "components",
+  },
+  {
+    id: "statusDot",
+    title: "StatusDot",
+    path: "/guide/status-dot",
+    description: "8px 상태 점",
+    section: "components",
+  },
+  {
+    id: "conditionChip",
+    title: "ConditionChip",
+    path: "/guide/condition-chip",
+    description: "조건 칩 (라벨 + 값)",
+    section: "components",
+  },
+  {
+    id: "avatar",
+    title: "Avatar",
+    path: "/guide/avatar",
+    description: "32px 사용자 아바타 (이니셜·사진)",
+    section: "components",
+  },
+  {
+    id: "customerAvatar",
+    title: "CustomerAvatar",
+    path: "/guide/customer-avatar",
+    description: "44px 고객 아바타 일러스트",
+    section: "components",
+  },
+  {
+    id: "brandMark",
+    title: "BrandMark",
+    path: "/guide/brand-mark",
+    description: "브랜드 마크 (ai·work)",
+    section: "components",
+  },
+  {
+    id: "aiMessage",
+    title: "AiMessage",
+    path: "/guide/ai-message",
+    description: "AI 응답 텍스트 블록 (title-lg~caption)",
+    section: "components",
+  },
 ];
 
 /**
@@ -374,6 +486,178 @@ const guideNavChartLibraryItems: PublishGuideNavItem[] = [
   description: `${item.title.replace(/^Chart\/\d+\. /, "")} 차트 라이브러리 샘플과 추천 이유·인기·사용 수·라이선스 정보입니다.`,
   section: "components" as const,
 }));
+
+/** Figma Patterns: primitive를 조합한 컴포넌트 (src/components/patterns) */
+const guideNavPatternItems: PublishGuideNavItem[] = [
+  {
+    id: "pattern-globalNav",
+    title: "GlobalNav",
+    path: "/guide/patterns/global-nav",
+    description: "상단 GNB (로고 + 사용자 메뉴)",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-navItem",
+    title: "NavItem",
+    path: "/guide/patterns/nav-item",
+    description: "사이드바 1차 메뉴",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-sectionLabel",
+    title: "SectionLabel",
+    path: "/guide/patterns/section-label",
+    description: "사이드바 그룹 제목",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-quickItem",
+    title: "QuickItem",
+    path: "/guide/patterns/quick-item",
+    description: "사이드바 최근 빠른 대화 항목",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-workItem",
+    title: "WorkItem",
+    path: "/guide/patterns/work-item",
+    description: "사이드바 진행 중인 업무 항목",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-userProfile",
+    title: "UserProfile",
+    path: "/guide/patterns/user-profile",
+    description: "GNB 사용자 메뉴 (아바타 + 이름 + chevron)",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-workspaceTab",
+    title: "WorkspaceTab",
+    path: "/guide/patterns/workspace-tab",
+    description: "워크스페이스 문서 탭 (tab·add)",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-conversationHeader",
+    title: "ConversationHeader",
+    path: "/guide/patterns/conversation-header",
+    description: "대화 화면 상단 헤더",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-canvasHeader",
+    title: "CanvasHeader",
+    path: "/guide/patterns/canvas-header",
+    description: "캔버스 화면 상단 헤더",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-panelControls",
+    title: "PanelControls",
+    path: "/guide/patterns/panel-controls",
+    description: "패널 확대·닫기 아이콘 버튼 묶음",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-composer",
+    title: "Composer",
+    path: "/guide/patterns/composer",
+    description: "하단 입력창 (첨부·입력·음성·전송)",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-chatMessage",
+    title: "ChatMessage",
+    path: "/guide/patterns/chat-message",
+    description: "사용자 말풍선",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-suggestedAction",
+    title: "SuggestedAction",
+    path: "/guide/patterns/suggested-action",
+    description: "AI 추천 다음 행동 버튼",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-quickPrompt",
+    title: "QuickPrompt",
+    path: "/guide/patterns/quick-prompt",
+    description: "새 업무 화면의 빠른 프롬프트 버튼",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-promptCard",
+    title: "PromptCard",
+    path: "/guide/patterns/prompt-card",
+    description: "새 업무 시작 화면의 추천 프롬프트 카드",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-workCard",
+    title: "WorkCard",
+    path: "/guide/patterns/work-card",
+    description: "업무 카드",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-interactiveCard",
+    title: "InteractiveCard",
+    path: "/guide/patterns/interactive-card",
+    description: "선택형 결과 카드",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-evidenceCard",
+    title: "EvidenceCard",
+    path: "/guide/patterns/evidence-card",
+    description: "AI 판단 근거 카드",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-priorityCard",
+    title: "PriorityCard",
+    path: "/guide/patterns/priority-card",
+    description: "브리핑 우선순위 카드",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-suggestionHeader",
+    title: "SuggestionHeader",
+    path: "/guide/patterns/suggestion-header",
+    description: "AI 제안 카드 머리",
+    section: "components",
+    navGroup: "Patterns",
+  },
+  {
+    id: "pattern-infoRow",
+    title: "InfoRow",
+    path: "/guide/patterns/info-row",
+    description: "키-값 정보 행",
+    section: "components",
+    navGroup: "Patterns",
+  },
+];
 
 const guideNavComponentItemsByABC = [...guideNavComponentItems]
   .sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }))
@@ -480,6 +764,7 @@ export const publishGuideNavItems: PublishGuideNavItem[] = [
     section: "hooks",
   },
   ...guideNavComponentItemsByABC,
+  ...guideNavPatternItems,
 ];
 
 function toPublishSampleItem(item: PublishGuideNavItem): PublishSampleItem {
@@ -493,4 +778,4 @@ function toPublishSampleItem(item: PublishGuideNavItem): PublishSampleItem {
 
 /** components 섹션만 (기존 publishSampleItems 호환) */
 export const publishSampleItems: PublishSampleItem[] =
-  guideNavComponentItemsByABC.map(toPublishSampleItem);
+  [...guideNavComponentItemsByABC, ...guideNavPatternItems].map(toPublishSampleItem);

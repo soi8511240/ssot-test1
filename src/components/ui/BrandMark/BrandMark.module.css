@@ -1,0 +1,7 @@
+/* Figma BrandMark (Primitives 169:11674): 36px 브랜드 마크 */
+.brandMark {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+}

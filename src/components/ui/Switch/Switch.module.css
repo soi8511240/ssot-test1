@@ -1,119 +1,47 @@
+/* Figma Switch (Primitives 2008:1699): 36 × 20 */
 .switchRoot {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  justify-content: flex-start;
-  border-radius: 9999px;
-  background-color: var(--btn-g);
+  width: 36px;
+  height: 20px;
+  padding: var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-disabled);
   outline: none;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease,
-    box-shadow 150ms ease, opacity 150ms ease;
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 3px 2px color-mix(in srgb, var(--primary) 60%, transparent);
-  }
+  transition: background-color 150ms ease;
 
   &[data-state="checked"] {
-    background-color: var(--btn-b);
+    background-color: var(--color-bg-brand);
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  /* disabled: Figma에 없음. Button과 같은 투명도 40% */
   &:disabled,
   &[data-disabled] {
     cursor: not-allowed;
-    opacity: 0.5;
-  }
-}
-.switchRootSizeDefault {
-  min-width: 68px;
-  height: 32px;
-  padding: 4px;
-}
-
-.switchRootSizeSm {
-  width: 26px;
-  height: 16px;
-  padding: 2px;
-  &[data-state="checked"] {
-    background-color: var(--primary);
+    opacity: 0.4;
   }
 }
 
-.switchLabel {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0 4px;
-  pointer-events: none;
-  min-width: 100%;
-  .switchRoot[data-state="checked"] & {
-    justify-content: flex-start;
-  }
-
-  .switchRoot[data-size="sm"] & {
-    display: none;
-  }
-
-  .switchText {
-    display: none;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--font-w);
-    transition: opacity 150ms ease;
-    white-space: nowrap;
-    width: calc(100% - 24px);
-    text-align: center;
-    .switchRoot[data-disabled] &,
-    .switchRoot:disabled & {
-      opacity: 0.7;
-    }
-  }
-  .switchTextOn {
-    .switchRoot[data-state="checked"] & {
-      display: block;
-    }
-  }
-
-  .switchTextOff {
-    .switchRoot[data-state="unchecked"] & {
-      display: block;
-    }
-  }
-}
-
+/* 동그라미 16 × 16 */
 .switchThumb {
-  position: absolute;
-  left: 0;
-  top: 0;
   display: block;
-  border-radius: 9999px;
-  background-color: var(--font-w);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-canvas);
   pointer-events: none;
-  transition: left 150ms ease, background-color 150ms ease;
-
-  .switchRoot[data-size="default"] & {
-    width: 24px;
-    height: 24px;
-    margin: 4px;
-  }
-
-  .switchRoot[data-size="sm"] & {
-    width: 12px;
-    height: 12px;
-    margin: 2px;
-  }
-
-  &[data-state="unchecked"] {
-    left: 0;
-  }
+  transition: transform 150ms ease;
 
   &[data-state="checked"] {
-    left: calc(100% - 32px);
-  }
-  .switchRoot[data-size="sm"] &[data-state="checked"] {
-    left: calc(100% - 16px);
+    transform: translateX(16px);
   }
 }

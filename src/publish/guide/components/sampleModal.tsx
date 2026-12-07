@@ -68,7 +68,7 @@ function buildPlaygroundCode({
     </ModalBody>
     <ModalFooter>
       <ModalClose asChild>
-        <Button variant="outline" color="gray">
+        <Button variant="outline">
           취소
         </Button>
       </ModalClose>
@@ -213,7 +213,6 @@ function ModalPlayground() {
             <ModalClose asChild>
               <Button
                 variant="outline"
-                color="gray"
                 onClick={() => addEventLog("취소 onClick")}
               >
                 취소
@@ -467,7 +466,7 @@ function SampleModalPage() {
       </ModalBody>
       <ModalFooter>
         <ModalClose asChild>
-          <Button variant="outline" color="gray">
+          <Button variant="outline">
             취소
           </Button>
         </ModalClose>
@@ -499,7 +498,7 @@ function SampleModalPage() {
       </ModalBody>
       <ModalFooter>
         <ModalClose asChild>
-          <Button variant="outline" color="gray">취소</Button>
+          <Button variant="outline">취소</Button>
         </ModalClose>
         <ModalClose asChild>
           <Button>확인</Button>
@@ -527,7 +526,7 @@ function SampleModalPage() {
                   </ModalBody>
                   <ModalFooter>
                     <ModalClose asChild>
-                      <Button variant="outline" color="gray">
+                      <Button variant="outline">
                         취소
                       </Button>
                     </ModalClose>
@@ -560,7 +559,7 @@ function SampleModalPage() {
                   </ModalBody>
                   <ModalFooter>
                     <ModalClose asChild>
-                      <Button variant="outline" color="gray">
+                      <Button variant="outline">
                         취소
                       </Button>
                     </ModalClose>
@@ -595,7 +594,7 @@ function SampleModalPage() {
       </ModalBody>
       <ModalFooter>
         <ModalClose asChild>
-          <Button variant="outline" color="gray">
+          <Button variant="outline">
             취소
           </Button>
         </ModalClose>
@@ -628,7 +627,7 @@ function SampleModalPage() {
       </ModalBody>
       <ModalFooter>
         <ModalClose asChild>
-          <Button variant="outline" color="gray">취소</Button>
+          <Button variant="outline">취소</Button>
         </ModalClose>
         <ModalClose asChild>
           <Button>확인</Button>
@@ -656,7 +655,7 @@ function SampleModalPage() {
                   </ModalBody>
                   <ModalFooter>
                     <ModalClose asChild>
-                      <Button variant="outline" color="gray">
+                      <Button variant="outline">
                         취소
                       </Button>
                     </ModalClose>
@@ -686,7 +685,7 @@ function SampleModalPage() {
                   </ModalBody>
                   <ModalFooter>
                     <ModalClose asChild>
-                      <Button variant="outline" color="gray">
+                      <Button variant="outline">
                         취소
                       </Button>
                     </ModalClose>
@@ -723,14 +722,14 @@ function SampleModalPage() {
           {Array.from({ length: 8 }, (_, i) => (
             <div
               key={i}
-              className="h-12 rounded-lg bg-slate-100 animate-pulse"
+              className="h-12 rounded-sm bg-slate-100 animate-pulse"
             />
           ))}
         </div>
       </ModalBody>
       <ModalFooter>
         <ModalClose asChild>
-          <Button variant="outline" color="gray">
+          <Button variant="outline">
             취소
           </Button>
         </ModalClose>
@@ -765,14 +764,14 @@ function SampleModalPage() {
           {Array.from({ length: 8 }, (_, i) => (
             <div
               key={i}
-              className="h-12 rounded-lg bg-slate-100 animate-pulse"
+              className="h-12 rounded-sm bg-slate-100 animate-pulse"
             />
           ))}
         </div>
       </ModalBody>
       <ModalFooter>
         <ModalClose asChild>
-          <Button variant="outline" color="gray">취소</Button>
+          <Button variant="outline">취소</Button>
         </ModalClose>
         <ModalClose asChild>
           <Button>확인</Button>
@@ -801,14 +800,14 @@ function SampleModalPage() {
                       {Array.from({ length: 8 }, (_, i) => (
                         <div
                           key={i}
-                          className="h-12 rounded-lg bg-slate-100 animate-pulse"
+                          className="h-12 rounded-sm bg-slate-100 animate-pulse"
                         />
                       ))}
                     </div>
                   </ModalBody>
                   <ModalFooter>
                     <ModalClose asChild>
-                      <Button variant="outline" color="gray">
+                      <Button variant="outline">
                         취소
                       </Button>
                     </ModalClose>
@@ -842,14 +841,14 @@ function SampleModalPage() {
                       {Array.from({ length: 8 }, (_, i) => (
                         <div
                           key={i}
-                          className="h-12 rounded-lg bg-slate-100 animate-pulse"
+                          className="h-12 rounded-sm bg-slate-100 animate-pulse"
                         />
                       ))}
                     </div>
                   </ModalBody>
                   <ModalFooter>
                     <ModalClose asChild>
-                      <Button variant="outline" color="gray">
+                      <Button variant="outline">
                         취소
                       </Button>
                     </ModalClose>

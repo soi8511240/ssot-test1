@@ -1,70 +1,68 @@
+/* Figma DatePicker (Primitives 2008:1704) 트리거
+ * 높이 32, 왼 12 · 오 8, 간격 8, 모서리 6, 글자 label/md-regular, 달력 아이콘 16
+ * state: default·filled 테두리 strong / focused 테두리 active / error 테두리 error / disabled·readonly 배경 subtle
+ * 달력 팝업은 Figma 디자인이 없어 기존 모양 유지 (.content 이하)
+ */
 .trigger {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--spacing-8);
   width: 100%;
   min-width: 0;
-  height: 56px;
-  padding: 0 16px;
-
-  border-radius: 12px;
-  background-color: var(--font-w);
-  color: var(--font-b);
-  /* 글자: Figma input/date 값 (body/large-bold) */
-  font-size: var(--text-body-large-bold);
-  line-height: var(--text-body-large-bold--line-height);
-  letter-spacing: var(--text-body-large-bold--letter-spacing);
-  font-weight: var(--text-body-large-bold--font-weight);
+  height: var(--size-control-sm);
+  padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-size: var(--text-label-md-regular);
+  line-height: var(--text-label-md-regular--line-height);
+  font-weight: var(--text-label-md-regular--font-weight);
   text-align: left;
   outline: none;
   cursor: pointer;
   transition:
     border-color 150ms ease,
-    box-shadow 150ms ease,
     background-color 150ms ease,
     color 150ms ease;
+
+  &[data-empty="true"] {
+    color: var(--color-text-placeholder);
+  }
+
   &:not([data-variant="btnType"]) {
-    box-shadow: inset 0 0 0 1px var(--line02);
-    &:hover {
-      box-shadow: inset 0 0 0 1px var(--btn-g);
+    /* focused: 키보드 포커스 · 달력 열림 */
+    &:focus-visible,
+    &[data-state="open"] {
+      border-color: var(--color-border-active);
     }
 
-    &:focus-visible {
-      box-shadow: inset 0 0 0 1px var(--primary);
+    /* error (포커스 중에도 유지) */
+    &[aria-invalid="true"] {
+      border-color: var(--color-border-error);
     }
 
+    /* disabled: 배경 subtle, 값 tertiary(빈 값은 placeholder 색) */
     &:disabled {
       cursor: not-allowed;
-      color: var(--font-b);
-      background-color: var(--line01);
-      box-shadow: inset 0 0 0 1px var(--line02);
-    }
-    &[aria-invalid="true"] {
-      box-shadow: inset 0 0 0 1px var(--red);
+      background-color: var(--color-bg-subtle);
+      &:not([data-empty="true"]) {
+        color: var(--color-text-tertiary);
+      }
     }
 
-    &[data-empty="true"] {
-      color: var(--font-lg);
-    }
-
-    /* 읽기전용: Input readOnly와 같은 배경. 열리지 않으므로 마우스 강조도 없앰 */
+    /* readonly: 배경 subtle, 값은 그대로. 열리지 않음 */
     &[data-readonly] {
       cursor: default;
-      background-color: var(--bg-box);
-      &:hover {
-        box-shadow: inset 0 0 0 1px var(--line02);
-      }
+      background-color: var(--color-bg-subtle);
     }
   }
 
-  /* 분리형(btnType) 읽기전용: 달력 칸만 흐리게 */
-  &[data-variant="btnType"][data-readonly] {
-    cursor: default;
-    .triggerIconBtn {
-      background-color: var(--bg-box);
-      box-shadow: inset 0 0 0 1px var(--line02);
-    }
+  /* disabled·readonly: 아이콘 흐리게 */
+  &:disabled .triggerIcon,
+  &[data-readonly] .triggerIcon {
+    color: var(--color-icon-subtle);
   }
 }
 
@@ -79,95 +77,78 @@
 .rightActions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-8);
   flex: 0 0 auto;
 }
 
-.triggerIcon {
-  width: 16px;
-  height: 16px;
+/* Icon의 기본 색 클래스보다 우선하도록 .trigger 아래에 둠 */
+.trigger .triggerIcon {
   flex-shrink: 0;
-  color: var(--font-g);
+  color: var(--color-icon-default);
 }
 
+/* 리셋 버튼: 아이콘 16 (Figma icon/cross-circle) */
 .resetButton {
-  min-width: auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  background: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--color-icon-subtle);
+  cursor: pointer;
+
+  & svg {
+    color: currentColor;
+  }
+
+  &:hover {
+    color: var(--color-icon-default);
+  }
 }
 
-.resetIcon {
-  color: var(--font-g);
-}
-
-/* btnType variant */
-
+/* btnType: 달력을 32×32 별도 칸으로 (Figma에 없음, 기존 기능 유지) */
 .triggerBtnType {
   border-color: transparent;
   background-color: transparent;
   padding-inline: 0;
-  gap: 8px;
-  font-weight: bold;
-  &:disabled {
-    .triggerIconBtn {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-  }
 
   .triggerIconBtn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    /* 트리거 높이(56)에 맞춘 달력 칸 */
-    width: 56px;
-    height: 56px;
-    box-shadow: inset 0 0 0 1px var(--line02);
-    border-radius: 12px;
-    background-color: var(--font-w);
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg-canvas);
     transition:
       border-color 150ms ease,
-      box-shadow 150ms ease,
       background-color 150ms ease;
   }
 
-  .resetButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 0 1px var(--line02);
-    background-color: var(--font-w);
-  }
-
-  /* hover → 아이콘 버튼에 효과 전달 */
-  &:hover .triggerIconBtn {
-    box-shadow: inset 0 0 0 1px var(--btn-g);
-    background-color: var(--bg-box);
-  }
-
-  &:hover .resetButton {
-    box-shadow: inset 0 0 0 1px var(--btn-g);
-    background-color: var(--bg-box);
-  }
-
-  /* focus → 아이콘 버튼에 효과 전달 */
-  &:focus-visible .triggerIconBtn {
-    box-shadow: inset 0 0 0 1px var(--primary);
-  }
-
-  &:focus-visible .resetButton {
-    box-shadow: inset 0 0 0 1px var(--primary);
+  &:focus-visible .triggerIconBtn,
+  &[data-state="open"] .triggerIconBtn {
+    border-color: var(--color-border-active);
   }
 
   &[aria-invalid="true"] .triggerIconBtn {
-    box-shadow: inset 0 0 0 1px var(--red);
+    border-color: var(--color-border-error);
   }
 
-  &[aria-invalid="true"] .resetButton {
-    box-shadow: inset 0 0 0 1px var(--red);
+  &:disabled {
+    cursor: not-allowed;
+    &:not([data-empty="true"]) {
+      color: var(--color-text-tertiary);
+    }
+  }
+
+  &:disabled .triggerIconBtn,
+  &[data-readonly] .triggerIconBtn {
+    background-color: var(--color-bg-subtle);
+  }
+
+  &[data-readonly] {
+    cursor: default;
   }
 }
 
@@ -176,10 +157,10 @@
   width: auto;
   padding: 16px;
   box-shadow:
-    inset 0 0 0 1px var(--line01),
+    inset 0 0 0 1px var(--color-border-subtle),
     0px 4px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
-  background-color: var(--font-w);
+  background-color: var(--color-bg-canvas);
 }
 
 .calendar {
@@ -214,7 +195,7 @@
   font-size: 20px;
   font-weight: 700;
   line-height: 20px;
-  color: var(--font-b);
+  color: var(--color-text-primary);
 }
 
 .navButton {
@@ -227,7 +208,7 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: var(--font-g);
+  color: var(--color-text-tertiary);
   outline: none;
   cursor: pointer;
   transition:
@@ -235,7 +216,7 @@
     color 150ms ease;
 
   &:hover {
-    background-color: var(--bg-box);
+    background-color: var(--color-bg-subtle);
   }
 
   &:disabled {
@@ -261,7 +242,7 @@
 .weekday {
   width: 32px;
   height: 24px;
-  color: var(--font-b);
+  color: var(--color-text-primary);
   font-size: 12px;
   font-weight: 400;
   text-align: center;
@@ -293,7 +274,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--font-b);
+  color: var(--color-text-primary);
   font-size: 12px;
   font-weight: 400;
   line-height: 1;
@@ -304,13 +285,13 @@
     color 150ms ease;
 
   &:hover {
-    background-color: var(--bg-box);
+    background-color: var(--color-bg-subtle);
   }
 }
 
 .sunday {
   .dayButton {
-    color: var(--red);
+    color: var(--color-status-danger-base);
   }
 }
 .today {
@@ -327,7 +308,7 @@
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background-color: var(--primary);
+      background-color: var(--color-bg-brand);
       z-index: 1;
     }
   }
@@ -335,13 +316,13 @@
 
 .selected {
   .dayButton {
-    background-color: var(--font-b);
-    color: var(--font-w);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
     font-weight: bold;
 
     &:hover {
-      background-color: var(--btn-b);
-      color: var(--font-w);
+      background-color: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
     }
   }
 }
@@ -382,7 +363,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    background-color: var(--blue-50);
+    background-color: var(--color-status-info-bg);
     z-index: 0;
   }
 
@@ -400,12 +381,12 @@
   }
 
   .dayButton {
-    background-color: var(--font-b);
-    color: var(--font-w);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
 
     &:hover {
-      background-color: var(--btn-b);
-      color: var(--font-w);
+      background-color: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
     }
   }
 }
@@ -418,12 +399,12 @@
   }
 
   .dayButton {
-    background-color: var(--font-b);
-    color: var(--font-w);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
 
     &:hover {
-      background-color: var(--btn-b);
-      color: var(--font-w);
+      background-color: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
     }
   }
 }
@@ -436,7 +417,7 @@
   }
   &.sunday {
     .dayButton {
-      color: var(--red);
+      color: var(--color-status-danger-base);
     }
   }
 
@@ -444,7 +425,7 @@
     font-weight: 400;
     background: transparent;
     border-radius: 0;
-    color: var(--font-b);
+    color: var(--color-text-primary);
   }
 }
 
@@ -455,15 +436,10 @@
   }
 }
 
-/* 상자 안 왼쪽 레이블: Figma input/date (너비 80, 값과 사이 16 = gap 8 + 8, body/medium-compact). Input label과 같은 모양 */
+/* 상자 안 왼쪽 레이블 (Figma에 없음, 기존 기능 유지). 너비 80, TextField label과 같은 모양 */
 .triggerLabel {
   flex: 0 0 80px;
   min-width: 0;
-  margin-right: 8px;
-  color: var(--font-g);
-  font-size: var(--text-body-medium-compact);
-  line-height: var(--text-body-medium-compact--line-height);
-  letter-spacing: var(--text-body-medium-compact--letter-spacing);
-  font-weight: var(--text-body-medium-compact--font-weight);
+  color: var(--color-text-tertiary);
   white-space: normal;
 }

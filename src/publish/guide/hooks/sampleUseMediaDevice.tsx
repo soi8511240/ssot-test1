@@ -54,11 +54,11 @@ export function HooksSampleMediaDevicePanel() {
             미디어 특성으로 접근 환경 힌트를 줍니다.
           </p>
           <p className="mt-2">
-            <code className="text-font-b">forceBreakpoint</code>로 특정
+            <code className="text-text-primary">forceBreakpoint</code>로 특정
             페이지에서 실제 창 크기와 관계없이 브레이크포인트만 고정할 수
-            있습니다. 고정 시 <code className="text-font-b">width</code>는 해당
+            있습니다. 고정 시 <code className="text-text-primary">width</code>는 해당
             구간을 나타내는 대표 너비로 바뀌고,{" "}
-            <code className="text-font-b">height</code>는 실제 뷰포트 높이를
+            <code className="text-text-primary">height</code>는 실제 뷰포트 높이를
             유지합니다.
           </p>
         </>
@@ -66,11 +66,11 @@ export function HooksSampleMediaDevicePanel() {
       code={USE_MEDIA_DEVICE_GUIDE_CODE}
     >
       <div className="flex flex-col gap-4">
-        <div className="rounded-lg border border-line bg-base p-3">
-          <p className="mb-2 text-xs font-semibold text-font-b">
+        <div className="rounded-sm border border-line bg-bg-canvas p-3">
+          <p className="mb-2 text-xs font-semibold text-text-primary">
             브레이크포인트 강제 (페이지별 미리보기 등)
           </p>
-          <p className="mb-3 text-xs text-font-g">
+          <p className="mb-3 text-xs text-text-tertiary">
             아래에서 mobile / tablet / desktop을 고르면, 창을 넓혀도 훅은 선택한
             구간만 반환합니다. 끄면 실제 뷰포트 기준으로 돌아갑니다.
           </p>
@@ -89,7 +89,7 @@ export function HooksSampleMediaDevicePanel() {
                   key={value}
                   type="button"
                   size="sm"
-                  variant={active ? "default" : "outline"}
+                  variant={active ? "solid" : "outline"}
                   onClick={() =>
                     setMediaDeviceForceMode(value === "off" ? "off" : value)
                   }
@@ -101,43 +101,43 @@ export function HooksSampleMediaDevicePanel() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-line bg-surface/50 p-4 text-sm">
-          <p className="mb-3 text-font-g text-xs">
+        <div className="rounded-sm border border-line bg-surface/50 p-4 text-sm">
+          <p className="mb-3 text-text-tertiary text-xs">
             실제 뷰포트(
-            <code className="text-font-b">innerWidth</code> 기준)와 훅 옵션
+            <code className="text-text-primary">innerWidth</code> 기준)와 훅 옵션
             반영값을 함께 둡니다. 브레이크포인트 기본값은{" "}
-            <code className="text-font-b">768</code> /{" "}
-            <code className="text-font-b">1024</code> px 입니다.
+            <code className="text-text-primary">768</code> /{" "}
+            <code className="text-text-primary">1024</code> px 입니다.
           </p>
-          <dl className="mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 font-mono text-xs text-font-b">
-            <dt className="text-font-g">실제 뷰포트 width × height</dt>
+          <dl className="mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 font-mono text-xs text-text-primary">
+            <dt className="text-text-tertiary">실제 뷰포트 width × height</dt>
             <dd>
               {Math.round(mediaDeviceActual.width)} ×{" "}
               {Math.round(mediaDeviceActual.height)}
             </dd>
-            <dt className="text-font-g">실제 breakpoint</dt>
+            <dt className="text-text-tertiary">실제 breakpoint</dt>
             <dd>{mediaDeviceActual.breakpoint}</dd>
           </dl>
-          <p className="mb-2 text-xs font-semibold text-font-b">
+          <p className="mb-2 text-xs font-semibold text-text-primary">
             useMediaDevice(강제 옵션 반영)
           </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 font-mono text-xs text-font-b">
-            <dt className="text-font-g">width × height</dt>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 font-mono text-xs text-text-primary">
+            <dt className="text-text-tertiary">width × height</dt>
             <dd>
               {Math.round(mediaDevice.width)} × {Math.round(mediaDevice.height)}
             </dd>
-            <dt className="text-font-g">breakpoint</dt>
+            <dt className="text-text-tertiary">breakpoint</dt>
             <dd>{mediaDevice.breakpoint}</dd>
-            <dt className="text-font-g">isMobile / isTablet / isDesktop</dt>
+            <dt className="text-text-tertiary">isMobile / isTablet / isDesktop</dt>
             <dd>
               {String(mediaDevice.isMobile)} / {String(mediaDevice.isTablet)} /{" "}
               {String(mediaDevice.isDesktop)}
             </dd>
-            <dt className="text-font-g">hasTouch</dt>
+            <dt className="text-text-tertiary">hasTouch</dt>
             <dd>{String(mediaDevice.hasTouch)}</dd>
-            <dt className="text-font-g">prefersCoarsePointer</dt>
+            <dt className="text-text-tertiary">prefersCoarsePointer</dt>
             <dd>{String(mediaDevice.prefersCoarsePointer)}</dd>
-            <dt className="text-font-g">canHover</dt>
+            <dt className="text-text-tertiary">canHover</dt>
             <dd>{String(mediaDevice.canHover)}</dd>
           </dl>
         </div>

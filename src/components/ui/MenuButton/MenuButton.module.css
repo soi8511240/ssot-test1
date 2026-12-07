@@ -1,0 +1,50 @@
+/* Figma MenuButton (Primitives 81:1663) */
+/* 높이 36, 왼 16 · 오 12, 간격 8, 모서리 full, 테두리 border/strong, 그림자 shadow/composer, 글자 label/md-strong */
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--spacing-8);
+  height: var(--size-control-md);
+  padding: var(--spacing-0) var(--spacing-12) var(--spacing-0) var(--spacing-16);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-canvas);
+  box-shadow: var(--shadow-composer);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+
+  & svg {
+    flex-shrink: 0;
+    color: var(--color-icon-default);
+  }
+
+  /* 메뉴가 열리면 chevron을 뒤집음 */
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  /* hover: Figma에 없어 Button outline과 같은 10% 검정 레이어 */
+  &:hover {
+    background-image: linear-gradient(
+      var(--color-bg-hover-overlay),
+      var(--color-bg-hover-overlay)
+    );
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}

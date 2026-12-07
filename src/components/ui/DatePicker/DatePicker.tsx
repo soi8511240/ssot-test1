@@ -36,12 +36,14 @@ type DatePickerProps = Omit<
   onResetValue?: (nextValue: Date | undefined) => void;
   resetLabel?: string;
   placeholder?: string;
-  /** 상자 안 왼쪽 레이블 (Figma input/date 기본형). 트리거 버튼의 읽기 이름에 함께 들어감 */
+  /** 상자 안 왼쪽 레이블 (Figma에 없음, 기존 기능 유지). 트리거 버튼의 읽기 이름에 함께 들어감 */
   label?: React.ReactNode;
   formatString?: string;
   name?: string;
   /** 읽기전용: 값은 보이지만 달력이 열리지 않음 (포커스는 가능) */
   readOnly?: boolean;
+  /** 오류 상태 (Figma state=error). 트리거에 aria-invalid가 붙음 */
+  invalid?: boolean;
   variant?: DatePickerVariant;
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
@@ -138,19 +140,21 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       contentClassName,
       defaultValue,
       disabled,
-      formatString = "yyyy.MM.dd",
+      formatString = "yyyy-MM-dd",
       name,
       onValueChange,
       resetEnabled = false,
       resetValue = undefined,
       onResetValue,
       resetLabel = "선택 해제",
-      placeholder = "날짜를 선택하세요",
+      placeholder = "YYYY-MM-DD",
       label,
       side = "bottom",
       value,
       variant = "default",
       readOnly = false,
+      invalid = false,
+      "aria-invalid": ariaInvalid,
       ...props
     },
     ref,
@@ -202,6 +206,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             data-empty={!selectedDate}
             data-variant={variant}
             data-readonly={readOnly ? "" : undefined}
+            aria-invalid={invalid ? true : ariaInvalid}
             className={cn(
               styles.trigger,
               variant === "btnType" && styles.triggerBtnType,
@@ -232,20 +237,16 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                     handleReset();
                   }}
                 >
-                  <Icon
-                    name="btn-close"
-                    size={16}
-                    className={styles.resetIcon}
-                  />
+                  <Icon name="cross-circle" size="xs" aria-hidden />
                 </span>
               ) : null}
 
               {variant === "btnType" ? (
                 <span className={styles.triggerIconBtn}>
-                  <Icon name="calendar" className={styles.triggerIcon} />
+                  <Icon name="calendar" size="xs" aria-hidden className={styles.triggerIcon} />
                 </span>
               ) : (
-                <Icon name="calendar" className={styles.triggerIcon} />
+                <Icon name="calendar" size="xs" aria-hidden className={styles.triggerIcon} />
               )}
             </span>
           </button>
@@ -295,6 +296,8 @@ type DateRangePickerProps = Omit<
   formatString?: string;
   /** 읽기전용: 값은 보이지만 달력이 열리지 않음 (포커스는 가능) */
   readOnly?: boolean;
+  /** 오류 상태 (Figma state=error). 트리거에 aria-invalid가 붙음 */
+  invalid?: boolean;
   variant?: DatePickerVariant;
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
@@ -324,13 +327,15 @@ const DateRangePicker = React.forwardRef<
       contentClassName,
       defaultValue,
       disabled,
-      formatString = "yyyy.MM.dd",
+      formatString = "yyyy-MM-dd",
       onValueChange,
       placeholder = "기간을 선택하세요",
       side = "bottom",
       value,
       variant = "default",
       readOnly = false,
+      invalid = false,
+      "aria-invalid": ariaInvalid,
       ...props
     },
     ref,
@@ -406,6 +411,7 @@ const DateRangePicker = React.forwardRef<
             data-empty={isEmpty}
             data-variant={variant}
             data-readonly={readOnly ? "" : undefined}
+            aria-invalid={invalid ? true : ariaInvalid}
             className={cn(
               styles.trigger,
               variant === "btnType" && styles.triggerBtnType,
@@ -415,9 +421,13 @@ const DateRangePicker = React.forwardRef<
             {...props}
           >
             <span className={styles.triggerText}>{displayValue}</span>
-            <span className={styles.triggerIconBtn}>
-              <Icon name="calendar" className={styles.triggerIcon} />
-            </span>
+            {variant === "btnType" ? (
+              <span className={styles.triggerIconBtn}>
+                <Icon name="calendar" size="xs" aria-hidden className={styles.triggerIcon} />
+              </span>
+            ) : (
+              <Icon name="calendar" size="xs" aria-hidden className={styles.triggerIcon} />
+            )}
           </button>
         </Popover.Trigger>
         <Popover.Portal>
@@ -445,8 +455,6 @@ const DateRangePicker = React.forwardRef<
               <Button
                 type="button"
                 variant="outline"
-                shape="square"
-                color="gray"
                 size="sm"
                 className="size-19"
                 onClick={handleClear}
@@ -455,9 +463,7 @@ const DateRangePicker = React.forwardRef<
               </Button>
               <Button
                 type="button"
-                shape="square"
                 size="sm"
-                color="black"
                 className="size-19"
                 onClick={handleApply}
               >
@@ -490,6 +496,8 @@ type DateRangeTwoPickersProps = Omit<
   formatString?: string;
   /** 읽기전용: 두 칸 모두 달력이 열리지 않음 */
   readOnly?: boolean;
+  /** 오류 상태: 두 칸 모두 오류 테두리 */
+  invalid?: boolean;
   variant?: DatePickerVariant;
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
@@ -542,7 +550,7 @@ function DateRangePickerTwoPickers({
   onValueChange,
   startPlaceholder = "시작일",
   endPlaceholder = "종료일",
-  formatString = "yyyy.MM.dd",
+  formatString = "yyyy-MM-dd",
   variant = "default",
   align = "start",
   side = "bottom",
@@ -551,6 +559,7 @@ function DateRangePickerTwoPickers({
   toName,
   resetEnabled = false,
   readOnly = false,
+  invalid = false,
   className,
   ...rest
 }: DateRangeTwoPickersProps) {
@@ -643,6 +652,7 @@ function DateRangePickerTwoPickers({
           onValueChange={handleFromChange}
           resetEnabled={resetEnabled}
           readOnly={readOnly}
+          invalid={invalid}
           calendarProps={startCalendarProps}
           name={fromName}
         />
@@ -658,6 +668,7 @@ function DateRangePickerTwoPickers({
           onValueChange={handleToChange}
           resetEnabled={resetEnabled}
           readOnly={readOnly}
+          invalid={invalid}
           calendarProps={endCalendarProps}
           name={toName}
         />

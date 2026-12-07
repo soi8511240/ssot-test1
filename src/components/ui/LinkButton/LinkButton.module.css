@@ -1,0 +1,48 @@
+/* Figma LinkButton (Primitives 24:1201) */
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  font-size: var(--text-label-md-regular);
+  line-height: var(--text-label-md-regular--line-height);
+  font-weight: var(--text-label-md-regular--font-weight);
+
+  & svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-xs);
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* ---------- tone ---------- */
+  /* neutral: 글자 text/tertiary, chevron icon/subtle */
+  &.toneNeutral {
+    color: var(--color-text-tertiary);
+    & svg {
+      color: var(--color-icon-subtle);
+    }
+  }
+  /* brand: 글자 text/brand, chevron icon/brand */
+  &.toneBrand {
+    color: var(--color-text-brand);
+    & svg {
+      color: var(--color-icon-brand);
+    }
+  }
+}

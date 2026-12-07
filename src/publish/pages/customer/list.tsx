@@ -2,13 +2,13 @@ import { useId, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 
 import {
+  Badge,
   Button,
   Card,
   CardContent,
-  Chip,
   DateRangePicker,
   EmptyState,
-  Input,
+  TextField,
   Pagination,
   Select,
   SelectContent,
@@ -50,11 +50,11 @@ const PAGE_SIZE = 10;
 
 const STATUS_META: Record<
   PlanStatus,
-  { label: string; color: "gray" | "blue" | "green" }
+  { label: string; tone: "neutral" | "brand" | "success" }
 > = {
-  draft: { label: "작성중", color: "gray" },
-  done: { label: "설계완료", color: "blue" },
-  applied: { label: "청약완료", color: "green" },
+  draft: { label: "작성중", tone: "neutral" },
+  done: { label: "설계완료", tone: "brand" },
+  applied: { label: "청약완료", tone: "success" },
 };
 
 const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
@@ -161,7 +161,7 @@ function CustomerList() {
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-font-b">설계 고객 목록</h1>
+        <h1 className="text-2xl font-bold text-text-primary">설계 고객 목록</h1>
         <Button type="button" variant="outline" size="md">
           신규 설계
         </Button>
@@ -176,10 +176,10 @@ function CustomerList() {
           >
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <div className="flex flex-col gap-2">
-                <label htmlFor={nameId} className="text-sm font-medium text-font-b">
+                <label htmlFor={nameId} className="text-sm font-medium text-text-primary">
                   고객명
                 </label>
-                <Input
+                <TextField
                   id={nameId}
                   value={draft.name}
                   placeholder="고객명 입력"
@@ -190,10 +190,10 @@ function CustomerList() {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor={phoneId} className="text-sm font-medium text-font-b">
+                <label htmlFor={phoneId} className="text-sm font-medium text-text-primary">
                   연락처
                 </label>
-                <Input
+                <TextField
                   id={phoneId}
                   value={draft.phone}
                   placeholder="숫자만 입력"
@@ -205,7 +205,7 @@ function CustomerList() {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor={statusId} className="text-sm font-medium text-font-b">
+                <label htmlFor={statusId} className="text-sm font-medium text-text-primary">
                   설계 상태
                 </label>
                 <Select
@@ -227,7 +227,7 @@ function CustomerList() {
                 </Select>
               </div>
               <div className="flex flex-col gap-2">
-                <span id={periodLabelId} className="text-sm font-medium text-font-b">
+                <span id={periodLabelId} className="text-sm font-medium text-text-primary">
                   설계일
                 </span>
                 <DateRangePicker
@@ -242,7 +242,7 @@ function CustomerList() {
               </div>
             </div>
             <div className="flex flex-wrap justify-end gap-2">
-              <Button type="button" variant="outline" color="gray" size="md" onClick={handleClickReset}>
+              <Button type="button" variant="outline" size="md" onClick={handleClickReset}>
                 초기화
               </Button>
               <Button type="submit" size="md">
@@ -255,10 +255,10 @@ function CustomerList() {
 
       <section aria-labelledby={resultTitleId} className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id={resultTitleId} className="text-lg font-bold text-font-b">
+          <h2 id={resultTitleId} className="text-lg font-bold text-text-primary">
             조회 결과
           </h2>
-          <p className="text-sm text-font-b" role="status">
+          <p className="text-sm text-text-primary" role="status">
             총 <strong>{results.length}</strong>건
           </p>
         </div>
@@ -290,13 +290,14 @@ function CustomerList() {
                       <TableCell className="text-right">{toWon(customer.monthlyPremium)}</TableCell>
                       <TableCell>{toDisplayDate(customer.planDate)}</TableCell>
                       <TableCell>
-                        <Chip color={status.color}>{status.label}</Chip>
+                        <Badge tone={status.tone} shape="box">
+                          {status.label}
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         <Button
                           type="button"
                           variant="outline"
-                          color="gray"
                           size="sm"
                           aria-label={`${customer.name} 설계 상세`}
                         >

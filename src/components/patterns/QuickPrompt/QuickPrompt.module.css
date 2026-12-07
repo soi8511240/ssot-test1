@@ -1,0 +1,41 @@
+/* Figma QuickPrompt (Patterns 180:1644) */
+/* 높이 36, 여백 왼 12·오 16, 간격 8, 모서리 full, bg/subtle → hover bg/neutral,
+   글자 label/md-strong text/secondary, 아이콘 ai-filled 16 */
+.quickPrompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-16) 0 var(--spacing-12);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-md-strong);
+  line-height: var(--text-label-md-strong--line-height);
+  font-weight: var(--text-label-md-strong--font-weight);
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+
+  & svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background-color: var(--color-bg-neutral);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}

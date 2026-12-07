@@ -1,0 +1,40 @@
+/* Figma NavItem (Patterns 7:70): 264 × 44. 폭은 부모(사이드바)에 맞춰 100% */
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  height: var(--size-control-lg);
+  padding: 0 var(--spacing-12);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-regular);
+  line-height: var(--text-label-lg-regular--line-height);
+  font-weight: var(--text-label-lg-regular--font-weight);
+  text-align: left;
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+
+  & svg {
+    flex-shrink: 0;
+    color: var(--color-icon-primary);
+  }
+
+  &:hover {
+    background-color: var(--color-bg-subtle);
+  }
+
+  /* state=active: 현재 메뉴 */
+  &[aria-current="page"] {
+    background-color: var(--color-bg-brand-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: -2px;
+  }
+}

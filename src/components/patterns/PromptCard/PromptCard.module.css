@@ -1,0 +1,60 @@
+/* Figma PromptCard (Patterns 177:1487) */
+/* 세로 배치, 여백 16, 간격 8, 모서리 16, 테두리 border/default, 그림자 shadow/neutral.
+   Figma 폭 376(2열 그리드 한 칸) → 부모 칸 폭을 따름 */
+.promptCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-canvas);
+  box-shadow: var(--shadow-neutral);
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+/* 태그: 아이콘 20 + 글자 label/sm-strong text/brand, 간격 6 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  color: var(--color-text-brand);
+  font-size: var(--text-label-sm-strong);
+  line-height: var(--text-label-sm-strong--line-height);
+  font-weight: var(--text-label-sm-strong--font-weight);
+
+  & svg {
+    flex-shrink: 0;
+  }
+}
+
+/* 프롬프트: label/lg-strong text/primary */
+.prompt {
+  color: var(--color-text-primary);
+  font-size: var(--text-label-lg-strong);
+  line-height: var(--text-label-lg-strong--line-height);
+  font-weight: var(--text-label-lg-strong--font-weight);
+}
+
+/* 이유: label/sm-regular text/tertiary */
+.reason {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-label-sm-regular);
+  line-height: var(--text-label-sm-regular--line-height);
+  font-weight: var(--text-label-sm-regular--font-weight);
+}

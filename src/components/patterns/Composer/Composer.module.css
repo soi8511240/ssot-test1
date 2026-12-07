@@ -1,0 +1,45 @@
+/* Figma Composer (Patterns 8:860) */
+/* 높이 52, 여백 8, 간격 8, 모서리 24, 그림자 shadow/composer.
+   Figma 폭 760 → 최대 폭 --size-content, 그 안에서는 부모 폭을 따름 */
+.composer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--size-content);
+  height: 52px;
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-canvas);
+  box-shadow: var(--shadow-composer);
+
+  /* 입력칸 키보드 포커스는 상자 전체에 표시 (입력칸 자체 outline은 끔) */
+  &:has(.input:focus-visible) {
+    outline: 2px solid var(--color-border-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* 입력: body/lg-light, 값 text/primary, 안내 문구 text/placeholder */
+.input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--color-text-primary);
+  font-size: var(--text-body-lg-light);
+  line-height: var(--text-body-lg-light--line-height);
+  font-weight: var(--text-body-lg-light--font-weight);
+
+  &::placeholder {
+    color: var(--color-text-placeholder);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
