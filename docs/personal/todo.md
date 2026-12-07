@@ -34,12 +34,36 @@
 
 > **원칙:** 순서대로 한 개씩 진행. 실제 에이전트 연결 없이 목업 JSON(또는 MSW)으로 대신함 (퍼블리싱 전용)
 >
+> **12-07 4) 진행 중:** 기존 공통 컴포넌트에 없는 Row·Column·List·Divider·Image는 관리를 위해 공통 컴포넌트(`src/components/ui/`)로 만들기로 함 → `components.md`에 "a2ui 전용" `임시` 5행 추가
+>
+> **12-07 4) 매핑 결정 (모두 추천안):**
+>
+> - AudioPlayer·Video: 데모에서 제외 (디자인 원본에 없음)
+> - ChoicePicker: 하나 선택 → Radio, 여러 개 → CheckboxGroup, `displayStyle: chips` → Chip(Figma 선택 칩)
+> - DateTimeInput: 날짜만(DatePicker), 시간 입력은 `pending.md` P20
+> - Text(`body`·`caption` + 마크다운): AiMessage로 매핑
+> - Figma Patterns 커스텀 카탈로그: 1~2개만 (예: PriorityCard·SuggestedAction)
+> - Card·Modal·Tabs·Slider: `임시` 상태 그대로 지금 모양으로 매핑
+> - 프로토콜 v1.0 (설치된 기본 카탈로그와 같음)
+> - 대조표는 `docs/a2ui.md`(새 문서, `임시`)에 작성
+> - `a2ui.md` 3장 Props 대응(Button·TextField) 제안대로 확인
+> - 남은 것: Patterns 1~2개 고르기, `임시` 5행 승인, `AGENTS.md` 5장 SSOT 표에 `a2ui.md` 추가 여부
+>
 > **12-07 1) 조사 결과 (승인, 2) 설치 완료):** `@a2ui/react` + `@a2ui/web_core` 0.17.0 (12-01 배포, Google a2ui-project, Apache-2.0)
 >
 > - React peer `^17 || ^18 || ^19` → React 19 호환. ESM 제공이라 Vite 7에서 문제 없을 것으로 봄 (설치 전이라 미확인)
 > - 같이 들어오는 것: `zod` ^3.25(peer, 프로젝트에 없음 → 직접 추가 필요), `lit`·`@preact/signals-core`·`markdown-it` 등 (web_core 의존성)
 > - 프로토콜 v0.9·v1.0 지원, 기본 카탈로그 + Zod로 커스텀 컴포넌트 정의 가능 → 기존 공통 컴포넌트를 카탈로그로 매핑하는 방식에 맞음
 > - npm `a2ui`(1.0.7)는 2016년 Angular 2 패키지로 무관 (목)
+
+### 3. 컴포넌트 토큰 수정안 확정
+
+- [ ] 수정안 확정 — `personal/component-token-draft.md` (이름 목록 `personal/component-names.md`)
+  - [ ] tone을 M3로 할지 정하기 (지금은 우리 값 유지, 보류)
+  - [ ] 원본 `component_token.md`에 반영 + history 기록
+  - [ ] Figma 수정 요청 정리 — `type` → `variant`·속성 없앰·분리, state `active` → `selected`, shape `capsule`·`box` → `round`·`square`
+
+> **12-07 정한 것:** 이름·props는 우리 사전 기준 + M3 대응 열, a2ui는 어댑터에서만 변환. shape는 M3 이름(`round`·`square`), variant는 우리 값 유지. `type`은 HTML input 전용, Figma `type`은 모양이 다르면 `variant`, 내용으로 정해지면 속성 없음, 역할이 다르면 컴포넌트 분리
 
 ### 1. 프롬프트 가이드 작성
 
