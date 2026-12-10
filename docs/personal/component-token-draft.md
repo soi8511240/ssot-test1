@@ -21,7 +21,6 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 - 같은 뜻을 컴포넌트마다 다른 이름으로 만들지 않습니다. 새 값이 필요하면 이 문서의 토큰에서 먼저 고르고, 맞는 토큰이 없을 때만 이 문서에 추가합니다.
 - 2~7장은 Figma에 있는 이름·값만 둡니다. Figma에 없는 기존 토큰은 8장에 따로 둡니다.
 - 결정 기록은 `AGENTS.md` 5장을 따릅니다.
-- 각 표의 "M3" 열은 디자인팀 참고용 대응 이름입니다. 코드·Figma에서는 쓰지 않습니다.
 - a2ui 값 대응은 이 문서에 두지 않고 `docs/a2ui.md` 3장에만 둡니다.
 - 2장의 값 목록과 3~7장 표의 값은 항상 같아야 합니다. 값을 추가·삭제하면 두 곳을 함께 고칩니다.
 
@@ -48,18 +47,18 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 같은 개념에는 항상 같은 속성 이름을 씁니다.
 
-| 속성 | 의미 | 값 | M3 |
-| --- | --- | --- | --- |
-| `tone` | 의미 색 | `brand` · `neutral` · `ai` · `success` · `warning` · `danger` | primary · error 등 color role |
-| `variant` | 시각 스타일·모양 종류 | 동작 버튼 `solid` · `soft` · `outline` · `ghost` / 그 밖은 컴포넌트 문서 (예: TableCell `header` · `body` · `body-strong`) | filled · tonal · outlined · text |
-| `size` | 크기 | `lg` · `md` · `sm` (늘릴 때만 `xs` · `xl`) | L · M · S (XS · XL) |
-| `shape` | 외형 | `round` · `square` | 같음 |
-| `state` | 상태 (Figma에서만 속성, 코드에서는 7.1대로 바뀜) | `default` · `hover` · `focused` · `pressed` · `dragged` · `selected` · `filled` · `error` · `disabled` · `readonly` · `loading` | enabled · hover · focused · pressed · dragged · selected · error · disabled |
-| `status` | 업무 데이터 상태 | StatusDot `active` · `warning` · `success` / ConditionChip `default` · `attention` | — |
-| `type` | 입력 종류 (HTML input `type`) | `text` · `number` · `password` · `email` · `tel` · `search` | — |
-| `checked` | 켜짐·체크 여부 | `true` · `false` | selected |
-| `icon` | 아이콘 교체 | 아이콘 이름 (예: `close` · `search` · `add`) | Material Symbols 이름 |
-| 텍스트 속성 | 보이는 글자 | `label` · `title` · `text` · `caption` · `value` · `count` · `placeholder` · `name` | — |
+| 속성 | 의미 | 값 |
+| --- | --- | --- |
+| `tone` | 의미 색 | `brand` · `neutral` · `ai` · `success` · `warning` · `danger` |
+| `variant` | 시각 스타일·모양 종류 | 동작 버튼 `solid` · `soft` · `outline` · `ghost` / 그 밖은 컴포넌트 문서 (예: TableCell `header` · `body` · `body-strong`) |
+| `size` | 크기 | `lg` · `md` · `sm` (늘릴 때만 `xs` · `xl`) |
+| `shape` | 외형 | `round` · `square` |
+| `state` | 상태 (Figma에서만 속성, 코드에서는 7.1대로 바뀜) | `default` · `hover` · `focused` · `pressed` · `dragged` · `selected` · `filled` · `error` · `disabled` · `readonly` · `loading` |
+| `status` | 업무 데이터 상태 | StatusDot `active` · `warning` · `success` / ConditionChip `default` · `attention` |
+| `type` | 입력 종류 (HTML input `type`) | `text` · `number` · `password` · `email` · `tel` · `search` |
+| `checked` | 켜짐·체크 여부 | `true` · `false` |
+| `icon` | 아이콘 교체 | 아이콘 이름 (예: `close` · `search` · `add`) |
+| 텍스트 속성 | 보이는 글자 | `label` · `title` · `text` · `caption` · `value` · `count` · `placeholder` · `name` |
 
 - Figma에서 아이콘 표시 여부를 `hasIcon` 같은 참/거짓 속성으로 두어도, 코드에서는 따로 Prop을 만들지 않고 `icon` Prop 유무로 정합니다.
 - `type`은 입력 필드의 HTML input `type`에만 씁니다. 다른 컴포넌트의 종류 구분에는 쓰지 않습니다.
@@ -84,27 +83,25 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 ## 4. variant (시각 스타일)
 
-| 토큰 | 정의 | 의미·용도 | 선택 기준 | 제한 | M3 |
-| --- | --- | --- | --- | --- | --- |
-| `solid` | 채움 (브랜드 배경) | 주요 동작 | 사용자가 이 영역에서 **끝내야 하는 동작** (조회, 저장, 다음, 전송) | 한 영역에 1개. `solid` 두 개를 나란히 두지 않음 | filled |
-| `outline` | 테두리 | 보조 동작 | `solid` 옆의 보조 동작, 같은 무게로 여러 개 나열되는 동작, 취소·초기화 | — | outlined |
-| `soft` | 연한 채움 | 강조가 필요한 보조 동작 | 눈에 띄어야 하지만 주요 동작은 아닌 동작 | `solid`보다 앞(왼쪽)에 두지 않음 | tonal |
-| `ghost` | 배경·테두리 없음 | 가벼운 동작 | 아이콘만 있는 가벼운 동작 (닫기, 추가, 더보기), 배경 없이 보여야 하는 글자 버튼 | 아이콘만 있으면 `aria-label` 필수 | text (아이콘만: icon button standard) |
-
-- M3 `elevated`(그림자 버튼)에 대응하는 값은 두지 않습니다.
+| 토큰 | 정의 | 의미·용도 | 선택 기준 | 제한 |
+| --- | --- | --- | --- | --- |
+| `solid` | 채움 (브랜드 배경) | 주요 동작 | 사용자가 이 영역에서 **끝내야 하는 동작** (조회, 저장, 다음, 전송) | 한 영역에 1개. `solid` 두 개를 나란히 두지 않음 |
+| `outline` | 테두리 | 보조 동작 | `solid` 옆의 보조 동작, 같은 무게로 여러 개 나열되는 동작, 취소·초기화 | — |
+| `soft` | 연한 채움 | 강조가 필요한 보조 동작 | 눈에 띄어야 하지만 주요 동작은 아닌 동작 | `solid`보다 앞(왼쪽)에 두지 않음 |
+| `ghost` | 배경·테두리 없음 | 가벼운 동작 | 아이콘만 있는 가벼운 동작 (닫기, 추가, 더보기), 배경 없이 보여야 하는 글자 버튼 | 아이콘만 있으면 `aria-label` 필수 |
 
 - 위 표는 동작 버튼의 `variant`입니다. 그 밖의 컴포넌트에서 `variant`는 **모양 종류**를 뜻할 수 있습니다(예: AiMessage `title-lg`·`body`, TableCell `header`·`body`, BrandMark `ai`·`work`). 그 값은 컴포넌트 문서에서 정의합니다.
 - 글자 링크형 동작은 variant가 아니라 별도 컴포넌트(LinkButton)로 씁니다.
 
 ## 5. size (크기)
 
-| 토큰 | 높이 | 디자인 토큰 | 의미·용도 | 선택 기준 | 제한 | M3 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `lg` | 44 | `--size-control-lg` | 화면의 주요 동작 | 화면 하단·단독 영역의 최종 동작 (다음, 저장), 폼 입력과 같은 줄의 버튼 | 표 안에 쓰지 않음 | L |
-| `md` | 36 | `--size-control-md` | 일반 동작 | 카드·모달·패널 안 동작 | — | M |
-| `sm` | 32 | `--size-control-sm` | 좁은 영역 | 표 셀 안, 툴바, 좁은 필터 영역, 아이콘 버튼 기본 | 화면의 최종 동작에 쓰지 않음 | S |
+| 토큰 | 높이 | 디자인 토큰 | 의미·용도 | 선택 기준 | 제한 |
+| --- | --- | --- | --- | --- | --- |
+| `lg` | 44 | `--size-control-lg` | 화면의 주요 동작 | 화면 하단·단독 영역의 최종 동작 (다음, 저장), 폼 입력과 같은 줄의 버튼 | 표 안에 쓰지 않음 |
+| `md` | 36 | `--size-control-md` | 일반 동작 | 카드·모달·패널 안 동작 | — |
+| `sm` | 32 | `--size-control-sm` | 좁은 영역 | 표 셀 안, 툴바, 좁은 필터 영역, 아이콘 버튼 기본 | 화면의 최종 동작에 쓰지 않음 |
 
-- 단계를 늘려야 하면 M3 단계에 맞춰 `xs`(M3 XS)·`xl`(M3 XL)로만 늘립니다.
+- 단계를 늘려야 하면 `xs`·`xl`로만 늘립니다.
 
 - **같은 줄에 놓이는 입력·선택·버튼은 같은 높이**를 씁니다. (같은 줄 규칙이 다른 기준보다 우선)
 - `size`가 없는 컴포넌트(입력 필드 등)의 높이는 컴포넌트 문서를 따릅니다.
@@ -117,7 +114,6 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | `round` | 알약형 (끝까지 둥긂, `--radius-full`) | 기본 외형 | 특별한 이유가 없으면 항상 | — |
 | `square` | 둥근 사각 | 표·목록 안처럼 촘촘한 곳 | 여러 개가 줄·열로 붙어 있어 알약형이 어색할 때 (표 셀 안 배지 등) | — |
 
-- 이름은 M3 shape 이름을 그대로 씁니다.
 - `square`의 모서리 값은 컴포넌트 문서에 적습니다.
 - `shape`를 Props로 두는 컴포넌트는 Figma에 그 속성이 있는 것(Badge 등)뿐입니다. 나머지는 외형이 고정이며 컴포넌트 문서를 따릅니다.
 
@@ -127,19 +123,19 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 Figma는 상태를 `state` 하나로 보여 주지만, 코드에서는 `state` Prop을 만들지 않고 성격에 따라 아래처럼 처리합니다.
 
-| Figma `state` | 코드 | M3 |
-| --- | --- | --- |
-| `default` | 기본값 (Prop 없음) | enabled |
-| `hover` | CSS `:hover` (Prop 아님) | hover |
-| `focused` | CSS `:focus-visible` (Prop 아님) | focused |
-| `pressed` | CSS `:active` (Prop 아님) | pressed |
-| `dragged` | 드래그 중 `data-dragging` (SortableList·TreeView만) | dragged |
-| `selected` | 선택·현재 항목. 컴포넌트에 맞게 `aria-current` / `aria-pressed` / `selected` | selected |
-| `filled` | 값이 있으면 자동 (Prop 아님) | — |
-| `error` | `invalid` Prop | error |
-| `disabled` | `disabled` Prop | disabled |
-| `readonly` | `readOnly` Prop | — |
-| `loading` | `loading` Prop. 누를 수 없고 스피너를 보임 (화면 전체 로딩은 Skeleton·Loading) | — |
+| Figma `state` | 코드 |
+| --- | --- |
+| `default` | 기본값 (Prop 없음) |
+| `hover` | CSS `:hover` (Prop 아님) |
+| `focused` | CSS `:focus-visible` (Prop 아님) |
+| `pressed` | CSS `:active` (Prop 아님) |
+| `dragged` | 드래그 중 `data-dragging` (SortableList·TreeView만) |
+| `selected` | 선택·현재 항목. 컴포넌트에 맞게 `aria-current` / `aria-pressed` / `selected` |
+| `filled` | 값이 있으면 자동 (Prop 아님) |
+| `error` | `invalid` Prop |
+| `disabled` | `disabled` Prop |
+| `readonly` | `readOnly` Prop |
+| `loading` | `loading` Prop. 누를 수 없고 스피너를 보임 (화면 전체 로딩은 Skeleton·Loading) |
 
 - 값이 하나뿐인 Figma 속성(예: `state`가 `default`뿐)은 코드 Prop으로 만들지 않습니다.
 
