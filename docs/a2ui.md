@@ -113,18 +113,30 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 - Modal: `trigger`를 누르면 `content`를 Modal(`size="small"`)로 엽니다. 제목은 Modal 기본 숨김 제목("알림")을 씁니다.
 - Slider: `steps`는 `(max − min) / steps` 간격으로 바꿉니다. 이름과 현재 값을 위에 글자로 보여 줍니다.
 
-**Icon 이름 대응** (뜻이 같은 아이콘만 연결, 나머지 a2ui 아이콘 이름은 그리지 않음)
+**Icon 이름 대응** (a2ui 59개 중 31개. 뜻이 같은 아이콘만 연결하고, 나머지는 그리지 않음)
 
 | a2ui | `src/assets/icons` | a2ui | `src/assets/icons` |
 | --- | --- | --- | --- |
-| `add` | `add` | `moreHoriz` | `menu-dots` |
-| `arrowBack` | `arrow-left-line` | `moreVert` | `menu-dots-vertical` |
-| `attachFile` | `attachment` | `notifications` | `bell` |
-| `calendarToday` | `calendar` | `refresh` | `refresh` |
-| `check` | `check-line` | `search` | `search` |
-| `close` | `cross` | `send` | `send` |
-| `delete` | `trash` | `warning` | `error-warning` |
-| `folder` | `folder` | | |
+| `add` | `add` | `locationOn` | `pin-01` |
+| `arrowBack` | `arrow-left-line` | `menu` | `menu-01` |
+| `attachFile` | `attachment` | `moreHoriz` | `menu-dots` |
+| `calendarToday` | `calendar` | `moreVert` | `menu-dots-vertical` |
+| `check` | `check-line` | `notifications` | `bell` |
+| `close` | `cross` | `refresh` | `refresh` |
+| `delete` | `trash` | `search` | `search` |
+| `download` | `download-01` | `send` | `send` |
+| `edit` | `edit-01` | `settings` | `settings-01` |
+| `error` | `x-circle` | `share` | `share-01` |
+| `event` | `calendar` | `stop` | `stop-circle-01` |
+| `favorite` | `heart` | `upload` | `upload-01` |
+| `folder` | `folder` | `visibility` | `eye` |
+| `help` | `help-circle` | `visibilityOff` | `eye-off` |
+| `home` | `home-01` | `warning` | `error-warning` |
+| `info` | `info-circle` |  |  |
+
+- 연결 안 됨(28개): accountCircle · arrowForward · call · camera · fastForward · favoriteOff · lock · lockOpen · mail · notificationsOff · pause · payment · person · phone · photo · play · print · rewind · shoppingCart · skipNext · skipPrevious · star · starHalf · starOff · volumeDown · volumeMute · volumeOff · volumeUp
+- 새로 연결하려면 SVG를 `src/assets/icons/`에 넣고 `IconName`에 등록한 뒤, `src/a2ui/catalog/components.tsx`의 `ICON_NAME`에 한 줄 추가합니다.
+- a2ui가 정한 59개 밖의 이름은 에이전트가 보낼 수 없습니다(JSON 검사에서 거절). 필요하면 커스텀 컴포넌트로 따로 만듭니다.
 
 **샘플 화면 (목업 응답 6개, 컴포넌트 22개를 모두 한 번 이상 씀)**
 

@@ -30,6 +30,12 @@ import { Icon } from "@/components/ui";
 | 상태 | `check-fill` · `time-quarter-to` |
 | 업무 | `id-badge` · `dashboard` · `box` · `portrait` · `folder` · `folder-check` · `document` · `shield-plus` · `chart-histogram` · `bulb` · `calendar` · `calculator` |
 
+**추가 기본 아이콘 (2026-12-11, 179개, 원본 96px · `currentColor`)**
+
+- 이름 끝 번호(`-01`·`-02` …)는 같은 뜻의 모양 차이입니다. 전체 목록은 `src/assets/icons/`와 `Icon.types.ts`의 `IconName`을 봅니다.
+- 묶음: `check` · `check-circle` · `x` · `x-close` · `x-circle` · `eye` · `eye-off` · `heart` · `home-01` · `info-circle` · `help-circle` · `pin-01` · `menu-01` · `dots-horizontal` · `dots-vertical` · `settings-01` · `share-01` · `edit-01` · `copy-01` · `download-01` · `upload-01` · `trash-01` · `link-01` · `filter-01` · `log-in-01` · `log-out-01` · `bookmark` · `building-01` · `medical-cross` · `target-01` · `zap` 등
+- `_forward.svg`는 이름 규칙(소문자 kebab-case)에 맞지 않아 `IconName`에 넣지 않았습니다.
+
 **Figma Plump 아이콘 (색 고정, 7개)**
 
 | 크기 | 이름 |

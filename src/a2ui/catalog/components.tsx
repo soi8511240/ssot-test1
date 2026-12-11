@@ -419,6 +419,22 @@ const ICON_NAME: Partial<Record<string, IconName>> = {
   search: "search",
   send: "send",
   warning: "error-warning",
+  download: "download-01",
+  edit: "edit-01",
+  error: "x-circle",
+  event: "calendar",
+  favorite: "heart",
+  help: "help-circle",
+  home: "home-01",
+  info: "info-circle",
+  locationOn: "pin-01",
+  menu: "menu-01",
+  settings: "settings-01",
+  share: "share-01",
+  stop: "stop-circle-01",
+  upload: "upload-01",
+  visibility: "eye",
+  visibilityOff: "eye-off",
 };
 
 export const A2uiIcon = createComponentImplementation(IconApi, ({ props }) => {
