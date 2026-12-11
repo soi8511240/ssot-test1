@@ -1,0 +1,40 @@
+/* a2ui 전용 List: 반복 항목 틀 (마커 없음). 간격은 고정 (간격 규칙이 정해지면 gap Prop 추가 예정) */
+.list {
+  display: flex;
+  gap: var(--spacing-12);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* ---------- direction ---------- */
+  &.directionVertical {
+    flex-direction: column;
+  }
+  /* 가로 목록은 넘치면 가로 스크롤 */
+  &.directionHorizontal {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  /* ---------- align (교차 방향 정렬) ---------- */
+  &.alignStart {
+    align-items: flex-start;
+  }
+  &.alignCenter {
+    align-items: center;
+  }
+  &.alignEnd {
+    align-items: flex-end;
+  }
+  &.alignStretch {
+    align-items: stretch;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex-shrink: 0;
+}

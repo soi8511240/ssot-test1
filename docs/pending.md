@@ -25,6 +25,8 @@
 | P14 | 중 | 프로젝트 전체 | 마무리 전체 점검: 반응형 점검(768px / 1024px), 다크모드 점검, 접근성 점검(`alt`, 키보드 포커스), 하드코딩된 색상을 토큰으로 정리, `console.log` 제거·린트 확인(`pnpm lint`), 빌드 최종 확인(`pnpm build`), 문서와 실제 코드가 일치하는지 확인(requirements, design 업데이트), `publishing.ts`의 목록·경로·상태가 실제 라우트·`docs/pub.ia.md`와 일치하는지 확인 | 작업마다 `AGENTS.md` 7장 검사만 함 | 5단계 안정화 |
 | P6 | 중 | `docs/render-lint.md` 5장 | 아직 검사하지 않는 접근성 기준 7개를 검사 항목에 넣을지 | 검사하지 않음 | 첫 페이지 화면 검수 때 |
 | P20 | 하 | a2ui 데모 카탈로그 (`DateTimeInput` 매핑) | a2ui `DateTimeInput`의 시간 입력(`enableTime`) 지원. 공통 컴포넌트에 시간 입력이 없고 Figma 디자인도 없음 | 날짜만 지원(DatePicker로 매핑), 시간 입력은 그리지 않음 (2026-12-07 사용자 결정) | 시간 입력 디자인이 생기거나 데모에 필요할 때 |
+| P21 | 하 | a2ui 전용 `Image` (`docs/components/Image.md`) | `size` 6종(`icon`·`avatar`·`sm`·`md`·`lg`·`header`)의 수치. 디자인 요청서(`docs/personal/a2ui-component-request.md`)의 수치가 아직 오지 않음 | 임시 수치: icon 24·avatar 40(원형)·sm 80·md 160·lg 240px, header 폭 100% (2026-12-11 사용자 결정) | 디자인 수치가 올 때 |
+| P22 | 하 | a2ui 전용 `Row`·`Column`·`List` | 항목 간격 `gap` Prop. a2ui 스키마에 간격 값이 없고, 간격 규칙(2·4·6 ↔ Figma 12단계)이 아직 정해지지 않음 | 12px(`--spacing-12`) 고정, Prop 없음 (2026-12-11 사용자 결정) | 간격 규칙이 정해질 때 |
 | P3 | 하 | `AGENTS.md` 5.1 | 전역 규칙의 예외 제도를 둘지 (초안: `temp_agent5.1.md`) | 예외 제도 없음 | 첫 예외가 필요할 때 |
 | P8 | 하 | `docs/design_token.md` | 라이트모드 Button 글자 대비 미달 5개 조합(기준 4.5:1). 원인이 `--primary`·`--font-g`·`--gradient` 토큰이라 토큰 변경이 필요 | 지금 토큰 그대로 | 디자인 원본 색이 올 때 |
 | P7 | 하 | `docs/render-lint.md` | 가이드 셸(`GuideQuickMenu` 바로가기 메뉴)이 본문을 가리는 것을 예외로 어떻게 적을지 | 문제로 보지 않음 (2026-12-01 사용자 판단) | 다음 render-lint 수정 때 |

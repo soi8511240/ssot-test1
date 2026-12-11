@@ -1,0 +1,46 @@
+/* a2ui 전용 Column: 세로 배치 틀. 간격은 고정 (간격 규칙이 정해지면 gap Prop 추가 예정) */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  min-width: 0;
+
+  /* ---------- justify (세로 방향 배치, 높이가 정해졌을 때만 보임) ---------- */
+  &.justifyStart {
+    justify-content: flex-start;
+  }
+  &.justifyCenter {
+    justify-content: center;
+  }
+  &.justifyEnd {
+    justify-content: flex-end;
+  }
+  &.justifyBetween {
+    justify-content: space-between;
+  }
+  &.justifyAround {
+    justify-content: space-around;
+  }
+  &.justifyEvenly {
+    justify-content: space-evenly;
+  }
+  /* stretch: 항목이 남는 높이를 나눠 가짐 */
+  &.justifyStretch > * {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  /* ---------- align (가로 방향 정렬) ---------- */
+  &.alignStart {
+    align-items: flex-start;
+  }
+  &.alignCenter {
+    align-items: center;
+  }
+  &.alignEnd {
+    align-items: flex-end;
+  }
+  &.alignStretch {
+    align-items: stretch;
+  }
+}

@@ -64,6 +64,11 @@ import SampleWorkCardPage from "@/publish/guide/components/sampleWorkCard";
 import SampleInteractiveCardPage from "@/publish/guide/components/sampleInteractiveCard";
 import SampleEvidenceCardPage from "@/publish/guide/components/sampleEvidenceCard";
 import SamplePriorityCardPage from "@/publish/guide/components/samplePriorityCard";
+import SampleRowPage from "@/publish/guide/components/sampleRow";
+import SampleColumnPage from "@/publish/guide/components/sampleColumn";
+import SampleListPage from "@/publish/guide/components/sampleList";
+import SampleDividerPage from "@/publish/guide/components/sampleDivider";
+import SampleImagePage from "@/publish/guide/components/sampleImage";
 import SampleSuggestionHeaderPage from "@/publish/guide/components/sampleSuggestionHeader";
 import SampleInfoRowPage from "@/publish/guide/components/sampleInfoRow";
 import SampleCardPage from "@/publish/guide/components/sampleCard";
@@ -397,6 +402,31 @@ export const routes = [
         path: "patterns/priority-card",
         element: <SamplePriorityCardPage />,
         handle: { title: getGuideChildTitle("patterns/priority-card") },
+      },
+      {
+        path: "a2ui/row",
+        element: <SampleRowPage />,
+        handle: { title: getGuideChildTitle("a2ui/row") },
+      },
+      {
+        path: "a2ui/column",
+        element: <SampleColumnPage />,
+        handle: { title: getGuideChildTitle("a2ui/column") },
+      },
+      {
+        path: "a2ui/list",
+        element: <SampleListPage />,
+        handle: { title: getGuideChildTitle("a2ui/list") },
+      },
+      {
+        path: "a2ui/divider",
+        element: <SampleDividerPage />,
+        handle: { title: getGuideChildTitle("a2ui/divider") },
+      },
+      {
+        path: "a2ui/image",
+        element: <SampleImagePage />,
+        handle: { title: getGuideChildTitle("a2ui/image") },
       },
       {
         path: "patterns/suggestion-header",

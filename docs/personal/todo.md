@@ -34,6 +34,8 @@
 
 > **원칙:** 순서대로 한 개씩 진행. 실제 에이전트 연결 없이 목업 JSON(또는 MSW)으로 대신함 (퍼블리싱 전용)
 >
+> **12-11 5) 진행 중:** a2ui 전용 공통 컴포넌트 5개(Row·Column·List·Divider·Image) + 가이드(`/guide/a2ui/*`) + `docs/components/*.md` 완료, 빌드·린트 통과. 정한 것: Props는 우리 이름 + 어댑터 변환(`spaceBetween`→`between`, `axis`→`orientation`, Image `variant`→`size`), 간격 12px 고정(P22), Image 크기 임시 수치(P21). 남은 것: 7.2 수동 검수 → 카탈로그 어댑터(`src/a2ui/`) + 데모 페이지 + 퍼블리싱 목록
+>
 > **12-07 4) 진행 중:** 기존 공통 컴포넌트에 없는 Row·Column·List·Divider·Image는 관리를 위해 공통 컴포넌트(`src/components/ui/`)로 만들기로 함 → `components.md`에 "a2ui 전용" `임시` 5행 추가
 >
 > **12-07 4) 매핑 결정 (모두 추천안):**

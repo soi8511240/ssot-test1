@@ -6,7 +6,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 > 이 문서는 프로젝트의 **공통 컴포넌트 전체 목록과 상태**를 관리합니다. 공통 훅 목록은 `docs/hooks.md`를 따릅니다.
 > 컴포넌트별 사용 규칙(Props, variant, 접근성, 금지 사항)은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
-> 마지막 수정: 2026-12-09
+> 마지막 수정: 2026-12-11
 
 ---
 
@@ -101,11 +101,11 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | PriorityCard | 브리핑 우선순위 할 일 | `../patterns/PriorityCard/` | `/guide/patterns/priority-card` | [PriorityCard.md](components/PriorityCard.md) | 초안 | Figma Patterns. 브리핑 우선순위 카드(순번 + 할 일 + 바로가기). CountBadge·LinkButton 사용 |
 | SuggestionHeader | AI 제안 카드의 머리 | `../patterns/SuggestionHeader/` | `/guide/patterns/suggestion-header` | [SuggestionHeader.md](components/SuggestionHeader.md) | 초안 | Figma Patterns. AI 제안 카드 머리(브랜드 아이콘 + 질문 + AI 제안 배지) |
 | InfoRow | 키-값 정보 한 줄 | `../patterns/InfoRow/` | `/guide/patterns/info-row` | [InfoRow.md](components/InfoRow.md) | 초안 | Figma Patterns. 키-값 정보 행(키 폭 고정). 제안 카드·상세 패널 |
-| Row | — | `Row/` | — | — | 초안 | a2ui 전용(a2ui 기본 카탈로그 `Row` 매핑, `docs/a2ui.md`). 가로 배치 틀. 연결할 기존 컴포넌트 없음 |
-| Column | — | `Column/` | — | — | 초안 | a2ui 전용(`Column` 매핑). 세로 배치 틀. 연결할 기존 컴포넌트 없음 |
-| List | 아무 컴포넌트나 반복 (a2ui) | `List/` | — | — | 초안 | a2ui 전용(`List` 매핑). 아무 컴포넌트나 담는 반복 항목 틀. 기존 TextList(마커가 붙는 글 목록)와 용도가 달라 따로 둠 |
-| Divider | — | `Divider/` | — | — | 초안 | a2ui 전용(`Divider` 매핑). 구분선. 연결할 기존 컴포넌트 없음 |
-| Image | — | `Image/` | — | — | 초안 | a2ui 전용(`Image` 매핑). 이미지 표시. 연결할 기존 컴포넌트 없음 |
+| Row | a2ui 가로 배치 (일반 페이지는 Tailwind `flex`) | `Row/` | `/guide/a2ui/row` | [Row.md](components/Row.md) | 초안 | a2ui 전용(a2ui 기본 카탈로그 `Row` 매핑, `docs/a2ui.md`). 가로 배치 틀. 연결할 기존 컴포넌트 없음. 간격 12px 고정(P22) |
+| Column | a2ui 세로 배치 (일반 페이지는 Tailwind `flex-col`) | `Column/` | `/guide/a2ui/column` | [Column.md](components/Column.md) | 초안 | a2ui 전용(`Column` 매핑). 세로 배치 틀. 연결할 기존 컴포넌트 없음. 간격 12px 고정(P22) |
+| List | 아무 컴포넌트나 반복 (a2ui) | `List/` | `/guide/a2ui/list` | [List.md](components/List.md) | 초안 | a2ui 전용(`List` 매핑). 아무 컴포넌트나 담는 반복 항목 틀. 기존 TextList(마커가 붙는 글 목록)와 용도가 달라 따로 둠 |
+| Divider | — | `Divider/` | `/guide/a2ui/divider` | [Divider.md](components/Divider.md) | 초안 | a2ui 전용(`Divider` 매핑). 구분선(Radix Separator). 연결할 기존 컴포넌트 없음 |
+| Image | a2ui 이미지 (아이콘은 Icon) | `Image/` | `/guide/a2ui/image` | [Image.md](components/Image.md) | 초안 | a2ui 전용(`Image` 매핑). 이미지 표시. 연결할 기존 컴포넌트 없음. size 수치 임시(P21) |
 
 > `용도`: 헷갈리는 묶음과 이 프로젝트 전용 컴포넌트(Figma Primitives·Patterns 포함)만, 비슷한 것과 갈리는 점 위주로 짧게 적습니다. 없으면 `—`.
 >

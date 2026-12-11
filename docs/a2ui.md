@@ -6,7 +6,7 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 
 > 이 문서는 a2ui 데모(브랜치 `component/v2-a2ui`)에서 **a2ui 컴포넌트를 어떤 공통 컴포넌트로 그리는지** 정한 대조표입니다.
 > 설치 패키지는 `docs/stack.md` 1장, 폴더 위치는 `docs/stack.md` 3장, 공통 컴포넌트 목록과 상태는 `docs/components.md`를 따릅니다.
-> 마지막 수정: 2026-12-07
+> 마지막 수정: 2026-12-11
 
 ---
 
@@ -51,15 +51,91 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 | | `number` | TextField `type="number"` |
 | | `obscured` | TextField `type="password"` |
 | | `longText` | Textarea |
+| Row·Column `justify` | `start`·`center`·`end`·`stretch` | 같은 이름 |
+| | `spaceBetween`·`spaceAround`·`spaceEvenly` | `between`·`around`·`evenly` |
+| Row·Column·List `align` | `start`·`center`·`end`·`stretch` | 같은 이름 |
+| List `direction` | `vertical`·`horizontal` | 같은 이름 |
+| Divider `axis` | `horizontal`·`vertical` | Divider `orientation` (같은 값) |
+| Image `variant` | `icon`·`avatar`·`header` | Image `size` 같은 이름 |
+| | `smallFeature`·`mediumFeature`·`largeFeature` | Image `size` `sm`·`md`·`lg` |
+| Image `fit` | `contain`·`cover`·`fill`·`none` | 같은 이름 |
+| | `scaleDown` | `scale-down` |
+
+- 값 변환은 카탈로그 어댑터(`src/a2ui/catalog/`)에서만 합니다. 공통 컴포넌트는 우리 이름만 받습니다 (2026-12-11 결정).
+- Row·Column·List 간격은 a2ui 스키마에 없어 12px로 고정합니다 (`docs/pending.md` P22).
 
 ## 4. 커스텀 카탈로그 (Figma Patterns)
 
-- 기본 카탈로그 밖의 Figma Patterns는 아래 **2개만** 커스텀 컴포넌트로 등록합니다.
-- 데모 시나리오: AI 브리핑. 에이전트가 우선순위 카드 목록과 다음 행동 버튼을 보냅니다.
+- 기본 카탈로그 밖의 Figma Patterns는 아래 **6개**를 커스텀 컴포넌트로 등록합니다. (12-11 카드 패턴 4개 추가)
+- 카드 아이콘은 에이전트가 정하지 않고 공통 컴포넌트 기본 아이콘을 씁니다.
 
 | 커스텀 컴포넌트 | 공통 컴포넌트 | 쓰임 | 공통 컴포넌트 상태 |
 | --- | --- | --- | --- |
 | PriorityCard | PriorityCard (Figma Patterns) | 브리핑 우선순위 카드(순번 + 할 일 + 바로가기) | 초안 |
 | SuggestedAction | SuggestedAction (Figma Patterns) | AI 추천 다음 행동 버튼 | 초안 |
+| PromptCard | PromptCard (Figma Patterns) | 누르면 추천 프롬프트 실행 | 초안 |
+| WorkCard | WorkCard (Figma Patterns) | 업무 하나 요약 + 이어서 진행 | 초안 |
+| InteractiveCard | InteractiveCard (Figma Patterns) | 결과 중 하나를 고르는 카드 | 초안 |
+| EvidenceCard | EvidenceCard (Figma Patterns) | AI 판단 근거 + 펼치기 | 초안 |
 
-- Props(Zod 스키마) 대응은 5번 구현 때 이 장에 적습니다.
+**Props 대응 (Zod 스키마, `src/a2ui/catalog/customApis.ts`)**
+
+| 커스텀 컴포넌트 | a2ui 속성 | 타입 | 공통 컴포넌트 Props |
+| --- | --- | --- | --- |
+| PriorityCard | `order` | DynamicNumber | `order` |
+| | `text` | DynamicString | `text` |
+| | `linkLabel` (선택) | DynamicString | `linkLabel` |
+| | `action` (선택) | Action | `onLinkClick` (action 보냄) |
+| SuggestedAction | `label` | DynamicString | children |
+| | `action` | Action | `onClick` (action 보냄) |
+| PromptCard | `tag` | DynamicString | `tag` |
+| | `prompt` | DynamicString | `prompt` |
+| | `reason` (선택) | DynamicString | `reason` |
+| | `action` | Action | `onClick` (action 보냄) |
+| WorkCard | `title` | DynamicString | `title` |
+| | `caption` (선택) | DynamicString | `caption` |
+| | `actionLabel` (선택) | DynamicString | `actionLabel` (기본 "이어서 진행"). `actionAriaLabel`은 `title` + `actionLabel`로 만듦 |
+| | `action` (선택) | Action | `onAction` (action 보냄) |
+| InteractiveCard | `label` | DynamicString | `label` |
+| | `text` | DynamicString | `text` |
+| | `value` | string | 이 카드의 값 |
+| | `selection` | DynamicString (데이터 경로에 묶음) | `selected` = `selection === value`. 누르면 `selection`에 `value`를 씀 → 같은 경로에 묶은 카드끼리 하나만 선택 |
+| | `actionLabel` (선택) | DynamicString | `actionLabel` |
+| | `action` (선택) | Action | `onClick` (선택 후 action 보냄) |
+| EvidenceCard | `text` | DynamicString | `text` |
+| | `detail` (선택) | DynamicString | children (없으면 펼치기 버튼 없음) |
+
+## 5. 구현 현황 (2026-12-11)
+
+- 카탈로그: `src/a2ui/catalog/` (카탈로그 id `https://example.com/a2ui/ssot-demo-catalog/v1.json`, 프로토콜 1.0)
+- **연결한 것:** 2장 기본 카탈로그 16개 전부(AudioPlayer·Video 제외) + 4장 커스텀 6개. 카탈로그에 없는 컴포넌트가 든 JSON은 화면 대신 오류 문구가 나옵니다.
+- ChoicePicker 그룹 이름(`label`)은 `<fieldset>`·`<legend>`로, longText TextField는 Textarea + `<label>`로 그립니다.
+- Modal: `trigger`를 누르면 `content`를 Modal(`size="small"`)로 엽니다. 제목은 Modal 기본 숨김 제목("알림")을 씁니다.
+- Slider: `steps`는 `(max − min) / steps` 간격으로 바꿉니다. 이름과 현재 값을 위에 글자로 보여 줍니다.
+
+**Icon 이름 대응** (뜻이 같은 아이콘만 연결, 나머지 a2ui 아이콘 이름은 그리지 않음)
+
+| a2ui | `src/assets/icons` | a2ui | `src/assets/icons` |
+| --- | --- | --- | --- |
+| `add` | `add` | `moreHoriz` | `menu-dots` |
+| `arrowBack` | `arrow-left-line` | `moreVert` | `menu-dots-vertical` |
+| `attachFile` | `attachment` | `notifications` | `bell` |
+| `calendarToday` | `calendar` | `refresh` | `refresh` |
+| `check` | `check-line` | `search` | `search` |
+| `close` | `cross` | `send` | `send` |
+| `delete` | `trash` | `warning` | `error-warning` |
+| `folder` | `folder` | | |
+
+**샘플 화면 (목업 응답 6개, 컴포넌트 22개를 모두 한 번 이상 씀)**
+
+| 질문 | 쓰는 컴포넌트 |
+| --- | --- |
+| 오늘 브리핑 보여줘 | Column · Text · List · PriorityCard · WorkCard · Divider · Row · SuggestedAction |
+| 김민수 고객 정보 보여줘 | Card · Column · Row · Image · Text · Divider · Button |
+| 상담 신청서 작성해줘 | Card · Column · Text · TextField(4종) · DateTimeInput · ChoicePicker(라디오·체크박스) · CheckBox · Row · Button |
+| 보장 금액 조정해줘 | Column · Text · Slider · ChoicePicker(칩) · Row · Icon · Button |
+| 상품 비교 보여줘 | Column · Text · Tabs · Card · List · Row · Modal · Button(borderless·default) |
+| 설계안 추천해줘 | Column · Text · InteractiveCard · EvidenceCard · Row · PromptCard |
+- Text: `#`·`##`·`###`로 시작하면 AiMessage `title-lg`·`title-md`·`title-sm`(h2~h4), 그 밖은 `body`·`caption`. Button 안의 Text는 글자만 그립니다(버튼 글자색을 따름).
+- 컴포넌트 id는 UAX #31 식별자만 됩니다(`-` 불가, `_` 가능).
+- 데모 페이지: `/publish/a2ui/playground` (챗봇 + A2UI JSON + action 보기), 목업 응답은 `src/a2ui/mocks/scenarios.ts`

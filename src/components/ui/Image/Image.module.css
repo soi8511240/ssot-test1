@@ -1,0 +1,56 @@
+/* a2ui 전용 Image. size 수치는 디자인 전 임시값 (docs/pending.md P21) */
+.image {
+  display: block;
+  flex-shrink: 0;
+  max-width: 100%;
+  background-color: var(--color-bg-subtle);
+
+  /* ---------- size ---------- */
+  &.sizeIcon {
+    width: var(--size-element-lg); /* 24px */
+    height: var(--size-element-lg);
+  }
+  &.sizeAvatar {
+    width: var(--spacing-40);
+    height: var(--spacing-40);
+    border-radius: var(--radius-full);
+  }
+  &.sizeSm {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-sm);
+  }
+  &.sizeMd {
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius-sm);
+  }
+  &.sizeLg {
+    width: 240px;
+    height: 240px;
+    border-radius: var(--radius-md);
+  }
+  /* 머리 이미지: 부모 폭을 꽉 채우고 높이는 비율대로 */
+  &.sizeHeader {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  /* ---------- fit (object-fit) ---------- */
+  &.fitContain {
+    object-fit: contain;
+  }
+  &.fitCover {
+    object-fit: cover;
+  }
+  &.fitFill {
+    object-fit: fill;
+  }
+  &.fitNone {
+    object-fit: none;
+  }
+  &.fitScaleDown {
+    object-fit: scale-down;
+  }
+}

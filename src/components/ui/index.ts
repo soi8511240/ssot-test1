@@ -272,3 +272,14 @@ export { Avatar } from "./Avatar/Avatar";
 export { CustomerAvatar } from "./CustomerAvatar/CustomerAvatar";
 export { BrandMark } from "./BrandMark/BrandMark";
 export { AiMessage } from "./AiMessage/AiMessage";
+// a2ui 전용 (docs/a2ui.md)
+export { Row } from "./Row/Row";
+export type { RowProps } from "./Row/Row";
+export { Column } from "./Column/Column";
+export type { ColumnProps } from "./Column/Column";
+export { List } from "./List/List";
+export type { ListProps } from "./List/List";
+export { Divider } from "./Divider/Divider";
+export type { DividerProps } from "./Divider/Divider";
+export { Image } from "./Image/Image";
+export type { ImageProps } from "./Image/Image";

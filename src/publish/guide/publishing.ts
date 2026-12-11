@@ -25,4 +25,10 @@ export const publishingList = [
     status: "작업중",
     date: "2026-03-13",
   },
+  {
+    name: "a2ui 플레이그라운드",
+    path: "/publish/a2ui/playground",
+    status: "검수",
+    date: "2026-12-11",
+  },
 ];

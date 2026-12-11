@@ -487,6 +487,50 @@ const guideNavChartLibraryItems: PublishGuideNavItem[] = [
   section: "components" as const,
 }));
 
+/** a2ui 전용: a2ui 기본 카탈로그에 대응하는 배치·표시 컴포넌트 (src/components/ui, docs/a2ui.md) */
+const guideNavA2uiItems: PublishGuideNavItem[] = [
+  {
+    id: "a2ui-row",
+    title: "Row",
+    path: "/guide/a2ui/row",
+    description: "a2ui 전용 가로 배치 틀 (justify·align)",
+    section: "components",
+    navGroup: "a2ui 전용",
+  },
+  {
+    id: "a2ui-column",
+    title: "Column",
+    path: "/guide/a2ui/column",
+    description: "a2ui 전용 세로 배치 틀 (justify·align)",
+    section: "components",
+    navGroup: "a2ui 전용",
+  },
+  {
+    id: "a2ui-list",
+    title: "List",
+    path: "/guide/a2ui/list",
+    description: "a2ui 전용 반복 항목 틀 (direction·align, 마커 없음)",
+    section: "components",
+    navGroup: "a2ui 전용",
+  },
+  {
+    id: "a2ui-divider",
+    title: "Divider",
+    path: "/guide/a2ui/divider",
+    description: "a2ui 전용 구분선 (horizontal·vertical)",
+    section: "components",
+    navGroup: "a2ui 전용",
+  },
+  {
+    id: "a2ui-image",
+    title: "Image",
+    path: "/guide/a2ui/image",
+    description: "a2ui 전용 이미지 (size·fit)",
+    section: "components",
+    navGroup: "a2ui 전용",
+  },
+];
+
 /** Figma Patterns: primitive를 조합한 컴포넌트 (src/components/patterns) */
 const guideNavPatternItems: PublishGuideNavItem[] = [
   {
@@ -765,6 +809,7 @@ export const publishGuideNavItems: PublishGuideNavItem[] = [
   },
   ...guideNavComponentItemsByABC,
   ...guideNavPatternItems,
+  ...guideNavA2uiItems,
 ];
 
 function toPublishSampleItem(item: PublishGuideNavItem): PublishSampleItem {
