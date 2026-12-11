@@ -19,7 +19,7 @@ import {
 } from "@/publish/guide/GuidePlayground";
 import { useGuideEventLog } from "@/publish/guide/useGuideEventLog";
 
-type DatePickerVariant = "default" | "btnType";
+type DatePickerVariant = "default" | "attached";
 type DatePickerAlign = "start" | "center" | "end";
 type DatePickerSide = "top" | "right" | "bottom" | "left";
 type DisabledDaysPreset = "none" | "beforeToday" | "weekend";
@@ -188,13 +188,13 @@ function DatePickerPlayground() {
   const controls: GuidePlaygroundControl[] = [
     {
       name: "variant",
-      type: '"default" | "btnType"',
-      description: "btnType은 달력 아이콘을 버튼 칸으로 분리한 모양",
+      type: '"default" | "attached"',
+      description: "attached는 달력 아이콘을 버튼 칸으로 분리한 모양",
       control: (
         <PlaygroundRadioControl
           label="variant"
           value={variant}
-          options={["default", "btnType"]}
+          options={["default", "attached"]}
           onValueChange={(next) => setVariant(next as DatePickerVariant)}
         />
       ),
@@ -474,24 +474,24 @@ function SampleDatePickerPage() {
         </GuideBox>
 
         <GuideBox
-          title="Basic date picker (btnType)"
-          description="btnType"
+          title="Basic date picker (attached)"
+          description="attached"
           code={`
-  <DatePicker variant="btnType" placeholder="YYYY-MM-DD" />
-  <DatePicker variant="btnType" defaultValue={new Date(2026, 2, 7)} />
-  <DatePicker variant="btnType" disabled defaultValue={new Date(2026, 2, 15)} />
-  <DatePicker variant="btnType" defaultValue={new Date(2026, 2, 15)} invalid />`}
+  <DatePicker variant="attached" placeholder="YYYY-MM-DD" />
+  <DatePicker variant="attached" defaultValue={new Date(2026, 2, 7)} />
+  <DatePicker variant="attached" disabled defaultValue={new Date(2026, 2, 15)} />
+  <DatePicker variant="attached" defaultValue={new Date(2026, 2, 15)} invalid />`}
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
               <div className="text-sm text-text-tertiary">placeholder</div>
-              <DatePicker variant="btnType" placeholder="YYYY-MM-DD" />
+              <DatePicker variant="attached" placeholder="YYYY-MM-DD" />
             </div>
 
             <div className="flex flex-col gap-2">
               <div className="text-sm text-text-tertiary">default value</div>
               <DatePicker
-                variant="btnType"
+                variant="attached"
                 defaultValue={new Date(2026, 2, 7)}
               />
             </div>
@@ -499,7 +499,7 @@ function SampleDatePickerPage() {
             <div className="flex flex-col gap-2">
               <div className="text-sm text-text-tertiary">disabled</div>
               <DatePicker
-                variant="btnType"
+                variant="attached"
                 disabled
                 defaultValue={new Date(2026, 2, 15)}
               />
@@ -507,7 +507,7 @@ function SampleDatePickerPage() {
             <div className="flex flex-col gap-2">
               <div className="text-sm text-text-tertiary">error</div>
               <DatePicker
-                variant="btnType"
+                variant="attached"
                 defaultValue={new Date(2026, 2, 15)}
                 invalid
               />
@@ -520,7 +520,7 @@ function SampleDatePickerPage() {
           description="값은 보이지만 달력이 열리지 않습니다(포커스는 됨). 배경은 TextField readOnly와 같습니다. DateRangePicker·DateRangePickerTwoPickers도 같은 Prop을 받습니다."
           code={`
 <DatePicker readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />
-<DatePicker variant="btnType" readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />`}
+<DatePicker variant="attached" readOnly defaultValue={new Date(2026, 2, 7)} aria-label="계약일" />`}
         >
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
@@ -532,9 +532,9 @@ function SampleDatePickerPage() {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-text-tertiary">btnType</div>
+              <div className="text-sm text-text-tertiary">attached</div>
               <DatePicker
-                variant="btnType"
+                variant="attached"
                 readOnly
                 defaultValue={new Date(2026, 2, 7)}
                 aria-label="계약일"
@@ -557,12 +557,12 @@ function SampleDatePickerPage() {
     <DatePicker resetEnabled placeholder="YYYY-MM-DD" />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-text-tertiary">btnType (value exists)</div>
-    <DatePicker variant="btnType" resetEnabled defaultValue={new Date(2026, 2, 15)} />
+    <div className="text-sm text-text-tertiary">attached (value exists)</div>
+    <DatePicker variant="attached" resetEnabled defaultValue={new Date(2026, 2, 15)} />
   </div>
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-text-tertiary">btnType (empty)</div>
-    <DatePicker variant="btnType" resetEnabled placeholder="YYYY-MM-DD" />
+    <div className="text-sm text-text-tertiary">attached (empty)</div>
+    <DatePicker variant="attached" resetEnabled placeholder="YYYY-MM-DD" />
   </div>
 </div>
           `}
@@ -579,18 +579,18 @@ function SampleDatePickerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-text-tertiary">btnType (value exists)</div>
+              <div className="text-sm text-text-tertiary">attached (value exists)</div>
               <DatePicker
-                variant="btnType"
+                variant="attached"
                 resetEnabled
                 defaultValue={new Date(2026, 2, 15)}
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-sm text-text-tertiary">btnType (empty)</div>
+              <div className="text-sm text-text-tertiary">attached (empty)</div>
               <DatePicker
-                variant="btnType"
+                variant="attached"
                 resetEnabled
                 placeholder="YYYY-MM-DD"
               />

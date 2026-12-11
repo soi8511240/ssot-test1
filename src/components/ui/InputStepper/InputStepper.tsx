@@ -15,7 +15,7 @@ export type InputStepperMode = "number" | "date";
 
 export type InputStepperControlVariant = "plusMinus" | "chevron";
 
-type TextFieldGroupType = React.ComponentProps<typeof TextFieldGroup>["type"];
+type TextFieldGroupVariant = React.ComponentProps<typeof TextFieldGroup>["variant"];
 
 export type InputStepperProps = Omit<
   React.ComponentPropsWithoutRef<typeof TextFieldGroupInput>,
@@ -32,7 +32,7 @@ export type InputStepperProps = Omit<
   onValueChange?: (value: string) => void;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   inputGroupClassName?: string;
-  inputGroupType?: TextFieldGroupType;
+  inputGroupVariant?: TextFieldGroupVariant;
 };
 
 function padDate(d: Date): string {
@@ -105,7 +105,7 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
       disabled,
       readOnly,
       inputGroupClassName,
-      inputGroupType = "default",
+      inputGroupVariant = "default",
       className,
       name,
       id,
@@ -222,7 +222,7 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
     const incLabel = mode === "date" ? "다음 날짜" : "값 증가";
 
     return (
-      <TextFieldGroup type={inputGroupType} className={inputGroupClassName}>
+      <TextFieldGroup variant={inputGroupVariant} className={inputGroupClassName}>
         <TextFieldGroupAddon
           align="inline-start"
           className="p-0! gap-0! pl-2!"

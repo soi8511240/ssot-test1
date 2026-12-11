@@ -112,7 +112,7 @@ function SampleCanvasHeaderPage() {
 
           <GuideBox
             title="badge · 추가 액션"
-            description="유형 배지(Badge brand, box)를 붙이거나, PanelControls 앞에 IconToggle·HeaderSwitch 등을 둘 수 있습니다."
+            description="유형 배지(Badge brand, square)를 붙이거나, PanelControls 앞에 IconToggle·HeaderSwitch 등을 둘 수 있습니다."
             code={`<CanvasHeader
   title="홍길동 설계 A"
   badge="AI 제안"

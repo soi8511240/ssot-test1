@@ -20,7 +20,7 @@ function WorkspaceTabPlayground() {
   const { eventLogs, addEventLog, clearEventLogs } = useGuideEventLog();
 
   const props = [
-    active ? "active" : "",
+    active ? "selected" : "",
     removable ? `onRemove={handleRemove} removeLabel="${label} 탭 닫기"` : "",
   ]
     .filter(Boolean)
@@ -33,12 +33,12 @@ function WorkspaceTabPlayground() {
 </WorkspaceTabList>`}
       controls={[
         {
-          name: "active",
+          name: "selected",
           type: "boolean",
           description: "선택된 탭 (Figma state=active) → aria-selected",
           control: (
             <PlaygroundSwitchControl
-              label="active"
+              label="selected"
               checked={active}
               onCheckedChange={setActive}
             />
@@ -80,7 +80,7 @@ function WorkspaceTabPlayground() {
     >
       <WorkspaceTabList aria-label="워크스페이스 문서">
         <WorkspaceTab
-          active={active}
+          selected={active}
           onClick={() => addEventLog("onClick")}
           onRemove={removable ? () => addEventLog("onRemove") : undefined}
           removeLabel={`${label} 탭 닫기`}
@@ -102,7 +102,7 @@ function WorkspaceTabDemo() {
         {tabs.map((tab) => (
           <WorkspaceTab
             key={tab}
-            active={tab === selected}
+            selected={tab === selected}
             onClick={() => setSelected(tab)}
             onRemove={() => setTabs((prev) => prev.filter((t) => t !== tab))}
             removeLabel={`${tab} 탭 닫기`}
@@ -132,7 +132,7 @@ function SampleWorkspaceTabPage() {
             description="문서 아이콘 20 + 글자 + 닫기(RemoveButton). 기본 bg/subtle, 마우스를 올리면 bg/neutral, 선택(active)은 흰 배경 + border/brand + shadow/brand입니다. 탭은 WorkspaceTabList(role=tablist) 안에 둡니다."
             code={`<WorkspaceTabList aria-label="워크스페이스 문서">
   <WorkspaceTab onRemove={handleRemove} removeLabel="홍길동 설계 A 탭 닫기">홍길동 설계 A</WorkspaceTab>
-  <WorkspaceTab active onRemove={handleRemove} removeLabel="홍길동 설계 B 탭 닫기">홍길동 설계 B</WorkspaceTab>
+  <WorkspaceTab selected onRemove={handleRemove} removeLabel="홍길동 설계 B 탭 닫기">홍길동 설계 B</WorkspaceTab>
 </WorkspaceTabList>`}
           >
             <WorkspaceTabList aria-label="워크스페이스 문서 예시">
@@ -143,7 +143,7 @@ function SampleWorkspaceTabPage() {
                 홍길동 설계 A
               </WorkspaceTab>
               <WorkspaceTab
-                active
+                selected
                 onRemove={() => undefined}
                 removeLabel="홍길동 설계 B 탭 닫기"
               >
@@ -168,7 +168,7 @@ function SampleWorkspaceTabPage() {
     {tabs.map((tab) => (
       <WorkspaceTab
         key={tab}
-        active={tab === selected}
+        selected={tab === selected}
         onClick={() => setSelected(tab)}
         onRemove={() => removeTab(tab)}
         removeLabel={\`\${tab} 탭 닫기\`}

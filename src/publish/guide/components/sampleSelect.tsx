@@ -76,7 +76,7 @@ type SelectPlaygroundOptions = {
   isReadOnly: boolean;
   isInvalid: boolean;
   isResetEnabled: boolean;
-  hasBtnType: boolean;
+  hasAttached: boolean;
   placeholder: string;
   disabledValues: string[];
 };
@@ -88,7 +88,7 @@ function buildPlaygroundCode({
   isReadOnly,
   isInvalid,
   isResetEnabled,
-  hasBtnType,
+  hasAttached,
   placeholder,
   disabledValues,
 }: SelectPlaygroundOptions) {
@@ -101,7 +101,7 @@ function buildPlaygroundCode({
     .filter(Boolean)
     .map((prop) => `\n  ${prop}`)
     .join("");
-  const triggerProps = hasBtnType ? ' variant="btnType"' : "";
+  const triggerProps = hasAttached ? ' variant="attached"' : "";
 
   const items = statusOptions
     .map((option) => {
@@ -138,7 +138,7 @@ function SelectPlayground() {
   const [isReadOnly, setIsReadOnly] = React.useState(false);
   const [isInvalid, setIsInvalid] = React.useState(false);
   const [isResetEnabled, setIsResetEnabled] = React.useState(false);
-  const [hasBtnType, setHasBtnType] = React.useState(false);
+  const [hasAttached, setHasAttached] = React.useState(false);
   const [placeholder, setPlaceholder] = React.useState(DEFAULT_PLACEHOLDER);
   const [disabledValues, setDisabledValues] = React.useState<string[]>([]);
   const { eventLogs, addEventLog, clearEventLogs } = useGuideEventLog();
@@ -166,7 +166,7 @@ function SelectPlayground() {
     setIsReadOnly(false);
     setIsInvalid(false);
     setIsResetEnabled(false);
-    setHasBtnType(false);
+    setHasAttached(false);
     setPlaceholder(DEFAULT_PLACEHOLDER);
     setDisabledValues([]);
     clearEventLogs();
@@ -223,14 +223,14 @@ function SelectPlayground() {
     },
     {
       name: "SelectTrigger variant",
-      type: '"btnType"',
+      type: '"attached"',
       description: "화살표를 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능)",
       control: (
         <PlaygroundRadioControl
           label="variant"
-          value={hasBtnType ? "btnType" : DEFAULT_VARIANT_VALUE}
-          options={[DEFAULT_VARIANT_VALUE, "btnType"]}
-          onValueChange={(next) => setHasBtnType(next === "btnType")}
+          value={hasAttached ? "attached" : DEFAULT_VARIANT_VALUE}
+          options={[DEFAULT_VARIANT_VALUE, "attached"]}
+          onValueChange={(next) => setHasAttached(next === "attached")}
         />
       ),
     },
@@ -270,7 +270,7 @@ function SelectPlayground() {
         isReadOnly,
         isInvalid,
         isResetEnabled,
-        hasBtnType,
+        hasAttached,
         placeholder,
         disabledValues,
       })}
@@ -283,7 +283,7 @@ function SelectPlayground() {
         disabled: isDisabled,
         readOnly: isReadOnly,
         resetEnabled: isResetEnabled,
-        variant: hasBtnType ? "btnType" : null,
+        variant: hasAttached ? "attached" : null,
         placeholder,
         disabledItems: disabledValues,
       }}
@@ -302,7 +302,7 @@ function SelectPlayground() {
         onResetValue={handleResetSelectValue}
       >
         <SelectTrigger
-          variant={hasBtnType ? "btnType" : undefined}
+          variant={hasAttached ? "attached" : undefined}
           aria-label="상태"
           className="w-40"
         >
@@ -514,10 +514,10 @@ function SampleSelectPage() {
           </GuideBox>
 
           <GuideBox
-            title="btnType (분리형)"
+            title="attached (분리형)"
             description="Figma에는 없지만 기존 기능을 유지합니다. 화살표를 32×32 별도 칸으로 분리하고, 상태 테두리는 화살표 칸에 표시됩니다."
             code={`<Select defaultValue="approved">
-  <SelectTrigger variant="btnType" aria-label="상태" className="w-40">
+  <SelectTrigger variant="attached" aria-label="상태" className="w-40">
     <SelectValue placeholder="선택하세요" />
   </SelectTrigger>
   <SelectContent>…</SelectContent>
@@ -526,7 +526,7 @@ function SampleSelectPage() {
             <div className="flex flex-wrap gap-4">
               <StateCell name="default">
                 <Select>
-                  <SelectTrigger variant="btnType" aria-label="상태">
+                  <SelectTrigger variant="attached" aria-label="상태">
                     <SelectValue placeholder="선택하세요" />
                   </SelectTrigger>
                   <SelectContent>
@@ -536,7 +536,7 @@ function SampleSelectPage() {
               </StateCell>
               <StateCell name="error">
                 <Select defaultValue="approved" invalid>
-                  <SelectTrigger variant="btnType" aria-label="상태">
+                  <SelectTrigger variant="attached" aria-label="상태">
                     <SelectValue placeholder="선택하세요" />
                   </SelectTrigger>
                   <SelectContent>
@@ -546,7 +546,7 @@ function SampleSelectPage() {
               </StateCell>
               <StateCell name="disabled">
                 <Select disabled>
-                  <SelectTrigger variant="btnType" aria-label="상태">
+                  <SelectTrigger variant="attached" aria-label="상태">
                     <SelectValue placeholder="선택하세요" />
                   </SelectTrigger>
                   <SelectContent>

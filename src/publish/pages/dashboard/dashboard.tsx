@@ -82,7 +82,7 @@ function Dashboard() {
             <CardTitle>최근 작업 현황</CardTitle>
           </CardHeader>
           <CardContent>
-            <Table variant="sub" type="vertical">
+            <Table variant="sub" orientation="vertical">
               <TableHeader>
                 <TableRow>
                   <TableHead>업무</TableHead>
@@ -104,7 +104,7 @@ function Dashboard() {
                               ? "brand"
                               : "neutral"
                         }
-                        shape="box"
+                        shape="square"
                       >
                         {task.status}
                       </Badge>

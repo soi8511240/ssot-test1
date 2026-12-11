@@ -252,7 +252,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "select",
     title: "Select",
     path: "/guide/select",
-    description: "기본 Select, 그룹, 사이즈, btnType 예시를 살펴봅니다.",
+    description: "기본 Select, 그룹, 사이즈, attached 예시를 살펴봅니다.",
     section: "components",
   },
   {
@@ -305,7 +305,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "tabs",
     title: "Tabs",
     path: "/guide/tabs",
-    description: "가로/세로 Tabs와 default, btn variant 동작을 테스트합니다.",
+    description: "가로/세로 Tabs와 default·line·button variant 동작을 테스트합니다.",
     section: "components",
   },
   {
@@ -407,7 +407,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "badge",
     title: "Badge",
     path: "/guide/badge",
-    description: "상태·유형 배지 (tone 6, shape capsule·box)",
+    description: "상태·유형 배지 (tone 6, shape round·square)",
     section: "components",
   },
   {

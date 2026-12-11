@@ -17,11 +17,10 @@ const TabsValueContext = React.createContext<string>("");
 // TabsContent 내부 컴포넌트가 자신의 탭이 활성화됐는지 알기 위한 Context
 const TabActiveContext = React.createContext<boolean>(false);
 
-// TabsList·TabsTrigger가 자기 Tabs의 variant/type/size를 data 속성으로 받기 위한 Context
+// TabsList·TabsTrigger가 자기 Tabs의 variant·size를 data 속성으로 받기 위한 Context
 // (자손 선택자로 스타일을 주면 Tabs 안에 Tabs를 넣었을 때 바깥 스타일이 안쪽에 번집니다)
 type TabsStyleContextValue = {
   variant: string;
-  type?: string;
   size?: string;
 };
 const TabsStyleContext = React.createContext<TabsStyleContextValue>({
@@ -37,10 +36,8 @@ const tabsVariants = cva(styles.tabs, {
   variants: {
     variant: {
       default: styles.variantDefault,
-      btn: styles.variantBtn,
-    },
-    type: {
-      line: styles.typeLine,
+      line: styles.variantLine,
+      button: styles.variantButton,
     },
     size: {
       default: styles.sizeDefault,
@@ -54,7 +51,6 @@ const tabsVariants = cva(styles.tabs, {
 
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> &
   VariantProps<typeof tabsVariants> & {
-    type?: string;
     size?: string;
     scrollSpy?: TabsScrollSpyConfig;
   };
@@ -65,7 +61,6 @@ function Tabs({
   className,
   orientation = "horizontal",
   variant = "default",
-  type,
   size,
   value: valueProp,
   defaultValue,
@@ -109,8 +104,8 @@ function Tabs({
   );
 
   const styleContextValue = React.useMemo(
-    () => ({ variant: variant ?? "default", type, size }),
-    [variant, type, size],
+    () => ({ variant: variant ?? "default", size }),
+    [variant, size],
   );
 
   const rootProps = scrollSpy
@@ -132,10 +127,9 @@ function Tabs({
           data-scroll-spy={scrollSpy ? "true" : undefined}
           data-orientation={orientation}
           data-variant={variant}
-          data-type={type}
           data-size={size}
           orientation={orientation}
-          className={cn(tabsVariants({ variant, type, size }), className)}
+          className={cn(tabsVariants({ variant, size }), className)}
           {...props}
           {...rootProps}
         />
@@ -147,12 +141,11 @@ function Tabs({
 type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 
 function TabsList({ className, ...props }: TabsListProps) {
-  const { variant, type, size } = React.useContext(TabsStyleContext);
+  const { variant, size } = React.useContext(TabsStyleContext);
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      data-type={type}
       data-size={size}
       className={cn(styles.tabsList, className)}
       {...props}

@@ -62,9 +62,9 @@
 
 ### 3. 컴포넌트 토큰 수정안 확정
 
-- [ ] 수정안 확정 — `personal/component-token-draft.md` (이름 목록 `personal/component-names.md`)
+- [x] 수정안 확정 — `personal/component-token-draft.md` (이름 목록 `personal/component-names.md`)
   - [ ] tone을 M3로 할지 정하기 (지금은 우리 값 유지, 보류)
-  - [ ] 원본 `component_token.md`에 반영 + history 기록
+  - [x] 원본 `component_token.md`에 반영 + history 기록 (12-11)
   - [ ] Figma 수정 요청 정리 — `type` → `variant`·속성 없앰·분리, state `active` → `selected`, shape `capsule`·`box` → `round`·`square`
 
 > **12-07 정한 것:** 이름·props는 우리 사전 기준 + M3 대응 열, a2ui는 어댑터에서만 변환. shape는 M3 이름(`round`·`square`), variant는 우리 값 유지. `type`은 HTML input 전용, Figma `type`은 모양이 다르면 `variant`, 내용으로 정해지면 속성 없음, 역할이 다르면 컴포넌트 분리

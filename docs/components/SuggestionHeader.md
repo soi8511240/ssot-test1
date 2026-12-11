@@ -23,7 +23,7 @@ import { SuggestionHeader } from "@/components/patterns";
 | --- | --- |
 | 브랜드 아이콘 | `Icon` `ai-filled` size `md`(24) |
 | 질문 | `<p>` label/md-strong text/brand |
-| 배지 | `Badge` tone brand, shape capsule |
+| 배지 | `Badge` tone brand, shape round |
 
 - 가로, 간격 8. 폭은 부모를 따릅니다 (Figma 440).
 

@@ -6,9 +6,9 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 > 이 문서는 공통 컴포넌트 Props의 **이름과 값(토큰)의 공통 의미, 선택 기준**을 정의합니다.
 > 각 컴포넌트에서 이 토큰이 어떻게 작동하는지는 `docs/components/{이름}.md`, 색상·폰트·간격·크기의 실제 값은 `docs/design_token.md`, 컴포넌트 목록은 `docs/components.md`를 따릅니다.
-> 기준: Figma `Test-AI-Native-Sales`의 속성 이름 사전 (2026-12-07 내보낸 `components.md`와 대조). 이름은 Figma 이름을 그대로 씁니다.
+> 기준: Figma `Test-AI-Native-Sales`의 속성 이름 사전 (2026-12-07 내보낸 `components.md`와 대조). 이름은 Figma 이름을 기본으로 하되, 이 문서 규칙(2장 `type`·7.1 `selected`·6장 `round`·`square`)과 다른 Figma 이름은 바꾸고 8.1에 대응을 적습니다.
 > 상태: **초안** (2026-12-02)
-> 마지막 수정: 2026-12-07
+> 마지막 수정: 2026-12-11
 
 ---
 
@@ -21,6 +21,8 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 - 같은 뜻을 컴포넌트마다 다른 이름으로 만들지 않습니다. 새 값이 필요하면 이 문서의 토큰에서 먼저 고르고, 맞는 토큰이 없을 때만 이 문서에 추가합니다.
 - 2~7장은 Figma에 있는 이름·값만 둡니다. Figma에 없는 기존 토큰은 8장에 따로 둡니다.
 - 결정 기록은 `AGENTS.md` 5장을 따릅니다.
+- a2ui 값 대응은 이 문서에 두지 않고 `docs/a2ui.md` 3장에만 둡니다.
+- 2장의 값 목록과 3~7장 표의 값은 항상 같아야 합니다. 값을 추가·삭제하면 두 곳을 함께 고칩니다.
 
 ### 1.1 이름 규칙
 
@@ -47,19 +49,23 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 | 속성 | 의미 | 값 |
 | --- | --- | --- |
-| `tone` | 의미 색 | 3장 |
-| `variant` | 시각 스타일 | 4장 |
-| `size` | 크기 | 5장 |
-| `shape` | 외형 | 6장 |
-| `state` | 사용자 조작에 따른 상태 (Figma에서만 속성, 코드에서는 7장대로 바뀜) | 7.1 |
-| `status` | 업무 데이터 상태 | 7.2 |
-| `type` | 구조가 다른 종류 (예: 입력 필드 `basic`·`suffix`·`search`) | 컴포넌트 문서 |
-| `checked` | 켜짐·체크 여부 | `true` / `false` |
-| `selected` | 선택 여부 | `true` / `false` |
-| `icon` | 아이콘 교체 | 아이콘 이름 |
-| 텍스트 속성 | 보이는 글자 | `label`, `title`, `text`, `caption`, `value`, `count`, `placeholder`, `name` |
+| `tone` | 의미 색 | `brand` · `neutral` · `ai` · `success` · `warning` · `danger` |
+| `variant` | 시각 스타일·모양 종류 | 동작 버튼 `solid` · `soft` · `outline` · `ghost` / 그 밖은 컴포넌트 문서 (예: TableCell `header` · `body` · `body-strong`) |
+| `size` | 크기 | `lg` · `md` · `sm` (늘릴 때만 `xs` · `xl`) |
+| `shape` | 외형 | `round` · `square` |
+| `state` | 상태 (Figma에서만 속성, 코드에서는 7.1대로 바뀜) | `default` · `hover` · `focused` · `pressed` · `dragged` · `selected` · `filled` · `error` · `disabled` · `readonly` · `loading` |
+| `status` | 업무 데이터 상태 | StatusDot `active` · `warning` · `success` / ConditionChip `default` · `attention` |
+| `type` | 입력 종류 (HTML input `type`) | `text` · `number` · `password` · `email` · `tel` · `search` |
+| `checked` | 켜짐·체크 여부 | `true` · `false` |
+| `icon` | 아이콘 교체 | 아이콘 이름 (예: `close` · `search` · `add`) |
+| 텍스트 속성 | 보이는 글자 | `label` · `title` · `text` · `caption` · `value` · `count` · `placeholder` · `name` |
 
 - Figma에서 아이콘 표시 여부를 `hasIcon` 같은 참/거짓 속성으로 두어도, 코드에서는 따로 Prop을 만들지 않고 `icon` Prop 유무로 정합니다.
+- `type`은 입력 필드의 HTML input `type`에만 씁니다. 다른 컴포넌트의 종류 구분에는 쓰지 않습니다.
+- 종류를 나눌 때는 아래 기준을 따릅니다.
+    - **모양이 달라지면** `variant`
+    - **넣은 내용(이미지·아이콘·붙임 요소)으로 저절로 정해지면** 속성을 만들지 않습니다. (예: Avatar는 이미지가 있으면 사진, 없으면 이니셜)
+    - **역할이 다르면** 다른 컴포넌트로 나눕니다. (예: WorkspaceTab의 추가 버튼 → IconButton)
 
 ## 3. tone (의미 색)
 
@@ -84,7 +90,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | `soft` | 연한 채움 | 강조가 필요한 보조 동작 | 눈에 띄어야 하지만 주요 동작은 아닌 동작 | `solid`보다 앞(왼쪽)에 두지 않음 |
 | `ghost` | 배경·테두리 없음 | 가벼운 동작 | 아이콘만 있는 가벼운 동작 (닫기, 추가, 더보기), 배경 없이 보여야 하는 글자 버튼 | 아이콘만 있으면 `aria-label` 필수 |
 
-- 컴포넌트에 따라 `variant`가 동작 무게가 아닌 **글자 스타일**을 뜻할 수 있습니다(예: AiMessage의 `title-lg`·`body`). 그 값은 컴포넌트 문서에서 정의합니다.
+- 위 표는 동작 버튼의 `variant`입니다. 그 밖의 컴포넌트에서 `variant`는 **모양 종류**를 뜻할 수 있습니다(예: AiMessage `title-lg`·`body`, TableCell `header`·`body`, BrandMark `ai`·`work`). 그 값은 컴포넌트 문서에서 정의합니다.
 - 글자 링크형 동작은 variant가 아니라 별도 컴포넌트(LinkButton)로 씁니다.
 
 ## 5. size (크기)
@@ -95,6 +101,8 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | `md` | 36 | `--size-control-md` | 일반 동작 | 카드·모달·패널 안 동작 | — |
 | `sm` | 32 | `--size-control-sm` | 좁은 영역 | 표 셀 안, 툴바, 좁은 필터 영역, 아이콘 버튼 기본 | 화면의 최종 동작에 쓰지 않음 |
 
+- 단계를 늘려야 하면 `xs`·`xl`로만 늘립니다.
+
 - **같은 줄에 놓이는 입력·선택·버튼은 같은 높이**를 씁니다. (같은 줄 규칙이 다른 기준보다 우선)
 - `size`가 없는 컴포넌트(입력 필드 등)의 높이는 컴포넌트 문서를 따릅니다.
 - 아이콘 크기는 높이 토큰과 따로 정하며, `Icon`의 `size`를 씁니다: `xs` 16 · `sm` 20 · `md` 24 · `lg` 44 (Figma 아이콘 크기). 버튼 안 아이콘은 `lg`·`md` 버튼이 `sm`(20), `sm` 버튼이 `xs`(16)입니다.
@@ -103,10 +111,10 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 | 토큰 | 정의 | 의미·용도 | 선택 기준 | 제한 |
 | --- | --- | --- | --- | --- |
-| `capsule` | 알약형 (끝까지 둥긂, `--radius-full`) | 기본 외형 | 특별한 이유가 없으면 항상 | — |
-| `box` | 둥근 사각 | 표·목록 안처럼 촘촘한 곳 | 여러 개가 줄·열로 붙어 있어 알약형이 어색할 때 (표 셀 안 배지 등) | — |
+| `round` | 알약형 (끝까지 둥긂, `--radius-full`) | 기본 외형 | 특별한 이유가 없으면 항상 | — |
+| `square` | 둥근 사각 | 표·목록 안처럼 촘촘한 곳 | 여러 개가 줄·열로 붙어 있어 알약형이 어색할 때 (표 셀 안 배지 등) | — |
 
-- `box`의 모서리 값은 컴포넌트 문서에 적습니다.
+- `square`의 모서리 값은 컴포넌트 문서에 적습니다.
 - `shape`를 Props로 두는 컴포넌트는 Figma에 그 속성이 있는 것(Badge 등)뿐입니다. 나머지는 외형이 고정이며 컴포넌트 문서를 따릅니다.
 
 ## 7. 상태
@@ -120,11 +128,14 @@ Figma는 상태를 `state` 하나로 보여 주지만, 코드에서는 `state` P
 | `default` | 기본값 (Prop 없음) |
 | `hover` | CSS `:hover` (Prop 아님) |
 | `focused` | CSS `:focus-visible` (Prop 아님) |
-| `active` | 선택·현재 항목. 컴포넌트에 맞게 `aria-current` / `aria-pressed` / `selected` |
+| `pressed` | CSS `:active` (Prop 아님) |
+| `dragged` | 드래그 중 `data-dragging` (SortableList·TreeView만) |
+| `selected` | 선택·현재 항목. 컴포넌트에 맞게 `aria-current` / `aria-pressed` / `selected` |
 | `filled` | 값이 있으면 자동 (Prop 아님) |
 | `error` | `invalid` Prop |
 | `disabled` | `disabled` Prop |
 | `readonly` | `readOnly` Prop |
+| `loading` | `loading` Prop. 누를 수 없고 스피너를 보임 (화면 전체 로딩은 Skeleton·Loading) |
 
 - 값이 하나뿐인 Figma 속성(예: `state`가 `default`뿐)은 코드 Prop으로 만들지 않습니다.
 
@@ -148,22 +159,29 @@ Figma는 상태를 `state` 하나로 보여 주지만, 코드에서는 `state` P
 | variant `filled` | `solid` |
 | variant `outlined` | `outline` |
 | size `lg` 56 · `md` 48 · `sm` 32 | `lg` 44 · `md` 36 · `sm` 32 |
+| shape `capsule` | `round` |
+| shape `box` | `square` |
+| shape `square` (8.2 각진형, 모서리 8) | `square` (모서리 값은 컴포넌트 문서) |
+| color `secondary` | variant `soft` |
+| color `info` | status 색 `--color-status-info-*` (tone에는 없음) |
+| variant `tinted` | Badge 컴포넌트 (`tone`) |
+| variant `text` | LinkButton 컴포넌트 |
+| shape `rounded` | `square` |
+| state `active` | `selected` |
+| TextField `type` `basic` · `suffix` · `search` | 속성 없음 (붙임 요소·`icon` 유무) |
+| TableCell `type` `header` · `body` · `body-strong` | `variant` |
+| BrandMark `type` `ai` · `work` | `variant` |
+| AiButton `type` `ai` · `brief` | `variant` |
+| Avatar `type` `initial` · `image` | 속성 없음 (이미지 유무) |
+| WorkspaceTab `type` `tab` · `add` | `add`는 IconButton으로 분리 |
 
 ### 8.2 대응 없는 토큰
 
 | 구분 | 토큰 | 정의 | 의미·용도 | 선택 기준 | Figma 쪽 가까운 것 |
 | --- | --- | --- | --- | --- | --- |
-| color | `secondary` | 주컬러2 | 강조가 필요한 보조 동작 | primary는 아니지만 다른 보조 동작보다 눈에 띄어야 할 때. `primary`와 나란히 두지 않음 | variant `soft` |
-| color | `info` | 파랑 | 안내 | 알아 두면 좋은 정보 (진행 중, 안내). 동작에 쓰지 않음 | `--color-status-info-*` (tone에는 없음) |
 | color | `accent` | 보라 | 구분용 강조 | 상태가 아닌 **분류**를 색으로 구분할 때 | 없음 |
 | color | `danger` (동작 버튼) | 빨강 버튼 | 되돌릴 수 없는 동작(삭제) | 삭제 버튼. 확인 단계(AlertDialog)와 함께 씀 | 없음 (Figma Button에 tone 없음) |
-| variant | `tinted` | 연한 채움 | 누를 수 없는 상태·분류 표시 (Chip 등) | 동작 버튼에 쓰지 않음 | Badge (`tone`) |
-| variant | `text` | 글자형 | 문장·목록 안 이동·더 보기 | 영역의 주요 동작에 쓰지 않음 | LinkButton 컴포넌트 |
-| shape | `rounded` | 둥근 사각 (56은 16, 48은 12) | 입력창 기본, 화면 하단 최종 동작 | 입력창, 화면 하단 CTA 버튼 | `box` |
-| shape | `square` | 각진형 (모서리 8) | 아이콘 전용 버튼, 입력에 붙는 버튼 | 아이콘만 있는 정사각 버튼 | `box` |
 | layout | `attached` | 버튼 분리형 | 입력·선택·날짜 칸 옆에 동작 버튼을 별도 칸으로 붙인 모양 | 입력과 바로 이어지는 동작(검색, 달력 열기)이 버튼으로 보여야 할 때 | 없음 |
-| 열림 방식 | `single` | 하나만 열림 | 한 번에 한 항목만 펼침 | 항목끼리 비교할 필요가 없을 때 (FAQ, 단계 안내) | 없음 |
-| 열림 방식 | `multiple` | 여러 개 열림 | 여러 항목을 동시에 펼침 | 여러 항목을 함께 보며 비교·입력할 때 | 없음 |
 
 ## 9. 선택 순서
 
@@ -175,7 +193,7 @@ Figma는 상태를 `state` 하나로 보여 주지만, 코드에서는 `state` P
 2. **동작의 무게 (variant):** 영역에서 가장 중요한 동작 하나 → `solid`. 눈에 띄어야 하는 보조 동작 → `soft`. 나머지 → `outline`. 아이콘만 있는 가벼운 동작 → `ghost`. 문장 안 이동 → LinkButton.
 3. **표시의 의미 (tone):** 데이터 상태면 `success`·`warning`·`danger`, AI에서 온 것이면 `ai`, 강조할 제안이면 `brand`, 그 밖은 `neutral`.
 4. **크기 (size):** 위치로 고름 (5장 선택 기준). 같은 줄의 다른 요소와 맞춤.
-5. **외형 (shape):** 기본 `capsule`. 표·목록 안처럼 촘촘한 곳은 `box`.
+5. **외형 (shape):** 기본 `round`. 표·목록 안처럼 촘촘한 곳은 `square`.
 
 ### 9.2 기본값
 
@@ -185,8 +203,7 @@ Figma는 상태를 `state` 하나로 보여 주지만, 코드에서는 `state` P
 | --- | --- |
 | 동작 버튼 | `outline` + `md` |
 | 아이콘 버튼 | `ghost` + `sm` |
-| 상태·분류 표시 | `neutral` + `capsule` |
-| 열림 방식 (8.2) | `single` |
+| 상태·분류 표시 | `neutral` + `round` |
 
 ### 9.3 우선순위
 

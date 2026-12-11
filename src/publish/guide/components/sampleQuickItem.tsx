@@ -19,15 +19,15 @@ function QuickItemPlayground() {
 
   return (
     <GuidePlayground
-      code={`<QuickItem${active ? " active" : ""}>${label}</QuickItem>`}
+      code={`<QuickItem${active ? " selected" : ""}>${label}</QuickItem>`}
       controls={[
         {
-          name: "active",
+          name: "selected",
           type: "boolean",
           description: "현재 열린 대화 (Figma state=active) → aria-current=\"page\"",
           control: (
             <PlaygroundSwitchControl
-              label="active"
+              label="selected"
               checked={active}
               onCheckedChange={setActive}
             />
@@ -55,7 +55,7 @@ function QuickItemPlayground() {
       }}
     >
       <div className="w-[264px]">
-        <QuickItem active={active} onClick={() => addEventLog("onClick")}>
+        <QuickItem selected={active} onClick={() => addEventLog("onClick")}>
           {label}
         </QuickItem>
       </div>
@@ -70,13 +70,13 @@ function SampleQuickItemPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<QuickItemPlayground />}>
           <GuideBox
-            title="기본 · active"
+            title="기본 · selected"
             description="사이드바 '최근 빠른 대화' 항목 (높이 40). 마우스를 올리면 bg/subtle, 현재 대화(active)는 bg/brand-subtle입니다."
-            code={`<QuickItem active>실손보험 면책기간 문의</QuickItem>
+            code={`<QuickItem selected>실손보험 면책기간 문의</QuickItem>
 <QuickItem>암보험 갱신 조건 비교</QuickItem>`}
           >
             <div className="flex w-[264px] flex-col">
-              <QuickItem active>{DEFAULT_LABEL}</QuickItem>
+              <QuickItem selected>{DEFAULT_LABEL}</QuickItem>
               <QuickItem>암보험 갱신 조건 비교</QuickItem>
             </div>
           </GuideBox>

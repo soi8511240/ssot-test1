@@ -19,15 +19,15 @@ function NavItemPlayground() {
 
   return (
     <GuidePlayground
-      code={`<NavItem icon="comment"${active ? " active" : ""}>${label}</NavItem>`}
+      code={`<NavItem icon="comment"${active ? " selected" : ""}>${label}</NavItem>`}
       controls={[
         {
-          name: "active",
+          name: "selected",
           type: "boolean",
           description: "현재 메뉴 (Figma state=active) → aria-current=\"page\"",
           control: (
             <PlaygroundSwitchControl
-              label="active"
+              label="selected"
               checked={active}
               onCheckedChange={setActive}
             />
@@ -58,7 +58,7 @@ function NavItemPlayground() {
       <div className="w-[264px]">
         <NavItem
           icon="comment"
-          active={active}
+          selected={active}
           onClick={() => addEventLog("onClick")}
         >
           {label}
@@ -75,15 +75,15 @@ function SampleNavItemPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<NavItemPlayground />}>
           <GuideBox
-            title="기본 · active"
+            title="기본 · selected"
             description="사이드바 1차 메뉴. 아이콘 22 + 글자. 마우스를 올리면 bg/subtle, 현재 메뉴(active)는 bg/brand-subtle입니다. 폭은 부모(사이드바)에 맞춰 늘어납니다."
             code={`<nav aria-label="주 메뉴">
-  <NavItem icon="comment" active>업무 브리핑</NavItem>
+  <NavItem icon="comment" selected>업무 브리핑</NavItem>
   <NavItem icon="dashboard">대시보드</NavItem>
 </nav>`}
           >
             <nav aria-label="주 메뉴 예시" className="flex w-[264px] flex-col">
-              <NavItem icon="comment" active>
+              <NavItem icon="comment" selected>
                 업무 브리핑
               </NavItem>
               <NavItem icon="dashboard">대시보드</NavItem>
@@ -93,12 +93,12 @@ function SampleNavItemPage() {
           <GuideBox
             title="링크 (asChild)"
             description="페이지 이동은 asChild로 링크에 모양을 입힙니다. 아이콘은 링크 안 글자 앞에 붙습니다."
-            code={`<NavItem asChild icon="comment" active>
+            code={`<NavItem asChild icon="comment" selected>
   <a href="#nav-item-link">업무 브리핑</a>
 </NavItem>`}
           >
             <div className="w-[264px]">
-              <NavItem asChild icon="comment" active>
+              <NavItem asChild icon="comment" selected>
                 <a href="#nav-item-link">업무 브리핑</a>
               </NavItem>
             </div>

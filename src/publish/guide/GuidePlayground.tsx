@@ -39,7 +39,7 @@ function GuideSampleTabs({
   defaultTab = "samples",
 }: GuideSampleTabsProps) {
   return (
-    <Tabs defaultValue={defaultTab} type="line" className="flex flex-col gap-6">
+    <Tabs defaultValue={defaultTab} variant="line" className="flex flex-col gap-6">
       <TabsList aria-label="샘플 보기 방식">
         <TabsTrigger value="samples">Samples</TabsTrigger>
         <TabsTrigger value="playground">Playground</TabsTrigger>
@@ -111,7 +111,7 @@ function GuidePlayground({
             </Button>
           ) : null}
         </div>
-        <Table type="vertical">
+        <Table orientation="vertical">
           <colgroup>
             <col className="w-40" />
             <col />

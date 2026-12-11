@@ -27,7 +27,7 @@ function WorkItemPlayground() {
     `title="${title}"`,
     `caption="${caption}"`,
     status !== "active" ? `status="${status}"` : "",
-    active ? "active" : "",
+    active ? "selected" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -50,12 +50,12 @@ function WorkItemPlayground() {
           ),
         },
         {
-          name: "active",
+          name: "selected",
           type: "boolean",
           description: "현재 열린 업무 (Figma state=active) → aria-current=\"page\"",
           control: (
             <PlaygroundSwitchControl
-              label="active"
+              label="selected"
               checked={active}
               onCheckedChange={setActive}
             />
@@ -101,7 +101,7 @@ function WorkItemPlayground() {
           title={title}
           caption={caption}
           status={status}
-          active={active}
+          selected={active}
           onClick={() => addEventLog("onClick")}
         />
       </div>
@@ -116,13 +116,13 @@ function SampleWorkItemPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<WorkItemPlayground />}>
           <GuideBox
-            title="기본 · active"
+            title="기본 · selected"
             description="사이드바 '진행 중인 업무' 항목 (높이 64). 1줄 제목, 2줄 StatusDot + 캡션. 마우스를 올리면 bg/subtle, 현재 업무(active)는 bg/brand-subtle입니다."
-            code={`<WorkItem title="김민지 · 갱신 상담 준비" caption="상담 브리핑 완료 · 어제" active />
+            code={`<WorkItem title="김민지 · 갱신 상담 준비" caption="상담 브리핑 완료 · 어제" selected />
 <WorkItem title="박준호 · 신규 설계" caption="설계안 검토 필요 · 오늘" status="warning" />`}
           >
             <div className="flex w-[264px] flex-col">
-              <WorkItem title={DEFAULT_TITLE} caption={DEFAULT_CAPTION} active />
+              <WorkItem title={DEFAULT_TITLE} caption={DEFAULT_CAPTION} selected />
               <WorkItem
                 title="박준호 · 신규 설계"
                 caption="설계안 검토 필요 · 오늘"

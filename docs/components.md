@@ -72,7 +72,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | RemoveButton | 삭제(×) 버튼 | `RemoveButton/` | `/guide/remove-button` | [RemoveButton.md](components/RemoveButton.md) | 초안 | Figma Primitives. 20px 삭제(×) 버튼. 탭 닫기 |
 | AiButton | AI 호출 버튼 | `AiButton/` | `/guide/ai-button` | [AiButton.md](components/AiButton.md) | 초안 | Figma Primitives. AI 호출 버튼. `type` `ai`·`brief`, `state` `active` → `aria-pressed` |
 | IconToggle | 원형 아이콘으로 켜고 끔 (음성 AI) | `IconToggle/` | `/guide/icon-toggle` | [IconToggle.md](components/IconToggle.md) | 초안 | Figma Primitives. 원형 아이콘 토글 (음성 AI 켜기). `checked` |
-| Badge | 상태·유형 표시. 누를 수 없음 | `Badge/` | `/guide/badge` | [Badge.md](components/Badge.md) | 초안 | Figma Primitives. 상태·유형 배지. `tone` 6개, `shape` `capsule`·`box` |
+| Badge | 상태·유형 표시. 누를 수 없음 | `Badge/` | `/guide/badge` | [Badge.md](components/Badge.md) | 초안 | Figma Primitives. 상태·유형 배지. `tone` 6개, `shape` `round`·`square` |
 | CountBadge | 숫자만 표시 | `CountBadge/` | `/guide/count-badge` | [CountBadge.md](components/CountBadge.md) | 초안 | Figma Primitives. 20px 숫자 배지. `tone` `brand`·`brand-strong`·`brand-subtle` |
 | StatusDot | 상태를 점으로 표시 | `StatusDot/` | `/guide/status-dot` | [StatusDot.md](components/StatusDot.md) | 초안 | Figma Primitives. 8px 상태 점. `status` `active`·`warning`·`success` |
 | ConditionChip | 조건 라벨 + 값 표시 | `ConditionChip/` | `/guide/condition-chip` | [ConditionChip.md](components/ConditionChip.md) | 초안 | Figma Primitives. 조건 칩(라벨 + 값). `status` `default`·`attention` |
@@ -81,7 +81,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | BrandMark | 브랜드 마크 (AI·업무) | `BrandMark/` | `/guide/brand-mark` | [BrandMark.md](components/BrandMark.md) | 초안 | Figma Primitives. 브랜드 마크. `type` `ai`·`work` |
 | AiMessage | AI 응답 글자 블록 | `AiMessage/` | `/guide/ai-message` | [AiMessage.md](components/AiMessage.md) | 초안 | Figma Primitives. AI 응답 텍스트 블록. `variant` `title-lg`~`caption`. 컴포넌트로 만듦 |
 | GlobalNav | 상단 GNB | `../patterns/GlobalNav/` | `/guide/patterns/global-nav` | [GlobalNav.md](components/GlobalNav.md) | 초안 | Figma Patterns. 상단 GNB(로고 + 사용자 메뉴). BrandMark·UserProfile 사용 |
-| NavItem | 사이드바 1차 메뉴 | `../patterns/NavItem/` | `/guide/patterns/nav-item` | [NavItem.md](components/NavItem.md) | 초안 | Figma Patterns. 사이드바 1차 메뉴. `state` `active` → `aria-current` |
+| NavItem | 사이드바 1차 메뉴 | `../patterns/NavItem/` | `/guide/patterns/nav-item` | [NavItem.md](components/NavItem.md) | 초안 | Figma Patterns. 사이드바 1차 메뉴. `selected` → `aria-current` |
 | SectionLabel | 사이드바 그룹 제목 | `../patterns/SectionLabel/` | `/guide/patterns/section-label` | [SectionLabel.md](components/SectionLabel.md) | 초안 | Figma Patterns. 사이드바 그룹 제목 |
 | QuickItem | 사이드바 최근 빠른 대화 | `../patterns/QuickItem/` | `/guide/patterns/quick-item` | [QuickItem.md](components/QuickItem.md) | 초안 | Figma Patterns. 사이드바 최근 빠른 대화 항목 |
 | WorkItem | 사이드바 진행 중 업무 | `../patterns/WorkItem/` | `/guide/patterns/work-item` | [WorkItem.md](components/WorkItem.md) | 초안 | Figma Patterns. 사이드바 진행 중인 업무 항목. StatusDot 사용 |
@@ -96,7 +96,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | QuickPrompt | 빠른 프롬프트 버튼 | `../patterns/QuickPrompt/` | `/guide/patterns/quick-prompt` | [QuickPrompt.md](components/QuickPrompt.md) | 초안 | Figma Patterns. 새 업무 화면의 빠른 프롬프트 버튼 |
 | PromptCard | 누르면 추천 프롬프트 실행 | `../patterns/PromptCard/` | `/guide/patterns/prompt-card` | [PromptCard.md](components/PromptCard.md) | 초안 | Figma Patterns. 새 업무 시작 화면의 추천 프롬프트 카드 (2열, 간격 12) |
 | WorkCard | 업무 하나 요약 + 이어서 진행 | `../patterns/WorkCard/` | `/guide/patterns/work-card` | [WorkCard.md](components/WorkCard.md) | 초안 | Figma Patterns. 업무 카드(고객·업무명, 상태·날짜, 이어서 진행 버튼). 내부에서 Card 사용 |
-| InteractiveCard | 결과 중 하나를 고르는 카드 | `../patterns/InteractiveCard/` | `/guide/patterns/interactive-card` | [InteractiveCard.md](components/InteractiveCard.md) | 초안 | Figma Patterns. 선택형 결과 카드(설계안 등). `state` `active` → 선택됨 |
+| InteractiveCard | 결과 중 하나를 고르는 카드 | `../patterns/InteractiveCard/` | `/guide/patterns/interactive-card` | [InteractiveCard.md](components/InteractiveCard.md) | 초안 | Figma Patterns. 선택형 결과 카드(설계안 등). `selected` → 선택됨 |
 | EvidenceCard | AI 판단 근거 + 펼치기 | `../patterns/EvidenceCard/` | `/guide/patterns/evidence-card` | [EvidenceCard.md](components/EvidenceCard.md) | 초안 | Figma Patterns. AI 판단 근거 카드(근거 문장 + 펼치기). 내부에서 Collapsible 사용 |
 | PriorityCard | 브리핑 우선순위 할 일 | `../patterns/PriorityCard/` | `/guide/patterns/priority-card` | [PriorityCard.md](components/PriorityCard.md) | 초안 | Figma Patterns. 브리핑 우선순위 카드(순번 + 할 일 + 바로가기). CountBadge·LinkButton 사용 |
 | SuggestionHeader | AI 제안 카드의 머리 | `../patterns/SuggestionHeader/` | `/guide/patterns/suggestion-header` | [SuggestionHeader.md](components/SuggestionHeader.md) | 초안 | Figma Patterns. AI 제안 카드 머리(브랜드 아이콘 + 질문 + AI 제안 배지) |

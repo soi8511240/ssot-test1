@@ -48,14 +48,14 @@
   }
 
   /* ---------- shape ---------- */
-  /* capsule: 높이 24, 좌우 8, 끝까지 둥긂 */
-  &.shapeCapsule {
+  /* round: 높이 24, 좌우 8, 끝까지 둥긂 */
+  &.shapeRound {
     height: 24px;
     padding: 0 var(--spacing-8);
     border-radius: var(--radius-full);
   }
-  /* box: 높이 20, 좌우 6, 모서리 4 */
-  &.shapeBox {
+  /* square: 높이 20, 좌우 6, 모서리 4 */
+  &.shapeSquare {
     height: 20px;
     padding: 0 var(--spacing-6);
     border-radius: var(--radius-2xs);

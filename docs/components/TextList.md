@@ -12,7 +12,7 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 
 | 방법 | 구성 |
 | --- | --- |
-| 배열 | `items={["…", { content: "…", type: "decimal" }]}` |
+| 배열 | `items={["…", { content: "…", markerType: "decimal" }]}` |
 | JSX | `<TextList.Item>…</TextList.Item>`를 자식으로 나열 |
 
 ## Props
@@ -21,8 +21,7 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `type` | `dot`(•) · `star`(★) · `square`(■) · `decimal`(1.) · `circled`(①) | `dot` | 목록 전체 마커 |
-| `markerType` | `type`과 같음 | | `type`의 별칭. 둘 다 있으면 `type` 우선. **`type`을 씁니다** |
+| `markerType` | `dot`(•) · `star`(★) · `square`(■) · `decimal`(1.) · `circled`(①) | `dot` | 목록 전체 마커 |
 | `start` | `number` | `1` | `decimal`·`circled`의 시작 번호 |
 | `size` | `sm`(14px) · `md`(16px) · `lg`(18px) | `md` | 글자·마커 크기 |
 | `gap` | `number`(px) · `string`(CSS 길이) | `8px` | 항목 사이 세로 간격 |
@@ -37,28 +36,28 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 | Props | 값 | 설명 |
 | --- | --- | --- |
 | `content` (`TextList.Item`은 `children`) | `ReactNode` | 필수. 항목 내용 |
-| `type` · `markerType` | 위 마커 값 | 이 항목만 마커 바꾸기 (`type` 우선) |
-| `marker` | `ReactNode` | 마커를 직접 지정 (예: `"→"`). 있으면 `type` 계산 무시 |
+| `markerType` | 위 마커 값 | 이 항목만 마커 바꾸기 |
+| `marker` | `ReactNode` | 마커를 직접 지정 (예: `"→"`). 있으면 `markerType` 계산 무시 |
 | `number` | `number` | `decimal`·`circled`의 번호를 강제 지정 |
 | `id` | `string \| number` | React key (없으면 순서 번호) |
 
-- 문자열·ReactNode 항목은 목록 전체 `type`을 따릅니다.
+- 문자열·ReactNode 항목은 목록 전체 `markerType`을 따릅니다.
 - 번호는 `start + 목록 안 순서`로 정해집니다. 중간 항목의 마커 모양이 달라도 순서는 그대로 셉니다.
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
-| 기호 목록 | `type="dot"`(기본) · `star` · `square` | 가입 시 유의 사항 |
-| 번호 목록 | `type="decimal"` + `start` | 청약 절차 1. 2. 3. |
-| 원 번호 | `type="circled"` | 보장 내용 ①②③ |
+| 기호 목록 | `markerType="dot"`(기본) · `star` · `square` | 가입 시 유의 사항 |
+| 번호 목록 | `markerType="decimal"` + `start` | 청약 절차 1. 2. 3. |
+| 원 번호 | `markerType="circled"` | 보장 내용 ①②③ |
 | 크기 | `size="sm"` · `lg` | 표 아래 작은 안내 문구 |
-| 항목별 마커 | `items` 객체의 `type`·`marker`·`number` | 안내 중 한 줄만 화살표(→) |
+| 항목별 마커 | `items` 객체의 `markerType`·`marker`·`number` | 안내 중 한 줄만 화살표(→) |
 | JSX 항목 | `TextList.Item` | 항목 안에 강조 글자가 섞일 때 |
 
 ```tsx
 <TextList
-  type="decimal"
+  markerType="decimal"
   items={[
     "피보험자 정보를 입력합니다.",
     "담보를 선택합니다.",
@@ -83,12 +82,11 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 
 ## 하면 안 되는 것
 
-- `className`으로 글자 크기·색·마커 모양 바꾸기 → `size`·`type`·`marker`를 씁니다.
+- `className`으로 글자 크기·색·마커 모양 바꾸기 → `size`·`markerType`·`marker`를 씁니다.
     - 허용: `className="mt-4"`, 폭(`max-w-*`) 같은 배치
 - `gap`에 간격 토큰 밖의 값(`10`, `12` 등) 쓰기
 - 자식에 `<li>`를 직접 넣기 → `TextList.Item`을 씁니다. (`TextList.Item`이 아닌 자식은 항목 내용으로 들어가 `<li>` 안에 `<li>`가 생김)
 - `TextList.Item`을 `TextList` 밖에서 쓰기 → 아무것도 그리지 않습니다.
-- 한 목록에서 `type` 대신 `markerType`, 항목 객체에서 `type`·`markerType`을 섞어 쓰기 → `type`으로 통일합니다.
 
 ## 알려진 제약
 

@@ -193,13 +193,13 @@ TextField.displayName = "TextField";
 
 const textFieldGroupVariants = cva(styles.group, {
   variants: {
-    type: {
-      default: styles.typeDefault,
-      btnType: styles.typeBtnType,
+    variant: {
+      default: styles.variantDefault,
+      attached: styles.variantAttached,
     },
   },
   defaultVariants: {
-    type: "default",
+    variant: "default",
   },
 });
 
@@ -208,14 +208,14 @@ type TextFieldGroupProps = React.ComponentProps<"div"> &
 
 function TextFieldGroup({
   className,
-  type = "default",
+  variant = "default",
   ...props
 }: TextFieldGroupProps) {
   return (
     <div
       data-slot="input-group"
       role="group"
-      className={cn(textFieldGroupVariants({ type }), className)}
+      className={cn(textFieldGroupVariants({ variant }), className)}
       {...props}
     />
   );

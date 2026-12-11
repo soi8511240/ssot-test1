@@ -14,7 +14,7 @@ const selectTriggerVariants = cva(styles.trigger, {
   variants: {
     // 화살표를 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능 유지)
     variant: {
-      btnType: styles.variantBtnType,
+      attached: styles.variantAttached,
     },
   },
 });

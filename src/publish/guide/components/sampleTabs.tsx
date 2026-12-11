@@ -14,12 +14,11 @@ import {
   GuideSampleTabs,
   PlaygroundCheckboxControl,
   PlaygroundRadioControl,
-  PlaygroundSwitchControl,
   type GuidePlaygroundControl,
 } from "@/publish/guide/GuidePlayground";
 import { useGuideEventLog } from "@/publish/guide/useGuideEventLog";
 
-type TabsVariant = "default" | "btn";
+type TabsVariant = "default" | "line" | "button";
 type TabsSize = "default" | "sm";
 type TabsOrientation = "horizontal" | "vertical";
 type TabsActivationMode = "automatic" | "manual";
@@ -36,7 +35,6 @@ const TAB_VALUES = PLAYGROUND_TABS.map((tab) => tab.value);
 function buildTabsPlaygroundCode({
   variant,
   size,
-  isLineType,
   orientation,
   activationMode,
   activeValue,
@@ -44,19 +42,17 @@ function buildTabsPlaygroundCode({
 }: {
   variant: TabsVariant;
   size: TabsSize;
-  isLineType: boolean;
   orientation: TabsOrientation;
   activationMode: TabsActivationMode;
   activeValue: string;
   disabledValues: string[];
 }) {
-  const isDefaultVariant = variant === "default";
+  const isDefaultVariant = variant !== "button";
   const props = [
     "value={value}",
     "onValueChange={setValue}",
     variant !== "default" ? `variant="${variant}"` : "",
     isDefaultVariant && size === "sm" ? 'size="sm"' : "",
-    isDefaultVariant && isLineType ? 'type="line"' : "",
     orientation !== "horizontal" ? `orientation="${orientation}"` : "",
     activationMode !== "automatic" ? `activationMode="${activationMode}"` : "",
     'className="gap-4"',
@@ -91,7 +87,6 @@ ${contents}
 function TabsPlayground() {
   const [variant, setVariant] = useState<TabsVariant>("default");
   const [size, setSize] = useState<TabsSize>("default");
-  const [isLineType, setIsLineType] = useState(false);
   const [orientation, setOrientation] =
     useState<TabsOrientation>("horizontal");
   const [activationMode, setActivationMode] =
@@ -100,7 +95,7 @@ function TabsPlayground() {
   const [disabledValues, setDisabledValues] = useState<string[]>([]);
   const { eventLogs, addEventLog, clearEventLogs } = useGuideEventLog();
 
-  const isDefaultVariant = variant === "default";
+  const isDefaultVariant = variant !== "button";
 
   const handleChangeTabsValue = (nextValue: string) => {
     setActiveValue(nextValue);
@@ -110,7 +105,6 @@ function TabsPlayground() {
   const handleClickReset = () => {
     setVariant("default");
     setSize("default");
-    setIsLineType(false);
     setOrientation("horizontal");
     setActivationMode("automatic");
     setActiveValue("tab1");
@@ -121,13 +115,13 @@ function TabsPlayground() {
   const controls: GuidePlaygroundControl[] = [
     {
       name: "variant",
-      type: '"default" | "btn"',
-      description: "밑줄형 / 버튼형 탭",
+      type: '"default" | "line" | "button"',
+      description: "밑줄형 / 밑줄형 + 목록 아래 전체 구분선 / 버튼형 탭",
       control: (
         <PlaygroundRadioControl
           label="variant"
           value={variant}
-          options={["default", "btn"]}
+          options={["default", "line", "button"]}
           onValueChange={(next) => setVariant(next as TabsVariant)}
         />
       ),
@@ -135,26 +129,13 @@ function TabsPlayground() {
     {
       name: "size",
       type: '"sm"',
-      description: '작은 글자 크기 (variant="default"에서만 적용)',
+      description: '작은 글자 크기 (variant="default"·"line"에서만 적용)',
       control: (
         <PlaygroundRadioControl
           label="size"
           value={size}
           options={[{ value: "default", label: "기본" }, "sm"]}
           onValueChange={(next) => setSize(next as TabsSize)}
-          disabled={!isDefaultVariant}
-        />
-      ),
-    },
-    {
-      name: "type",
-      type: '"line"',
-      description: '탭 목록 아래 전체 구분선 (variant="default"에서만 적용)',
-      control: (
-        <PlaygroundSwitchControl
-          label="type line"
-          checked={isDefaultVariant && isLineType}
-          onCheckedChange={setIsLineType}
           disabled={!isDefaultVariant}
         />
       ),
@@ -222,7 +203,6 @@ function TabsPlayground() {
       code={buildTabsPlaygroundCode({
         variant,
         size,
-        isLineType,
         orientation,
         activationMode,
         activeValue,
@@ -233,7 +213,6 @@ function TabsPlayground() {
       state={{
         variant,
         size: isDefaultVariant && size === "sm" ? "sm" : "(기본)",
-        type: isDefaultVariant && isLineType ? "line" : "(없음)",
         orientation,
         activationMode,
         value: activeValue,
@@ -247,7 +226,6 @@ function TabsPlayground() {
         onValueChange={handleChangeTabsValue}
         variant={variant}
         size={isDefaultVariant && size === "sm" ? "sm" : undefined}
-        type={isDefaultVariant && isLineType ? "line" : undefined}
         orientation={orientation}
         activationMode={activationMode}
         className="gap-4"
@@ -402,7 +380,7 @@ function SampleTabsPage() {
             title="Horizontal · variant: default · size: sm · type: line"
             description="line 타입과 작은 사이즈를 함께 적용한 가로 탭 예시입니다."
             code={`
-  <Tabs defaultValue="tab1" size="sm" type="line">
+  <Tabs defaultValue="tab1" size="sm" variant="line">
     <TabsList>
       <TabsTrigger value="tab1">Tab 1</TabsTrigger>
       <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -411,7 +389,7 @@ function SampleTabsPage() {
   </Tabs>
           `}
           >
-            <Tabs defaultValue="tab1" size="sm" type="line">
+            <Tabs defaultValue="tab1" size="sm" variant="line">
               <TabsList>
                 <TabsTrigger value="tab1">Tab 1</TabsTrigger>
                 <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -436,10 +414,10 @@ function SampleTabsPage() {
           </GuideBox>
 
           <GuideBox
-            title="Horizontal · variant: btn"
+            title="Horizontal · variant: button"
             description="아이콘과 카운트를 포함한 버튼형 탭 메뉴 샘플입니다."
             code={`
-  <Tabs defaultValue="tab1" variant="btn">
+  <Tabs defaultValue="tab1" variant="button">
     <TabsList>
       <TabsTrigger value="tab1">
         <Icon name="waiting-on" className="icon" />
@@ -450,7 +428,7 @@ function SampleTabsPage() {
   </Tabs>
           `}
           >
-            <Tabs defaultValue="tab1" variant="btn">
+            <Tabs defaultValue="tab1" variant="button">
               <TabsList>
                 <TabsTrigger value="tab1">
                   <Icon name="waiting-on" className="icon" />
@@ -475,17 +453,17 @@ function SampleTabsPage() {
               </TabsList>
               <TabsContent value="tab1">
                 <div className="rounded-xs bg-bg-canvas">
-                  Horizontal / btn · Tab 1 내용
+                  Horizontal / button · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
                 <div className="rounded-xs bg-bg-canvas">
-                  Horizontal / btn · Tab 2 내용
+                  Horizontal / button · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
                 <div className="rounded-xs bg-bg-canvas">
-                  Horizontal / btn · Tab 3 내용
+                  Horizontal / button · Tab 3 내용
                 </div>
               </TabsContent>
             </Tabs>
@@ -536,14 +514,14 @@ function SampleTabsPage() {
           </GuideBox>
 
           <GuideBox
-            title="Vertical · variant: btn"
+            title="Vertical · variant: button"
             description="세로 방향과 버튼형 variant를 함께 적용한 구성입니다."
             code={`
   <Tabs
     defaultValue="tab1"
     orientation="vertical"
     className="flex-row gap-6"
-    variant="btn"
+    variant="button"
   >
     <TabsList>
       <TabsTrigger value="tab1">Tab 1</TabsTrigger>
@@ -556,7 +534,7 @@ function SampleTabsPage() {
               defaultValue="tab1"
               orientation="vertical"
               className="flex-row gap-6"
-              variant="btn"
+              variant="button"
             >
               <TabsList>
                 <TabsTrigger value="tab1">Tab 1</TabsTrigger>
@@ -565,17 +543,17 @@ function SampleTabsPage() {
               </TabsList>
               <TabsContent value="tab1">
                 <div className="rounded-xs bg-bg-canvas w-64">
-                  Vertical / btn · Tab 1 내용
+                  Vertical / button · Tab 1 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab2">
                 <div className="rounded-xs bg-bg-canvas w-64">
-                  Vertical / btn · Tab 2 내용
+                  Vertical / button · Tab 2 내용
                 </div>
               </TabsContent>
               <TabsContent value="tab3">
                 <div className="rounded-xs bg-bg-canvas w-64">
-                  Vertical / btn · Tab 3 내용
+                  Vertical / button · Tab 3 내용
                 </div>
               </TabsContent>
             </Tabs>

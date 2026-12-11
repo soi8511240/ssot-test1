@@ -23,11 +23,6 @@ export type TextListItem =
        */
       markerType?: TextListMarkerType;
       /**
-       * 항목 객체에만 적용되는 마커 타입 별칭
-       * (`markerType`과 동일)
-       */
-      type?: TextListMarkerType;
-      /**
        * 마커를 직접 지정(예: "A)", "• Custom", "—" 등).
        * `marker`가 있으면 `markerType`/`decimal` 계산은 무시합니다.
        */
@@ -43,7 +38,6 @@ export interface TextListItemElementProps {
   id?: React.Key;
   children: React.ReactNode;
   markerType?: TextListMarkerType;
-  type?: TextListMarkerType;
   marker?: React.ReactNode;
   number?: number;
 }
@@ -52,15 +46,10 @@ export interface TextListProps {
   items?: TextListItem[];
   children?: React.ReactNode;
   /**
-   * 기본 마커 타입 (권장: `type`)
+   * 기본 마커 타입 (기본 `dot`)
    * 항목 객체(`items[]`)에 `markerType`이 있으면 그 값을 우선 사용합니다.
    */
   markerType?: TextListMarkerType;
-  /**
-   * 기본 마커 타입
-   * (사용자 요구사항에 맞춘 별칭)
-   */
-  type?: TextListMarkerType;
   /** `decimal` / `circled`의 시작 번호(기본 1) */
   start?: number;
   /** 폰트/마커 크기 */
@@ -103,13 +92,12 @@ const TextListImpl = ({
   items,
   children,
   markerType,
-  type,
   start = 1,
   size = "md",
   gap,
   className,
 }: TextListProps) => {
-  const effectiveMarkerType = type ?? markerType ?? "dot";
+  const effectiveMarkerType = markerType ?? "dot";
 
   const childrenItems = React.useMemo(() => {
     if (!children) return [] as TextListItem[];
@@ -127,7 +115,6 @@ const TextListImpl = ({
           id: p.id,
           content: p.children,
           markerType: p.markerType,
-          type: p.type,
           marker: p.marker,
           number: p.number,
         });
@@ -135,7 +122,7 @@ const TextListImpl = ({
       }
 
       // `TextList.Item`이 아닌 자식도 있으면(예: 문자열/일반 ReactNode)
-      // 기본 type을 적용하는 content로 취급합니다.
+      // 기본 markerType을 적용하는 content로 취급합니다.
       acc.push(child);
     });
 
@@ -174,7 +161,7 @@ const TextListImpl = ({
 
         if (isItemObject(item)) {
           const itemEffectiveMarkerType =
-            item.type ?? item.markerType ?? effectiveMarkerType;
+            item.markerType ?? effectiveMarkerType;
           const n = item.number ?? start + index;
 
           let markerNode = item.marker;

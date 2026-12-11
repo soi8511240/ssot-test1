@@ -46,7 +46,7 @@ function buildTextListPlaygroundCode({
 }) {
   const isNumbered = markerType === "decimal" || markerType === "circled";
   const props = [
-    markerType !== "dot" ? `type="${markerType}"` : "",
+    markerType !== "dot" ? `markerType="${markerType}"` : "",
     size !== "md" ? `size="${size}"` : "",
     gap !== DEFAULT_GAP ? `gap={${gap}}` : "",
     isNumbered && start !== DEFAULT_START ? `start={${start}}` : "",
@@ -82,12 +82,12 @@ function TextListPlayground() {
 
   const controls: GuidePlaygroundControl[] = [
     {
-      name: "type",
+      name: "markerType",
       type: MARKER_TYPES.map((item) => `"${item}"`).join(" | "),
-      description: "기본 마커 모양 (markerType과 같은 역할, type 권장)",
+      description: "기본 마커 모양",
       control: (
         <PlaygroundRadioControl
-          label="type"
+          label="markerType"
           value={markerType}
           options={MARKER_TYPES}
           onValueChange={(next) => setMarkerType(next as TextListMarkerType)}
@@ -123,7 +123,7 @@ function TextListPlayground() {
     {
       name: "start",
       type: "number",
-      description: '시작 번호 (type="decimal" · "circled"에서만 적용)',
+      description: '시작 번호 (markerType="decimal" · "circled"에서만 적용)',
       control: (
         <PlaygroundRadioControl
           label="start"
@@ -158,7 +158,7 @@ function TextListPlayground() {
         items,
       })}
       controls={controls}
-      controlsNote="항목별 마커 덮어쓰기(items[] 객체의 type·marker·number)와 TextList.Item 합성은 Samples 탭에서 확인하세요. TextList는 사용자 조작 이벤트가 없어 이벤트 로그를 표시하지 않습니다."
+      controlsNote="항목별 마커 덮어쓰기(items[] 객체의 markerType·marker·number)와 TextList.Item 합성은 Samples 탭에서 확인하세요. TextList는 사용자 조작 이벤트가 없어 이벤트 로그를 표시하지 않습니다."
       state={{
         type: markerType,
         size,
@@ -170,7 +170,7 @@ function TextListPlayground() {
     >
       <div className="w-full max-w-md">
         <TextList
-          type={markerType}
+          markerType={markerType}
           size={size}
           gap={gap === DEFAULT_GAP ? undefined : Number(gap)}
           start={Number(start)}
@@ -188,7 +188,7 @@ function SampleTextListPage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<TextListPlayground />}>
           <p className="text-muted-foreground mb-6 max-w-2xl text-sm">
-            마커(•, ★, ■, 1.2.3., ①…) 타입을 `type`/`items[]` 조합으로 바꾸면서,
+            마커(•, ★, ■, 1.2.3., ①…) 타입을 `markerType`/`items[]` 조합으로 바꾸면서,
             `size`, `gap`, `start`까지 한 번에 제어할 수 있는 리스트
             컴포넌트입니다.
           </p>
@@ -197,7 +197,7 @@ function SampleTextListPage() {
             description="dot(기본) + sm/lg 비교, decimal 시작 번호 변경 예시입니다."
             code={`
 <TextList
-  type="dot"
+  markerType="dot"
   size="sm"
   gap={12}
   start={1}
@@ -205,7 +205,7 @@ function SampleTextListPage() {
 />
 
 <TextList
-  type="decimal"
+  markerType="decimal"
   size="md"
   gap={8}
   start={3}
@@ -219,7 +219,7 @@ function SampleTextListPage() {
                   dot · sm · gap=12
                 </div>
                 <TextList
-                  type="dot"
+                  markerType="dot"
                   size="sm"
                   gap={12}
                   start={1}
@@ -232,7 +232,7 @@ function SampleTextListPage() {
                   decimal · start=3
                 </div>
                 <TextList
-                  type="decimal"
+                  markerType="decimal"
                   size="md"
                   gap={8}
                   start={3}
@@ -247,26 +247,26 @@ function SampleTextListPage() {
             description="항목 객체를 섞어서, 리스트 내부에서 마커 타입을 다르게 적용할 수 있습니다."
             code={`
 <TextList
-  type="dot"
+  markerType="dot"
   size="md"
   gap={10}
   items={[
     "기본 dot 항목",
-    { content: "decimal 항목", type: "decimal" },
-    { content: "circled 항목", type: "circled" },
+    { content: "decimal 항목", markerType: "decimal" },
+    { content: "circled 항목", markerType: "circled" },
     { content: "커스텀 마커", marker: "→" },
   ]}
 />
           `}
           >
             <TextList
-              type="dot"
+              markerType="dot"
               size="md"
               gap={10}
               items={[
                 "기본 dot 항목",
-                { content: "decimal 항목", type: "decimal" },
-                { content: "circled 항목", type: "circled" },
+                { content: "decimal 항목", markerType: "decimal" },
+                { content: "circled 항목", markerType: "circled" },
                 { content: "커스텀 마커", marker: "→" },
               ]}
             />
@@ -274,26 +274,26 @@ function SampleTextListPage() {
 
           <GuideBox
             title="합성 패턴 케이스 (기본+문자열+override+marker)"
-            description="리스트 전체 기본 `type`이 있어도, 특정 항목은 `items[]` 객체로 override하고, `marker`가 있으면 타입 계산을 무시합니다. 또한 `number`로 decimal/circled 표시 숫자를 강제할 수 있습니다."
+            description="리스트 전체 기본 `markerType`이 있어도, 특정 항목은 `items[]` 객체로 override하고, `marker`가 있으면 타입 계산을 무시합니다. 또한 `number`로 decimal/circled 표시 숫자를 강제할 수 있습니다."
             code={`
 <TextList
-  type="circled"
+  markerType="circled"
   size="md"
   gap={10}
   start={1}
   items={[
     "기본 circled(문자열 항목)",
-    { content: "decimal로 override (number 강제)", type: "decimal", number: 4 },
-    "문자열 항목은 기본 type 유지",
+    { content: "decimal로 override (number 강제)", markerType: "decimal", number: 4 },
+    "문자열 항목은 기본 markerType 유지",
     { content: "marker 직접 지정(타입 무시)", marker: "◆" },
-    { content: "square override", type: "square" },
+    { content: "square override", markerType: "square" },
     { content: <span>ReactNode 항목</span>, markerType: "star" },
   ]}
 />
           `}
           >
             <TextList
-              type="circled"
+              markerType="circled"
               size="md"
               gap={10}
               start={1}
@@ -301,12 +301,12 @@ function SampleTextListPage() {
                 "기본 circled(문자열 항목)",
                 {
                   content: "decimal로 override (number 강제)",
-                  type: "decimal",
+                  markerType: "decimal",
                   number: 4,
                 },
-                "문자열 항목은 기본 type 유지",
+                "문자열 항목은 기본 markerType 유지",
                 { content: "marker 직접 지정(타입 무시)", marker: "◆" },
-                { content: "square override", type: "square" },
+                { content: "square override", markerType: "square" },
                 { content: <span>ReactNode 항목</span>, markerType: "star" },
               ]}
             />
@@ -316,26 +316,26 @@ function SampleTextListPage() {
             title="JSX 합성 패턴: TextList.Item"
             description="배열 대신 `TextList.Item`을 중첩하는 형태입니다. 각 Item에 `type/marker/number`를 붙여 항목별로 마커를 제어할 수 있습니다."
             code={`
-<TextList type="circled" size="md" gap={10} start={1}>
+<TextList markerType="circled" size="md" gap={10} start={1}>
   <TextList.Item>기본 circled</TextList.Item>
-  <TextList.Item type="decimal" number={4}>
+  <TextList.Item markerType="decimal" number={4}>
     decimal override (number=4)
   </TextList.Item>
   <TextList.Item marker="◆">marker 직접 지정</TextList.Item>
-  <TextList.Item type="square">square override</TextList.Item>
+  <TextList.Item markerType="square">square override</TextList.Item>
   <TextList.Item markerType="star">
     <span>ReactNode 항목</span>
   </TextList.Item>
 </TextList>
           `}
           >
-            <TextList type="circled" size="md" gap={10} start={1}>
+            <TextList markerType="circled" size="md" gap={10} start={1}>
               <TextList.Item>기본 circled</TextList.Item>
-              <TextList.Item type="decimal" number={4}>
+              <TextList.Item markerType="decimal" number={4}>
                 decimal override (number=4)
               </TextList.Item>
               <TextList.Item marker="◆">marker 직접 지정</TextList.Item>
-              <TextList.Item type="square">square override</TextList.Item>
+              <TextList.Item markerType="square">square override</TextList.Item>
               <TextList.Item markerType="star">
                 <span>ReactNode 항목</span>
               </TextList.Item>
@@ -352,7 +352,7 @@ function SampleTextListPage() {
                   star · lg
                 </div>
                 <TextList
-                  type="star"
+                  markerType="star"
                   size="lg"
                   gap={10}
                   items={["중요 1", "중요 2", "중요 3"]}
@@ -363,7 +363,7 @@ function SampleTextListPage() {
                   square · lg
                 </div>
                 <TextList
-                  type="square"
+                  markerType="square"
                   size="lg"
                   gap={10}
                   items={["항목 A", "항목 B", "항목 C"]}

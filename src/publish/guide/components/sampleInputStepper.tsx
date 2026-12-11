@@ -272,7 +272,7 @@ function InputStepperPlayground() {
         isInvalid,
       })}
       controls={controls}
-      controlsNote="inputGroupType(btnType)은 테두리 없는 버튼형 묶음용이라 docs/components/InputStepper.md의 '쓸 수 있는 형태'에 없어 넣지 않았습니다. className·inputGroupClassName은 배치용이라 Controls에 넣지 않았습니다."
+      controlsNote="inputGroupVariant(attached)은 테두리 없는 버튼형 묶음용이라 docs/components/InputStepper.md의 '쓸 수 있는 형태'에 없어 넣지 않았습니다. className·inputGroupClassName은 배치용이라 Controls에 넣지 않았습니다."
       state={{
         mode,
         stepperVariant,

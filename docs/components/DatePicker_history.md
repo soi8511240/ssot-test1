@@ -9,3 +9,4 @@
 | 2026-12-03 | 글자: 트리거 16 Bold. 달력 오늘 날짜 굵기 600→700 | Figma `input/date` 글자 대조, 굵기 3단계(사용자 결정) | 46adaa5 | soi8511240 |
 | 2026-12-04 | `DatePicker`에 `label` Prop 추가(상자 안 왼쪽 레이블, 너비 80). 형태 표에 Figma 기본형 추가, 글자·접근성 안내 수정. `DateRangePicker`는 그대로 | Figma(Design-test) `input/date` 기본형이 상자 안 왼쪽 레이블이라 Input `label`과 같이 맞추기로 함(사용자 결정) | 8dc2cfa | soi8511240 |
 | 2026-12-07 | Figma DatePicker(2008:1704)에 맞춰 트리거 높이 32·모서리 6·글자 14 Regular, 상태 색 다시 정함. `invalid` Prop 추가(세 컴포넌트), 기본 `formatString` `yyyy.MM.dd`→`yyyy-MM-dd`·기본 placeholder `YYYY-MM-DD`, 리셋 아이콘 `cross-circle`. btnType 달력 칸 32. 달력 팝업 모양은 그대로 | Figma 디자인 시스템 대조, Figma `state` → 코드 규칙(`docs/component_token.md` 7.1)(사용자 결정) | 7056bdb | soi8511240 |
+| 2026-12-11 | `variant` `btnType` → `attached` (8.2 `attached` 토큰) | `docs/component_token.md` 수정안 반영(사용자 결정, 2026-12-11) | 미커밋 | soi8511240 |

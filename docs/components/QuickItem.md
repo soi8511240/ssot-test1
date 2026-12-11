@@ -12,7 +12,7 @@ import { QuickItem } from "@/components/patterns";
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | 대화 제목 (Figma `label`). 넘치면 한 줄 말줄임 |
-| `active` | `boolean` | `false` | 현재 열린 대화 (Figma `state=active`) → `aria-current="page"` |
+| `selected` | `boolean` | `false` | 현재 열린 대화 (Figma `state=active`) → `aria-current="page"` |
 | `asChild` | `boolean` | `false` | 자식 요소(링크)에 모양을 입힘 |
 | `type` | `button` · `submit` · `reset` | **`button`** | `asChild`일 때는 붙지 않음 |
 | 그 외 | `onClick` 등 `<button>` 속성 | | 그대로 전달 |
@@ -23,7 +23,7 @@ import { QuickItem } from "@/components/patterns";
 | --- | --- | --- |
 | default | 없음 | — |
 | hover | `--color-bg-subtle` | `:hover` |
-| active | `--color-bg-brand-subtle` | `[aria-current="page"]` |
+| selected | `--color-bg-brand-subtle` | `[aria-current="page"]` |
 
 - 높이 40(`--spacing-40`, 맞는 크기 토큰이 없어 간격 토큰 사용), 좌우 12, 모서리 12, 글자 `label/md-regular` `--color-text-primary`.
 - Figma 폭 264는 `width: 100%`로 바꿨습니다. 넘치는 글자는 말줄임(Figma에는 없음, 가정).

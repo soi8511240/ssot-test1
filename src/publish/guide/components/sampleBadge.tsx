@@ -10,7 +10,7 @@ import {
 } from "@/publish/guide/GuidePlayground";
 
 type BadgeTone = "ai" | "neutral" | "brand" | "danger" | "warning" | "success";
-type BadgeShape = "capsule" | "box";
+type BadgeShape = "round" | "square";
 
 const TONE_OPTIONS: BadgeTone[] = [
   "ai",
@@ -20,7 +20,7 @@ const TONE_OPTIONS: BadgeTone[] = [
   "warning",
   "success",
 ];
-const SHAPE_OPTIONS: BadgeShape[] = ["capsule", "box"];
+const SHAPE_OPTIONS: BadgeShape[] = ["round", "square"];
 const DEFAULT_LABEL = "빠른 대화";
 
 /** tone별 예시 글자 */
@@ -36,7 +36,7 @@ const TONE_LABEL: Record<BadgeTone, string> = {
 function buildPlaygroundCode(tone: BadgeTone, shape: BadgeShape, label: string) {
   const props = [
     tone !== "neutral" ? `tone="${tone}"` : "",
-    shape !== "capsule" ? `shape="${shape}"` : "",
+    shape !== "round" ? `shape="${shape}"` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -46,7 +46,7 @@ function buildPlaygroundCode(tone: BadgeTone, shape: BadgeShape, label: string) 
 /** Badge Playground (이 페이지에서만 사용) */
 function BadgePlayground() {
   const [tone, setTone] = useState<BadgeTone>("neutral");
-  const [shape, setShape] = useState<BadgeShape>("capsule");
+  const [shape, setShape] = useState<BadgeShape>("round");
   const [label, setLabel] = useState(DEFAULT_LABEL);
 
   return (
@@ -69,8 +69,8 @@ function BadgePlayground() {
         },
         {
           name: "shape",
-          type: '"capsule" | "box"',
-          description: "capsule 높이 24 / box 높이 20 (docs/component_token.md 6장)",
+          type: '"round" | "square"',
+          description: "round 높이 24 / square 높이 20 (docs/component_token.md 6장)",
           control: (
             <PlaygroundRadioControl
               label="shape"
@@ -96,7 +96,7 @@ function BadgePlayground() {
       state={{ tone, shape }}
       onReset={() => {
         setTone("neutral");
-        setShape("capsule");
+        setShape("round");
         setLabel(DEFAULT_LABEL);
       }}
     >
@@ -114,8 +114,8 @@ function SampleBadgePage() {
       <div className="guide-content">
         <GuideSampleTabs playground={<BadgePlayground />}>
           <GuideBox
-            title="tone (shape=capsule)"
-            description="ai(AI에서 온 것) · neutral(대화 유형 등 중립 분류) · brand(AI 제안 강조) · danger · warning · success(데이터 상태). 기본 외형은 capsule(높이 24)입니다."
+            title="tone (shape=round)"
+            description="ai(AI에서 온 것) · neutral(대화 유형 등 중립 분류) · brand(AI 제안 강조) · danger · warning · success(데이터 상태). 기본 외형은 round(높이 24)입니다."
             code={`<Badge tone="ai">AI 요약</Badge>
 <Badge>빠른 대화</Badge>
 <Badge tone="brand">AI 제안</Badge>
@@ -133,18 +133,18 @@ function SampleBadgePage() {
           </GuideBox>
 
           <GuideBox
-            title="tone (shape=box)"
-            description="표 셀 안처럼 촘촘한 곳은 box(높이 20, 모서리 4)를 씁니다."
-            code={`<Badge tone="ai" shape="box">AI 요약</Badge>
-<Badge shape="box">빠른 대화</Badge>
-<Badge tone="brand" shape="box">AI 제안</Badge>
-<Badge tone="danger" shape="box">실패</Badge>
-<Badge tone="warning" shape="box">대기</Badge>
-<Badge tone="success" shape="box">완료</Badge>`}
+            title="tone (shape=square)"
+            description="표 셀 안처럼 촘촘한 곳은 square(높이 20, 모서리 4)를 씁니다."
+            code={`<Badge tone="ai" shape="square">AI 요약</Badge>
+<Badge shape="square">빠른 대화</Badge>
+<Badge tone="brand" shape="square">AI 제안</Badge>
+<Badge tone="danger" shape="square">실패</Badge>
+<Badge tone="warning" shape="square">대기</Badge>
+<Badge tone="success" shape="square">완료</Badge>`}
           >
             <div className="flex flex-wrap items-center gap-2">
               {TONE_OPTIONS.map((tone) => (
-                <Badge key={tone} tone={tone} shape="box">
+                <Badge key={tone} tone={tone} shape="square">
                   {TONE_LABEL[tone]}
                 </Badge>
               ))}

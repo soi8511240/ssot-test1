@@ -1,0 +1,7 @@
+# docs/components/NavItem.md 변경 기록 (`docs/components/NavItem_history.md`)
+
+> `docs/components/NavItem.md`의 수정 기록입니다. 새 기록은 아래 표에 한 줄씩 추가합니다. 관련 커밋·작성자 기재 규칙은 `AGENTS.md` 5장을 따릅니다.
+
+| 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
+| --- | --- | --- | --- | --- |
+| 2026-12-11 | Prop `active` → `selected` (`aria-current="page"`는 그대로) | `docs/component_token.md` 수정안 반영(사용자 결정, 2026-12-11) | 미커밋 | soi8511240 |

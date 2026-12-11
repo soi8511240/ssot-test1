@@ -31,7 +31,7 @@
     color: var(--color-text-placeholder);
   }
 
-  &:not([data-variant="btnType"]) {
+  &:not([data-variant="attached"]) {
     /* focused: 키보드 포커스 · 달력 열림 */
     &:focus-visible,
     &[data-state="open"] {
@@ -105,8 +105,8 @@
   }
 }
 
-/* btnType: 달력을 32×32 별도 칸으로 (Figma에 없음, 기존 기능 유지) */
-.triggerBtnType {
+/* attached: 달력을 32×32 별도 칸으로 (Figma에 없음, 기존 기능 유지) */
+.triggerAttached {
   border-color: transparent;
   background-color: transparent;
   padding-inline: 0;

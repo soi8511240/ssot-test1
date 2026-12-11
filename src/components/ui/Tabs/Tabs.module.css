@@ -11,17 +11,17 @@
 }
 
 /*
- * variant·type·size 스타일은 TabsList·TabsTrigger 자신의 data 속성(Tabs에서 Context로 전달)에 겁니다.
+ * variant·size 스타일은 TabsList·TabsTrigger 자신의 data 속성(Tabs에서 Context로 전달)에 겁니다.
  * `.tabs.variantDefault .tabsTrigger` 같은 자손 선택자를 쓰면
  * Tabs 안에 다른 Tabs를 넣었을 때 바깥 Tabs의 스타일이 안쪽에도 적용됩니다.
  */
 
-/* variant: default */
-.tabsList[data-variant="default"] {
+/* variant: default · line (line은 목록 아래 전체 구분선을 더함) */
+.tabsList:is([data-variant="default"], [data-variant="line"]) {
   gap: 24px;
 
-  /* type: line */
-  &[data-type="line"] {
+  /* variant: line */
+  &[data-variant="line"] {
     position: relative;
     &:after {
       content: "";
@@ -36,7 +36,7 @@
   }
 }
 
-.tabsTrigger[data-variant="default"] {
+.tabsTrigger:is([data-variant="default"], [data-variant="line"]) {
   position: relative;
   color: var(--color-text-tertiary);
   font-size: 20px;
@@ -76,12 +76,12 @@
   }
 }
 
-/* variant: btn */
-.tabsList[data-variant="btn"] {
+/* variant: button */
+.tabsList[data-variant="button"] {
   gap: 8px;
 }
 
-.tabsTrigger[data-variant="btn"] {
+.tabsTrigger[data-variant="button"] {
   position: relative;
   color: var(--color-text-tertiary);
   font-size: 16px;

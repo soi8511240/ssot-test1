@@ -264,7 +264,7 @@ function CustomerList() {
         </div>
 
         <div className="overflow-x-auto">
-          <Table type="vertical" aria-label="설계 고객 목록" className="whitespace-nowrap">
+          <Table orientation="vertical" aria-label="설계 고객 목록" className="whitespace-nowrap">
             <TableHeader>
               <TableRow>
                 {TABLE_COLUMNS.map((column) => (
@@ -290,7 +290,7 @@ function CustomerList() {
                       <TableCell className="text-right">{toWon(customer.monthlyPremium)}</TableCell>
                       <TableCell>{toDisplayDate(customer.planDate)}</TableCell>
                       <TableCell>
-                        <Badge tone={status.tone} shape="box">
+                        <Badge tone={status.tone} shape="square">
                           {status.label}
                         </Badge>
                       </TableCell>

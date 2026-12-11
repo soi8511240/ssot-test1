@@ -13,7 +13,7 @@ type WorkspaceTabProps = React.ComponentProps<"button"> & {
   /** tab: 문서 아이콘 + 글자 + 닫기 / add: + 버튼 (aria-label 기본 "새 탭 추가") */
   variant?: WorkspaceTabVariant;
   /** 선택된 탭 (Figma state=active) → aria-selected. tab에만 씁니다. */
-  active?: boolean;
+  selected?: boolean;
   /** 닫기(RemoveButton)를 눌렀을 때. 없으면 닫기 버튼을 그리지 않습니다. tab에만 씁니다. */
   onRemove?: React.MouseEventHandler<HTMLButtonElement>;
   /** 닫기 버튼의 aria-label. 예: "홍길동 설계 A 탭 닫기" */
@@ -23,7 +23,7 @@ type WorkspaceTabProps = React.ComponentProps<"button"> & {
 function WorkspaceTab({
   className,
   variant = "tab",
-  active = false,
+  selected = false,
   onRemove,
   removeLabel = "탭 닫기",
   type = "button",
@@ -50,12 +50,12 @@ function WorkspaceTab({
     <div
       data-slot="workspace-tab"
       data-variant="tab"
-      data-active={active ? true : undefined}
+      data-selected={selected ? true : undefined}
       className={cn(styles.tab, className)}
     >
       <button
         role="tab"
-        aria-selected={active}
+        aria-selected={selected}
         className={styles.tabButton}
         type={type}
         {...props}

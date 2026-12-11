@@ -12,7 +12,7 @@ type CanvasHeaderProps = Omit<
 > & {
   /** 캔버스 제목 (Figma title) */
   title: string;
-  /** 제목 옆 유형 배지 글자 (Badge tone="brand" shape="box") */
+  /** 제목 옆 유형 배지 글자 (Badge tone="brand" shape="square") */
   badge?: string;
   /** 오른쪽 액션 영역. Figma 기본은 `<PanelControls />`. 필요하면 IconToggle·IconButton·HeaderSwitch를 앞에 둡니다. */
   actions?: React.ReactNode;
@@ -34,7 +34,7 @@ function CanvasHeader({
       <div className={styles.titleWrap}>
         <h2 className={styles.title}>{title}</h2>
         {badge ? (
-          <Badge tone="brand" shape="box">
+          <Badge tone="brand" shape="square">
             {badge}
           </Badge>
         ) : null}

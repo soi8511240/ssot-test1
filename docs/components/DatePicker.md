@@ -24,7 +24,7 @@ import {
 | --- | --- | --- | --- |
 | `value` / `onValueChange` | `Date \| null` (기간은 `DateRange \| null`, `DateRange` = `{ from, to }`) | — | 제어형 (값은 부모 `useState`). 값이 없을 때는 `null`을 넘깁니다. `undefined`를 넘기면 비제어형으로 바뀌어 이전 값이 남습니다 |
 | `defaultValue` | 위와 같음 | — | 처음 값 (비제어형) |
-| `variant` | `default` · `btnType` | `default` | `btnType`은 달력 아이콘을 32×32 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능 유지) |
+| `variant` | `default` · `attached` | `default` | `attached`은 달력 아이콘을 32×32 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능 유지) |
 | `invalid` | `boolean` | `false` | 오류 상태 (Figma `state=error`). 트리거에 `aria-invalid`가 붙음. 두 칸형은 두 칸 모두 적용 |
 | `disabled` | `boolean` | `false` | 사용할 수 없는 상태 (Figma `state=disabled`) |
 | `readOnly` | `boolean` | `false` | 읽기전용 (Figma `state=readonly`). 값은 보이지만 달력이 열리지 않음(포커스는 됨). 트리거에 `data-readonly`, 리셋 숨김. 두 칸형은 두 칸 모두 적용. 트리거가 일반 버튼이라 `aria-readonly`는 붙이지 않음(아래 접근성) |
@@ -89,17 +89,17 @@ import {
 | readonly | `--color-bg-subtle` | `--color-border-strong` | primary | `--color-icon-subtle` |
 
 - hover 모양은 Figma에 없어 두지 않습니다.
-- `btnType`은 달력 칸(32×32)에 테두리·상태 색이 표시됩니다.
+- `attached`은 달력 칸(32×32)에 테두리·상태 색이 표시됩니다.
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
-| 기본 (Figma) · 버튼형 | `DatePicker` / `variant="btnType"` | 보험 시작일 |
+| 기본 (Figma) · 버튼형 | `DatePicker` / `variant="attached"` | 보험 시작일 |
 | 왼쪽 레이블 | `DatePicker label="…"` | 보험 시작일 |
 | 상태 | `defaultValue`(filled), `invalid`, `disabled`, `readOnly` | 시작일 오류 |
-| 읽기전용 | `readOnly` (기본·`btnType` 모두) | 이미 확정된 계약일 표시 |
-| 지우기 | `resetEnabled` (기본·`btnType` 모두) | 선택 사항인 날짜 |
+| 읽기전용 | `readOnly` (기본·`attached` 모두) | 이미 확정된 계약일 표시 |
+| 지우기 | `resetEnabled` (기본·`attached` 모두) | 선택 사항인 날짜 |
 | 제어형 | `value` + `onValueChange` | 계산에 쓰는 날짜 |
 | 고를 수 있는 날 제한 | `calendarProps={{ disabled: … }}` (이전·이후·구간·주말·특정 날) | 오늘 이후만 시작일로 |
 | 다른 형식 | `formatString="yyyy년 MM월 dd일"` | 출력용 화면 |

@@ -42,7 +42,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | --- | --- | --- | --- |
 | `label` | `ReactNode` | 없음 | 상자 안 **왼쪽** 레이블 (Figma에 없음, 기존 기능 유지). 너비 80, `aria-labelledby`로 트리거 이름이 됨 |
 | `invalid` | `boolean` | Root 값 | 오류 상태. 생략하면 `Select`의 `invalid`를 따름 |
-| `variant` | `btnType` | 없음 | 화살표를 32×32 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능 유지) |
+| `variant` | `attached` | 없음 | 화살표를 32×32 별도 칸으로 분리한 모양 (Figma에 없음, 기존 기능 유지) |
 | `id` | `string` | | `<label htmlFor>` 연결용 |
 
 - `SelectValue`: `placeholder`. `SelectItem`: `value`(필수), `disabled`. `SelectContent`: 기본 `position="popper"`, 아래쪽 왼쪽 정렬.
@@ -103,7 +103,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | readonly | `--color-bg-subtle` | `--color-border-strong` | primary | `--color-icon-subtle` |
 
 - hover 모양은 Figma에 없어 두지 않습니다.
-- `btnType`은 화살표 칸(32×32)에 테두리·상태 색이 표시됩니다.
+- `attached`은 화살표 칸(32×32)에 테두리·상태 색이 표시됩니다.
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
@@ -117,7 +117,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | 여러 개 선택 | `SelectMultiple` | 담보 종류 여러 개 |
 | 한 줄 폼 | `SelectSimple label="…" options={…}` | 검색 조건: 설계 상태 |
 | 그룹 · 구분선 | `SelectGroup` + `SelectLabel` + `SelectSeparator` | 진행 상태 / 보관 상태 |
-| 버튼형 | `SelectTrigger variant="btnType"` (화살표 칸 32×32) | |
+| 버튼형 | `SelectTrigger variant="attached"` (화살표 칸 32×32) | |
 
 ```tsx
 const STATUS_OPTIONS: SelectOption[] = [

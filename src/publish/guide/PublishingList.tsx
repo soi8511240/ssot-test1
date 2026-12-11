@@ -13,7 +13,7 @@ import {
 
 export default function PublishingList() {
   return (
-    <Table variant="sub" type="vertical">
+    <Table variant="sub" orientation="vertical">
       <TableHeader>
         <TableRow>
           <TableHead className="w-[40%]">페이지</TableHead>
@@ -40,7 +40,7 @@ export default function PublishingList() {
             <TableCell className="text-center">
               <Badge
                 tone={page.status === "완료" ? "success" : "neutral"}
-                shape="box"
+                shape="square"
               >
                 {page.status}
               </Badge>

@@ -11,7 +11,7 @@ type NavItemProps = React.ComponentProps<"button"> & {
   /** 글자 앞 아이콘 (22px). 예: "comment" */
   icon: IconName;
   /** 현재 화면의 메뉴 (Figma state=active) → aria-current="page" */
-  active?: boolean;
+  selected?: boolean;
   /** 자식 요소(예: 링크)에 NavItem 모양을 입힘. 아이콘은 자식 안 글자 앞에 붙습니다. */
   asChild?: boolean;
 };
@@ -19,7 +19,7 @@ type NavItemProps = React.ComponentProps<"button"> & {
 function NavItem({
   className,
   icon,
-  active = false,
+  selected = false,
   asChild = false,
   type,
   children,
@@ -30,7 +30,7 @@ function NavItem({
   return (
     <Comp
       data-slot="nav-item"
-      aria-current={active ? "page" : undefined}
+      aria-current={selected ? "page" : undefined}
       className={cn(styles.navItem, className)}
       // asChild(링크 등)일 때는 type을 붙이지 않습니다.
       type={asChild ? type : (type ?? "button")}

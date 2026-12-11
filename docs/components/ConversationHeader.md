@@ -28,7 +28,7 @@ import { HeaderSwitch } from "@/components/patterns/ConversationHeader/Conversat
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `title` | `string` | — (필수) | 대화 제목 (Figma `title`). `<h2>`로 그림, 넘치면 말줄임 |
-| `badge` | `string` | — | 제목 옆 유형 배지 글자 (`Badge` tone=brand, shape=box) |
+| `badge` | `string` | — | 제목 옆 유형 배지 글자 (`Badge` tone=brand, shape=square) |
 | `leading` | `ReactNode` | — | 제목 앞 요소. Figma 기본은 사이드바 `IconButton`(md) |
 | `actions` | `ReactNode` | — | 오른쪽 액션(간격 8). Figma 기본은 `IconToggle` + `CapsuleButton` + `HeaderSwitch` |
 | 그 외 | `<header>` 속성 | | 그대로 전달. `children`은 받지 않습니다 |

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import styles from "./DatePicker.module.css";
 
-type DatePickerVariant = "default" | "btnType";
+type DatePickerVariant = "default" | "attached";
 
 type DatePickerProps = Omit<
   React.ComponentPropsWithoutRef<"button">,
@@ -209,7 +209,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             aria-invalid={invalid ? true : ariaInvalid}
             className={cn(
               styles.trigger,
-              variant === "btnType" && styles.triggerBtnType,
+              variant === "attached" && styles.triggerAttached,
               className,
             )}
             disabled={disabled}
@@ -241,7 +241,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                 </span>
               ) : null}
 
-              {variant === "btnType" ? (
+              {variant === "attached" ? (
                 <span className={styles.triggerIconBtn}>
                   <Icon name="calendar" size="xs" aria-hidden className={styles.triggerIcon} />
                 </span>
@@ -414,14 +414,14 @@ const DateRangePicker = React.forwardRef<
             aria-invalid={invalid ? true : ariaInvalid}
             className={cn(
               styles.trigger,
-              variant === "btnType" && styles.triggerBtnType,
+              variant === "attached" && styles.triggerAttached,
               className,
             )}
             disabled={disabled}
             {...props}
           >
             <span className={styles.triggerText}>{displayValue}</span>
-            {variant === "btnType" ? (
+            {variant === "attached" ? (
               <span className={styles.triggerIconBtn}>
                 <Icon name="calendar" size="xs" aria-hidden className={styles.triggerIcon} />
               </span>

@@ -14,11 +14,11 @@ import { Badge } from "@/components/ui";
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `tone` | `ai` · `neutral` · `brand` · `danger` · `warning` · `success` | `neutral` | 의미 색 (`docs/component_token.md` 3장) |
-| `shape` | `capsule`(높이 24) · `box`(20) | `capsule` | 외형 (`docs/component_token.md` 6장) |
+| `shape` | `round`(높이 24) · `square`(20) | `round` | 외형 (`docs/component_token.md` 6장) |
 | `children` | 글자 | — | 배지 글자 (Figma `label`) |
 | 그 외 | `title`, `aria-*` 등 `<span>` 속성 | | 그대로 전달 |
 
-- 기본 `tone`은 Figma 기본값(`ai`)이 아니라 `docs/component_token.md` 9.2 기본값(`neutral` + `capsule`)을 따릅니다.
+- 기본 `tone`은 Figma 기본값(`ai`)이 아니라 `docs/component_token.md` 9.2 기본값(`neutral` + `round`)을 따릅니다.
 
 ## 모양
 
@@ -33,8 +33,8 @@ import { Badge } from "@/components/ui";
 
 | shape | 높이 | 좌우 여백 | 모서리 | 쓰는 곳 |
 | --- | --- | --- | --- | --- |
-| `capsule` | 24 | 8 | `--radius-full` | 기본 |
-| `box` | 20 | 6 | 4 (`--radius-2xs`) | 표 셀 안 등 촘촘한 곳 |
+| `round` | 24 | 8 | `--radius-full` | 기본 |
+| `square` | 20 | 6 | 4 (`--radius-2xs`) | 표 셀 안 등 촘촘한 곳 |
 
 - 글자는 `label/sm-regular`(13·400). 안에 아이콘을 넣으면 글자 색을 따르고 간격 4가 붙습니다.
 

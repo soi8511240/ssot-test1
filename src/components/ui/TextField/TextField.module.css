@@ -174,7 +174,7 @@
 }
 
 /* 기본: TextField와 같은 테두리·상태 */
-.typeDefault {
+.variantDefault {
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   background-color: var(--color-bg-canvas);
@@ -204,7 +204,7 @@
 }
 
 /* 테두리 없는 분리형 (Figma에 없음, 기존 기능 유지) */
-.typeBtnType {
+.variantAttached {
   border: 0;
   background-color: transparent;
 

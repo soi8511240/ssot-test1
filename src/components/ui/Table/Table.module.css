@@ -44,7 +44,7 @@
     }
   }
 
-  &.typeHorizontal {
+  &.orientationHorizontal {
     .tableHead {
       text-align: left;
     }
@@ -57,7 +57,7 @@
 
     /* 바깥 테두리와 겹치지 않도록 마지막 행의 아래 선은 없앰 */
     .tableBody tr:last-child,
-    &.typeHorizontal tr:last-child {
+    &.orientationHorizontal tr:last-child {
       .tableHead,
       .tableCell {
         border-bottom: none;
@@ -85,9 +85,9 @@
 }
 
 /* 칸 정렬 (TableHead · TableCell의 align Prop)
-   typeHorizontal 머리글의 왼쪽 정렬보다 뒤에 두어 우선합니다. */
-.tableContainer.typeHorizontal,
-.tableContainer.typeVertical {
+   orientationHorizontal 머리글의 왼쪽 정렬보다 뒤에 두어 우선합니다. */
+.tableContainer.orientationHorizontal,
+.tableContainer.orientationVertical {
   tr {
     .alignLeft {
       text-align: left;

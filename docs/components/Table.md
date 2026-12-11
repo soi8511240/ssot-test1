@@ -16,7 +16,7 @@ import {
 | Props (`Table`) | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `variant` | `default` · `sub` | `default` | 모양. `default`: Figma TableCell 모양(칸 높이 44, 칸 아래 선만, 세로선 없음) + 바깥 테두리·둥근 모서리 / `sub`: Figma에 없는 기존 모양(바깥 테두리 없음, 진한 회색 머리글, 칸 높이 40, 세로선) |
-| `type` | `horizontal` · `vertical` | `horizontal` | 머리글 위치. `horizontal`: 행 안에 `TableHead`(왼쪽 정렬) / `vertical`: 위쪽 `TableHeader` 한 줄 |
+| `orientation` | `horizontal` · `vertical` | `horizontal` | 머리글 위치. `horizontal`: 행 안에 `TableHead`(왼쪽 정렬) / `vertical`: 위쪽 `TableHeader` 한 줄 |
 | 그 외 | `aria-label`, `id` 등 `<table>` 속성 | | `<table>`에 전달 (`className`은 바깥 `<div>`에 붙음) |
 
 | 조각 | 태그 | 설명 |
@@ -66,17 +66,17 @@ Figma는 칸 하나(`TableCell`)를 `type`으로 나누지만, 코드는 새 컴
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
-| 조회 목록 | `type="vertical"` + `TableHeader` + `TableBody` | 설계 고객 목록 |
-| 상세 정보 | `type="horizontal"`, 행마다 `TableHead` + `TableCell` 쌍 | 피보험자 상세 정보 |
+| 조회 목록 | `orientation="vertical"` + `TableHeader` + `TableBody` | 설계 고객 목록 |
+| 상세 정보 | `orientation="horizontal"`, 행마다 `TableHead` + `TableCell` 쌍 | 피보험자 상세 정보 |
 | 입력 폼 | `horizontal`·`vertical` + `colgroup`으로 머리글 폭 고정 + 칸 안에 `TextField` | 피보험자 정보 입력 |
-| 서브 목록 | `variant="sub" type="vertical"` (+ 첫 열 `Checkbox`) | 담보 선택 목록 |
+| 서브 목록 | `variant="sub" orientation="vertical"` (+ 첫 열 `Checkbox`) | 담보 선택 목록 |
 | 칸 정렬 | `TableHead`·`TableCell`에 `align="left"` · `"center"` · `"right"` | 보험료(금액)는 `right` |
 | 굵은 칸 | `<TableCell strong>` | 합계 보험료 |
 | 가로 스크롤 | `<div className="overflow-x-auto">` 안에 `Table`(`className="whitespace-nowrap"`) | 열이 많은 목록 (`/publish/customer/list`) |
 | 데이터 없음 | `TableBody` 안 한 행, `<TableCell colSpan={열 수}>` 안에 `EmptyState` | 조회 0건 (`docs/components/EmptyState.md`) |
 
 ```tsx
-<Table type="vertical" aria-label="설계 고객 목록">
+<Table orientation="vertical" aria-label="설계 고객 목록">
   <TableHeader>
     <TableRow>
       {columns.map((column) => (

@@ -16,7 +16,7 @@ import { WorkspaceTabList } from "@/components/patterns/WorkspaceTab/WorkspaceTa
 | --- | --- | --- | --- |
 | `variant` | `tab` · `add` | `tab` | Figma `type`. HTML `type`과 겹치지 않도록 `variant`로 씁니다 |
 | `children` | `ReactNode` | — | 탭 글자 (Figma `label`). `tab`에만 |
-| `active` | `boolean` | `false` | 선택된 탭 (Figma `state=active`) → `aria-selected`. `tab`에만 |
+| `selected` | `boolean` | `false` | 선택된 탭 (Figma `state=active`) → `aria-selected`. `tab`에만 |
 | `onRemove` | `MouseEventHandler` | — | 닫기(`RemoveButton`)를 눌렀을 때. 없으면 닫기 버튼을 그리지 않음 |
 | `removeLabel` | `string` | `"탭 닫기"` | 닫기 버튼 `aria-label`. "홍길동 설계 A 탭 닫기"처럼 탭 이름을 넣습니다 |
 | `aria-label` | `string` | `add`: `"새 탭 추가"` | |
@@ -34,7 +34,7 @@ Export 타입: `WorkspaceTabProps`, `WorkspaceTabListProps`, `WorkspaceTabVarian
 | --- | --- | --- | --- | --- |
 | tab default | `--color-bg-subtle` | 없음 | document 20 `--color-icon-default` | `label/md-regular` |
 | tab hover | `--color-bg-neutral` | 없음 | 〃 | 〃 |
-| tab active | `--color-bg-canvas` | `--color-border-brand` + `--shadow-brand` | `--color-icon-brand` | `label/md-strong` |
+| tab selected | `--color-bg-canvas` | `--color-border-brand` + `--shadow-brand` | `--color-icon-brand` | `label/md-strong` |
 | add default | `--color-bg-subtle` | — | add 20 `--color-icon-default` | — |
 | add hover | `--color-bg-neutral` | — | 〃 | — |
 

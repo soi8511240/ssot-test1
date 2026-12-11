@@ -13,7 +13,7 @@ import { NavItem } from "@/components/patterns";
 | --- | --- | --- | --- |
 | `icon` | 아이콘 이름 (`Icon`의 `name`) | — (필수) | 글자 앞 아이콘 22px. 예: `comment` |
 | `children` | `ReactNode` | — | 메뉴 글자 (Figma `label`) |
-| `active` | `boolean` | `false` | 현재 메뉴 (Figma `state=active`) → `aria-current="page"` |
+| `selected` | `boolean` | `false` | 현재 메뉴 (Figma `state=active`) → `aria-current="page"` |
 | `asChild` | `boolean` | `false` | 자식 요소(링크)에 모양을 입힘. 아이콘은 링크 안 글자 앞에 붙습니다 |
 | `type` | `button` · `submit` · `reset` | **`button`** | `asChild`일 때는 붙지 않음 |
 | 그 외 | `onClick` 등 `<button>` 속성 | | 그대로 전달 |
@@ -24,7 +24,7 @@ import { NavItem } from "@/components/patterns";
 | --- | --- | --- |
 | default | 없음 | — |
 | hover | `--color-bg-subtle` | `:hover` |
-| active | `--color-bg-brand-subtle` | `[aria-current="page"]` |
+| selected | `--color-bg-brand-subtle` | `[aria-current="page"]` |
 
 - 높이 44(`--size-control-lg`), 좌우 12, 간격 8, 모서리 12(`--radius-md`), 글자 `label/lg-regular` `--color-text-primary`, 아이콘 22 `--color-icon-primary`.
 - Figma 폭 264는 고정하지 않고 `width: 100%`로 부모(사이드바) 폭을 따릅니다.
@@ -36,7 +36,7 @@ import { NavItem } from "@/components/patterns";
 ## 접근성
 
 - 메뉴 묶음은 `<nav aria-label="…">`로 감쌉니다.
-- 현재 메뉴는 `active`로 표시합니다 (`aria-current="page"`). 색만 바꾸지 않습니다.
+- 현재 메뉴는 `selected`로 표시합니다 (`aria-current="page"`). 색만 바꾸지 않습니다.
 - 페이지 이동은 `<NavItem asChild icon="…"><Link to="…">…</Link></NavItem>`로 링크 의미를 유지합니다.
 - 포커스 표시는 안쪽 2px 선(`outline-offset: -2px`)이라 사이드바 스크롤 영역에서 잘리지 않습니다.
 

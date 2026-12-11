@@ -79,7 +79,7 @@
   }
 
   /* 분리형: 화살표를 32×32 별도 칸으로 (Figma에 없음, 기존 기능 유지) */
-  &.variantBtnType {
+  &.variantAttached {
     padding-right: 0;
     border-color: transparent;
     &:focus-visible,

@@ -13,7 +13,7 @@ type ConversationHeaderProps = Omit<
 > & {
   /** 대화 제목 (Figma title) */
   title: string;
-  /** 제목 옆 유형 배지 글자 (Badge tone="brand" shape="box"). 예: "AI 비서" */
+  /** 제목 옆 유형 배지 글자 (Badge tone="brand" shape="square"). 예: "AI 비서" */
   badge?: string;
   /** 제목 앞 요소. Figma 기본은 `<IconButton icon="sidebar-left" size="md" />` */
   leading?: React.ReactNode;
@@ -40,7 +40,7 @@ function ConversationHeader({
         <div className={styles.titleWrap}>
           <h2 className={styles.title}>{title}</h2>
           {badge ? (
-            <Badge tone="brand" shape="box">
+            <Badge tone="brand" shape="square">
               {badge}
             </Badge>
           ) : null}

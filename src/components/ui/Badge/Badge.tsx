@@ -15,15 +15,15 @@ const badgeVariants = cva(styles.badge, {
       warning: styles.toneWarning,
       success: styles.toneSuccess,
     },
-    // capsule 높이 24 / box 높이 20
+    // round 높이 24 / square 높이 20
     shape: {
-      capsule: styles.shapeCapsule,
-      box: styles.shapeBox,
+      round: styles.shapeRound,
+      square: styles.shapeSquare,
     },
   },
   defaultVariants: {
     tone: "neutral",
-    shape: "capsule",
+    shape: "round",
   },
 });
 
@@ -41,7 +41,7 @@ type BadgeProps = React.ComponentProps<"span"> & {
 function Badge({
   className,
   tone = "neutral",
-  shape = "capsule",
+  shape = "round",
   ...props
 }: BadgeProps) {
   return (

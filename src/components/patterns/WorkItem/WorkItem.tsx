@@ -20,7 +20,7 @@ type WorkItemProps = Omit<React.ComponentProps<"button">, "title"> & {
   /** 상태 점의 대체 텍스트. 캡션에 상태가 글자로 있으면 비워 둡니다(장식). */
   statusLabel?: string;
   /** 현재 열린 업무 (Figma state=active) → aria-current="page" */
-  active?: boolean;
+  selected?: boolean;
   /** 자식 요소(예: 내용 없는 링크 `<a href>`)에 WorkItem 모양과 내용을 입힘 */
   asChild?: boolean;
 };
@@ -31,7 +31,7 @@ function WorkItem({
   caption,
   status = "active",
   statusLabel,
-  active = false,
+  selected = false,
   asChild = false,
   type,
   children,
@@ -42,7 +42,7 @@ function WorkItem({
   return (
     <Comp
       data-slot="work-item"
-      aria-current={active ? "page" : undefined}
+      aria-current={selected ? "page" : undefined}
       className={cn(styles.workItem, className)}
       // asChild(링크 등)일 때는 type을 붙이지 않습니다.
       type={asChild ? type : (type ?? "button")}

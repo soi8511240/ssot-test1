@@ -75,7 +75,7 @@ function buildPlaygroundCode(
   strong: boolean,
 ) {
   const variantProp = variant !== "default" ? ` variant="${variant}"` : "";
-  const typeProp = ` type="${tableType}"`;
+  const typeProp = ` orientation="${tableType}"`;
   const headProps = align ? ` align="${align}"` : "";
   const cellProps = `${align ? ` align="${align}"` : ""}${strong ? " strong" : ""}`;
 
@@ -153,13 +153,13 @@ function TablePlayground() {
       ),
     },
     {
-      name: "type",
+      name: "orientation",
       type: '"horizontal" | "vertical"',
       description:
         "horizontal: 행마다 TableHead(왼쪽 제목) + TableCell / vertical: TableHeader(위쪽 제목) + 데이터 행",
       control: (
         <PlaygroundRadioControl
-          label="type"
+          label="orientation"
           value={tableType}
           options={["horizontal", "vertical"]}
           onValueChange={(next) => setTableType(next as TableType)}
@@ -203,7 +203,7 @@ function TablePlayground() {
       onReset={handleClickReset}
     >
       {tableType === "horizontal" ? (
-        <Table variant={variant} type="horizontal">
+        <Table variant={variant} orientation="horizontal">
           <TableCaption>사용자 상세 정보</TableCaption>
           <colgroup>
             <col className="w-30" />
@@ -221,7 +221,7 @@ function TablePlayground() {
           </TableBody>
         </Table>
       ) : (
-        <Table variant={variant} type="vertical">
+        <Table variant={variant} orientation="vertical">
           <TableCaption>사용자 목록</TableCaption>
           <TableHeader>
             <TableRow>
@@ -258,7 +258,7 @@ function SampleTablePage() {
           <GuideBox
             title="칸 종류 (Figma TableCell)"
             description="Figma TableCell type → 코드: header = TableHead(연한 배경, 13·500), body = TableCell(14·400), body-strong = TableCell strong(14·700). align은 left · center · right. 칸 높이 44, 좌우 여백 20, 아래 선만 있습니다."
-            code={`<Table type="vertical" aria-label="칸 종류">
+            code={`<Table orientation="vertical" aria-label="칸 종류">
   <TableHeader>
     <TableRow>
       <TableHead scope="col" align="left">헤더</TableHead>
@@ -280,7 +280,7 @@ function SampleTablePage() {
   </TableBody>
 </Table>`}
           >
-            <Table type="vertical" aria-label="칸 종류">
+            <Table orientation="vertical" aria-label="칸 종류">
               <TableHeader>
                 <TableRow>
                   {ALIGN_OPTIONS.map((cellAlign) => (
@@ -313,7 +313,7 @@ function SampleTablePage() {
             title="Horizontal Table"
             description="가로형 테이블입니다. 각 행이 레코드를 나타냅니다."
             code={`
-  <Table type="horizontal">
+  <Table orientation="horizontal">
     <TableCaption>A list of users in horizontal layout.</TableCaption>
     <TableBody>
       {sampleData.map((user) => (
@@ -333,7 +333,7 @@ function SampleTablePage() {
             `}
           >
             <ScrollArea className="rounded-sm bg-bg-canvas border rounded-lg">
-              <Table type="horizontal">
+              <Table orientation="horizontal">
                 <TableCaption>A list of users in horizontal layout.</TableCaption>
                 <TableBody>
                   {sampleData.map((user) => (
@@ -357,7 +357,7 @@ function SampleTablePage() {
             title="Horizontal Table"
             description="가로형 입력폼 테이블입니다. 각 행이 레코드를 나타냅니다."
             code={`
-  <Table type="horizontal">
+  <Table orientation="horizontal">
     <TableCaption>A list of users in horizontal layout.</TableCaption>
      <colgroup>
         <col className="w-30" />
@@ -380,7 +380,7 @@ function SampleTablePage() {
   </Table>
             `}
           >
-            <Table type="horizontal">
+            <Table orientation="horizontal">
               <TableCaption>A list of users in horizontal layout.</TableCaption>
               <colgroup>
                 <col className="w-30" />
@@ -407,7 +407,7 @@ function SampleTablePage() {
             title="Vertical Table"
             description="세로형 테이블입니다."
             code={`
-  <Table type="vertical">
+  <Table orientation="vertical">
     <TableCaption>A list of users.</TableCaption>
     <TableHeader>
       <TableRow>
@@ -430,7 +430,7 @@ function SampleTablePage() {
   </Table>
             `}
           >
-            <Table type="vertical">
+            <Table orientation="vertical">
               <TableCaption>A list of users.</TableCaption>
               <TableHeader>
                 <TableRow>
@@ -456,7 +456,7 @@ function SampleTablePage() {
             title="Vertical Table"
             description="세로형 입력폼 테이블입니다."
             code={`
-  <Table type="vertical">
+  <Table orientation="vertical">
     <TableCaption>A list of users.</TableCaption>
     <colgroup>
       <col className="w-50" />
@@ -481,7 +481,7 @@ function SampleTablePage() {
   </Table>
             `}
           >
-            <Table type="vertical">
+            <Table orientation="vertical">
               <TableCaption>A list of users.</TableCaption>
               <colgroup>
                 <col className="w-50" />
@@ -510,7 +510,7 @@ function SampleTablePage() {
             title="Align"
             description="TableHead·TableCell의 align으로 칸 정렬을 정합니다(left · center · right). 지정하지 않으면 기존 정렬을 따릅니다. 금액처럼 숫자는 right를 씁니다."
             code={`
-  <Table type="vertical" aria-label="담보별 보험료">
+  <Table orientation="vertical" aria-label="담보별 보험료">
     <TableHeader>
       <TableRow>
         <TableHead scope="col" align="left">담보</TableHead>
@@ -530,7 +530,7 @@ function SampleTablePage() {
   </Table>
             `}
           >
-            <Table type="vertical" aria-label="담보별 보험료">
+            <Table orientation="vertical" aria-label="담보별 보험료">
               <TableHeader>
                 <TableRow>
                   <TableHead scope="col" align="left">
@@ -560,7 +560,7 @@ function SampleTablePage() {
             title="sub Vertical Table"
             description="테두리가 없는 서브타입 세로형 테이블입니다."
             code={`
-  <Table variant="sub" type="vertical">
+  <Table variant="sub" orientation="vertical">
     <TableCaption>A list of users in sub vertical layout.</TableCaption>
     <TableHeader>
       <TableRow>
@@ -583,7 +583,7 @@ function SampleTablePage() {
   </Table>
             `}
           >
-            <Table variant="sub" type="vertical">
+            <Table variant="sub" orientation="vertical">
               <TableCaption>A list of users in sub vertical layout.</TableCaption>
               <TableHeader>
                 <TableRow>
@@ -609,7 +609,7 @@ function SampleTablePage() {
             title="sub Vertical Table"
             description="테두리가 없는 서브타입 세로형 입력폼 테이블입니다."
             code={`
-  <Table variant="sub" type="vertical">
+  <Table variant="sub" orientation="vertical">
     <TableCaption>A list of users in sub vertical layout.</TableCaption>
     <colgroup>
       <col className="w-6" />
@@ -652,7 +652,7 @@ function SampleTablePage() {
   </Table>
             `}
           >
-            <Table variant="sub" type="vertical">
+            <Table variant="sub" orientation="vertical">
               <TableCaption>A list of users in sub vertical layout.</TableCaption>
               <colgroup>
                 <col className="w-6" />

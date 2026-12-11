@@ -10,14 +10,14 @@ const tableVariants = cva(styles.tableContainer, {
       default: styles.variantDefault,
       sub: styles.variantSub,
     },
-    type: {
-      horizontal: styles.typeHorizontal,
-      vertical: styles.typeVertical,
+    orientation: {
+      horizontal: styles.orientationHorizontal,
+      vertical: styles.orientationVertical,
     },
   },
   defaultVariants: {
     variant: "default",
-    type: "horizontal",
+    orientation: "horizontal",
   },
 });
 
@@ -27,15 +27,15 @@ type TableProps = React.ComponentProps<"table"> &
 function Table({
   className,
   variant = "default",
-  type = "horizontal",
+  orientation = "horizontal",
   ...props
 }: TableProps) {
   return (
     <div
       data-slot="table-container"
       data-variant={variant}
-      data-type={type}
-      className={cn(tableVariants({ variant, type }), className)}
+      data-orientation={orientation}
+      className={cn(tableVariants({ variant, orientation }), className)}
     >
         <table data-slot="table" className={cn(styles.table)} {...props} />
     </div>

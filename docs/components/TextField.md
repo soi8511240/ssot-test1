@@ -46,7 +46,7 @@ import {
 
 | 컴포넌트 | Props | 설명 |
 | --- | --- | --- |
-| `TextFieldGroup` | `type`: `default` · `btnType` | 묶음 전체. 테두리·상태 모양은 TextField와 같음. `btnType`은 테두리 없는 묶음(InputStepper `inputGroupType`에서 씀) |
+| `TextFieldGroup` | `variant`: `default` · `attached` | 묶음 전체. 테두리·상태 모양은 TextField와 같음. `attached`는 테두리 없는 묶음(InputStepper `inputGroupVariant`에서 씀) |
 | `TextFieldGroupAddon` | `align`: `inline-start` · `inline-end` · `block-start` · `block-end` | 붙일 위치 (앞 · 뒤 · 위 · 아래) |
 | `TextFieldGroupInput` | `TextField`와 같음 | 묶음 안의 입력창 (묶음 안에서는 `TextField` 대신 이것을 씀) |
 | `TextFieldGroupTextarea` | `<textarea>` 속성 | 묶음 안의 여러 줄 입력 (Textarea 가이드 참고) |
