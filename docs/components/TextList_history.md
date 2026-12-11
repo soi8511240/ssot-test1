@@ -4,4 +4,4 @@
 
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 | --- | --- | --- | --- | --- |
-| 2026-12-11 | 마커 Prop을 `markerType` 하나로: `type` 별칭 삭제(목록·`TextList.Item`·`items[]` 객체 모두) | `docs/component_token.md` 수정안 반영(사용자 결정, 2026-12-11) | 미커밋 | soi8511240 |
+| 2026-12-11 | 마커 Prop을 `markerType` 하나로: `type` 별칭 삭제(목록·`TextList.Item`·`items[]` 객체 모두) | `docs/component_token.md` 수정안 반영(사용자 결정, 2026-12-11) | 82c9e81 | soi8511240 |
