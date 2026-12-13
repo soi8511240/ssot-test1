@@ -1,7 +1,8 @@
 import { Icon } from "@/components/ui/Icon/Icon";
 import { ScrollArea } from "@/components/ui";
+import type { Size } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import * as React from "react";
 import styles from "./Modal.module.css";
@@ -43,30 +44,33 @@ function ModalOverlay({
   );
 }
 
+// 토큰: 공통 size에서 sm·md·lg를 고르고, alert·full은 Modal 전용 값 (docs/component_token.md 1.0)
+// size는 창 최대 폭 (Modal.md)
+type ModalSize = Extract<Size, "sm" | "md" | "lg"> | "alert" | "full";
+
 const modalContentVariants = cva(styles.modalContent, {
   variants: {
     size: {
       alert: styles.sizeAlert,
-      small: styles.sizeSmall,
-      medium: styles.sizeMedium,
-      large: styles.sizeLarge,
+      sm: styles.sizeSm,
+      md: styles.sizeMd,
+      lg: styles.sizeLg,
       full: styles.sizeFullscreen,
-    },
+    } satisfies Record<ModalSize, string>,
   },
   defaultVariants: {
-    size: "medium",
+    size: "md",
   },
 });
-
-type ModalSize = "alert" | "small" | "medium" | "large" | "full";
 
 type ModalProps = React.ComponentProps<typeof DialogPrimitive.Root>;
 type ModalTriggerProps = React.ComponentProps<typeof DialogPrimitive.Trigger>;
 type ModalPortalProps = React.ComponentProps<typeof DialogPrimitive.Portal>;
 type ModalCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>;
 type ModalOverlayProps = React.ComponentProps<typeof DialogPrimitive.Overlay>;
-type ModalContentProps = React.ComponentProps<typeof DialogPrimitive.Content> &
-  VariantProps<typeof modalContentVariants> & {
+type ModalContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & {
+    /** 창 최대 폭 (Modal.md) */
+    size?: ModalSize;
     showCloseButton?: boolean;
   };
 type ModalHeaderProps = React.ComponentProps<"div">;
@@ -78,7 +82,7 @@ type ModalDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Descrip
 function ModalContent({
   className,
   children,
-  size = "medium",
+  size = "md",
   showCloseButton = true,
   "aria-describedby": ariaDescribedby,
   ...props

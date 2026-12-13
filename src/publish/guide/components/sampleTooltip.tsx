@@ -5,6 +5,9 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  type TooltipSize,
+  type TooltipTone,
+  type TooltipVariant,
 } from "@/components/ui";
 import { GuideBox } from "@/publish/guide/GuideBox";
 import {
@@ -17,27 +20,12 @@ import {
 } from "@/publish/guide/GuidePlayground";
 import { useGuideEventLog } from "@/publish/guide/useGuideEventLog";
 
-type TooltipVariant =
-  | "default"
-  | "light"
-  | "dark"
-  | "warning"
-  | "error"
-  | "success"
-  | "info";
-type TooltipSize = "sm" | "md" | "lg";
+type TooltipToneOption = TooltipTone | "none";
 type TooltipSide = "top" | "right" | "bottom" | "left";
 type TooltipAlign = "start" | "center" | "end";
 
-const TOOLTIP_VARIANTS: TooltipVariant[] = [
-  "default",
-  "light",
-  "dark",
-  "warning",
-  "error",
-  "success",
-  "info",
-];
+const TOOLTIP_VARIANTS: TooltipVariant[] = ["default", "light", "dark"];
+const TOOLTIP_TONES: TooltipToneOption[] = ["none", "success", "warning", "danger"];
 const DEFAULT_TOOLTIP_TEXT = "이것은 툴팁입니다.";
 const DEFAULT_DELAY_DURATION = "100";
 
@@ -46,6 +34,7 @@ type TooltipPlaygroundValues = {
   isClickMode: boolean;
   delayDuration: string;
   variant: TooltipVariant;
+  tone: TooltipToneOption;
   size: TooltipSize;
   hasArrow: boolean;
   side: TooltipSide;
@@ -69,6 +58,7 @@ function buildTooltipPlaygroundCode(values: TooltipPlaygroundValues) {
 
   const contentProps = [
     values.variant !== "default" ? `variant="${values.variant}"` : "",
+    values.tone !== "none" ? `tone="${values.tone}"` : "",
     values.size !== "md" ? `size="${values.size}"` : "",
     values.hasArrow ? "arrow" : "",
     values.side !== "top" ? `side="${values.side}"` : "",
@@ -104,6 +94,7 @@ function TooltipPlayground() {
     DEFAULT_DELAY_DURATION,
   );
   const [variant, setVariant] = React.useState<TooltipVariant>("default");
+  const [tone, setTone] = React.useState<TooltipToneOption>("none");
   const [size, setSize] = React.useState<TooltipSize>("md");
   const [hasArrow, setHasArrow] = React.useState(false);
   const [side, setSide] = React.useState<TooltipSide>("top");
@@ -194,6 +185,19 @@ function TooltipPlayground() {
       ),
     },
     {
+      name: "TooltipContent tone",
+      type: TOOLTIP_TONES.filter((item) => item !== "none").map((item) => `"${item}"`).join(" | "),
+      description: "의미 색. 주면 variant 색을 덮음 (none = 안 줌)",
+      control: (
+        <PlaygroundRadioControl
+          label="TooltipContent tone"
+          value={tone}
+          options={TOOLTIP_TONES}
+          onValueChange={(next) => setTone(next as TooltipToneOption)}
+        />
+      ),
+    },
+    {
       name: "TooltipContent size",
       type: '"sm" | "md" | "lg"',
       description: "글자 크기·여백",
@@ -278,6 +282,7 @@ function TooltipPlayground() {
         isClickMode,
         delayDuration,
         variant,
+        tone,
         size,
         hasArrow,
         side,
@@ -292,6 +297,7 @@ function TooltipPlayground() {
         clickMode: isClickMode,
         delayDuration: isClickMode ? "(clickMode에서는 미사용)" : Number(delayDuration),
         variant,
+        tone: tone === "none" ? undefined : tone,
         size,
         arrow: hasArrow,
         side,
@@ -314,6 +320,7 @@ function TooltipPlayground() {
           </TooltipTrigger>
           <TooltipContent
             variant={variant}
+            tone={tone === "none" ? undefined : tone}
             size={size}
             arrow={hasArrow}
             side={side}
@@ -366,8 +373,8 @@ function SampleTooltipPage() {
           </GuideBox>
 
           <GuideBox
-            title="다양한 variant 스타일"
-            description="variant 속성을 사용하여 다양한 스타일의 툴팁을 적용할 수 있습니다."
+            title="variant·tone 스타일"
+            description="variant(default·light·dark)로 모양을, tone(success·warning·danger)으로 의미 색을 정합니다."
             code={`
 <div className="flex flex-wrap gap-4">
   <TooltipProvider>
@@ -416,7 +423,7 @@ function SampleTooltipPage() {
           에러
         </Button>
       </TooltipTrigger>
-      <TooltipContent variant="error">
+      <TooltipContent tone="danger">
         <p>에러 툴팁 스타일</p>
       </TooltipContent>
     </Tooltip>
@@ -429,7 +436,7 @@ function SampleTooltipPage() {
           성공
         </Button>
       </TooltipTrigger>
-      <TooltipContent variant="success">
+      <TooltipContent tone="success">
         <p>성공 툴팁 스타일</p>
       </TooltipContent>
     </Tooltip>
@@ -484,7 +491,7 @@ function SampleTooltipPage() {
                       에러
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent variant="error">
+                  <TooltipContent tone="danger">
                     <p>에러 툴팁 스타일</p>
                   </TooltipContent>
                 </Tooltip>
@@ -497,7 +504,7 @@ function SampleTooltipPage() {
                       성공
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent variant="success">
+                  <TooltipContent tone="success">
                     <p>성공 툴팁 스타일</p>
                   </TooltipContent>
                 </Tooltip>
@@ -883,7 +890,7 @@ function SampleTooltipPage() {
             태그 2
           </span>
         </div>
-        <button className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-2xs hover:bg-blue-600 transition-colors">
+        <button type="button" className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-2xs hover:bg-blue-600 transition-colors">
           액션 버튼
         </button>
       </div>
@@ -914,7 +921,7 @@ function SampleTooltipPage() {
                         태그 2
                       </span>
                     </div>
-                    <button className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-2xs hover:bg-blue-600 transition-colors">
+                    <button type="button" className="mt-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-2xs hover:bg-blue-600 transition-colors">
                       액션 버튼
                     </button>
                   </div>
@@ -928,7 +935,7 @@ function SampleTooltipPage() {
             description="여러 툴팁을 함께 사용할 때는 하나의 TooltipProvider로 감싸면 됩니다."
             code={`
 <TooltipProvider>
-  <div className="flex gap-4">
+  <div className="flex flex-wrap gap-4">
     <Tooltip>
       <TooltipTrigger asChild>
         <Button variant="outline">
@@ -946,7 +953,7 @@ function SampleTooltipPage() {
           두 번째 버튼
         </Button>
       </TooltipTrigger>
-      <TooltipContent variant="success">
+      <TooltipContent tone="success">
         <p>두 번째 툴팁</p>
       </TooltipContent>
     </Tooltip>
@@ -957,7 +964,7 @@ function SampleTooltipPage() {
           세 번째 버튼
         </Button>
       </TooltipTrigger>
-      <TooltipContent variant="error">
+      <TooltipContent tone="danger">
         <p>세 번째 툴팁</p>
       </TooltipContent>
     </Tooltip>
@@ -966,7 +973,7 @@ function SampleTooltipPage() {
           `}
           >
             <TooltipProvider>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4">
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button variant="outline">
@@ -984,7 +991,7 @@ function SampleTooltipPage() {
                       두 번째 버튼
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent variant="success">
+                  <TooltipContent tone="success">
                     <p>두 번째 툴팁</p>
                   </TooltipContent>
                 </Tooltip>
@@ -995,7 +1002,7 @@ function SampleTooltipPage() {
                       세 번째 버튼
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent variant="error">
+                  <TooltipContent tone="danger">
                     <p>세 번째 툴팁</p>
                   </TooltipContent>
                 </Tooltip>

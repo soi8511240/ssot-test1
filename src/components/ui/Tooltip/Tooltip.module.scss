@@ -48,25 +48,22 @@
     color: var(--color-text-inverse);
   }
 
-  &.variantWarning {
+  // tone (의미 색): variant 뒤에 두어 같이 줄 때 tone이 이김
+  &.toneWarning {
     background: var(--color-status-warning-base);
     color: var(--color-text-inverse);
   }
 
-  &.variantError {
+  &.toneDanger {
     background: var(--color-status-danger-base);
     color: var(--color-text-inverse);
   }
 
-  &.variantSuccess {
+  &.toneSuccess {
     background: var(--color-status-success-base);
     color: var(--color-text-inverse);
   }
 
-  &.variantInfo {
-    background: var(--color-bg-inverse);
-    color: var(--color-text-inverse);
-  }
 
   // Sizes
   &.sizeSm {
@@ -126,21 +123,18 @@
     fill: var(--color-bg-inverse);
   }
 
-  .variantWarning & {
+  .toneWarning & {
     fill: var(--color-status-warning-base);
   }
 
-  .variantError & {
+  .toneDanger & {
     fill: var(--color-status-danger-base);
   }
 
-  .variantSuccess & {
+  .toneSuccess & {
     fill: var(--color-status-success-base);
   }
 
-  .variantInfo & {
-    fill: var(--color-bg-inverse);
-  }
 }
 
 // Close button styles for tooltip
@@ -156,10 +150,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  line-height: 1;
   cursor: pointer;
-  color: var(--color-text-primary);
   transition: background-color 0.2s ease;
   
   &:hover {

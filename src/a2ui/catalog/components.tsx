@@ -393,7 +393,7 @@ export const A2uiModal = createComponentImplementation(ModalApi, ({ props, build
     <ModalTrigger asChild>
       <span className="contents">{renderChildRef(props.trigger, buildChild)}</span>
     </ModalTrigger>
-    <ModalContent size="small">
+    <ModalContent size="sm">
       <ModalBody>{renderChildRef(props.content, buildChild)}</ModalBody>
     </ModalContent>
   </Modal>

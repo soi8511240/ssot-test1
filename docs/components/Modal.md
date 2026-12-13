@@ -20,7 +20,7 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 | `Modal` | `open` + `onOpenChange` | `boolean` / 함수 | — | 바깥 상태로 열고 닫을 때 (트리거 없이) |
 | `Modal` | `defaultOpen` | `boolean` | `false` | 비제어형 처음 열림 |
 | `ModalTrigger` | `asChild` | `boolean` | `false` | `<Button>`을 열기 버튼으로 쓸 때 `asChild` |
-| `ModalContent` | `size` | `alert` · `small` · `medium` · `large` · `full` | `medium` | 창 최대 폭 (아래 표) |
+| `ModalContent` | `size` | `alert` · `sm` · `md` · `lg` · `full` | `md` | 창 최대 폭 (아래 표) |
 | `ModalContent` | `showCloseButton` | `boolean` | `true` | 오른쪽 위 닫기(×) 버튼. `aria-label="닫기"`가 이미 붙어 있음 |
 | `ModalContent` | `aria-describedby` | `string` | — | 넘기지 않으면 `ModalDescription`과 자동으로 연결됩니다. 창 밖의 설명과 연결할 때만 그 id를 넘깁니다 |
 | `ModalTitle` | — | | | 화면에 보이는 제목 (24px, 굵게). **없으면 화면에 안 보이는 제목 "알림"이 자동으로 붙습니다** |
@@ -32,9 +32,9 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 | `size` | 최대 폭 | 모양 |
 | --- | --- | --- |
 | `alert` | 400 | 글자 가운데 정렬, 모서리 16, 위 여백 56 |
-| `small` | 600 | 모서리 12 |
-| `medium` | 1200 | 모서리 12 (기본) |
-| `large` | 1600 | 모서리 12 |
+| `sm` | 600 | 모서리 12 |
+| `md` | 1200 | 모서리 12 (기본) |
+| `lg` | 1600 | 모서리 12 |
 | `full` | 화면 폭 − 134, 높이 화면 − 148 | 모서리 16 |
 
 - 모든 크기에서 폭은 `100% − 2rem`을 넘지 않고, 높이는 화면 − 40을 넘지 않습니다. 넘치는 내용은 `ModalBody` 안에서 스크롤됩니다.
@@ -44,21 +44,21 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
 | 알림 | `size="alert"`, `ModalHeader` 없이 `ModalBody` + `ModalFooter`(확인 1개) | "설계 내용이 저장되었습니다." — **새 화면은 `AlertDialog`를 씁니다** (기존 사용처 호환용) |
-| 확인·입력 창 | `small`·`medium`·`large` + `ModalHeader`(`ModalTitle`) + `ModalBody` + `ModalFooter`(취소 + 확인) | 피보험자 추가 입력 |
+| 확인·입력 창 | `sm`·`md`·`lg` + `ModalHeader`(`ModalTitle`) + `ModalBody` + `ModalFooter`(취소 + 확인) | 피보험자 추가 입력 |
 | 풀스크린 | `size="full"` + 헤더·본문·버튼 | 설계서 미리보기, 상세 폼 |
 | 트리거로 열기 | `ModalTrigger asChild` + `<Button>` | |
 | 상태로 열기 | `open={…} onOpenChange={…}` | 코드에서 띄우는 창 |
 
 ```tsx
 <Modal open={open} onOpenChange={setOpen}>
-  <ModalContent size="small">
+  <ModalContent size="sm">
     <ModalHeader>
       <ModalTitle>피보험자 추가</ModalTitle>
     </ModalHeader>
     <ModalBody>{/* 입력 폼 */}</ModalBody>
     <ModalFooter>
       <ModalClose asChild>
-        <Button variant="outline" color="gray">취소</Button>
+        <Button variant="outline">취소</Button>
       </ModalClose>
       <Button onClick={handleSave}>저장</Button>
     </ModalFooter>
@@ -66,7 +66,7 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 </Modal>
 ```
 
-- 버튼 짝은 가이드와 같이 취소 `variant="outline" color="gray"`, 확인 `Button` 기본입니다. (`docs/components/Button.md`)
+- 버튼 짝은 가이드와 같이 취소 `variant="outline"`, 확인 `Button` 기본입니다. (`docs/components/Button.md`)
 - Modal은 여러 작업(내용 보기·폼 입력 등)을 하는 레이어 팝업입니다. "삭제하시겠습니까?"처럼 얼럿(알림)·컨펌(확인·취소)만 받는 창은 `AlertDialog`를 씁니다. (`docs/components/AlertDialog.md`)
 
 ## 접근성

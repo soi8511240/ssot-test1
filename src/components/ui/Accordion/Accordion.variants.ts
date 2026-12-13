@@ -1,5 +1,9 @@
 import { cva } from "class-variance-authority";
 import styles from "./Accordion.module.scss";
+import type { Size } from "@/lib/tokens";
+
+/** 토큰: 공통 size에서 고름 (규칙: docs/component_token.md 1.0). 안 주면 크기 클래스 없음 */
+export type AccordionSize = Extract<Size, "sm" | "md" | "lg">;
 
 export const accordionVariants = cva(styles.accordion, {
   variants: {
@@ -9,15 +13,13 @@ export const accordionVariants = cva(styles.accordion, {
       ghost: styles.variantGhost,
     },
     size: {
-      default: "",
       sm: styles.sizeSm,
       md: styles.sizeMd,
       lg: styles.sizeLg,
-    },
+    } satisfies Record<AccordionSize, string>,
   },
   defaultVariants: {
     variant: "default",
-    size: "default",
   },
 });
 

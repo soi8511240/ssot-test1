@@ -172,3 +172,4 @@ export type {
   PopoverTitleProps,
   PopoverTriggerProps,
 };
+export type { PopoverSize } from "./Popover.variants";

@@ -1,8 +1,13 @@
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 
+import type { Shape, Tone } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 import styles from "./Badge.module.css";
+
+// 토큰: src/lib/tokens.ts 그대로 씀 (규칙: docs/component_token.md 1.0)
+type BadgeTone = Tone;
+type BadgeShape = Shape;
 
 // Figma Badge (Primitives 7:47): tone 6 × shape 2
 const badgeVariants = cva(styles.badge, {
@@ -14,21 +19,18 @@ const badgeVariants = cva(styles.badge, {
       danger: styles.toneDanger,
       warning: styles.toneWarning,
       success: styles.toneSuccess,
-    },
+    } satisfies Record<BadgeTone, string>,
     // round 높이 24 / square 높이 20
     shape: {
       round: styles.shapeRound,
       square: styles.shapeSquare,
-    },
+    } satisfies Record<BadgeShape, string>,
   },
   defaultVariants: {
     tone: "neutral",
     shape: "round",
   },
 });
-
-type BadgeTone = NonNullable<VariantProps<typeof badgeVariants>["tone"]>;
-type BadgeShape = NonNullable<VariantProps<typeof badgeVariants>["shape"]>;
 
 type BadgeProps = React.ComponentProps<"span"> & {
   /** 의미 색 (docs/component_token.md 3장) */

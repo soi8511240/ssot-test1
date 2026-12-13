@@ -1,10 +1,12 @@
 import * as React from "react";
 
+import type { Size } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 
 import styles from "./Loading.module.css";
 
-type SpinnerSize = "sm" | "md" | "lg";
+// 토큰: 공통 size에서 고름 (규칙: docs/component_token.md 1.0)
+type SpinnerSize = Extract<Size, "sm" | "md" | "lg">;
 
 type LoadingIndicatorProps = Omit<React.ComponentProps<"div">, "children"> & {
   label?: string;
@@ -86,4 +88,4 @@ function Loading({
 }
 
 export { Loading, LoadingIndicator };
-export type { LoadingIndicatorProps, LoadingProps };
+export type { LoadingIndicatorProps, LoadingProps, SpinnerSize };

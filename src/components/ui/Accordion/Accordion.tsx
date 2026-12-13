@@ -1,9 +1,8 @@
 import * as React from "react";
 import { type VariantProps } from "class-variance-authority";
 import { Accordion as AccordionPrimitive } from "radix-ui";
-import { ChevronDownIcon } from "lucide-react";
-
 import { cn } from "@/lib/utils";
+import { Icon } from "../Icon/Icon";
 import styles from "./Accordion.module.scss";
 import { accordionVariants, accordionItemVariants, accordionTriggerVariants, accordionContentVariants } from "./Accordion.variants";
 
@@ -19,7 +18,7 @@ type AccordionContentProps = React.ComponentProps<typeof AccordionPrimitive.Cont
 function Accordion({
   className,
   variant = "default",
-  size = "default",
+  size,
   ...props
 }: AccordionProps) {
   return (
@@ -59,7 +58,12 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <ChevronDownIcon className={styles.chevron} />
+        <Icon
+          name="chevron-down"
+          size="xs"
+          aria-hidden
+          className={cn(styles.chevron, "text-icon-subtle")}
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -95,3 +99,4 @@ export type {
   AccordionProps,
   AccordionTriggerProps,
 };
+export type { AccordionSize } from "./Accordion.variants";

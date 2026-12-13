@@ -18,6 +18,8 @@ import { Button } from "@/components/ui";
 | `iconOnly` | `boolean` | `false` | 아이콘만 있는 버튼 (높이와 같은 정사각형). `icon`·`aria-label` 필수, `children`은 받지 않습니다 |
 | `type` | `button` · `submit` · `reset` | **`button`** | 폼 제출 버튼만 `type="submit"`을 명시합니다. `asChild`일 때는 붙지 않음 |
 | `asChild` | `boolean` | `false` | 자식 요소(예: 링크)에 버튼 모양을 입힘. 이때 `icon`은 쓰지 않습니다 |
+
+- 기본값(`solid`·`lg`·`square`)은 Figma 기본 모양입니다. `docs/component_token.md` 9.2(고를 근거가 없을 때 `outline`+`md`)와 다르므로, 페이지에서는 `variant`·`size`를 늘 적습니다.
 | 그 외 | `disabled`, `onClick` 등 `<button>` 속성 | | 그대로 전달 |
 
 ## 모양

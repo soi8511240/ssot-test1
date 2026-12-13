@@ -35,14 +35,15 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `variant` | `default` · `light` · `dark` · `warning` · `error` · `success` · `info` | `default` | 색 (아래 표) |
+| `variant` | `default` · `light` · `dark` | `default` | 모양 (아래 표) |
+| `tone` | `success` · `warning` · `danger` | 없음 | 의미 색 (`docs/component_token.md` 3장). 주면 `variant` 색을 덮음 (아래 표) |
 | `size` | `sm` · `md` · `lg` | `md` | 안쪽 여백·글자 크기 (아래 표) |
 | `arrow` | `boolean` | `false` | 화살표 표시 |
 | `side` · `align` | Radix 값 | `top` · `center` | 뜨는 방향 (Radix 기본) |
 | `sideOffset` | `number` | `8` | 트리거와의 간격(px) |
 | `portal` | `boolean` | `true` | `false`면 Portal 없이 트리거 근처 DOM에 그림 |
 | `container` | `HTMLElement` · `ref` | 없음 | `portal`이 `true`일 때 이 요소 안으로 Portal (없으면 `document.body`) |
-| `showCloseButton` | `boolean` | `false` | 오른쪽 위 닫기(×) 버튼. `clickMode`면 누를 때 닫힘 |
+| `showCloseButton` | `boolean` | `false` | 오른쪽 위 닫기 버튼(`cross` 아이콘 12px). `clickMode`면 누를 때 닫힘 |
 | `closeLabel` | `string` | `"닫기"` | 닫기(×) 버튼 읽기 이름 |
 | `onClose` | `() => void` | 없음 | 닫기(×)를 눌렀을 때 |
 
@@ -50,10 +51,13 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 | --- | --- |
 | `default` | 흰 배경(`--bg-base`) / 검정 글자, 그림자 |
 | `light` | `default` + 회색 테두리(`--line02`) |
-| `dark` · `info` | 검정(`--font-b`) / 흰 글자 (두 값의 모양이 같음) |
-| `warning` | 노랑(`--yellow`) / 흰 글자 |
-| `error` | 빨강(`--red`) / 흰 글자 |
-| `success` | 주컬러(`--primary`) / 흰 글자 |
+| `dark` | 검정(`--font-b`) / 흰 글자 |
+
+| `tone` | 배경 / 글자 |
+| --- | --- |
+| `warning` | 노랑(`--color-status-warning-base`) / 흰 글자 |
+| `danger` | 빨강(`--color-status-danger-base`) / 흰 글자 |
+| `success` | 초록(`--color-status-success-base`) / 흰 글자 |
 
 | `size` | 안쪽 여백 | 글자 | 모서리 |
 | --- | --- | --- | --- |
@@ -68,7 +72,7 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
 | 기본 | `TooltipProvider` > `Tooltip` > `TooltipTrigger asChild` + `TooltipContent` | 아이콘 버튼 이름 보충 |
-| 색 | `variant="light"` · `"dark"` · `"error"` · `"success"` 등 | |
+| 색 | `variant="light"` · `"dark"` / `tone="danger"` · `"success"` 등 | |
 | 크기 · 화살표 | `size="sm"` · `"lg"` / `arrow` | |
 | 여러 줄 내용 | `TooltipContent` 안에 제목·목록 등 | 담보 보장 내용 요약 |
 | 여러 툴팁 | `TooltipProvider` 하나 안에 `Tooltip` 여러 개 | |
@@ -79,9 +83,7 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 <TooltipProvider>
   <Tooltip>
     <TooltipTrigger asChild>
-      <Button variant="ghost" iconSize="sm" aria-label="보험료 산출 기준">
-        <Icon name="error-warning" aria-hidden />
-      </Button>
+      <Button variant="ghost" size="sm" iconOnly icon="error-warning" aria-label="보험료 산출 기준" />
     </TooltipTrigger>
     <TooltipContent arrow>
       <p>가입 나이·성별·직업 등급 기준입니다.</p>
@@ -107,6 +109,6 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 
 - `TooltipProvider`가 `<div>`로 감싸므로, 글자 줄 안(inline)에 두면 줄이 바뀝니다.
 - `TooltipProvider`의 `delay`는 열리는 시간과 관계없는 Tailwind `transition-delay` 클래스만 붙입니다. `default`와 `fast`는 같은 값(`delay-0`)입니다.
-- `variant`의 `dark`와 `info`는 모양이 같습니다. `warning`(노랑 배경 + 흰 글자)은 글자 대비가 낮을 수 있습니다.
+- `tone="warning"`(노랑 배경 + 흰 글자)은 글자 대비가 낮을 수 있습니다.
 - 툴팁 안 닫기 버튼(`showCloseButton`)이 화면낭독기·키보드로 쓸 수 있는지 확인되지 않았습니다. (툴팁은 누를 수 있는 내용을 담는 용도가 아님)
 - 터치 화면에서는 포인터 올리기가 없어 기본 모드 툴팁이 열리지 않을 수 있습니다.

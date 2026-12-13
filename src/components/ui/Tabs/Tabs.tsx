@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- compound Tabs + useTabActive */
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import * as React from "react";
 
@@ -7,6 +7,7 @@ import {
   scrollElementIntoViewInContainer,
   useScrollSpy,
 } from "@/hooks/useScrollSpy";
+import type { Size } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 import type { TabsScrollSpyConfig, TabsScrollSpyPanelProps } from "./Tabs.types";
 import styles from "./Tabs.module.css";
@@ -20,8 +21,8 @@ const TabActiveContext = React.createContext<boolean>(false);
 // TabsList·TabsTrigger가 자기 Tabs의 variant·size를 data 속성으로 받기 위한 Context
 // (자손 선택자로 스타일을 주면 Tabs 안에 Tabs를 넣었을 때 바깥 스타일이 안쪽에 번집니다)
 type TabsStyleContextValue = {
-  variant: string;
-  size?: string;
+  variant: TabsVariant;
+  size?: TabsSize;
 };
 const TabsStyleContext = React.createContext<TabsStyleContextValue>({
   variant: "default",
@@ -32,26 +33,29 @@ function useTabActive(): boolean {
   return React.useContext(TabActiveContext);
 }
 
+// 토큰: size는 공통 값에서 고르고, variant는 Tabs 전용 모양 종류 (docs/component_token.md 1.0)
+type TabsVariant = "default" | "line" | "button";
+type TabsSize = Extract<Size, "sm">;
+
 const tabsVariants = cva(styles.tabs, {
   variants: {
     variant: {
       default: styles.variantDefault,
       line: styles.variantLine,
       button: styles.variantButton,
-    },
+    } satisfies Record<TabsVariant, string>,
     size: {
-      default: styles.sizeDefault,
       sm: styles.sizeSm,
-    },
+    } satisfies Record<TabsSize, string>,
   },
   defaultVariants: {
     variant: "default",
   },
 });
 
-type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> &
-  VariantProps<typeof tabsVariants> & {
-    size?: string;
+type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> & {
+    variant?: TabsVariant;
+    size?: TabsSize;
     scrollSpy?: TabsScrollSpyConfig;
   };
 
@@ -231,5 +235,7 @@ export type {
   TabsProps,
   TabsScrollSpyConfig,
   TabsScrollSpyPanelProps,
+  TabsSize,
   TabsTriggerProps,
+  TabsVariant,
 };

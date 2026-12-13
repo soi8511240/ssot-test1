@@ -110,7 +110,7 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 - 카탈로그: `src/a2ui/catalog/` (카탈로그 id `https://example.com/a2ui/ssot-demo-catalog/v1.json`, 프로토콜 1.0)
 - **연결한 것:** 2장 기본 카탈로그 16개 전부(AudioPlayer·Video 제외) + 4장 커스텀 6개. 카탈로그에 없는 컴포넌트가 든 JSON은 화면 대신 오류 문구가 나옵니다.
 - ChoicePicker 그룹 이름(`label`)은 `<fieldset>`·`<legend>`로, longText TextField는 Textarea + `<label>`로 그립니다.
-- Modal: `trigger`를 누르면 `content`를 Modal(`size="small"`)로 엽니다. 제목은 Modal 기본 숨김 제목("알림")을 씁니다.
+- Modal: `trigger`를 누르면 `content`를 Modal(`size="sm"`)로 엽니다. 제목은 Modal 기본 숨김 제목("알림")을 씁니다.
 - Slider: `steps`는 `(max − min) / steps` 간격으로 바꿉니다. 이름과 현재 값을 위에 글자로 보여 줍니다.
 
 **Icon 이름 대응** (a2ui 59개 중 31개. 뜻이 같은 아이콘만 연결하고, 나머지는 그리지 않음)

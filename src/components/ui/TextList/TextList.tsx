@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import styles from "./TextList.module.css";
+import type { Size } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 
 export type TextListMarkerType =
@@ -10,7 +11,11 @@ export type TextListMarkerType =
   | "decimal"
   | "circled";
 
-export type TextListSize = "sm" | "md" | "lg";
+/** 토큰: 공통 size에서 고름 (규칙: docs/component_token.md 1.0) */
+export type TextListSize = Extract<Size, "sm" | "md" | "lg">;
+
+/** 간격 토큰 12단계 (px, docs/design_token.md 5장). 공용 토큰 상수가 생기면 그쪽으로 옮김 */
+export type TextListGap = 0 | 2 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48;
 
 export type TextListItem =
   | React.ReactNode
@@ -54,8 +59,8 @@ interface TextListOptions {
   start?: number;
   /** 폰트/마커 크기 */
   size?: TextListSize;
-  /** 항목 간 세로 간격 (px 또는 CSS length string) */
-  gap?: number | string;
+  /** 항목 간 세로 간격 (px). 간격 토큰(docs/design_token.md 5장) 값만 받음 */
+  gap?: TextListGap;
   className?: string;
 }
 
@@ -142,12 +147,7 @@ const TextListImpl = ({
     return childrenItems;
   }, [childrenItems, items]);
 
-  const gapValue =
-    gap === undefined
-      ? undefined
-      : typeof gap === "number"
-        ? `${gap}px`
-        : String(gap);
+  const gapValue = gap === undefined ? undefined : `var(--spacing-${gap})`;
 
   const rootStyle = React.useMemo(() => {
     if (!gapValue) return undefined;

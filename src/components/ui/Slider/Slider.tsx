@@ -77,3 +77,4 @@ Slider.displayName = "Slider";
 
 export { Slider };
 export type { SliderProps };
+export type { SliderSize } from "./Slider.variants";

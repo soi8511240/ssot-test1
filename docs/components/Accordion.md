@@ -16,7 +16,7 @@ import {
 | `Accordion` | `type` | `single` · `multiple` | — (필수) | 하나만 열림 / 여러 개 동시에 열림 |
 | `Accordion` | `collapsible` | `boolean` | `false` | `type="single"`에서 열린 항목을 다시 눌러 닫을 수 있게 함 |
 | `Accordion` | `defaultValue` / `value` + `onValueChange` | `string` (`multiple`이면 `string[]`) | — | 처음 열어 둘 항목 / 제어형 |
-| `Accordion` | `variant` · `size` | `default` · `bordered` · `ghost` / `default` · `sm` · `md` · `lg` | `default` | **현재 스타일이 연결되어 있지 않아 바꿔도 모양이 같습니다. 쓰지 않습니다.** |
+| `Accordion` | `variant` · `size` | `default` · `bordered` · `ghost` / `sm` · `md` · `lg` | `default` / 없음 | **현재 스타일이 연결되어 있지 않아 바꿔도 모양이 같습니다. 쓰지 않습니다.** |
 | `AccordionItem` | `value` | `string` | — (필수) | 항목 구분 값 |
 | `AccordionItem` | `disabled` | `boolean` | `false` | 열 수 없는 항목 |
 | `AccordionItem` · `Trigger` · `Content` | `variant` | 각각 `bordered`·`ghost` / `compact`·`expanded` / `padded`·`minimal` | `default` | 위와 같은 이유로 쓰지 않습니다 |

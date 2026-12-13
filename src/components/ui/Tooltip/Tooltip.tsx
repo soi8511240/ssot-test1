@@ -3,8 +3,15 @@ import { type VariantProps } from "class-variance-authority";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
+import { Icon } from "../Icon/Icon";
 import styles from "./Tooltip.module.scss";
-import { tooltipProviderVariants, tooltipContentVariants } from "./Tooltip.variants";
+import {
+  tooltipProviderVariants,
+  tooltipContentVariants,
+  type TooltipSize,
+  type TooltipTone,
+  type TooltipVariant,
+} from "./Tooltip.variants";
 
 type SetOpenAction = boolean | ((prev: boolean) => boolean);
 
@@ -247,7 +254,12 @@ function TooltipTrigger({ className, ...props }: TooltipTriggerProps) {
 interface TooltipContentProps
   extends
     React.ComponentProps<typeof TooltipPrimitive.Content>,
-    VariantProps<typeof tooltipContentVariants> {
+    Omit<VariantProps<typeof tooltipContentVariants>, "variant" | "size" | "tone"> {
+  /** 모양 종류 */
+  variant?: TooltipVariant;
+  /** 의미 색 (docs/component_token.md 3장). 주면 variant 색을 덮음 */
+  tone?: TooltipTone;
+  size?: TooltipSize;
   portal?: boolean;
   container?: HTMLElement | null | React.RefObject<HTMLElement>;
   showCloseButton?: boolean;
@@ -259,6 +271,7 @@ interface TooltipContentProps
 function TooltipContent({
   className,
   variant = "default",
+  tone,
   size = "md",
   arrow = false,
   sideOffset = 8,
@@ -282,7 +295,7 @@ function TooltipContent({
       data-slot="tooltip-content"
       sideOffset={sideOffset}
       className={cn(
-        tooltipContentVariants({ variant, size, arrow: !!arrow }),
+        tooltipContentVariants({ variant, tone, size, arrow: !!arrow }),
         className,
       )}
       {...props}
@@ -299,7 +312,7 @@ function TooltipContent({
             }}
             aria-label={closeLabel}
           >
-            ×
+            <Icon name="cross" size={12} aria-hidden className="text-icon-primary" />
           </button>
         )}
       </div>
@@ -341,3 +354,4 @@ export type {
   TooltipProviderProps,
   TooltipTriggerProps,
 };
+export type { TooltipSize, TooltipTone, TooltipVariant } from "./Tooltip.variants";

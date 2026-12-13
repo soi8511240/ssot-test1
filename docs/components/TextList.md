@@ -24,7 +24,7 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 | `markerType` | `dot`(•) · `star`(★) · `square`(■) · `decimal`(1.) · `circled`(①) | `dot` | 목록 전체 마커 |
 | `start` | `number` | `1` | `decimal`·`circled`의 시작 번호 |
 | `size` | `sm`(14px) · `md`(16px) · `lg`(18px) | `md` | 글자·마커 크기 |
-| `gap` | `number`(px) · `string`(CSS 길이) | `8px` | 항목 사이 세로 간격 |
+| `gap` | 간격 토큰 숫자(px): `0`·`2`·`4`·`6`·`8`·`12`·`16`·`20`·`24`·`32`·`40`·`48` | `8` | 항목 사이 세로 간격. `--spacing-N` 토큰으로 그림 (`docs/design_token.md` 5장) |
 | `items` | `TextListItem[]` | 없음 | 항목 배열 (아래) |
 | `children` | `TextList.Item` | 없음 | JSX 항목 |
 | `className` | `string` | | `<ul>`에 붙음. 배치용 |
@@ -71,7 +71,7 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 </TextList>
 ```
 
-- `gap`은 간격 토큰(`docs/design_token.md` 5장)의 8·16·24px만 씁니다. 8px이면 생략합니다.
+- `gap`이 8이면 생략합니다.
 
 ## 접근성
 
@@ -82,7 +82,7 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 
 ## 하면 안 되는 것
 
-- `gap`에 간격 토큰 밖의 값(`10`, `12` 등) 쓰기
+- `gap`에 간격 토큰 밖의 값(`10` 등)이나 CSS 길이 문자열 쓰기 → 타입 오류가 납니다
 - 자식에 `<li>`를 직접 넣기 → `TextList.Item`을 씁니다. (`TextList.Item`이 아닌 자식은 항목 내용으로 들어가 `<li>` 안에 `<li>`가 생김)
 - `TextList.Item`을 `TextList` 밖에서 쓰기 → 아무것도 그리지 않습니다.
 
@@ -91,4 +91,3 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 - `decimal`·`circled`도 `<ul>`이고 번호가 `aria-hidden`이라 보조기기에 순서 목록으로 전달되지 않습니다.
 - `circled`는 ①~⑳(1~20)까지만 원 번호이고, 21부터는 점 없이 숫자만 나옵니다.
 - 마커 글자 굵기는 600으로 고정입니다.
-- 가이드 예시가 `gap={10}`·`gap={12}`를 씁니다(간격 토큰 밖). 가이드 샘플은 이번 작업(문서 작성) 범위가 아니라 그대로 둡니다.

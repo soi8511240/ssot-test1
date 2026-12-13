@@ -1,5 +1,9 @@
 import { cva } from "class-variance-authority";
 import styles from "./Popover.module.scss";
+import type { Size } from "@/lib/tokens";
+
+/** 토큰: 공통 size에서 고름 (규칙: docs/component_token.md 1.0) */
+export type PopoverSize = Extract<Size, "sm" | "md" | "lg">;
 
 /** 트리거 기준 Popper 방향·정렬을 한 번에 지정 (예: bottom-start) */
 export const POPOVER_PLACEMENTS = [
@@ -43,7 +47,7 @@ export const popoverContentVariants = cva(styles.popoverContent, {
       sm: styles.sizeSm,
       md: styles.sizeMd,
       lg: styles.sizeLg,
-    },
+    } satisfies Record<PopoverSize, string>,
   },
   defaultVariants: {
     variant: "default",

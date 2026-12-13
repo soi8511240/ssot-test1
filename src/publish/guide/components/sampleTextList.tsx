@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { TextList } from "@/components/ui";
-import type { TextListMarkerType, TextListSize } from "@/components/ui";
+import type { TextListGap, TextListMarkerType, TextListSize } from "@/components/ui";
 import { GuideBox } from "@/publish/guide/GuideBox";
 import {
   GuidePlayground,
@@ -172,7 +172,7 @@ function TextListPlayground() {
         <TextList
           markerType={markerType}
           size={size}
-          gap={gap === DEFAULT_GAP ? undefined : Number(gap)}
+          gap={gap === DEFAULT_GAP ? undefined : (Number(gap) as TextListGap)}
           start={Number(start)}
           items={items}
         />
@@ -249,7 +249,7 @@ function SampleTextListPage() {
 <TextList
   markerType="dot"
   size="md"
-  gap={10}
+  gap={12}
   items={[
     "기본 dot 항목",
     { content: "decimal 항목", markerType: "decimal" },
@@ -262,7 +262,7 @@ function SampleTextListPage() {
             <TextList
               markerType="dot"
               size="md"
-              gap={10}
+              gap={12}
               items={[
                 "기본 dot 항목",
                 { content: "decimal 항목", markerType: "decimal" },
@@ -279,7 +279,7 @@ function SampleTextListPage() {
 <TextList
   markerType="circled"
   size="md"
-  gap={10}
+  gap={12}
   start={1}
   items={[
     "기본 circled(문자열 항목)",
@@ -295,7 +295,7 @@ function SampleTextListPage() {
             <TextList
               markerType="circled"
               size="md"
-              gap={10}
+              gap={12}
               start={1}
               items={[
                 "기본 circled(문자열 항목)",
@@ -316,7 +316,7 @@ function SampleTextListPage() {
             title="JSX 합성 패턴: TextList.Item"
             description="배열 대신 `TextList.Item`을 중첩하는 형태입니다. 각 Item에 `type/marker/number`를 붙여 항목별로 마커를 제어할 수 있습니다."
             code={`
-<TextList markerType="circled" size="md" gap={10} start={1}>
+<TextList markerType="circled" size="md" gap={12} start={1}>
   <TextList.Item>기본 circled</TextList.Item>
   <TextList.Item markerType="decimal" number={4}>
     decimal override (number=4)
@@ -329,7 +329,7 @@ function SampleTextListPage() {
 </TextList>
           `}
           >
-            <TextList markerType="circled" size="md" gap={10} start={1}>
+            <TextList markerType="circled" size="md" gap={12} start={1}>
               <TextList.Item>기본 circled</TextList.Item>
               <TextList.Item markerType="decimal" number={4}>
                 decimal override (number=4)
@@ -354,7 +354,7 @@ function SampleTextListPage() {
                 <TextList
                   markerType="star"
                   size="lg"
-                  gap={10}
+                  gap={12}
                   items={["중요 1", "중요 2", "중요 3"]}
                 />
               </div>
@@ -365,7 +365,7 @@ function SampleTextListPage() {
                 <TextList
                   markerType="square"
                   size="lg"
-                  gap={10}
+                  gap={12}
                   items={["항목 A", "항목 B", "항목 C"]}
                 />
               </div>

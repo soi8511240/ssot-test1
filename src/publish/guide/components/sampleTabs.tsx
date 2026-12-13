@@ -209,7 +209,7 @@ function TabsPlayground() {
         disabledValues,
       })}
       controls={controls}
-      controlsNote='scrollSpy는 스크롤 컨테이너(ref)와 TabsScrollSpyPanel 구성이 필요해 Controls에 넣지 않았습니다(Samples 탭 참고). size="default"는 연결된 스타일이 없어 "기본"(생략)으로 표시합니다.'
+      controlsNote='scrollSpy는 스크롤 컨테이너(ref)와 TabsScrollSpyPanel 구성이 필요해 Controls에 넣지 않았습니다(Samples 탭 참고). size의 "기본"은 생략(기본 크기)을 뜻합니다.'
       state={{
         variant,
         size: isDefaultVariant && size === "sm" ? "sm" : "(기본)",

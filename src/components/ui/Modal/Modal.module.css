@@ -93,15 +93,15 @@
     }
   }
 
-  &.sizeSmall {
+  &.sizeSm {
     max-width: 600px;
   }
 
-  &.sizeMedium {
+  &.sizeMd {
     max-width: 1200px;
   }
 
-  &.sizeLarge {
+  &.sizeLg {
     max-width: 1600px;
   }
 

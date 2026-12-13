@@ -1,5 +1,5 @@
 .list {
-  --text-list-gap: 0.5rem;
+  --text-list-gap: var(--spacing-8);
   --text-list-col-gap: 0.5rem;
   --text-list-font-size: 1rem;
   --text-list-marker-size: 1rem;

@@ -22,7 +22,7 @@ import {
 } from "@/publish/guide/GuidePlayground";
 import { useGuideEventLog } from "@/publish/guide/useGuideEventLog";
 
-const MODAL_SIZES: ModalSize[] = ["alert", "small", "medium", "large", "full"];
+const MODAL_SIZES: ModalSize[] = ["alert", "sm", "md", "lg", "full"];
 const DEFAULT_MODAL_TITLE = "알림";
 const PLAYGROUND_BODY_TEXT =
   "변경사항을 저장하시겠습니까? 저장하지 않으면 입력한 내용이 사라집니다.";
@@ -43,7 +43,7 @@ function buildPlaygroundCode({
   hasHeader,
   title,
 }: ModalPlaygroundValues) {
-  const sizeProp = size === "medium" ? "" : ` size="${size}"`;
+  const sizeProp = size === "md" ? "" : ` size="${size}"`;
   const closeButtonProp = shouldShowCloseButton
     ? ""
     : " showCloseButton={false}";
@@ -83,7 +83,7 @@ function buildPlaygroundCode({
 /** Modal Playground (이 페이지에서만 사용) */
 function ModalPlayground() {
   const [isOpen, setIsOpen] = useState(false);
-  const [size, setSize] = useState<ModalSize>("medium");
+  const [size, setSize] = useState<ModalSize>("md");
   const [shouldShowCloseButton, setShouldShowCloseButton] = useState(true);
   const [hasHeader, setHasHeader] = useState(true);
   const [title, setTitle] = useState(DEFAULT_MODAL_TITLE);
@@ -96,7 +96,7 @@ function ModalPlayground() {
 
   const handleClickReset = () => {
     setIsOpen(false);
-    setSize("medium");
+    setSize("md");
     setShouldShowCloseButton(true);
     setHasHeader(true);
     setTitle(DEFAULT_MODAL_TITLE);
@@ -119,8 +119,8 @@ function ModalPlayground() {
     },
     {
       name: "ModalContent size",
-      type: '"alert" | "small" | "medium" | "large" | "full"',
-      description: "모달 크기 (기본값 medium)",
+      type: '"alert" | "sm" | "md" | "lg" | "full"',
+      description: "모달 크기 (기본값 md)",
       control: (
         <PlaygroundRadioControl
           label="ModalContent size"
@@ -352,7 +352,7 @@ function SampleModalPage() {
         Small 열기 (Trigger)
       </Button>
     </ModalTrigger>
-    <ModalContent size="small">
+    <ModalContent size="sm">
       <ModalHeader>
         <ModalTitle>알림</ModalTitle>
       </ModalHeader>
@@ -379,7 +379,7 @@ function SampleModalPage() {
     open={smallExternalOpen}
     onOpenChange={setSmallExternalOpen}
   >
-    <ModalContent size="small">
+    <ModalContent size="sm">
       <ModalHeader>
         <ModalTitle>알림</ModalTitle>
       </ModalHeader>
@@ -403,7 +403,7 @@ function SampleModalPage() {
                     Small 열기 (Trigger)
                   </Button>
                 </ModalTrigger>
-                <ModalContent size="small">
+                <ModalContent size="sm">
                   <ModalHeader>
                     <ModalTitle>알림</ModalTitle>
                   </ModalHeader>
@@ -427,7 +427,7 @@ function SampleModalPage() {
                 Small 열기 (External)
               </Button>
               <Modal open={smallExternalOpen} onOpenChange={setSmallExternalOpen}>
-                <ModalContent size="small">
+                <ModalContent size="sm">
                   <ModalHeader>
                     <ModalTitle>알림</ModalTitle>
                   </ModalHeader>
@@ -456,7 +456,7 @@ function SampleModalPage() {
         Medium 열기 (Trigger)
       </Button>
     </ModalTrigger>
-    <ModalContent size="medium">
+    <ModalContent size="md">
       <ModalHeader>
         <ModalTitle>Title</ModalTitle>
       </ModalHeader>
@@ -489,7 +489,7 @@ function SampleModalPage() {
     open={mediumExternalOpen}
     onOpenChange={setMediumExternalOpen}
   >
-    <ModalContent size="medium">
+    <ModalContent size="md">
       <ModalHeader>
         <ModalTitle>Title</ModalTitle>
       </ModalHeader>
@@ -516,7 +516,7 @@ function SampleModalPage() {
                     Medium 열기 (Trigger)
                   </Button>
                 </ModalTrigger>
-                <ModalContent size="medium">
+                <ModalContent size="md">
                   <ModalHeader>
                     <ModalTitle>Title</ModalTitle>
                   </ModalHeader>
@@ -549,7 +549,7 @@ function SampleModalPage() {
                 open={mediumExternalOpen}
                 onOpenChange={setMediumExternalOpen}
               >
-                <ModalContent size="medium">
+                <ModalContent size="md">
                   <ModalHeader>
                     <ModalTitle>Title</ModalTitle>
                   </ModalHeader>
@@ -584,7 +584,7 @@ function SampleModalPage() {
         Large 열기 (Trigger)
       </Button>
     </ModalTrigger>
-    <ModalContent size="large">
+    <ModalContent size="lg">
       <ModalHeader>
         <ModalTitle>Title</ModalTitle>
       </ModalHeader>
@@ -617,7 +617,7 @@ function SampleModalPage() {
     open={largeExternalOpen}
     onOpenChange={setLargeExternalOpen}
   >
-    <ModalContent size="large">
+    <ModalContent size="lg">
       <ModalHeader>
         <ModalTitle>Title</ModalTitle>
       </ModalHeader>
@@ -645,7 +645,7 @@ function SampleModalPage() {
                     Large 열기 (Trigger)
                   </Button>
                 </ModalTrigger>
-                <ModalContent size="large">
+                <ModalContent size="lg">
                   <ModalHeader>
                     <ModalTitle>Title</ModalTitle>
                   </ModalHeader>
@@ -675,7 +675,7 @@ function SampleModalPage() {
                 Large 열기 (External)
               </Button>
               <Modal open={largeExternalOpen} onOpenChange={setLargeExternalOpen}>
-                <ModalContent size="large">
+                <ModalContent size="lg">
                   <ModalHeader>
                     <ModalTitle>Title</ModalTitle>
                   </ModalHeader>
