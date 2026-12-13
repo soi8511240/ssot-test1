@@ -43,7 +43,8 @@ App (ThemeProvider)
 
 ## 2. 데이터 타입
 
-- 여러 파일에서 공유하는 타입은 사용하는 모듈 가까이에 두되, 2곳 이상에서 쓰면 해당 컴포넌트 파일에서 `export type`으로 내보내 재사용합니다. (예: `DateRange`, `ModalSize`)
+- 공통 컴포넌트(`src/components/ui`)의 Props 타입은 쓰는 곳이 없어도 모두 `{이름}Props`로 내보냅니다. 컴포넌트 파일에서 `export type`으로 내보내고 `src/components/ui/index.ts`에도 추가합니다. (예: `ButtonProps`, `CardHeaderProps`)
+- 그 밖에 여러 파일에서 공유하는 타입은 사용하는 모듈 가까이에 두되, 2곳 이상에서 쓰면 해당 컴포넌트 파일에서 `export type`으로 내보내 재사용합니다. (예: `DateRange`, `ModalSize`)
 - 목업 데이터에도 타입을 명시합니다.
 
 ## 3. 상태 관리
