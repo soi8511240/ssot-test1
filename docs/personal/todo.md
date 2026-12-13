@@ -98,11 +98,12 @@
     - [o] Tooltip — 12-13 반영(`closeLabel` 기본 "닫기", `showArrow` 삭제, 닫기 `×` 글자 → `Icon` `cross` 12px)
     - [o] TreeView — 12-13 반영(기본 펼침 `<button aria-expanded>`, 전역 `TreeView.scss` → `TreeView.module.scss`)
 - [ ] patterns (ui 점검과 따로 진행)
-  - [ ] CanvasHeader
-  - [ ] ChatMessage
-  - [ ] Composer
-  - [ ] ConversationHeader
-  - [ ] EvidenceCard
+  - 1차 (12-13 점검만, md 공통 className 줄 삭제·커밋. 수정 후보 5건 미승인 → 다음에 정함)
+    - [x] CanvasHeader — 남음: 폴더 `index.ts` Props 타입 export
+    - [x] ChatMessage — 남음: 폴더 `index.ts` Props 타입 export
+    - [x] Composer — 남음: 타입 export, `inputProps`(안쪽 input에 `name`·`ref` 등, RHF `register`용) 둘지
+    - [x] ConversationHeader — 남음: 타입 export(`HeaderSwitchProps` 포함), md 예시 HeaderSwitch 깊은 경로, `SwitchProps` 깊은 경로 import
+    - [x] EvidenceCard — 남음: 타입 export, `data-pattern` → `data-slot`, `IconName` 깊은 경로(ui에서 내보낼지)
   - [ ] GlobalNav
   - [ ] InfoRow
   - [ ] InteractiveCard
@@ -130,6 +131,8 @@
   - Collapsible → Accordion으로 처리
 
 > **원칙:** `ui` 47개(지금 51개 중 레이아웃 1개·제외 3개 뺌)를 ABC순으로 5개씩 진행. `patterns` 21개와 레이아웃은 따로 두고 ui 점검 뒤에 진행. 이름은 코드 폴더 이름 기준. 점검만 하고 고치지 않음 (고칠 것은 따로 정리해서 정함)
+>
+> **12-13 patterns 1차 중 정한 것:** 동작·상태 Props 이름 규칙(`value`·`onValueChange` 묶음, `xxxLabel`, `leading`·`actions`)과 코딩 스타일 규칙(`data-slot`, 깊은 경로 import, 타입 export)은 지금 만들지 않고 필요할 때 정함 → `pending.md` P24 (레이아웃처럼 기능이 많은 컴포넌트를 만들 때)
 
 ## 2026-12-07 (월)
 
