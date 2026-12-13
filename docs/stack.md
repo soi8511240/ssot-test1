@@ -78,8 +78,8 @@ src/
 │   └── theme-context.ts         # 테마 Context, useTheme()
 ├── components/
 │   ├── layout/                  # RootLayout, DefaultLayout, pageLayoutBasic/
-│   ├── ui/                      # 공통 UI(Figma Primitives 포함): {Name}/{Name}.tsx + 스타일 파일, index.ts에서 export
-│   └── patterns/                # Figma Patterns: ui 컴포넌트를 조합한 공통 컴포넌트, 구조는 ui와 같음, index.ts에서 export
+│   ├── ui/                      # 공통 UI(Figma Primitives 포함): {Name}/{Name}.tsx + 스타일 파일 + {Name}/index.ts(그 컴포넌트의 export). ui/index.ts는 폴더마다 export * 한 줄
+│   └── patterns/                # Figma Patterns: ui 컴포넌트를 조합한 공통 컴포넌트, 구조는 ui와 같음({Name}/index.ts + patterns/index.ts는 폴더마다 export * 한 줄)
 ├── a2ui/                        # a2ui 데모 전용 (공통 컴포넌트 아님)
 │   ├── catalog/                 # a2ui 컴포넌트 ↔ 공통 컴포넌트 매핑 (커스텀 카탈로그)
 │   ├── A2uiView.tsx             # 어댑터: MessageProcessor + A2uiSurface 연결
@@ -121,7 +121,7 @@ src/
 ## 4. 컴포넌트 작성
 
 - 기존 코드 방식을 따릅니다. 컴포넌트는 `function` 선언 또는 화살표 함수 모두 허용하며, 같은 파일 안에서는 기존 스타일에 맞춥니다.
-- 공통 UI 컴포넌트는 **이름 있는 export**(`export { Button }`)로 내보내고 `src/components/ui/index.ts`에 추가합니다. 사용하는 쪽은 `import { Button } from "@/components/ui";`로 불러옵니다.
+- 공통 UI 컴포넌트는 **이름 있는 export**(`export { Button }`)로 내보내고, 그 컴포넌트 폴더의 `index.ts`(`src/components/ui/{Name}/index.ts`)에 추가합니다. `src/components/ui/index.ts`에는 새 폴더를 만들 때만 `export * from "./{Name}";` 한 줄을 추가합니다. `src/components/patterns/`도 같습니다. 사용하는 쪽은 `import { Button } from "@/components/ui";`로 불러옵니다.
 - 페이지·가이드 샘플 페이지는 `export default`로 내보냅니다.
 - 변형은 `class-variance-authority`(`cva`)로 정의하고, 클래스 병합은 `cn()`(`@/lib/utils`)을 사용합니다. 변형을 다른 파일에서도 쓰려면 `{Name}.variants.ts`로 분리해 내보냅니다. (11장)
 - 네이티브 속성은 `React.ComponentProps<"button">` 등을 확장해 `...props`로 전달합니다.
@@ -233,11 +233,11 @@ export { Sample };
 
 - 린트 오류 0건 상태를 유지합니다. 
 - `_` 접두어 변수·인자는 "의도적으로 쓰지 않는 값"으로 보고 미사용 검사에서 제외합니다.
-- `react-refresh/only-export-components` 규칙 때문에 컴포넌트 파일(`.tsx`)에서는 **컴포넌트와 타입만** 내보냅니다. cva 변형·상수·유틸 함수는 같은 폴더의 `{Name}.variants.ts`, 훅은 별도 `.ts` 파일(예: `Portal/usePortalContainer.ts`, `providers/theme-context.ts`의 `useTheme`)에 두고 `index.ts`에서 다시 내보냅니다.
+- `react-refresh/only-export-components` 규칙 때문에 컴포넌트 파일(`.tsx`)에서는 **컴포넌트와 타입만** 내보냅니다. cva 변형·상수·유틸 함수는 같은 폴더의 `{Name}.variants.ts`, 훅은 별도 `.ts` 파일(예: `Portal/usePortalContainer.ts`, `providers/theme-context.ts`의 `useTheme`)에 두고 그 폴더의 `index.ts`에서 다시 내보냅니다.
 
 ## 12. 완료 전 점검
 
-<!--- [ ] 새 공통 컴포넌트를 `src/components/ui/index.ts`에서 export했다.
+<!--- [ ] 새 공통 컴포넌트를 그 폴더의 `index.ts`에서 export하고, `src/components/ui/index.ts`에 폴더 한 줄을 추가했다.
 - [ ] `index.ts`에서 export한 공통 컴포넌트마다 `docs/components/{이름}.md`가 있다. -->
 - [ ] 새 페이지를 `src/publish/pages/`에 만들고 `publishing.ts`에 등록했다.
 - [ ] 색상은 토큰 또는 토큰 기반 Tailwind 색을 사용했다.
