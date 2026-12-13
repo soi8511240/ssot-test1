@@ -4,4 +4,4 @@
 
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 |---|---|---|---|---|
-| 2026-12-13 | AlertDialog와의 구분을 정함: Modal은 여러 작업을 하는 레이어 팝업, 얼럿·컨펌은 AlertDialog. `size="alert"` 알림 형태는 새 화면에서 AlertDialog를 쓰도록 표시 | 사용자 결정 (2026-12-13) | 미커밋 | soi8511240 |
+| 2026-12-13 | AlertDialog와의 구분을 정함: Modal은 여러 작업을 하는 레이어 팝업, 얼럿·컨펌은 AlertDialog. `size="alert"` 알림 형태는 새 화면에서 AlertDialog를 쓰도록 표시 | 사용자 결정 (2026-12-13) | 52d5dff | soi8511240 |

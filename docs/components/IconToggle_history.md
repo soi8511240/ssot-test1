@@ -4,4 +4,4 @@
 
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 |---|---|---|---|---|
-| 2026-12-13 | "하면 안 되는 것"의 IconButton → Button `iconOnly` | 사용자 결정 (2026-12-13): IconButton·RemoveButton·CapsuleButton은 Button으로 처리, Collapsible 삭제 | 미커밋 | soi8511240 |
+| 2026-12-13 | "하면 안 되는 것"의 IconButton → Button `iconOnly` | 사용자 결정 (2026-12-13): IconButton·RemoveButton·CapsuleButton은 Button으로 처리, Collapsible 삭제 | 52d5dff | soi8511240 |
