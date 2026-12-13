@@ -9,7 +9,12 @@ import styles from "./Pagination.module.css";
 // ── Primitives ────────────────────────────────────────────────
 
 /** nav 래퍼 단독 사용 시 (직접 조합 패턴) */
-function PaginationNav({ className, ...props }: React.ComponentProps<"nav">) {
+type PaginationNavProps = React.ComponentProps<"nav">;
+type PaginationContentProps = React.ComponentProps<"ul">;
+type PaginationItemProps = React.ComponentProps<"li">;
+type PaginationEllipsisProps = React.ComponentProps<"span">;
+
+function PaginationNav({ className, ...props }: PaginationNavProps) {
   return (
     <nav
       role="navigation"
@@ -24,7 +29,7 @@ function PaginationNav({ className, ...props }: React.ComponentProps<"nav">) {
 function PaginationContent({
   className,
   ...props
-}: React.ComponentProps<"ul">) {
+}: PaginationContentProps) {
   return (
     <ul
       data-slot="pagination-content"
@@ -34,7 +39,7 @@ function PaginationContent({
   );
 }
 
-function PaginationItem({ ...props }: React.ComponentProps<"li">) {
+function PaginationItem({ ...props }: PaginationItemProps) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
@@ -42,6 +47,10 @@ type PaginationLinkProps = {
   isActive?: boolean;
   size?: React.ComponentProps<typeof Button>["size"];
 } & React.ComponentProps<"a">;
+type PaginationJumpPrevProps = PaginationLinkProps;
+type PaginationJumpNextProps = PaginationLinkProps;
+type PaginationPreviousProps = PaginationLinkProps;
+type PaginationNextProps = PaginationLinkProps;
 
 function PaginationLink({
   className,
@@ -66,7 +75,7 @@ function PaginationLink({
 function PaginationJumpPrev({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: PaginationJumpPrevProps) {
   return (
     <PaginationLink
       aria-label="Go back 10 pages"
@@ -81,7 +90,7 @@ function PaginationJumpPrev({
 function PaginationJumpNext({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: PaginationJumpNextProps) {
   return (
     <PaginationLink
       aria-label="Go forward 10 pages"
@@ -96,7 +105,7 @@ function PaginationJumpNext({
 function PaginationPrevious({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: PaginationPreviousProps) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
@@ -111,7 +120,7 @@ function PaginationPrevious({
 function PaginationNext({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: PaginationNextProps) {
   return (
     <PaginationLink
       aria-label="Go to next page"
@@ -126,7 +135,7 @@ function PaginationNext({
 function PaginationEllipsis({
   className,
   ...props
-}: React.ComponentProps<"span">) {
+}: PaginationEllipsisProps) {
   return (
     <span
       aria-hidden
@@ -142,7 +151,7 @@ function PaginationEllipsis({
 
 // ── Smart component: Pagination ───────────────────────────────
 
-type PaginationProps = {
+type PaginationOptions = {
   /** 전체 페이지 수 */
   total: number;
   /** 현재 활성 페이지 (1-based) */
@@ -161,8 +170,11 @@ type PaginationProps = {
   onPageChange?: (page: number) => void;
   /** 각 페이지 번호에 대한 href 생성 함수 */
   getHref?: (page: number) => string;
-  className?: string;
 };
+
+// 페이지 버튼 묶음 밖의 <nav> 속성(id·aria-label·data-* 등)은 PaginationNav로 그대로 넘깁니다.
+type PaginationProps = PaginationOptions &
+  Omit<React.ComponentProps<"nav">, keyof PaginationOptions | "children">;
 
 /** ellipsis=false: current 기준 max 개수만큼 페이지를 중앙 정렬해서 반환 */
 function buildPageRangeFlat(
@@ -218,6 +230,7 @@ function Pagination({
   onPageChange,
   getHref,
   className,
+  ...props
 }: PaginationProps) {
   const range = ellipsis
     ? buildPageRangeWithEllipsis(current, total, max)
@@ -238,7 +251,7 @@ function Pagination({
   };
 
   return (
-    <PaginationNav className={className}>
+    <PaginationNav className={className} {...props}>
       <PaginationContent>
         <PaginationItem>
           <PaginationJumpPrev
@@ -312,4 +325,16 @@ export {
   PaginationNav,
   PaginationNext,
   PaginationPrevious,
+};
+export type {
+  PaginationContentProps,
+  PaginationEllipsisProps,
+  PaginationItemProps,
+  PaginationJumpNextProps,
+  PaginationJumpPrevProps,
+  PaginationLinkProps,
+  PaginationNavProps,
+  PaginationNextProps,
+  PaginationPreviousProps,
+  PaginationProps,
 };

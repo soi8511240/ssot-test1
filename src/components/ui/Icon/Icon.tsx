@@ -28,3 +28,4 @@ const Icon = ({ name, size = "md", className, ...props }: IconProps) => {
 };
 
 export { Icon };
+export type { IconProps };

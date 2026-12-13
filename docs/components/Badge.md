@@ -46,7 +46,6 @@ import { Badge } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·높이·모서리·글자 크기 바꾸기 → `tone`·`shape`를 씁니다.
 - `onClick`을 붙여 누르게 만들기 → 고르는 칩은 `Chip`, 동작은 `Button`
 - AI와 관계없는 곳에 `tone="ai"` 쓰기
 - 긴 문장 넣기 → 줄바꿈되지 않습니다(`nowrap`).

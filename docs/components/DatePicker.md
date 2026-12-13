@@ -56,6 +56,7 @@ import {
 
 - 시작일 이후 날짜는 종료일 달력에서, 종료일 이후 날짜는 시작일 달력에서 자동으로 막힙니다.
 - 두 칸은 한 칸이 140px보다 좁아지면 위아래로 내려갑니다(글자가 칸 밖으로 넘치지 않게).
+- **폼 라이브러리(React Hook Form 등):** `Controller`로 연결합니다. 폼 기본값은 `null`(값 없는 제어형)로 두고, 지우면 `undefined`가 오므로 `onValueChange={(v) => field.onChange(v ?? null)}`처럼 `null`로 바꿔 넘깁니다(`undefined`면 비제어형으로 바뀜). `onBlur`·`ref`는 트리거 `<button>`에 붙습니다.
 
 ## 상태 (Figma `state`)
 
@@ -142,10 +143,7 @@ const pickerId = useId();
 
 ## 하면 안 되는 것
 
-- `className`·`contentClassName`으로 높이·테두리·글자 크기·색 바꾸기 → `variant`를 쓰거나 새로 추가합니다.
-    - 금지: `<DatePicker className="h-12 border-2 text-lg">`
-    - 허용: `<DatePicker className="w-full">` (폭), 감싼 부모의 `flex gap-2`
+- `contentClassName`에도 `className`과 같은 규칙(배치·간격만)을 적용합니다.
 - `state` Prop을 만들거나 `aria-invalid`를 직접 넣기 → `invalid`를 씁니다.
 - 날짜를 `TextField`(`type="text"`)로 받기 → `DatePicker`를 씁니다. 하루씩 넘기는 화면만 `InputStepper mode="date"`를 씁니다.
 - `DateRangePicker`에서 날짜만 고르고 끝났다고 여기기 → **적용**을 눌러야 값이 바뀝니다. 안내 문구에 적어 둡니다.
-- 간격에 `gap-3`, `mt-[10px]` 쓰기 → `2`·`4`·`6`만 씁니다.

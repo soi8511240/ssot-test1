@@ -10,7 +10,7 @@ export type TabsScrollSpyConfig = {
   scrollOffsetPx?: number;
 };
 
-export type TabsScrollSpyPanelProps = React.ComponentPropsWithoutRef<"div"> & {
+export type TabsScrollSpyPanelProps = React.ComponentProps<"div"> & {
   value: string;
   /** 스크롤 앵커·getElementBy용 DOM id. 생략 시 `value` */
   panelId?: string;

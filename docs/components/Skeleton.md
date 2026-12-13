@@ -5,7 +5,7 @@
 
 ```tsx
 import { Skeleton, skeletonVariants } from "@/components/ui";
-import type { SkeletonProps, SkeletonVariantProps } from "@/components/ui";
+import type { SkeletonProps } from "@/components/ui";
 ```
 
 내용을 불러오는 동안 그 자리에 놓는 회색 상자입니다. 천천히 깜빡이는(펄스) 애니메이션이 있습니다. 크기는 정해져 있지 않고, 놓을 자리에 맞춰 높이·너비를 줍니다.
@@ -49,11 +49,6 @@ import type { SkeletonProps, SkeletonVariantProps } from "@/components/ui";
 
 - `Skeleton`에는 `role`·`aria-*` 속성이 없습니다. 보조기기에는 빈 `<div>`로 전달되고, 로딩 중이라는 사실을 알리지 않습니다.
 - 펄스 애니메이션은 `prefers-reduced-motion`(움직임 줄이기 설정)을 따르지 않습니다.
-
-## 하면 안 되는 것
-
-- `className`으로 배경색·테두리·모서리 바꾸기 → `variant`·`rounded`를 쓰거나 새 variant를 추가합니다.
-    - 허용: `h-*`, `w-*`, `mt-*` 같은 크기·배치 (가이드 Playground 안내)
 
 ## 알려진 제약
 

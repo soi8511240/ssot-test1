@@ -39,4 +39,3 @@ import { Image } from "@/components/ui";
 ## 하면 안 되는 것
 
 - 아이콘을 Image로 넣기 → 아이콘은 `Icon`(`src/assets/icons/`)을 씁니다.
-- `className`으로 크기·모서리 바꾸기 → 필요한 크기가 없으면 `size`를 추가합니다.

@@ -7,14 +7,21 @@ import { cn } from "@/lib/utils";
 import styles from "./Accordion.module.scss";
 import { accordionVariants, accordionItemVariants, accordionTriggerVariants, accordionContentVariants } from "./Accordion.variants";
 
+type AccordionProps = React.ComponentProps<typeof AccordionPrimitive.Root> &
+  VariantProps<typeof accordionVariants>;
+type AccordionItemProps = React.ComponentProps<typeof AccordionPrimitive.Item> &
+  VariantProps<typeof accordionItemVariants>;
+type AccordionTriggerProps = React.ComponentProps<typeof AccordionPrimitive.Trigger> &
+  VariantProps<typeof accordionTriggerVariants>;
+type AccordionContentProps = React.ComponentProps<typeof AccordionPrimitive.Content> &
+  VariantProps<typeof accordionContentVariants>;
 
 function Accordion({
   className,
   variant = "default",
   size = "default",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Root> &
-  VariantProps<typeof accordionVariants>) {
+}: AccordionProps) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
@@ -28,8 +35,7 @@ function AccordionItem({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Item> &
-  VariantProps<typeof accordionItemVariants>) {
+}: AccordionItemProps) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
@@ -44,8 +50,7 @@ function AccordionTrigger({
   children,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger> &
-  VariantProps<typeof accordionTriggerVariants>) {
+}: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
@@ -65,15 +70,14 @@ function AccordionContent({
   children,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content> &
-  VariantProps<typeof accordionContentVariants>) {
+}: AccordionContentProps) {
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
       className={cn(accordionContentVariants({ variant }), className)}
       {...props}
     >
-      <div className={cn(styles.contentInner, className)}>{children}</div>
+      <div className={styles.contentInner}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }
@@ -86,5 +90,8 @@ export {
   AccordionContent,
 };
 export type {
-  VariantProps as AccordionVariantProps,
+  AccordionContentProps,
+  AccordionItemProps,
+  AccordionProps,
+  AccordionTriggerProps,
 };

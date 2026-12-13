@@ -40,4 +40,3 @@ import { CountButton } from "@/components/ui";
 ## 하면 안 되는 것
 
 - 숫자 배지를 children 안에 직접 그리기 → `count`를 씁니다.
-- `className`으로 색·높이·모서리를 바꾸기

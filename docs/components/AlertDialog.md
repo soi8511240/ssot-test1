@@ -19,8 +19,8 @@ import {
 | `AlertDialogTrigger` | `asChild` | `boolean` | `false` | `<Button>`을 열기 버튼으로 쓸 때 `asChild` |
 | `AlertDialogContent` | `showCloseButton` | `boolean` | `true` | 오른쪽 위 닫기(×) 버튼. `aria-label="닫기"`가 이미 붙어 있음 |
 | `AlertDialogContent` | `size` | `default` · `sm` | `default` | **`sm`은 현재 스타일이 없어 모양이 같습니다. 쓰지 않습니다.** |
-| `AlertDialogAction` | `variant` · `size` | `Button`과 같음 | `default` · `default` | 확인 버튼 (누르면 닫힘) |
-| `AlertDialogCancel` | `variant` · `size` | `Button`과 같음 | **`outline`** · `default` | 취소 버튼 (누르면 닫힘) |
+| `AlertDialogAction` | `variant` · `size` | `Button`과 같음 | `solid` · `md` | 확인 버튼 (누르면 닫힘) |
+| `AlertDialogCancel` | `variant` · `size` | `Button`과 같음 | **`outline`** · `md` | 취소 버튼 (누르면 닫힘) |
 | `AlertDialogTitle` | — | | | **화면에는 보이지 않고(`sr-only`) 화면낭독기만 읽습니다.** 그래도 반드시 넣습니다 |
 | `AlertDialogDescription` | — | | | 화면에 보이는 본문 |
 
@@ -58,8 +58,5 @@ import {
 
 ## 하면 안 되는 것
 
-- `className`으로 창 폭·모서리·배경·버튼 색 바꾸기
-    - 금지: `<AlertDialogContent className="max-w-[600px] rounded-none">`, `<AlertDialogAction className="bg-red-500">`
-    - 허용: 본문 안 묶음의 배치(`flex flex-col gap-2`)
 - 버튼을 3개 이상 두기 → 선택지가 많으면 화면 흐름을 다시 설계합니다.
 - `AlertDialogTitle`을 빼거나 빈 문자열로 두기

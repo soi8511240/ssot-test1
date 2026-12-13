@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type * as React from "react";
 import {
   Area,
   AreaChart,
@@ -21,11 +21,17 @@ import {
   YAxis,
 } from "recharts";
 
-type ChartContainerProps = {
-  children: ReactNode;
+import { cn } from "@/lib/utils";
+
+// 바깥 상자(div)에 그대로 넘기는 속성: id·aria-*·data-*·배치용 className 등
+type ChartRootProps<P> = Omit<React.ComponentProps<"div">, "children" | keyof P>;
+
+type ChartContainerOptions = {
+  children: React.ReactNode;
   height?: number;
-  className?: string;
 };
+
+type ChartContainerProps = ChartContainerOptions & ChartRootProps<ChartContainerOptions>;
 
 type ChartSeries = {
   dataKey: string;
@@ -34,7 +40,7 @@ type ChartSeries = {
   strokeWidth?: number;
 };
 
-type ChartLineProps<T extends Record<string, unknown>> = {
+type ChartLineOptions<T extends Record<string, unknown>> = {
   data: T[];
   xKey: keyof T & string;
   series: ChartSeries[];
@@ -44,13 +50,16 @@ type ChartLineProps<T extends Record<string, unknown>> = {
   yDomain?: [number, number] | ["auto", "auto"];
 };
 
+type ChartLineProps<T extends Record<string, unknown>> = ChartLineOptions<T> &
+  ChartRootProps<ChartLineOptions<T>>;
+
 // Recharts can't resolve its TypedDataKey<T> for an unresolved generic T,
 // so widen our (already type-checked) key to a plain string at the boundary.
 const asDataKey = <T,>(key: keyof T & string): string => key;
 
 type ChartAreaProps<T extends Record<string, unknown>> = ChartLineProps<T>;
 
-type ChartBarProps<T extends Record<string, unknown>> = {
+type ChartBarOptions<T extends Record<string, unknown>> = {
   data: T[];
   xKey: keyof T & string;
   series: ChartSeries[];
@@ -59,6 +68,9 @@ type ChartBarProps<T extends Record<string, unknown>> = {
   showLegend?: boolean;
 };
 
+type ChartBarProps<T extends Record<string, unknown>> = ChartBarOptions<T> &
+  ChartRootProps<ChartBarOptions<T>>;
+
 type ChartPieSeries = {
   dataKey: string;
   nameKey?: string;
@@ -66,7 +78,7 @@ type ChartPieSeries = {
   outerRadius?: number;
 };
 
-type ChartPieProps<T extends Record<string, unknown>> = {
+type ChartPieOptions<T extends Record<string, unknown>> = {
   data: T[];
   series: ChartPieSeries;
   colors?: string[];
@@ -74,7 +86,10 @@ type ChartPieProps<T extends Record<string, unknown>> = {
   showLegend?: boolean;
 };
 
-type ChartRadarProps<T extends Record<string, unknown>> = {
+type ChartPieProps<T extends Record<string, unknown>> = ChartPieOptions<T> &
+  ChartRootProps<ChartPieOptions<T>>;
+
+type ChartRadarOptions<T extends Record<string, unknown>> = {
   data: T[];
   angleKey: keyof T & string;
   series: ChartSeries[];
@@ -82,15 +97,25 @@ type ChartRadarProps<T extends Record<string, unknown>> = {
   showLegend?: boolean;
 };
 
+type ChartRadarProps<T extends Record<string, unknown>> = ChartRadarOptions<T> &
+  ChartRootProps<ChartRadarOptions<T>>;
+
 function ChartContainer({
   children,
   height = 280,
-  className = "",
+  className,
+  style,
+  ...props
 }: ChartContainerProps) {
   return (
     <div
-      className={`rounded-sm border border-border-subtle bg-bg-canvas p-3 ${className}`.trim()}
-      style={{ height }}
+      data-slot="chart"
+      className={cn(
+        "rounded-sm border border-border-subtle bg-bg-canvas p-3",
+        className,
+      )}
+      style={{ ...style, height }}
+      {...props}
     >
       <ResponsiveContainer width="100%" height="100%">
         {children}
@@ -107,9 +132,10 @@ function ChartLine<T extends Record<string, unknown>>({
   showGrid = true,
   showLegend = true,
   yDomain,
+  ...props
 }: ChartLineProps<T>) {
   return (
-    <ChartContainer height={height}>
+    <ChartContainer height={height} {...props}>
       <LineChart data={data}>
         {showGrid ? <CartesianGrid strokeDasharray="3 3" /> : null}
         <XAxis dataKey={asDataKey<T>(xKey)} />
@@ -140,9 +166,10 @@ function ChartArea<T extends Record<string, unknown>>({
   showGrid = true,
   showLegend = true,
   yDomain,
+  ...props
 }: ChartAreaProps<T>) {
   return (
-    <ChartContainer height={height}>
+    <ChartContainer height={height} {...props}>
       <AreaChart data={data}>
         {showGrid ? <CartesianGrid strokeDasharray="3 3" /> : null}
         <XAxis dataKey={asDataKey<T>(xKey)} />
@@ -172,9 +199,10 @@ function ChartBar<T extends Record<string, unknown>>({
   height = 280,
   showGrid = true,
   showLegend = true,
+  ...props
 }: ChartBarProps<T>) {
   return (
-    <ChartContainer height={height}>
+    <ChartContainer height={height} {...props}>
       <BarChart data={data}>
         {showGrid ? <CartesianGrid strokeDasharray="3 3" /> : null}
         <XAxis dataKey={asDataKey<T>(xKey)} />
@@ -200,9 +228,10 @@ function ChartPie<T extends Record<string, unknown>>({
   colors = ["#00997a", "#2b7bd6", "#a63ac0", "#e73434", "#ad7f23"],
   height = 280,
   showLegend = true,
+  ...props
 }: ChartPieProps<T>) {
   return (
-    <ChartContainer height={height}>
+    <ChartContainer height={height} {...props}>
       <PieChart>
         <Tooltip />
         {showLegend ? <Legend /> : null}
@@ -229,9 +258,10 @@ function ChartRadar<T extends Record<string, unknown>>({
   series,
   height = 320,
   showLegend = true,
+  ...props
 }: ChartRadarProps<T>) {
   return (
-    <ChartContainer height={height}>
+    <ChartContainer height={height} {...props}>
       <RadarChart data={data}>
         <PolarGrid />
         <PolarAngleAxis dataKey={asDataKey<T>(angleKey)} />
@@ -256,6 +286,7 @@ export { ChartArea, ChartBar, ChartContainer, ChartLine, ChartPie, ChartRadar };
 export type {
   ChartAreaProps,
   ChartBarProps,
+  ChartContainerProps,
   ChartLineProps,
   ChartPieProps,
   ChartRadarProps,

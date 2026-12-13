@@ -39,7 +39,6 @@ import { CustomerAvatar } from "@/components/ui";
 ## 하면 안 되는 것
 
 - 실제 고객 사진에 쓰기 → 사진은 `Avatar`(`src`)를 씁니다.
-- `className`으로 크기 바꾸기
 
 ## Figma와 다른 점
 

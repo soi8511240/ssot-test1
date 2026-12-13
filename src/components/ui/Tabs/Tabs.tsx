@@ -153,10 +153,9 @@ function TabsList({ className, ...props }: TabsListProps) {
   );
 }
 
-function TabsTrigger({
-  className,
-  ...props
-}: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+type TabsTriggerProps = React.ComponentProps<typeof TabsPrimitive.Trigger>;
+
+function TabsTrigger({ className, ...props }: TabsTriggerProps) {
   const { variant, size } = React.useContext(TabsStyleContext);
   return (
     <TabsPrimitive.Trigger
@@ -169,11 +168,9 @@ function TabsTrigger({
   );
 }
 
-function TabsContent({
-  className,
-  value,
-  ...props
-}: React.ComponentProps<typeof TabsPrimitive.Content>) {
+type TabsContentProps = React.ComponentProps<typeof TabsPrimitive.Content>;
+
+function TabsContent({ className, value, ...props }: TabsContentProps) {
   const activeValue = React.useContext(TabsValueContext);
   const isActive = activeValue === value;
 
@@ -227,4 +224,12 @@ export {
   TabsScrollSpyPanel,
   TabsTrigger,
   useTabActive,
+};
+export type {
+  TabsContentProps,
+  TabsListProps,
+  TabsProps,
+  TabsScrollSpyConfig,
+  TabsScrollSpyPanelProps,
+  TabsTriggerProps,
 };

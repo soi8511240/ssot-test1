@@ -19,8 +19,9 @@ import type {
 | `items` | `T[]` (`T`는 `{ id: string }`을 포함) | — (필수) | 항목 배열. `id`는 **문자열**이고 목록 안에서 고유 |
 | `onReorder` | `(items: T[]) => void` | — (필수) | 순서가 바뀐 새 배열. 받아서 `items`로 다시 넘김(제어형만 있음) |
 | `renderItem` | `(args) => ReactNode` | — (필수) | 항목 한 줄 그리기 (아래) |
-| `dndId` | `string` | `"sortable-list"` | 드래그 영역 id. 한 화면에 목록이 여러 개면 서로 다르게 |
+| `dndId` | `string` | 자동 (`useId`) | 드래그 영역 id. 생략하면 목록마다 다른 id가 자동으로 붙음 |
 | `className` | `string` | | `<ul>`에 붙음. 배치용 |
+| 그 외 | `id`·`aria-*`·`ref` 등 `<ul>` 속성 | | `<ul>`에 그대로 전달 |
 
 **`renderItem` 인자** (`SortableListRenderArgs<T>`)
 
@@ -86,15 +87,12 @@ const [items, setItems] = useState([
 
 ## 하면 안 되는 것
 
-- `className`으로 목록 간격·드래그 중 모양 바꾸기
-    - 허용: `className="w-full max-w-md"` 같은 배치, 항목 안쪽 모양은 `renderItem`에서 그림
 - 손잡이 없이 `dragHandleProps`를 `<li>`·행 `<div>`에 붙이기
-- 한 화면의 목록 두 개에 같은 `dndId`(또는 둘 다 생략) 쓰기
+- 한 화면의 목록 두 개에 같은 `dndId` 쓰기 (생략하면 자동으로 다르게 붙음)
 - `id`에 숫자 쓰기 → 문자열로 바꿉니다.
 
 ## 알려진 제약
 
 - 화면낭독기 안내(들기·이동·놓기 알림, 조작 설명)가 `@dnd-kit` 기본값인 **영어**로 나옵니다.
-- 클래스 병합에 `cn()`이 아니라 `clsx`를 씁니다. 내보내기는 `export function`입니다(`docs/stack.md` 4장은 `cn()`, `export { … }`).
 - 가로 목록·여러 목록 사이 이동은 지원하지 않습니다(세로 정렬 전략 고정).
 - 가이드 샘플은 아이콘을 `lucide-react`로 쓰고(아이콘 규칙과 다름), "선택 후 버튼 이동" 예시는 역할 없는 `<div>`에 `aria-selected`를 씁니다. 가이드 샘플은 이번 작업(문서 작성) 범위가 아니라 그대로 둡니다.

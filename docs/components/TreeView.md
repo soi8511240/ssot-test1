@@ -24,9 +24,10 @@ import type { TreeViewNode, TreeViewNodeId, TreeViewProps } from "@/components/u
 | `checkedIds` / `defaultCheckedIds` | `TreeViewNodeId[]` | 없음 / `[]` | 체크된 노드 (제어형 / 비제어형) |
 | `onCheckedIdsChange` | `(next: TreeViewNodeId[]) => void` | 없음 | 체크가 바뀔 때 |
 | `checkCascade` | `boolean` | `false` | 부모·자식 체크 연동 (아래) |
-| `renderNode` | `(node, ctx) => ReactNode` | 없음 | 노드 한 줄 그리기. 없으면 기본 렌더(글자 + `[+]`/`[-]`) |
+| `renderNode` | `(node, ctx) => ReactNode` | 없음 | 노드 한 줄 그리기. 없으면 기본 렌더(글자 + 펼침 `<button>` `[+]`/`[-]`, `aria-expanded`·이름 "{글자} 하위 항목") |
 | `indentPerDepthPx` | `number` | `10` | 깊이당 들여쓰기. **기본 렌더와 placeholder에만 적용** (`renderNode`에서는 `ctx.depth`로 직접 지정) |
 | `className` | `string` | | 바깥 `<div class="treeView">`에 붙음. 배치용 |
+| 그 외 | `id`·`aria-*`·`ref` 등 `<div>` 속성 | | 바깥 `<div>`에 그대로 전달 |
 
 **`TreeViewNode`**
 
@@ -101,16 +102,12 @@ const [checkedIds, setCheckedIds] = useState<TreeViewNodeId[]>([]);
 
 ## 하면 안 되는 것
 
-- `className`으로 트리 테두리·여백 바꾸기 → 기본 모양(1px `--line01` 테두리, 안쪽 여백 20px)을 그대로 씁니다.
-    - 허용: `className="mt-4"`, 폭 같은 배치
-- `renderNode` 없이 기본 렌더(`[+]`/`[-]`) 쓰기 → 펼침 표시가 `<span onClick>`이라 키보드로 누를 수 없습니다.
 - 펼침·체크를 `<span onClick>`·`<div onClick>`으로 만들기 → `<button>`·`Checkbox`를 씁니다.
 - 체크박스를 `<input type="checkbox">`로 직접 만들기 → `Checkbox`를 씁니다.
 
 ## 알려진 제약
 
 - `onTreeDataChange` 없이 `dragEnabled`를 켜면 드롭 결과가 반영되지 않습니다(비제어형에서 드롭 시 내부 상태를 갱신하지 않음).
-- `className`을 주지 않으면 바깥 `<div>` 클래스에 `undefined`가 붙습니다(`"treeView undefined"`). `cn()`을 쓰지 않습니다.
 - 스타일 파일이 CSS Module이 아닌 전역 SCSS(`.treeView`, `.treeViewPlaceholder`)입니다.
 - 라이브러리 타입과 맞추느라 `any`를 씁니다. `export default`도 함께 있습니다(`docs/stack.md` 4장은 이름 있는 export).
 - 가이드 샘플은 아이콘을 `lucide-react`로 쓰고(아이콘 규칙과 다름), 멀티 체크 예시는 `<input type="checkbox">`, `aria-label`이 영어(`"select …"`, `"edit"`, `"drag handle"`)입니다. 드래그 손잡이는 `role="button" tabIndex={0}`이지만 키보드로 동작하지 않습니다. 가이드 샘플은 이번 작업(문서 작성) 범위가 아니라 그대로 둡니다.

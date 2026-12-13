@@ -47,7 +47,7 @@ Radix Popover 기반입니다. 트리거를 누르면 옆에 뜨는 작은 패�
 | `PopoverClose` | `<button>` | 누르면 닫힘. `asChild` |
 | `PopoverAnchor` | `<div>` | 트리거가 아닌 요소를 위치 기준으로 쓸 때 (가이드 예시 없음) |
 | `PopoverHeader` | `<div>` | 제목·설명 묶음 (세로, 간격 4) |
-| `PopoverTitle` | `<div>` | 굵은 제목 |
+| `PopoverTitle` | `<div>` | 굵은 제목. 패널에 `aria-labelledby`가 자동으로 붙지 않음 (접근성 참고) |
 | `PopoverDescription` | `<p>` | 회색 설명 (13px) |
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
@@ -84,14 +84,11 @@ Radix Popover 기반입니다. 트리거를 누르면 옆에 뜨는 작은 패�
 
 ## 하면 안 되는 것
 
-- `className`으로 패널 폭·여백·테두리·그림자·글자 크기 바꾸기 → `size`를 쓰거나 새 size·variant를 추가합니다.
-    - 허용: 패널 안 묶음의 배치(`mt-4`, `flex gap-2`)
 - `placement`와 `side`·`align`을 함께 넘기기 → `placement`만 적용됩니다.
 
 ## 알려진 제약
 
 - `container`가 없으면 트리거 바로 다음에 붙기 때문에, 부모의 `overflow`·`z-index`(쌓임 맥락)에 따라 가려질 수 있습니다. 이때 `container`를 넘깁니다.
 - `container`에 셀렉터 문자열을 넘겼는데 그 요소가 아직 없으면 경고 없이 Portal 없이 그려집니다.
-- `PopoverTitle`의 타입은 `<h2>` 속성이지만 실제로는 `<div>`를 그립니다. 패널에 `aria-labelledby`가 자동으로 붙지 않습니다.
 - `variant`는 `default` 하나뿐이고 전용 스타일이 없습니다.
 - `DatePicker`는 이 컴포넌트가 아니라 Radix Popover를 직접 씁니다.

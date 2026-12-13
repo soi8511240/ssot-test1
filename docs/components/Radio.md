@@ -35,6 +35,8 @@ Radix RadioGroup 기반입니다. `Radio`는 반드시 `RadioGroup` 안에서 �
 | 그 외 | `id`, `aria-invalid`, `aria-describedby` 등 | | 동그라미(`button role="radio"`)에 전달 |
 
 - `Radio.item` · `Radio.label`은 `Radio.Item` · `Radio.Label`과 같습니다. `Radio.item`은 바깥 `Radio`의 `value`·`disabled` 등을 그대로 이어받으므로 따로 넘기지 않습니다.
+- `Radio.label`도 `<div>` 속성(`id` 등)을 그대로 전달합니다.
+- **폼 라이브러리(React Hook Form 등):** `register`(네이티브 `onChange`)가 아니라 `Controller`로 `RadioGroup`에 `value`·`onValueChange`·`onBlur`·`name`·`disabled`를 연결합니다. 오류는 각 `Radio`에 `aria-invalid`로 넘깁니다. (`ref`는 묶음 `<div>`에 붙어, 오류 시 자동 포커스는 되지 않습니다)
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
@@ -78,8 +80,7 @@ const titleId = useId();
 
 ## 하면 안 되는 것
 
-- `className`·`wrapperClassName`·`labelClassName`으로 동그라미 색·크기·라벨 글자 크기 바꾸기 → 필요한 모양은 variant로 추가합니다.
-    - 허용: `<RadioGroup className="grid gap-4 md:grid-cols-2">` (배치)
+- `wrapperClassName`·`labelClassName`에도 `className`과 같은 규칙(배치·간격만)을 적용합니다.
 - `RadioGroup` 밖에서 `Radio` 쓰기 → Radix가 오류를 냅니다.
 - `Radio`에 `value` 빠뜨리기 → 빈 문자열(`""`)로 처리되어 항목을 구분할 수 없습니다.
 - `orientation="horizontal"`만 주고 가로로 놓이길 기대하기 → 배치는 `className`(`flex-row` 등)으로 정합니다.

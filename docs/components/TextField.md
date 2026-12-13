@@ -29,9 +29,11 @@ import {
 | `onResetValue` | `(value) => void` | — | 리셋을 누른 뒤 호출 |
 | `resetLabel` | `string` | `"리셋"` | 리셋 버튼의 읽기 이름 (→ `"입력값 지우기"` 권장) |
 | 그 외 | `id`, `type`, `name`, `placeholder`, `inputMode`, `maxLength`, `aria-*` 등 `<input>` 속성 | | 그대로 전달. `type`은 HTML 의미 그대로 (Figma `type`과 다름) |
+| `className` | `string` | | 입력창이 아니라 바깥 묶음(`<div>`)에 붙음. `ref`는 `<input>`에 붙음 |
 
 - Figma `type`(`basic`·`suffix`·`search`)은 **Prop이 아닙니다.** 아무것도 주지 않으면 `basic`, `suffix`를 주면 `suffix`, `search`를 주면 `search` 모양입니다.
 - Figma `state`는 `state` Prop 없이 `docs/component_token.md` 7.1대로 표현합니다.
+- **폼 라이브러리(React Hook Form 등):** `ref`·`name`·`onChange`·`onBlur`가 `<input>`에 가므로 `register`로 바로 연결됩니다. 리셋 버튼도 `onChange`를 부릅니다. 단, `reset()`·`setValue()`로 값을 바꾸면 비제어형의 리셋 버튼 표시가 늦게 맞춰질 수 있습니다(알려진 제약).
 
 | Figma `state` | 코드 |
 | --- | --- |
@@ -47,7 +49,7 @@ import {
 | 컴포넌트 | Props | 설명 |
 | --- | --- | --- |
 | `TextFieldGroup` | `variant`: `default` · `attached` | 묶음 전체. 테두리·상태 모양은 TextField와 같음. `attached`는 테두리 없는 묶음(InputStepper `inputGroupVariant`에서 씀) |
-| `TextFieldGroupAddon` | `align`: `inline-start` · `inline-end` · `block-start` · `block-end` | 붙일 위치 (앞 · 뒤 · 위 · 아래) |
+| `TextFieldGroupAddon` | `align`: `inline-start` · `inline-end` · `block-start` · `block-end` | 붙일 위치 (앞 · 뒤 · 위 · 아래). 누르면 입력창으로 포커스 (`onClick`에서 `preventDefault()` 하면 안 함) |
 | `TextFieldGroupInput` | `TextField`와 같음 | 묶음 안의 입력창 (묶음 안에서는 `TextField` 대신 이것을 씀) |
 | `TextFieldGroupTextarea` | `<textarea>` 속성 | 묶음 안의 여러 줄 입력 (Textarea 가이드 참고) |
 | `TextFieldGroupText` | `<span>` 속성 | 앞뒤·위아래 글자 |
@@ -118,7 +120,6 @@ const nameErrorId = useId();
 ## 하면 안 되는 것
 
 - `state` Prop을 만들거나 `className`으로 상태 모양 흉내 내기 → `invalid`·`disabled`·`readOnly`를 씁니다.
-- `className`으로 높이·테두리·글자 크기·색 바꾸기 → 폭(`w-full`, `max-w-*`)만 허용합니다.
 - `TextFieldGroup` 안에서 `TextField`를 직접 쓰기 → `TextFieldGroupInput`을 씁니다 (테두리가 이중으로 그려짐).
 - 단위(`원`, `세`)를 `placeholder`나 값에 섞어 넣기 → `suffix`를 씁니다.
 - 계산된 결과를 `disabled`로 보여 주기 → 읽을 수 있어야 하므로 `readOnly`를 씁니다.
@@ -126,4 +127,5 @@ const nameErrorId = useId();
 
 ## 알려진 제약
 
+- 비제어형에서 `reset()`·`setValue()`처럼 이벤트 없이 값을 바꾸면 리셋 버튼 표시가 다음 입력 때까지 맞지 않을 수 있습니다.
 - 묶음 안 입력창의 `data-slot` 값은 이전 이름(`input-group-control`)을 그대로 씁니다. InputStepper CSS가 이 값을 참조합니다.

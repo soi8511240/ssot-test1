@@ -71,10 +71,6 @@ import { Icon } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 크기 바꾸기 → 크기는 `size`를 씁니다. 색은 `text-icon-*` 토큰 클래스만 씁니다.
-    - 금지: `<Icon name="search" className="w-8 h-8 text-red-500" />`
-    - 허용: `<Icon name="search" className="text-icon-subtle" />` (토큰 색)
-    - 허용: `<Icon name="search" className="shrink-0" />` (배치), 감싼 부모의 `flex items-center gap-2`
+- 색을 `text-icon-*` 토큰 클래스 밖의 값으로 바꾸기 → Icon은 색만 `className`(`text-icon-*`)으로 바꿀 수 있는 예외입니다. 크기는 `size`를 씁니다.
 - `<img src="/src/assets/icons/search.svg">`로 직접 넣기 → `Icon`을 씁니다.
 - 외부 아이콘 꾸러미를 새로 설치하기 → 승인 없이 설치하지 않습니다 (`AGENTS.md` 2장).
-- 아이콘과 글자 사이 간격에 `mr-[6px]` 같은 임의 값 쓰기 → `docs/design_token.md` 간격 토큰을 씁니다.

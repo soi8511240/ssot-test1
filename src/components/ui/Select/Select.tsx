@@ -19,7 +19,7 @@ const selectTriggerVariants = cva(styles.trigger, {
   },
 });
 
-type SelectProps = React.ComponentProps<typeof SelectPrimitive.Root>;
+type SelectRootProps = React.ComponentProps<typeof SelectPrimitive.Root>;
 type SelectGroupProps = React.ComponentProps<typeof SelectPrimitive.Group>;
 type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> &
@@ -60,7 +60,7 @@ type SelectStateProps = {
   invalid?: boolean;
 };
 
-type SelectWithResetProps = SelectProps & SelectResetProps & SelectStateProps;
+type SelectProps = SelectRootProps & SelectResetProps & SelectStateProps;
 
 type SelectResetContextValue = {
   resetEnabled: boolean;
@@ -88,7 +88,7 @@ function Select({
   readOnly = false,
   invalid = false,
   ...props
-}: SelectWithResetProps) {
+}: SelectProps) {
   const {
     value: valueProp,
     defaultValue,
@@ -359,13 +359,13 @@ function SelectScrollDownButton({
   );
 }
 
-export interface SelectOption {
+interface SelectOption {
   value: string;
   label: React.ReactNode;
   disabled?: boolean;
 }
 
-export type SelectSimpleProps = Omit<SelectProps, "children"> &
+type SelectSimpleOptions = Omit<SelectRootProps, "children"> &
   VariantProps<typeof selectTriggerVariants> &
   SelectStateProps & {
     /** 상자 안 왼쪽 레이블 (SelectTrigger label과 같음) */
@@ -380,7 +380,11 @@ export type SelectSimpleProps = Omit<SelectProps, "children"> &
     id?: string;
   };
 
-export type SelectMultipleProps = VariantProps<typeof selectTriggerVariants> & {
+/** 옵션 외의 `<div>` 속성은 바깥 묶음에 그대로 전달 */
+type SelectSimpleProps = SelectSimpleOptions &
+  Omit<React.ComponentProps<"div">, keyof SelectSimpleOptions | "children">;
+
+type SelectMultipleOptions = VariantProps<typeof selectTriggerVariants> & {
   options: SelectOption[];
   value?: string[];
   defaultValue?: string[];
@@ -398,6 +402,10 @@ export type SelectMultipleProps = VariantProps<typeof selectTriggerVariants> & {
   resetLabel?: string;
 };
 
+/** 옵션 외의 `<div>` 속성은 바깥 묶음에 그대로 전달 */
+type SelectMultipleProps = SelectMultipleOptions &
+  Omit<React.ComponentProps<"div">, keyof SelectMultipleOptions | "children">;
+
 function SelectMultiple({
   options,
   value,
@@ -414,6 +422,7 @@ function SelectMultiple({
   variant,
   resetEnabled = false,
   resetLabel = "리셋",
+  ...props
 }: SelectMultipleProps) {
   const [open, setOpen] = React.useState(false);
   const [internalValue, setInternalValue] = React.useState<string[]>(
@@ -468,6 +477,7 @@ function SelectMultiple({
         "flex w-full min-w-0 flex-row flex-wrap items-center gap-2",
         className
       )}
+      {...props}
     >
       {label != null && label !== "" ? (
         <label
@@ -527,6 +537,7 @@ function SelectMultiple({
                       styles.multiItem,
                       checked && styles.multiItemChecked
                     )}
+                    aria-pressed={checked}
                     onClick={() => handleToggle(option.value)}
                     disabled={option.disabled}
                   >
@@ -560,7 +571,22 @@ function SelectSimple({
   variant,
   className,
   id: idProp,
-  ...rootProps
+  // Select(Root)로 보낼 값. 나머지는 바깥 div로
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen,
+  onOpenChange,
+  dir,
+  name,
+  autoComplete,
+  disabled,
+  required,
+  form,
+  readOnly,
+  invalid,
+  ...props
 }: SelectSimpleProps) {
   const uid = React.useId();
   const triggerId = idProp ?? uid;
@@ -569,8 +595,24 @@ function SelectSimple({
     <div
       data-slot="select-simple"
       className={cn("w-full min-w-0", className)}
+      {...props}
     >
-      <Select {...rootProps}>
+      <Select
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={onValueChange}
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        dir={dir}
+        name={name}
+        autoComplete={autoComplete}
+        disabled={disabled}
+        required={required}
+        form={form}
+        readOnly={readOnly}
+        invalid={invalid}
+      >
         <SelectTrigger
           id={triggerId}
           label={label}
@@ -608,4 +650,19 @@ export {
   SelectMultiple,
   SelectTrigger,
   SelectValue,
+};
+export type {
+  SelectContentProps,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectLabelProps,
+  SelectMultipleProps,
+  SelectOption,
+  SelectProps,
+  SelectScrollDownButtonProps,
+  SelectScrollUpButtonProps,
+  SelectSeparatorProps,
+  SelectSimpleProps,
+  SelectTriggerProps,
+  SelectValueProps,
 };

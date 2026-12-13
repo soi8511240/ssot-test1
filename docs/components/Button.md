@@ -78,9 +78,6 @@ import { Button } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·높이·글자 크기·모서리를 바꾸기 → `variant`·`size`를 쓰거나 새 variant를 추가합니다.
-    - 금지: `<Button className="bg-red-500 h-12 rounded-none">`
-- 글자 버튼에 `size="xs"` 쓰기 → `xs`는 `iconOnly` 전용입니다
-    - 허용: `<Button className="w-full">` (배치), 감싼 부모의 `gap-2`
 - 버튼 대신 `<div onClick>` · `<span onClick>` 쓰기
 - 한 영역에 `solid` 버튼을 여러 개 나란히 두기 → 하나만 `solid`, 나머지는 `outline`
+- 글자 버튼에 `size="xs"` 쓰기 → `xs`는 `iconOnly` 전용입니다

@@ -18,6 +18,7 @@ import { Pagination } from "@/components/ui";
 | `ellipsis` | `boolean` | `false` | 첫·마지막 페이지를 고정하고 사이를 `…`로 줄임. `max`는 3 이상 |
 | `getHref` | `(page: number) => string` | 없음 | 지정하면 각 버튼이 실제 주소 링크가 됨. 없으면 `href="#"` + 이동 막음 |
 | `className` | `string` | | 바깥 `<nav>`에 붙음 (배치용) |
+| 그 외 | `id`·`aria-label`·`data-*` 등 `<nav>` 속성 | | 바깥 `<nav>`에 그대로 전달. 한 화면에 두 개 이상이면 `aria-label`로 구분합니다 |
 
 - 버튼 순서: `<<`(max만큼 앞) · `<`(1 앞) · 번호 · `>`(1 뒤) · `>>`(max만큼 뒤). `<<` `>>`는 항상 보입니다.
 - 첫 페이지·마지막 페이지에서는 해당 방향 버튼이 `aria-disabled`로 흐려집니다.
@@ -50,7 +51,6 @@ const [page, setPage] = useState(1);
 
 ## 하면 안 되는 것
 
-- `className`으로 번호 크기·현재 페이지 색·모양 바꾸기 → 필요하면 컴포넌트 스타일에 variant를 추가합니다.
 - 페이지에서 조각(`PaginationLink` 등)을 직접 조합해 다른 모양 만들기 → `Pagination`을 씁니다.
 - `getHref` 없이 `onPageChange`도 빼기 → 눌러도 아무 일이 일어나지 않습니다.
 

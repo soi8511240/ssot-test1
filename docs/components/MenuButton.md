@@ -42,4 +42,3 @@ import { MenuButton } from "@/components/ui";
 
 - `aria-expanded` 없이 메뉴 열기에 쓰기
 - chevron을 직접 하나 더 넣기 (이미 붙어 있음)
-- `className`으로 색·높이·모서리·그림자를 바꾸기

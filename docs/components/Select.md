@@ -58,6 +58,7 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | `readOnly` · `invalid` | `boolean` | `Select`와 같음 |
 | `id` | `string` | 트리거 id (없으면 `useId`) |
 | `className` | `string` | 트리거를 감싸는 묶음에 붙음 (배치용) |
+| 그 외 | `data-*`·`onBlur`·`ref` 등 `<div>` 속성 | 바깥 묶음에 그대로 전달 (트리거가 아님) |
 
 **`SelectMultiple`**
 
@@ -68,8 +69,10 @@ Radix Select 기반입니다. 쓰는 방법은 세 가지입니다.
 | `onValueChange` | `(next: string[]) => void` | |
 | `label` · `placeholder`(기본 `"선택"`) · `disabled` · `invalid` · `variant` · `id` | | `SelectSimple`과 같음 (`label`은 상자 밖 왼쪽) |
 | `resetEnabled` · `resetLabel` | | 전체 지우기 |
+| `className` · 그 외 | `<div>` 속성 | 바깥 묶음(라벨 + 트리거)에 그대로 전달 |
 
-- 트리거에 선택한 항목 글자를 쉼표로 잇고, 오른쪽에 `N개`를 표시합니다.
+- 트리거에 선택한 항목 글자를 쉼표로 잇고, 오른쪽에 `N개`를 표시합니다. 목록 항목에는 선택 여부가 `aria-pressed`로 붙습니다.
+- **폼 라이브러리(React Hook Form 등):** `register`(네이티브 `onChange`)가 아니라 `Controller`로 연결합니다. `Select`·`SelectSimple`·`SelectMultiple` 모두 `value`·`onValueChange`·`disabled`·`invalid`를 받고, `onBlur`는 `SelectTrigger`(조각 구성) 또는 바깥 묶음(`SelectSimple`·`SelectMultiple`, 트리거에서 버블링)에 넘깁니다. 폼 기본값은 `""`(단일, placeholder 표시) · `[]`(여러 개)로 둡니다. `undefined`면 비제어형으로 시작해 제어형으로 바뀝니다.
 
 ## 상태 (Figma `state`)
 
@@ -147,9 +150,8 @@ const STATUS_OPTIONS: SelectOption[] = [
 
 ## 하면 안 되는 것
 
-- `className`·`triggerClassName`·`contentClassName`으로 높이·테두리·글자 크기·색 바꾸기 → `variant`를 쓰거나 새 variant를 추가합니다.
+- `triggerClassName`·`contentClassName`에도 `className`과 같은 규칙(배치·간격만)을 적용합니다.
 - `state` Prop을 만들거나 `aria-invalid`를 직접 넣기 → `invalid`를 씁니다.
-    - 허용: `SelectSimple className="w-60"`, 트리거 폭(`w-full`, `max-w-*`) 같은 배치
 - 브라우저 기본 `<select>`를 페이지에 직접 쓰기 → 이 컴포넌트를 씁니다.
 - 옵션 두세 개짜리 즉시 전환을 Select로 만들기 → 디자인에 따라 `Radio`·`Tabs`를 검토합니다.
 
@@ -157,6 +159,5 @@ const STATUS_OPTIONS: SelectOption[] = [
 
 - 아이콘 규칙과 다름: 트리거 화살표·리셋은 `Icon`(`chevron-down`·`cross-circle`)으로 바꿨지만, 목록의 체크·스크롤 화살표는 아직 `lucide-react`입니다(목록 디자인이 없어 그대로 둠). (`docs/pending.md` P9)
 - 리셋 버튼은 트리거 `<button>` 안의 `<span>`이라 **키보드로 누를 수 없습니다.** 마우스로만 동작합니다.
-- `SelectMultiple`의 항목 버튼은 선택 상태를 체크 표시(보조기기에 숨김)로만 보여 줍니다. `aria-pressed`가 없어 화면낭독기는 선택 여부를 알 수 없습니다.
 - `SelectMultiple`의 `label`이 글자가 아닌 옵션(아이콘 등)은 트리거 글자에서 빠집니다.
 - `SelectMultiple`은 `readOnly`를 지원하지 않습니다(Popover 기반이라 따로 구현 필요).

@@ -42,7 +42,7 @@ export interface TextListItemElementProps {
   number?: number;
 }
 
-export interface TextListProps {
+interface TextListOptions {
   items?: TextListItem[];
   children?: React.ReactNode;
   /**
@@ -58,6 +58,10 @@ export interface TextListProps {
   gap?: number | string;
   className?: string;
 }
+
+/** 옵션 외의 `<ul>` 속성(`id`·`aria-*`·`ref` 등)은 `<ul>`에 그대로 전달 */
+export type TextListProps = TextListOptions &
+  Omit<React.ComponentProps<"ul">, keyof TextListOptions>;
 
 function TextListItemElement(_props: TextListItemElementProps) {
   // 실제 렌더링은 부모 `TextList`가 `children`을 스캔해서 처리합니다.
@@ -96,6 +100,8 @@ const TextListImpl = ({
   size = "md",
   gap,
   className,
+  style,
+  ...props
 }: TextListProps) => {
   const effectiveMarkerType = markerType ?? "dot";
 
@@ -151,8 +157,9 @@ const TextListImpl = ({
   return (
     <ul
       className={cn(styles.list, className)}
-      style={rootStyle}
+      style={rootStyle ? { ...style, ...rootStyle } : style}
       data-size={size}
+      {...props}
     >
       {mergedItems.map((item, index) => {
         const itemKey = isItemObject(item)

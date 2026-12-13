@@ -3,7 +3,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/Button/Button";
 import { Icon } from "@/components/ui/Icon/Icon";
-import { Textarea } from "@/components/ui/TextArea/Textarea";
+import { Textarea, type TextareaProps } from "@/components/ui/TextArea/Textarea";
 import { cn } from "@/lib/utils";
 import styles from "./TextField.module.css";
 
@@ -241,6 +241,7 @@ type TextFieldGroupAddonProps = React.ComponentProps<"div"> &
 function TextFieldGroupAddon({
   className,
   align = "inline-start",
+  onClick,
   ...props
 }: TextFieldGroupAddonProps) {
   return (
@@ -249,7 +250,11 @@ function TextFieldGroupAddon({
       data-slot="input-group-addon"
       data-align={align}
       className={cn(textFieldGroupAddonVariants({ align }), className)}
+      {...props}
       onClick={(e) => {
+        // 밖에서 넘긴 onClick을 먼저 부르고, preventDefault 했으면 입력창 포커스를 하지 않습니다.
+        onClick?.(e);
+        if (e.defaultPrevented) return;
         if ((e.target as HTMLElement).closest("button")) {
           return;
         }
@@ -259,7 +264,6 @@ function TextFieldGroupAddon({
           )
           ?.focus();
       }}
-      {...props}
     />
   );
 }
@@ -298,7 +302,7 @@ const TextFieldGroupInput = React.forwardRef<
 });
 TextFieldGroupInput.displayName = "TextFieldGroupInput";
 
-type TextFieldGroupTextareaProps = React.ComponentProps<"textarea">;
+type TextFieldGroupTextareaProps = TextareaProps;
 
 function TextFieldGroupTextarea({
   className,
@@ -322,5 +326,13 @@ export {
   TextFieldGroupText,
   TextFieldGroupTextarea,
 };
-export type { TextFieldProps };
+export type {
+  TextFieldGroupAddonProps,
+  TextFieldGroupButtonProps,
+  TextFieldGroupInputProps,
+  TextFieldGroupProps,
+  TextFieldGroupTextareaProps,
+  TextFieldGroupTextProps,
+  TextFieldProps,
+};
 export default TextField;

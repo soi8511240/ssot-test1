@@ -42,7 +42,6 @@ import { Avatar } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 크기·색 바꾸기
 - 고객 일러스트에 쓰기 → `CustomerAvatar`를 씁니다.
 
 ## Figma와 다른 점

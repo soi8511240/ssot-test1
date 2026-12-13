@@ -17,17 +17,18 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import clsx from "clsx";
+
+import { cn } from "@/lib/utils";
 import styles from "./SortableList.module.css";
 
-export type SortableListItemId = string;
+type SortableListItemId = string;
 
 /** 최소 요구: 고유 id (SortableContext / useSortable 연동) */
-export interface SortableListItemShape {
+interface SortableListItemShape {
   id: SortableListItemId;
 }
 
-export interface SortableListRenderArgs<T extends SortableListItemShape> {
+interface SortableListRenderArgs<T extends SortableListItemShape> {
   item: T;
   index: number;
   /** 드래그 핸들(그립 등)에만 붙이세요. 전체 행에 붙이면 스크롤과 충돌할 수 있습니다. */
@@ -35,14 +36,19 @@ export interface SortableListRenderArgs<T extends SortableListItemShape> {
   isDragging: boolean;
 }
 
-export interface SortableListProps<T extends SortableListItemShape> {
+interface SortableListOptions<T extends SortableListItemShape> {
   items: T[];
   onReorder: (items: T[]) => void;
   renderItem: (args: SortableListRenderArgs<T>) => React.ReactNode;
   className?: string;
-  /** DndContext id (한 페이지에 여러 리스트가 있을 때 구분) */
+  /** DndContext id. 생략하면 목록마다 다른 id를 자동으로 만듭니다 (useId) */
   dndId?: string;
 }
+
+/** 옵션 외의 `<ul>` 속성(`id`·`aria-*`·`ref` 등)은 `<ul>`에 그대로 전달 */
+type SortableListProps<T extends SortableListItemShape> =
+  SortableListOptions<T> &
+    Omit<React.ComponentProps<"ul">, keyof SortableListOptions<T> | "children">;
 
 function SortableRow<T extends SortableListItemShape>({
   item,
@@ -80,7 +86,7 @@ function SortableRow<T extends SortableListItemShape>({
     <li
       ref={setNodeRef}
       style={style}
-      className={clsx(styles.row, isDragging && styles.rowDragging)}
+      className={cn(styles.row, isDragging && styles.rowDragging)}
     >
       {renderItem({ item, index, dragHandleProps, isDragging })}
     </li>
@@ -93,13 +99,15 @@ function SortableRow<T extends SortableListItemShape>({
  * - 터치(모바일): TouchSensor (짧은 딜레이 후 드래그 시작 → 스크롤과 구분)
  * - 키보드: 방향키로 이동 (접근성)
  */
-export function SortableList<T extends SortableListItemShape>({
+function SortableList<T extends SortableListItemShape>({
   items,
   onReorder,
   renderItem,
   className,
-  dndId = "sortable-list",
+  dndId,
+  ...props
 }: SortableListProps<T>) {
+  const autoId = React.useId();
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: { distance: 8 },
@@ -127,13 +135,13 @@ export function SortableList<T extends SortableListItemShape>({
 
   return (
     <DndContext
-      id={dndId}
+      id={dndId ?? autoId}
       sensors={sensors}
       collisionDetection={closestCenter}
       onDragEnd={handleDragEnd}
     >
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        <ul className={clsx(styles.list, className)}>
+        <ul className={cn(styles.list, className)} {...props}>
           {items.map((item, index) => (
             <SortableRow
               key={item.id}
@@ -147,3 +155,11 @@ export function SortableList<T extends SortableListItemShape>({
     </DndContext>
   );
 }
+
+export { SortableList };
+export type {
+  SortableListItemId,
+  SortableListItemShape,
+  SortableListProps,
+  SortableListRenderArgs,
+};

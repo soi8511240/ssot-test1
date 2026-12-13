@@ -44,5 +44,4 @@ import { ConditionChip } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·높이·테두리 바꾸기 → `status`를 씁니다.
 - 필터 선택·삭제처럼 누르는 동작에 쓰기 → 누르는 칩은 `Chip`을 씁니다.

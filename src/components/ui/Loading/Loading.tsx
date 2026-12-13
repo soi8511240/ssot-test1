@@ -6,19 +6,23 @@ import styles from "./Loading.module.css";
 
 type SpinnerSize = "sm" | "md" | "lg";
 
-type LoadingIndicatorProps = {
+type LoadingIndicatorProps = Omit<React.ComponentProps<"div">, "children"> & {
   label?: string;
   size?: SpinnerSize;
-  className?: string;
 };
 
 function LoadingIndicator({
   label = "로딩 중",
   size = "md",
   className,
+  ...props
 }: LoadingIndicatorProps) {
   return (
-    <div className={cn(styles.indicator, className)}>
+    <div
+      data-slot="loading-indicator"
+      className={cn(styles.indicator, className)}
+      {...props}
+    >
       <span className={cn(styles.spinner, styles[`spinner-${size}`])} />
       <span className={styles.label}>{label}</span>
     </div>

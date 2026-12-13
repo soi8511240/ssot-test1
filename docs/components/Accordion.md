@@ -43,9 +43,5 @@ import {
 
 ## 하면 안 되는 것
 
-- `className`으로 테두리·배경·여백·글자 크기 바꾸기
-    - 금지: `<AccordionTrigger className="py-2 text-sm">`, `<Accordion className="bg-bg-box rounded-lg p-2">`
-    - 허용: `<Accordion type="single" collapsible className="w-full max-w-md">` (폭), 바깥 묶음의 `mt-4`
-- 아코디언끼리·주변 간격에 `2`·`4`·`6` 외의 값 쓰기 (`space-y-3`, `mb-5` 등)
-- `AccordionContent`에 `className` 주기 → 바깥과 안쪽 상자에 두 번 적용됩니다. 배치가 필요하면 내용 안에 `<div className="grid gap-2">`를 둡니다.
+- `AccordionContent`의 `className`은 바깥 상자(Radix Content)에만 붙습니다. 안쪽 내용의 배치가 필요하면 내용 안에 `<div className="grid gap-2">`를 둡니다.
 - 아코디언 안에 아코디언을 겹쳐 넣기

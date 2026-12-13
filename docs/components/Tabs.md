@@ -121,8 +121,7 @@ const SECTION_IDS = ["customer", "coverage", "premium"] as const;
 
 ## 하면 안 되는 것
 
-- `className`으로 탭 글자 크기·색·밑줄·배경 바꾸기 → `variant`·`size`를 쓰거나 새 variant를 추가합니다.
-    - 허용: `Tabs className="gap-4"`, `TabsList className="sticky top-0 bg-base"`(scrollSpy의 sticky 고정과 가려짐 방지 배경), `TabsScrollSpyPanel className="scroll-mt-14"`
+- scrollSpy에서는 예외로 `TabsList className="sticky top-0 bg-base"`(sticky 고정과 가려짐 방지 배경), `TabsScrollSpyPanel className="scroll-mt-14"`를 씁니다.
 - `variant="button"`에 `size` 주기 → 적용되지 않습니다.
 - `scrollSpy` 없이 `TabsScrollSpyPanel` 쓰기, `scrollSpy`에 `TabsContent` 쓰기 → 두 구성을 섞지 않습니다.
 - 페이지 이동(라우트 변경) 메뉴를 Tabs로 만들기 → `tab` 역할은 화면 안 내용 전환용입니다. 이동은 링크(`Button asChild` 등)를 씁니다.

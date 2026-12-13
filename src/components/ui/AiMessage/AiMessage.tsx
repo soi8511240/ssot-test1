@@ -28,6 +28,8 @@ type AiMessageProps = React.HTMLAttributes<HTMLElement> &
   VariantProps<typeof aiMessageVariants> & {
     /** 렌더링할 태그. 제목이면 문서 구조에 맞는 h2~h4를 줍니다. 기본 p */
     as?: AiMessageTag;
+    /** 렌더링한 요소의 ref (포커스 이동·스크롤 등) */
+    ref?: React.Ref<HTMLElement>;
   };
 
 function AiMessage({
@@ -35,10 +37,13 @@ function AiMessage({
   variant = "title-lg",
   as: Tag = "p",
   children,
+  ref,
   ...props
 }: AiMessageProps) {
   return (
     <Tag
+      // as 태그가 여러 개라 TS가 ref 요소 타입을 하나로 좁히지 못해 맞춰 줍니다 (실제 요소는 Tag)
+      ref={ref as React.Ref<HTMLDivElement>}
       data-slot="ai-message"
       data-variant={variant}
       className={cn(aiMessageVariants({ variant }), className)}

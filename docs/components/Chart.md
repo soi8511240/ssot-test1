@@ -15,11 +15,12 @@ import { ChartLine, ChartArea, ChartBar, ChartPie, ChartRadar } from "@/componen
 | --- | --- | --- | --- |
 | `data` | 객체 배열 | — (필수) | 예: `[{ month: "1월", premium: 52000 }]` |
 | `xKey` | `data`의 키 | — (필수) | 가로축에 쓸 키 |
-| `series` | `{ dataKey, name?, color?, strokeWidth? }[]` | — (필수) | 그릴 값 목록. `color` 생략 시 `var(--primary)`. `strokeWidth`(기본 `2`)는 `ChartLine`만 |
+| `series` | `{ dataKey, name?, color?, strokeWidth? }[]` | — (필수) | 그릴 값 목록. `color` 생략 시 `var(--color-icon-brand)`. `strokeWidth`(기본 `2`)는 `ChartLine`만 |
 | `height` | `number` (px) | `280` | 차트 높이 |
 | `showGrid` | `boolean` | `true` | 배경 격자선 |
 | `showLegend` | `boolean` | `true` | 범례 |
 | `yDomain` | `[최소, 최대]` · `["auto", "auto"]` | — | 세로축 범위 (`ChartLine`·`ChartArea`만) |
+| 그 외 | `id`·`aria-*`·`data-*`·`className`(배치용) 등 `<div>` 속성 | | 바깥 상자에 그대로 전달 (5개 차트 공통) |
 
 **ChartPie** — 비율
 
@@ -44,7 +45,7 @@ import { ChartLine, ChartArea, ChartBar, ChartPie, ChartRadar } from "@/componen
 
 ## 접근성
 
-- 차트는 그림(SVG)이라 화면낭독기가 숫자를 읽지 못하고, 컴포넌트에 대체 텍스트 기능도 없습니다. **페이지에서 반드시 글로 된 대안을 함께 둡니다.**
+- 차트는 그림(SVG)이라 화면낭독기가 숫자를 읽지 못합니다. 차트 하나를 한 그림으로 읽히게 하려면 `role="img" aria-label="상품별 월 보험료"`를 넘깁니다. 그래도 **페이지에서 반드시 글로 된 대안을 함께 둡니다.**
     - 차트 위에 무엇을 보여 주는지 제목(예: `<h3>상품별 월 보험료</h3>`)
     - 같은 숫자를 담은 표(`Table`) 또는 핵심 요약 문장 (예: "A 상품이 월 52,000원으로 가장 저렴합니다.")
 - 값의 차이를 색으로만 구분하지 않습니다. `series`마다 `name`을 넣어 범례에 이름이 보이게 하고, `showLegend={false}`로 범례를 끄지 않습니다.
@@ -53,9 +54,7 @@ import { ChartLine, ChartArea, ChartBar, ChartPie, ChartRadar } from "@/componen
 
 ## 하면 안 되는 것
 
-- 차트 테두리·배경·모서리를 바꾸기 → 각 차트는 `className`을 받지 않습니다. 감싸는 부모로 배치만 합니다.
-    - 금지: `<div className="[&_svg]:rounded-xl bg-gray-100"><ChartBar … /></div>`
-    - 허용: `<div className="grid grid-cols-2 gap-4"><ChartBar … /><ChartPie … /></div>`
+- 부모나 `className`에서 `[&_svg]:…`처럼 차트 안쪽 모양 바꾸기
 - 차트 높이를 화면마다 제각각 정하기 → 기본 `280`(Radar `320`)을 쓰고, 바꿔야 하면 사용자에게 확인합니다.
 - `recharts`를 페이지에서 직접 불러 새 차트 만들기 → 필요한 형태가 없으면 이 파일에 먼저 추가합니다.
-- `series`의 `color`에 아무 색이나 쓰기 → 가이드에 쓰인 색(`#00997a`, `#2b7bd6`, `#a63ac0`)이나 생략(`--primary`)만 씁니다.
+- `series`의 `color`에 아무 색이나 쓰기 → 가이드에 쓰인 색(`#00997a`, `#2b7bd6`, `#a63ac0`)이나 생략(`--color-icon-brand`)만 씁니다.

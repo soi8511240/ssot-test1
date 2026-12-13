@@ -6,7 +6,9 @@ import {
   type NodeModel,
 } from "@minoru/react-dnd-treeview";
 import { useCallback, useMemo, useState } from "react";
-import type { ReactElement, ReactNode, RefObject } from "react";
+import type { ComponentProps, ReactElement, ReactNode, RefObject } from "react";
+
+import { cn } from "@/lib/utils";
 import "./TreeView.scss";
 
 export type TreeViewNodeId = string | number;
@@ -31,7 +33,7 @@ export type TreeViewRenderContext = {
   onCheckToggle: () => void;
 };
 
-export type TreeViewProps = {
+type TreeViewOptions = {
   treeData: TreeViewNode[];
   rootId?: TreeViewNodeId;
   onTreeDataChange?: (nextTreeData: TreeViewNode[]) => void;
@@ -59,6 +61,10 @@ export type TreeViewProps = {
   renderNode?: (node: TreeViewNode, ctx: TreeViewRenderContext) => ReactNode;
 };
 
+/** 옵션 외의 `<div>` 속성(`id`·`aria-*`·`ref` 등)은 바깥 `<div>`에 그대로 전달 */
+export type TreeViewProps = TreeViewOptions &
+  Omit<ComponentProps<"div">, keyof TreeViewOptions | "children">;
+
 function TreeView({
   treeData,
   rootId = 0,
@@ -74,6 +80,7 @@ function TreeView({
   indentPerDepthPx = 10,
   className,
   renderNode,
+  ...props
 }: TreeViewProps) {
   const isControlled = typeof onTreeDataChange === "function";
   const [uncontrolledTree, setUncontrolledTree] = useState<TreeViewNode[]>(
@@ -245,9 +252,17 @@ function TreeView({
         return (
           <div style={{ marginLeft: typedCtx.depth * indentPerDepthPx }}>
             {node.droppable ? (
-              <span onClick={typedCtx.onToggle} style={{ cursor: "pointer" }}>
-                {typedCtx.isOpen ? "[-]" : "[+]"}{" "}
-              </span>
+              <>
+                <button
+                  type="button"
+                  className="treeViewToggle"
+                  aria-expanded={typedCtx.isOpen}
+                  aria-label={`${node.text} 하위 항목`}
+                  onClick={typedCtx.onToggle}
+                >
+                  {typedCtx.isOpen ? "[-]" : "[+]"}
+                </button>{" "}
+              </>
             ) : null}
             {node.text}
           </div>
@@ -257,7 +272,7 @@ function TreeView({
   );
 
   return (
-    <div className={`treeView ${className}`}>
+    <div className={cn("treeView", className)} {...props}>
       {withDndProvider ? (
         <DndProvider backend={MultiBackend} options={getBackendOptions()}>
           {tree}

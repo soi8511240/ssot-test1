@@ -8,7 +8,10 @@ import { sliderRootVariants } from "./Slider.variants";
 
 
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> &
-  VariantProps<typeof sliderRootVariants>;
+  VariantProps<typeof sliderRootVariants> & {
+    /** 손잡이마다 붙일 읽기 이름(`aria-label`). 값 배열과 같은 순서 (예: `["최소 보험료", "최대 보험료"]`) */
+    thumbLabels?: string[];
+  };
 
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
@@ -22,6 +25,7 @@ const Slider = React.forwardRef<
       min = 0,
       max = 100,
       size = "md",
+      thumbLabels,
       ...props
     },
     ref,
@@ -60,6 +64,7 @@ const Slider = React.forwardRef<
           <SliderPrimitive.Thumb
             key={index}
             data-slot="slider-thumb"
+            aria-label={thumbLabels?.[index]}
             className={styles.sliderThumb}
           />
         ))}
@@ -72,4 +77,3 @@ Slider.displayName = "Slider";
 
 export { Slider };
 export type { SliderProps };
-export type SliderVariantProps = VariantProps<typeof sliderRootVariants>;

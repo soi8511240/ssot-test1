@@ -30,4 +30,3 @@ Skeleton.displayName = "Skeleton";
 
 export { Skeleton };
 export type { SkeletonProps };
-export type SkeletonVariantProps = VariantProps<typeof skeletonVariants>;

@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 import styles from "./Radio.module.css";
 
 type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive.Root>;
-type RadioItemProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>;
+type RadioItemPrimitiveProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>;
 // Inside <Radio value="..."> the item inherits `value` from context, so it is optional here.
-type RadioItemOwnProps = Omit<RadioItemProps, "value"> & {
-  value?: RadioItemProps["value"];
+type RadioItemProps = Omit<RadioItemPrimitiveProps, "value"> & {
+  value?: RadioItemPrimitiveProps["value"];
 };
 
-type RadioProps = RadioItemProps & {
+type RadioProps = RadioItemPrimitiveProps & {
   label?: React.ReactNode;
   wrapperClassName?: string;
   labelClassName?: string;
@@ -19,7 +19,7 @@ type RadioProps = RadioItemProps & {
 };
 
 type RadioContextValue = {
-  itemProps: RadioItemProps;
+  itemProps: RadioItemPrimitiveProps;
   itemClassName?: string;
   labelClassName?: string;
 };
@@ -38,7 +38,7 @@ function RadioGroup({ className, ...props }: RadioGroupProps) {
 
 const RadioItem = React.forwardRef<
   React.ElementRef<typeof RadioGroupPrimitive.Item>,
-  RadioItemOwnProps
+  RadioItemProps
 >(({ className, value, ...props }, ref) => {
   const context = React.useContext(RadioContext);
   const itemProps = context?.itemProps;
@@ -64,19 +64,17 @@ const RadioItem = React.forwardRef<
 
 RadioItem.displayName = "RadioItem";
 
-function RadioLabel({
-  className,
-  children,
-}: React.HTMLAttributes<HTMLDivElement>) {
+type RadioLabelProps = React.ComponentProps<"div">;
+
+function RadioLabel({ className, ...props }: RadioLabelProps) {
   const context = React.useContext(RadioContext);
 
   return (
     <div
       data-slot="radio-label"
       className={cn(styles.radioLabel, context?.labelClassName, className)}
-    >
-      {children}
-    </div>
+      {...props}
+    />
   );
 }
 
@@ -152,4 +150,5 @@ const Radio = Object.assign(RadioBase, {
 }) as RadioComponent;
 
 export { Radio, RadioGroup };
+export type { RadioGroupProps, RadioItemProps, RadioLabelProps, RadioProps };
 export default Radio;

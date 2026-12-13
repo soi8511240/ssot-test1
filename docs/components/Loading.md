@@ -37,6 +37,7 @@ import type { LoadingProps, LoadingIndicatorProps } from "@/components/ui";
 | `label` | `string` | `"로딩 중"` | 문구 |
 | `size` | `sm` · `md` · `lg` | `md` | 스피너 지름 |
 | `className` | `string` | | 상자에 붙음 |
+| 그 외 | `id`·`aria-*` 등 `<div>` 속성 | | 상자에 그대로 전달 |
 
 - `LoadingIndicator`는 가이드 예시가 없습니다.
 
@@ -67,8 +68,7 @@ const [loading, setLoading] = useState(false);
 
 ## 하면 안 되는 것
 
-- `className`·`overlayClassName`으로 오버레이 배경색·스피너 색·상자 모양 바꾸기 → 새 variant가 필요하면 먼저 확인합니다.
-    - 허용: 영역 모양 바깥 `<div>`의 배치(`w-full`, `mt-4`)
+- `overlayClassName`에도 `className`과 같은 규칙(배치·간격만)을 적용합니다.
 - 기본값(`fullscreen={true}`)인 채로 `children` 넘기기 → `children`이 그려지지 않습니다. 영역을 가리려면 `fullscreen={false}`를 함께 씁니다.
 - `loading`을 `true`로 둔 채 남기기 → 전체 화면 모양은 화면 전체를 막습니다. 작업이 끝나면 `false`로 돌립니다.
 

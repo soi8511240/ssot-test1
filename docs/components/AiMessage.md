@@ -16,6 +16,7 @@ AI 응답 글자 블록입니다. 글자 스타일 토큰만 입히는 얇은 �
 | `variant` | `title-lg` · `title-md` · `title-sm` · `body` · `caption` | `title-lg` | 글자 스타일 |
 | `as` | `p` · `h2` · `h3` · `h4` · `div` · `span` | `p` | 렌더링할 태그. 글자 크기와 상관없음 |
 | `children` | `ReactNode` | | 글자 (Figma `title` · `text`) |
+| `ref` | `React.Ref<HTMLElement>` | — | 렌더링한 요소(`as` 태그)의 ref |
 | 그 외 | `id` 등 HTML 속성 | | 그대로 전달 |
 
 ## Figma → 코드 이름
@@ -46,5 +47,4 @@ AI 응답 글자 블록입니다. 글자 스타일 토큰만 입히는 얇은 �
 
 ## 하면 안 되는 것
 
-- `className`으로 글자 크기·색 바꾸기 → `variant`를 씁니다.
 - AI 응답이 아닌 일반 화면 제목에 쓰기 → 일반 글자는 텍스트 스타일 토큰 클래스를 씁니다.

@@ -18,7 +18,7 @@ import { toastRootVariants } from "./Toast.variants";
 type ToastProps = ToasterProps;
 
 const Toast = React.forwardRef<HTMLElement, ToastProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, style, ...props }, ref) => {
     const { theme } = useTheme();
 
     const sonnerTheme: ToasterProps["theme"] =
@@ -43,6 +43,8 @@ const Toast = React.forwardRef<HTMLElement, ToastProps>(
             "--normal-text": "var(--color-text-primary)",
             "--normal-border": "var(--color-border-default)",
             "--border-radius": "8px",
+            // 밖에서 넘긴 style은 합칩니다 (통째로 덮어쓰지 않음)
+            ...style,
           } as React.CSSProperties
         }
         {...props}

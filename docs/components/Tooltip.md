@@ -43,6 +43,7 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 | `portal` | `boolean` | `true` | `false`면 Portal 없이 트리거 근처 DOM에 그림 |
 | `container` | `HTMLElement` · `ref` | 없음 | `portal`이 `true`일 때 이 요소 안으로 Portal (없으면 `document.body`) |
 | `showCloseButton` | `boolean` | `false` | 오른쪽 위 닫기(×) 버튼. `clickMode`면 누를 때 닫힘 |
+| `closeLabel` | `string` | `"닫기"` | 닫기(×) 버튼 읽기 이름 |
 | `onClose` | `() => void` | 없음 | 닫기(×)를 눌렀을 때 |
 
 | `variant` | 배경 / 글자 |
@@ -99,8 +100,6 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 
 ## 하면 안 되는 것
 
-- `className`으로 툴팁 배경·글자색·여백·모서리 바꾸기 → `variant`·`size`를 쓰거나 새 variant를 추가합니다.
-    - 허용: 안쪽 묶음의 배치(`mt-1`, `flex gap-2`)
 - `TooltipProvider` 없이 `Tooltip` 쓰기 → 화면이 그려지지 않습니다.
 - `delay`로 열리는 속도를 바꾸려 하기 → `delayDuration`을 씁니다.
 
@@ -109,7 +108,5 @@ Radix Tooltip 기반입니다. 기본은 포인터를 올리거나 키보드 포
 - `TooltipProvider`가 `<div>`로 감싸므로, 글자 줄 안(inline)에 두면 줄이 바뀝니다.
 - `TooltipProvider`의 `delay`는 열리는 시간과 관계없는 Tailwind `transition-delay` 클래스만 붙입니다. `default`와 `fast`는 같은 값(`delay-0`)입니다.
 - `variant`의 `dark`와 `info`는 모양이 같습니다. `warning`(노랑 배경 + 흰 글자)은 글자 대비가 낮을 수 있습니다.
-- 닫기(×) 버튼 이름이 영어(`aria-label="Close tooltip"`)입니다.
 - 툴팁 안 닫기 버튼(`showCloseButton`)이 화면낭독기·키보드로 쓸 수 있는지 확인되지 않았습니다. (툴팁은 누를 수 있는 내용을 담는 용도가 아님)
-- `TooltipContentProps`에 `showArrow`가 있지만 쓰이지 않습니다. 화살표는 `arrow`로 켭니다.
 - 터치 화면에서는 포인터 올리기가 없어 기본 모드 툴팁이 열리지 않을 수 있습니다.

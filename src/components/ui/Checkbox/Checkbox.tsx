@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import styles from "./Checkbox.module.css";
 
 type CheckboxGroupProps = Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.ComponentProps<"div">,
   "defaultValue" | "value" | "onChange"
 > & {
   defaultValue?: string[];
@@ -85,10 +85,16 @@ function CheckboxGroup({
 const CheckboxItem = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   CheckboxRootProps
->(({ className, ...props }, ref) => {
+>(({ className, onCheckedChange, ...props }, ref) => {
   const context = React.useContext(CheckboxContext);
   const rootProps = context?.rootProps;
   const checked = props.checked ?? rootProps?.checked;
+
+  // 안의 핸들러(그룹 값 동기화)와 직접 넘긴 핸들러를 둘 다 실행합니다. 덮어쓰지 않습니다.
+  const handleCheckedChange = (nextChecked: boolean | "indeterminate") => {
+    rootProps?.onCheckedChange?.(nextChecked);
+    onCheckedChange?.(nextChecked);
+  };
 
   return (
     <CheckboxPrimitive.Root
@@ -97,6 +103,7 @@ const CheckboxItem = React.forwardRef<
       className={cn(styles.checkboxRoot, context?.itemClassName, className)}
       {...rootProps}
       {...props}
+      onCheckedChange={handleCheckedChange}
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
@@ -115,19 +122,17 @@ const CheckboxItem = React.forwardRef<
 
 CheckboxItem.displayName = "CheckboxItem";
 
-function CheckboxLabel({
-  className,
-  children,
-}: React.HTMLAttributes<HTMLDivElement>) {
+type CheckboxLabelProps = React.ComponentProps<"div">;
+
+function CheckboxLabel({ className, ...props }: CheckboxLabelProps) {
   const context = React.useContext(CheckboxContext);
 
   return (
     <div
       data-slot="checkbox-label"
       className={cn(styles.checkboxLabel, context?.labelClassName, className)}
-    >
-      {children}
-    </div>
+      {...props}
+    />
   );
 }
 
@@ -238,3 +243,9 @@ const Checkbox = Object.assign(CheckboxBase, {
 }) as CheckboxComponent;
 
 export { Checkbox, CheckboxGroup };
+export type {
+  CheckboxGroupProps,
+  CheckboxLabelProps,
+  CheckboxProps,
+  CheckboxRootProps as CheckboxItemProps,
+};

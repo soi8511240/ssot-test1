@@ -47,7 +47,6 @@ import { EmptyState } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 글자 크기·색·안쪽 여백 바꾸기 → 필요하면 variant를 추가합니다.
 - 페이지마다 `<div className="noData">`처럼 직접 만들기 → 이 컴포넌트를 씁니다.
 - `title` 없이 아이콘만 표시하기
 - 안내 문구를 디자인 원본과 다르게 임의로 짓기 → 원본이 없으면 사용자에게 확인합니다.

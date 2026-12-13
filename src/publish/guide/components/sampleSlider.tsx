@@ -31,6 +31,11 @@ function clampValue(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
+/** 손잡이 수에 맞춘 읽기 이름 (1개: 가격, 2개: 최소·최대) */
+function getPriceThumbLabels(count: number) {
+  return count > 1 ? ["최소 가격", "최대 가격"] : ["가격"];
+}
+
 /** 현재 컨트롤 값으로 사용 코드를 만듭니다. */
 function buildPlaygroundCode(
   values: number[],
@@ -53,7 +58,7 @@ function buildPlaygroundCode(
     isVertical ? 'orientation="vertical"' : "",
     isDisabled ? "disabled" : "",
     isInverted ? "inverted" : "",
-    'aria-label="가격 범위"',
+    `thumbLabels={${JSON.stringify(getPriceThumbLabels(values.length))}}`,
   ]
     .filter(Boolean)
     .map((prop) => `    ${prop}`)
@@ -245,7 +250,7 @@ function SliderPlayground() {
       orientation={orientation}
       disabled={isDisabled}
       inverted={isInverted}
-      aria-label="가격 범위"
+      thumbLabels={getPriceThumbLabels(appliedValues.length)}
     />
   );
 
@@ -299,7 +304,7 @@ function SampleSliderPage() {
             description="단일 슬라이더 기본값과 min/max 범위입니다."
             code={`
 <div className="w-full max-w-md px-2">
-  <Slider defaultValue={[50]} max={100} step={1} aria-label="기본 슬라이더" />
+  <Slider defaultValue={[50]} max={100} step={1} thumbLabels={["기본 슬라이더"]} />
 </div>
             `}
           >
@@ -308,7 +313,7 @@ function SampleSliderPage() {
                 defaultValue={[50]}
                 max={100}
                 step={1}
-                aria-label="기본 슬라이더"
+                thumbLabels={["기본 슬라이더"]}
               />
             </div>
           </GuideBox>
@@ -318,16 +323,16 @@ function SampleSliderPage() {
             description="sm / md / lg 세 가지 트랙·썸 크기를 비교합니다."
             code={`
 <div className="flex w-full max-w-md flex-col gap-8 px-2">
-  <Slider size="sm" defaultValue={[30]} aria-label="small slider" />
-  <Slider size="md" defaultValue={[50]} aria-label="medium slider" />
-  <Slider size="lg" defaultValue={[70]} aria-label="large slider" />
+  <Slider size="sm" defaultValue={[30]} thumbLabels={["small slider"]} />
+  <Slider size="md" defaultValue={[50]} thumbLabels={["medium slider"]} />
+  <Slider size="lg" defaultValue={[70]} thumbLabels={["large slider"]} />
 </div>
             `}
           >
             <div className="flex w-full max-w-md flex-col gap-8 px-2">
-              <Slider size="sm" defaultValue={[30]} aria-label="small slider" />
-              <Slider size="md" defaultValue={[50]} aria-label="medium slider" />
-              <Slider size="lg" defaultValue={[70]} aria-label="large slider" />
+              <Slider size="sm" defaultValue={[30]} thumbLabels={["small slider"]} />
+              <Slider size="md" defaultValue={[50]} thumbLabels={["medium slider"]} />
+              <Slider size="lg" defaultValue={[70]} thumbLabels={["large slider"]} />
             </div>
           </GuideBox>
 
@@ -341,7 +346,7 @@ function SampleSliderPage() {
     max={100}
     step={1}
     minStepsBetweenThumbs={1}
-    aria-label="범위 슬라이더"
+    thumbLabels={["최솟값", "최댓값"]}
   />
 </div>
             `}
@@ -352,7 +357,7 @@ function SampleSliderPage() {
                 max={100}
                 step={1}
                 minStepsBetweenThumbs={1}
-                aria-label="범위 슬라이더"
+                thumbLabels={["최솟값", "최댓값"]}
               />
             </div>
           </GuideBox>
@@ -367,7 +372,7 @@ function SampleSliderPage() {
     defaultValue={[40]}
     max={100}
     className="min-h-44"
-    aria-label="세로 슬라이더"
+    thumbLabels={["세로 슬라이더"]}
   />
 </div>
             `}
@@ -378,7 +383,7 @@ function SampleSliderPage() {
                 defaultValue={[40]}
                 max={100}
                 className="min-h-44"
-                aria-label="세로 슬라이더"
+                thumbLabels={["세로 슬라이더"]}
               />
             </div>
           </GuideBox>
@@ -395,7 +400,7 @@ const [controlled, setControlled] = useState([40]);
     onValueChange={setControlled}
     max={100}
     step={1}
-    aria-label="제어 슬라이더"
+    thumbLabels={["제어 슬라이더"]}
   />
   <span className="text-sm font-medium text-text-primary">
     값: {controlled[0]}
@@ -409,7 +414,7 @@ const [controlled, setControlled] = useState([40]);
                 onValueChange={setControlled}
                 max={100}
                 step={1}
-                aria-label="제어 슬라이더"
+                thumbLabels={["제어 슬라이더"]}
               />
               <span className="text-sm font-medium text-text-primary">
                 값: {controlled[0]}
@@ -425,13 +430,13 @@ const [controlled, setControlled] = useState([40]);
   <Slider
     defaultValue={[60]}
     disabled
-    aria-label="비활성 슬라이더"
+    thumbLabels={["비활성 슬라이더"]}
   />
 </div>
             `}
           >
             <div className="w-full max-w-md px-2">
-              <Slider defaultValue={[60]} disabled aria-label="비활성 슬라이더" />
+              <Slider defaultValue={[60]} disabled thumbLabels={["비활성 슬라이더"]} />
             </div>
           </GuideBox>
         </GuideSampleTabs>

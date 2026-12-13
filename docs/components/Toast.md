@@ -25,9 +25,9 @@ import type { ToastProps } from "@/components/ui";
 | `theme` | | `useTheme()` 값 | 컴포넌트가 다크모드 상태(`dark`/그 밖은 `light`)로 넣습니다. 따로 넘기지 않습니다 |
 | `icons` | | 컴포넌트가 지정 | `success`·`info`·`warning`·`error`·`loading` 아이콘 (`lucide-react`, 16px) |
 | `className` | `string` | | 토스트 목록 묶음에 붙음. 기본 클래스 `toastRoot`(`z-index: 100`) |
-| `style` | | 컴포넌트가 지정 | 배경 `--bg-base`, 글자 `--font-b`, 테두리 `--line02`, 모서리 8px |
+| `style` | | 컴포넌트가 지정 (넘기면 합쳐짐) | 배경 `--bg-base`, 글자 `--font-b`, 테두리 `--line02`, 모서리 8px |
 
-- `style`·`icons`·`theme`는 컴포넌트가 먼저 넣고 `...props`를 뒤에 펼치므로, 넘기면 **통째로 덮어씁니다.**
+- `icons`·`theme`는 넘기면 **통째로 덮어씁니다.** `style`은 컴포넌트 값과 합쳐집니다(같은 키만 덮어씀).
 - `toastRootVariants`(cva)는 variant 없이 기본 클래스만 있습니다.
 
 **`toast()`** (sonner 함수. 가이드에서 확인한 것만)
@@ -80,7 +80,7 @@ import type { ToastProps } from "@/components/ui";
 ## 하면 안 되는 것
 
 - `<Toast />`를 페이지·컴포넌트마다 여러 개 두기 → 한 화면에 하나만 둡니다. (가이드 Playground 안내)
-- `className`·`style`로 토스트 배경·글자색·모서리 바꾸기 → 컴포넌트에 정해 둔 토큰을 씁니다.
+- `style`로 `--normal-bg`·`--border-radius` 등 정해 둔 변수 바꾸기 → 컴포넌트에 정해 둔 토큰을 씁니다.
 - `theme`·`icons`를 페이지에서 넘기기 → 다크모드 연동과 아이콘이 사라집니다.
 - 가이드에서 확인하지 않은 sonner 옵션(`richColors`·`action`·`cancel` 등)을 바로 쓰기 → 디자인 토큰에 맞는지 확인되지 않았습니다. (가이드 Playground 안내) 필요하면 먼저 확인합니다.
 - `sonner`에서 직접 `import { toast } from "sonner"` → `@/components/ui`에서 불러옵니다. (`docs/stack.md` 4장)

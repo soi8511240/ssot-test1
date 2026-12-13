@@ -20,10 +20,12 @@ Radix Checkbox 기반입니다.
 | `disabled` | `boolean` | `false` | 선택 불가 (Figma `state=disabled`) |
 | `label` | 글자 · 요소 | — | 체크박스 옆 글자 |
 | `value` | `string` | — | `CheckboxGroup` 안에서 항목 구분 값 |
-| `children` | `<Checkbox.item />` + `<Checkbox.label>` | — | 라벨에 설명을 덧붙이는 등 직접 구성할 때 |
+| `children` | `<Checkbox.item />` + `<Checkbox.label>` | — | 라벨에 설명을 덧붙이는 등 직접 구성할 때. `Checkbox.label`은 `id` 등 `<div>` 속성을 그대로 받습니다 |
 | 그 외 | `id`, `name`, `required`, `aria-invalid`, `aria-label` 등 | | 체크박스(버튼)에 전달 |
 
 **CheckboxGroup** — 여러 개를 배열 값으로 묶을 때: `value` + `onValueChange` (제어형) 또는 `defaultValue` (`string[]`)
+
+- **폼 라이브러리(React Hook Form 등):** `Controller`로 연결합니다. 하나짜리는 `checked`·`onCheckedChange`·`onBlur`·`name`·`ref`(체크 상자 `<button>`이라 오류 시 포커스됨), 묶음은 `CheckboxGroup`에 `value`·`onValueChange`(`string[]`, 기본값 `[]`)·`onBlur`를 넘깁니다.
 
 ## 모양
 
@@ -60,8 +62,6 @@ Radix Checkbox 기반입니다.
 
 ## 하면 안 되는 것
 
-- `className`·`wrapperClassName`·`labelClassName`으로 체크 상자 색·크기·라벨 글자 크기 바꾸기
-    - 금지: `<Checkbox className="size-6" labelClassName="text-lg" />`
-    - 허용: `<CheckboxGroup className="grid gap-4 md:grid-cols-2">` (배치)
+- `wrapperClassName`·`labelClassName`에도 `className`과 같은 규칙(배치·간격만)을 적용합니다.
 - 하나만 고르는 선택에 체크박스 쓰기 → `Radio`. 켜고 끄는 설정은 `Switch`.
 - `CheckboxGroup` 안에서 `Checkbox`에 `value` 빠뜨리기 → 그룹 값에 반영되지 않습니다.

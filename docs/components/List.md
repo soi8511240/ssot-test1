@@ -35,4 +35,4 @@ import { List } from "@/components/ui";
 
 - 마커가 필요한 글 목록에 쓰기 → `TextList`
 - 자식으로 `<li>` 넣기 (`<li>` 안에 `<li>`가 생김)
-- `className`으로 간격·마커 바꾸기
+- `className`으로 항목 간격 바꾸기 (12px 고정, Column과 같은 예외)

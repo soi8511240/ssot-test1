@@ -37,12 +37,14 @@ function Table({
       data-orientation={orientation}
       className={cn(tableVariants({ variant, orientation }), className)}
     >
-        <table data-slot="table" className={cn(styles.table)} {...props} />
+        <table data-slot="table" className={styles.table} {...props} />
     </div>
   );
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+type TableHeaderProps = React.ComponentProps<"thead">;
+
+function TableHeader({ className, ...props }: TableHeaderProps) {
   return (
     <thead
       data-slot="table-header"
@@ -52,7 +54,9 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   );
 }
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+type TableBodyProps = React.ComponentProps<"tbody">;
+
+function TableBody({ className, ...props }: TableBodyProps) {
   return (
     <tbody
       data-slot="table-body"
@@ -62,7 +66,9 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   );
 }
 
-function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
+type TableFooterProps = React.ComponentProps<"tfoot">;
+
+function TableFooter({ className, ...props }: TableFooterProps) {
   return (
     <tfoot
       data-slot="table-footer"
@@ -72,7 +78,9 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   );
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+type TableRowProps = React.ComponentProps<"tr">;
+
+function TableRow({ className, ...props }: TableRowProps) {
   return (
     <tr
       data-slot="table-row"
@@ -131,10 +139,12 @@ function TableCell({ className, align, strong, ...props }: TableCellProps) {
   );
 }
 
+type TableCaptionProps = React.ComponentProps<"caption">;
+
 function TableCaption({
   className,
   ...props
-}: React.ComponentProps<"caption">) {
+}: TableCaptionProps) {
   return (
     <caption
       data-slot="table-caption"
@@ -153,4 +163,15 @@ export {
   TableRow,
   TableCell,
   TableCaption,
+};
+export type {
+  TableAlign,
+  TableBodyProps,
+  TableCaptionProps,
+  TableCellProps,
+  TableFooterProps,
+  TableHeaderProps,
+  TableHeadProps,
+  TableProps,
+  TableRowProps,
 };

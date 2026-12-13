@@ -6,9 +6,16 @@ import { cn } from "@/lib/utils";
 import styles from "./Popover.module.scss";
 import { popoverContentVariants, placementToSideAlign, type PopoverPlacement } from "./Popover.variants";
 
+type PopoverProps = React.ComponentProps<typeof PopoverPrimitive.Root>;
+type PopoverTriggerProps = React.ComponentProps<typeof PopoverPrimitive.Trigger>;
+type PopoverAnchorProps = React.ComponentProps<typeof PopoverPrimitive.Anchor>;
+type PopoverCloseProps = React.ComponentProps<typeof PopoverPrimitive.Close>;
 type PopoverPortalProps = React.ComponentProps<typeof PopoverPrimitive.Portal>;
+type PopoverHeaderProps = React.ComponentProps<"div">;
+type PopoverTitleProps = React.ComponentProps<"div">;
+type PopoverDescriptionProps = React.ComponentProps<"p">;
 
-export type PopoverContentProps = Omit<
+type PopoverContentProps = Omit<
   React.ComponentProps<typeof PopoverPrimitive.Content>,
   "side" | "align"
 > &
@@ -74,7 +81,7 @@ const PopoverContent = React.forwardRef<
 
     if (resolvedContainer != null) {
       return (
-        <PopoverPrimitive.Portal container={resolvedContainer as any}>
+        <PopoverPrimitive.Portal container={resolvedContainer}>
           {content}
         </PopoverPrimitive.Portal>
       );
@@ -92,33 +99,25 @@ function PopoverPortal({ ...props }: PopoverPortalProps) {
   );
 }
 
-function Popover({
-  ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Root>) {
+function Popover({ ...props }: PopoverProps) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
-function PopoverTrigger({
-  ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
+function PopoverTrigger({ ...props }: PopoverTriggerProps) {
   return (
     <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
   );
 }
 
-function PopoverAnchor({
-  ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {
+function PopoverAnchor({ ...props }: PopoverAnchorProps) {
   return <PopoverPrimitive.Anchor data-slot="popover-anchor" {...props} />;
 }
 
-function PopoverClose({
-  ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Close>) {
+function PopoverClose({ ...props }: PopoverCloseProps) {
   return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
 }
 
-function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
+function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
   return (
     <div
       data-slot="popover-header"
@@ -128,7 +127,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
+function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
     <div
       data-slot="popover-title"
@@ -141,7 +140,7 @@ function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
 function PopoverDescription({
   className,
   ...props
-}: React.ComponentProps<"p">) {
+}: PopoverDescriptionProps) {
   return (
     <p
       data-slot="popover-description"
@@ -162,4 +161,14 @@ export {
   PopoverTitle,
   PopoverDescription,
 };
-export type PopoverVariantProps = VariantProps<typeof popoverContentVariants>;
+export type {
+  PopoverAnchorProps,
+  PopoverCloseProps,
+  PopoverContentProps,
+  PopoverDescriptionProps,
+  PopoverHeaderProps,
+  PopoverPortalProps,
+  PopoverProps,
+  PopoverTitleProps,
+  PopoverTriggerProps,
+};

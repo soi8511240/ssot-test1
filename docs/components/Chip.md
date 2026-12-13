@@ -46,7 +46,6 @@ import { Chip } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·높이·모서리·글자 굵기 바꾸기
 - 누를 수 없는 상태 표시에 Chip 쓰기 → `Badge`
 - 하나만 고르는 선택을 Chip으로 흉내 내기 → `Radio`
 - 긴 문장 넣기 → 줄바꿈되지 않습니다(`nowrap`). 짧은 낱말만 넣습니다.

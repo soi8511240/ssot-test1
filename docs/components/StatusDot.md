@@ -41,6 +41,6 @@ import { StatusDot } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·크기 바꾸기 → `status`를 씁니다. (ConditionChip 안 6px 점은 ConditionChip 내부에서만 크기를 바꿉니다)
+- 점 크기는 8px 하나입니다. ConditionChip 안 6px 점은 ConditionChip 내부에서만 크기를 바꿉니다.
 - 점만 두고 `label`도 상태 글자도 없이 쓰기
 - 누를 수 있는 요소로 쓰기

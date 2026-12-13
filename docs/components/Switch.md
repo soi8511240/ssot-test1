@@ -21,6 +21,7 @@ Radix Switch 기반입니다. 켜고 끄는 설정 하나를 바로 바꿀 때 �
 | 그 외 | `id`, `name`, `value`, `required`, `aria-*` 등 | | 스위치(`button role="switch"`)에 전달 |
 
 - 크기는 Figma 한 가지(36 × 20)뿐이라 `size` Prop이 없습니다. 안쪽 ON/OFF 문구도 없습니다.
+- **폼 라이브러리(React Hook Form 등):** `Controller`로 `checked`·`onCheckedChange`·`onBlur`·`name`·`disabled`·`ref`를 연결합니다. `ref`가 스위치 `<button>`에 붙어 오류 시 자동 포커스도 됩니다.
 
 ## 모양
 
@@ -51,7 +52,6 @@ const alarmId = useId();
 
 ## 하면 안 되는 것
 
-- `className`으로 크기·색·동그라미 크기 바꾸기
 - 이름 없이 쓰기 (`aria-label`도 `<label>` 연결도 없음)
 - 여러 항목 중 고르는 선택에 쓰기 → 하나 고르기는 `Radio`, 여러 개 고르기는 `Checkbox`
 - 아이콘으로 켜고 끄는 원형 버튼이 필요하면 `IconToggle`을 씁니다.

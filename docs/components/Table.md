@@ -124,10 +124,8 @@ Figma는 칸 하나(`TableCell`)를 `type`으로 나누지만, 코드는 새 컴
 
 ## 하면 안 되는 것
 
-- `className`으로 칸 높이·여백·글자 크기·머리글 색 바꾸기 → `variant`를 쓰거나 새 variant를 추가합니다.
 - `className="text-right"` 등으로 칸 정렬 바꾸기 → `align`을 씁니다.
 - `className="font-bold"`나 `<strong>`으로 칸 글자 굵게 하기 → `strong`을 씁니다.
-    - 허용: `Table`의 `className`으로 배치(`w-full`, `mt-4`), `col`의 폭 클래스
 - 레이아웃(화면 나누기)을 표로 만들기 → 표는 행·열이 있는 데이터에만 씁니다.
 - 데이터 없음을 빈 `TableBody`로 두기 → 위 "데이터 없음" 형태를 씁니다.
 - 열이 많아 넘치는 표를 그대로 두기 → `overflow-x-auto` 묶음으로 감싸 가로 스크롤을 줍니다.

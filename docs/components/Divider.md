@@ -13,6 +13,7 @@ import { Divider } from "@/components/ui";
 | --- | --- | --- | --- |
 | `orientation` | `horizontal` · `vertical` | `horizontal` | 선 방향 (a2ui `axis` → `orientation`) |
 | `decorative` | `boolean` | `true` | `true`면 장식(화면낭독기가 읽지 않음), `false`면 `role="separator"` |
+| 그 외 | `id`·`aria-*` 등 `<div>` 속성 | | 그대로 전달 |
 
 - 색은 `--color-border-default`, 두께 1px입니다.
 - 세로선은 부모(`Row` 등)의 높이를 따라갑니다(최소 16px).
@@ -23,5 +24,4 @@ import { Divider } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·두께 바꾸기
 - 여백을 만들려고 Divider를 쓰기 → 간격은 부모 배치(`Row`·`Column`)에서 만듭니다.

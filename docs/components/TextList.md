@@ -29,7 +29,7 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 | `children` | `TextList.Item` | 없음 | JSX 항목 |
 | `className` | `string` | | `<ul>`에 붙음. 배치용 |
 
-- `id`·`aria-label` 등 그 밖의 HTML 속성은 전달되지 않습니다.
+- 그 밖의 `<ul>` 속성(`id`·`aria-label`·`ref` 등)은 `<ul>`에 그대로 전달합니다.
 
 **항목** (`items[]`의 객체 또는 `TextList.Item`의 Props)
 
@@ -82,8 +82,6 @@ import type { TextListItem, TextListMarkerType, TextListSize } from "@/component
 
 ## 하면 안 되는 것
 
-- `className`으로 글자 크기·색·마커 모양 바꾸기 → `size`·`markerType`·`marker`를 씁니다.
-    - 허용: `className="mt-4"`, 폭(`max-w-*`) 같은 배치
 - `gap`에 간격 토큰 밖의 값(`10`, `12` 등) 쓰기
 - 자식에 `<li>`를 직접 넣기 → `TextList.Item`을 씁니다. (`TextList.Item`이 아닌 자식은 항목 내용으로 들어가 `<li>` 안에 `<li>`가 생김)
 - `TextList.Item`을 `TextList` 밖에서 쓰기 → 아무것도 그리지 않습니다.

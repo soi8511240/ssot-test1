@@ -482,7 +482,7 @@ DateRangePicker.displayName = "DateRangePicker";
 // ─── DateRangePicker (2 inputs) ─────────────────────────────────────────────
 
 type DateRangeTwoPickersProps = Omit<
-  React.ComponentPropsWithoutRef<"div">,
+  React.ComponentProps<"div">,
   "children" | "value" | "defaultValue"
 > & {
   /** 제어형 값. 값이 없는 제어형은 null을 넘깁니다. (undefined = 비제어형) */
@@ -680,5 +680,10 @@ function DateRangePickerTwoPickers({
 DateRangePickerTwoPickers.displayName = "DateRangePickerTwoPickers";
 
 export { DatePicker, DateRangePicker, DateRangePickerTwoPickers };
-export type { DateRange };
+export type {
+  DateRange,
+  DatePickerProps,
+  DateRangePickerProps,
+  DateRangeTwoPickersProps as DateRangePickerTwoPickersProps,
+};
 export default DatePicker;

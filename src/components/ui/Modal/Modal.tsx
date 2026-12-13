@@ -8,32 +8,32 @@ import styles from "./Modal.module.css";
 
 function Modal({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+}: ModalProps) {
   return <DialogPrimitive.Root data-slot="modal" {...props} />;
 }
 
 function ModalTrigger({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
+}: ModalTriggerProps) {
   return <DialogPrimitive.Trigger data-slot="modal-trigger" {...props} />;
 }
 
 function ModalPortal({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Portal>) {
+}: ModalPortalProps) {
   return <DialogPrimitive.Portal data-slot="modal-portal" {...props} />;
 }
 
 function ModalClose({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Close>) {
+}: ModalCloseProps) {
   return <DialogPrimitive.Close data-slot="modal-close" {...props} />;
 }
 
 function ModalOverlay({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
+}: ModalOverlayProps) {
   return (
     <DialogPrimitive.Overlay
       data-slot="modal-overlay"
@@ -60,6 +60,21 @@ const modalContentVariants = cva(styles.modalContent, {
 
 type ModalSize = "alert" | "small" | "medium" | "large" | "full";
 
+type ModalProps = React.ComponentProps<typeof DialogPrimitive.Root>;
+type ModalTriggerProps = React.ComponentProps<typeof DialogPrimitive.Trigger>;
+type ModalPortalProps = React.ComponentProps<typeof DialogPrimitive.Portal>;
+type ModalCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>;
+type ModalOverlayProps = React.ComponentProps<typeof DialogPrimitive.Overlay>;
+type ModalContentProps = React.ComponentProps<typeof DialogPrimitive.Content> &
+  VariantProps<typeof modalContentVariants> & {
+    showCloseButton?: boolean;
+  };
+type ModalHeaderProps = React.ComponentProps<"div">;
+type ModalBodyProps = React.ComponentProps<"div">;
+type ModalFooterProps = React.ComponentProps<"div">;
+type ModalTitleProps = React.ComponentProps<typeof DialogPrimitive.Title>;
+type ModalDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Description>;
+
 function ModalContent({
   className,
   children,
@@ -67,12 +82,16 @@ function ModalContent({
   showCloseButton = true,
   "aria-describedby": ariaDescribedby,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> &
-  VariantProps<typeof modalContentVariants> & {
-    showCloseButton?: boolean;
-  }) {
+}: ModalContentProps) {
   const hasTitle = hasModalPart(children, ModalTitle);
   const hasDescription = hasModalPart(children, ModalDescription);
+  // Radix는 넘겨받은 aria-describedby로 자기 기본 연결(ModalDescription id)을 덮어씁니다.
+  // - ModalDescription이 있으면: 밖에서 준 값이 있을 때만 넘기고, 없으면 키 자체를 넘기지 않아 기본 연결을 씁니다.
+  // - 없으면: 밖에서 준 값(외부 설명 id)을 넘기고, 없으면 undefined로 Radix 경고를 끕니다.
+  const describedByProps =
+    hasDescription && ariaDescribedby === undefined
+      ? {}
+      : { "aria-describedby": ariaDescribedby };
 
   return (
     <ModalPortal>
@@ -82,7 +101,7 @@ function ModalContent({
         data-size={size}
         className={cn(modalContentVariants({ size }), className)}
         {...props}
-        aria-describedby={hasDescription ? ariaDescribedby : undefined}
+        {...describedByProps}
       >
         {showCloseButton && (
           <DialogPrimitive.Close
@@ -107,7 +126,7 @@ function ModalContent({
   );
 }
 
-function ModalHeader({ className, ...props }: React.ComponentProps<"div">) {
+function ModalHeader({ className, ...props }: ModalHeaderProps) {
   return (
     <div
       data-slot="modal-header"
@@ -117,7 +136,7 @@ function ModalHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function ModalBody({ className, ...props }: React.ComponentProps<"div">) {
+function ModalBody({ className, ...props }: ModalBodyProps) {
   return (
     <ScrollArea className={cn(styles.modalBodyScrollArea, className)}>
       <div data-slot="modal-body" className={cn(styles.modalBody)} {...props} />
@@ -125,7 +144,7 @@ function ModalBody({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function ModalFooter({ className, ...props }: React.ComponentProps<"div">) {
+function ModalFooter({ className, ...props }: ModalFooterProps) {
   return (
     <div
       data-slot="modal-footer"
@@ -152,7 +171,7 @@ function hasModalPart(
 function ModalTitle({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Title>) {
+}: ModalTitleProps) {
   return (
     <DialogPrimitive.Title
       data-slot="modal-title"
@@ -165,7 +184,7 @@ function ModalTitle({
 function ModalDescription({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
+}: ModalDescriptionProps) {
   return (
     <DialogPrimitive.Description
       data-slot="modal-description"
@@ -188,4 +207,17 @@ export {
   ModalTitle,
   ModalTrigger,
 };
-export type { ModalSize };
+export type {
+  ModalBodyProps,
+  ModalCloseProps,
+  ModalContentProps,
+  ModalDescriptionProps,
+  ModalFooterProps,
+  ModalHeaderProps,
+  ModalOverlayProps,
+  ModalPortalProps,
+  ModalProps,
+  ModalSize,
+  ModalTitleProps,
+  ModalTriggerProps,
+};

@@ -24,6 +24,7 @@ import { InputStepper } from "@/components/ui";
 | 그 외 | `id`, `name`, `disabled`, `readOnly`, `aria-*` 등 `<input>` 속성 | | 입력창에 전달 |
 
 - `readOnly`면 직접 입력도, −/+ 버튼도 막힙니다.
+- **폼 라이브러리(React Hook Form 등):** `register`가 아니라 `Controller`로 `value`·`onValueChange`(문자열)를 연결합니다. −/+ 버튼으로 바뀐 값은 `onChange` 이벤트로 오지 않습니다. `ref`·`onBlur`·`name`은 `<input>`에 붙습니다.
 
 ## 쓸 수 있는 형태 (가이드에 있는 것만)
 
@@ -57,10 +58,7 @@ import { InputStepper } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`·`inputGroupClassName`으로 높이·테두리·글자 크기·색 바꾸기 → 필요한 모양은 variant로 추가합니다.
-    - 금지: `<InputStepper className="text-lg border-2" />`
-    - 허용: `<InputStepper inputGroupClassName="w-full" />` (폭), 감싼 부모의 `flex flex-col gap-2`
+- `inputGroupClassName`에도 `className`과 같은 규칙(배치·간격만)을 적용합니다.
 - 값을 숫자로 넘기기(`value={10}`) → 값은 문자열입니다. `value={String(period)}`처럼 넘깁니다.
 - 날짜를 큰 폭으로 고르는 곳에 쓰기 → 달력이 필요하면 `DatePicker`를 씁니다.
 - `min`·`max` 없이 쓰기 → 0 아래, 상품 한도 위로 값이 넘어갑니다. 범위를 꼭 적습니다.
-- 간격에 `gap-3`, `mt-[10px]` 쓰기 → `2`·`4`·`6`만 씁니다.

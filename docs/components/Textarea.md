@@ -23,6 +23,7 @@ import { TextFieldGroup, TextFieldGroupAddon, TextFieldGroupText, TextFieldGroup
 | 그 외 | `id`, `name`, `placeholder`, `disabled`, `readOnly`, `aria-*` 등 `<textarea>` 속성 | | 그대로 전달 |
 
 - variant·size Props는 없습니다.
+- **폼 라이브러리(React Hook Form 등):** `<textarea>`에 속성이 그대로 가므로 `register`로 바로 연결됩니다.
 
 **TextFieldGroupTextarea** — `TextFieldGroup` 안에서 쓰는 Textarea (`Textarea`와 같은 Props). 묶음 안 모양(위아래 여백 12px, 크기 조절 손잡이 없음)이 붙습니다. 묶음 구성은 `docs/components/TextField.md`를 따릅니다.
 
@@ -80,7 +81,7 @@ const countId = useId();
 
 ## 하면 안 되는 것
 
-- `className`으로 높이·테두리·글자 크기·색 바꾸기 → 필요한 모양은 variant로 추가합니다. 높이는 `rows`로 정합니다.
+- 높이는 `className`이 아니라 `rows`로 정합니다.
 - `TextFieldGroup` 안에서 `Textarea`를 직접 쓰기 → `TextFieldGroupTextarea`를 씁니다.
 - 한 줄 입력에 Textarea 쓰기 → `TextField`을 씁니다.
 

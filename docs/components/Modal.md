@@ -22,7 +22,7 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 | `ModalTrigger` | `asChild` | `boolean` | `false` | `<Button>`을 열기 버튼으로 쓸 때 `asChild` |
 | `ModalContent` | `size` | `alert` · `small` · `medium` · `large` · `full` | `medium` | 창 최대 폭 (아래 표) |
 | `ModalContent` | `showCloseButton` | `boolean` | `true` | 오른쪽 위 닫기(×) 버튼. `aria-label="닫기"`가 이미 붙어 있음 |
-| `ModalContent` | `aria-describedby` | `string` | — | `ModalDescription`이 없으면 무시됩니다 (알려진 제약 참고) |
+| `ModalContent` | `aria-describedby` | `string` | — | 넘기지 않으면 `ModalDescription`과 자동으로 연결됩니다. 창 밖의 설명과 연결할 때만 그 id를 넘깁니다 |
 | `ModalTitle` | — | | | 화면에 보이는 제목 (24px, 굵게). **없으면 화면에 안 보이는 제목 "알림"이 자동으로 붙습니다** |
 | `ModalDescription` | — | | | 설명 문단. 가이드 예시 없음 |
 | `ModalBody` | `className` | | | 본문. 세로로 넘치면 `ScrollArea`로 스크롤됨. **`className`은 안쪽이 아니라 바깥 `ScrollArea`에 붙음** |
@@ -79,14 +79,10 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 
 ## 하면 안 되는 것
 
-- `className`으로 창 폭·모서리·배경·여백·제목 글자 크기 바꾸기 → `size`를 쓰거나 새 size를 추가합니다.
-    - 금지: `<ModalContent className="max-w-[800px] rounded-none">`, `<ModalTitle className="text-lg">`
-    - 허용: `ModalBody` 안 묶음의 배치(`grid gap-4`, `mt-6`)
 - `ModalPortal`·`ModalOverlay`를 `ModalContent`와 함께 또 감싸기 → 배경이 두 겹이 됩니다.
 
 ## 알려진 제약
 
 - 아이콘 닫기 버튼에 포커스 표시 스타일이 따로 없습니다. (`.closeButton`에 `:focus-visible` 없음, 브라우저 기본 표시에 의존)
-- `ModalDescription`을 넣어도 `aria-describedby`를 직접 넘기지 않으면 설명이 창에 연결되지 않습니다. (`ModalContent`가 `aria-describedby`를 `undefined`로 덮어씀)
 - `size="alert"`의 위 여백 56은 헤더가 있어도 항상 붙습니다. (`:has(:not(.modalHeader))` 조건이 늘 참)
 - 가이드에 `ModalDescription` 예시가 없습니다.

@@ -35,6 +35,5 @@ import { LinkButton } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 글자 색·크기를 바꾸기 → `tone`을 씁니다.
 - chevron을 직접 하나 더 넣기 (이미 붙어 있음)
 - 주요 동작에 쓰기 → `Button`을 씁니다.

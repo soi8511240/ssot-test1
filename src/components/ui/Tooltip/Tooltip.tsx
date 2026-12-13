@@ -152,10 +152,9 @@ function Tooltip({
   );
 }
 
-function TooltipTrigger({
-  className,
-  ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
+type TooltipTriggerProps = React.ComponentProps<typeof TooltipPrimitive.Trigger>;
+
+function TooltipTrigger({ className, ...props }: TooltipTriggerProps) {
   const ctx = React.useContext(TooltipContext);
   // Radix: pointerdown에서 open이면 onClose가 먼저 실행될 수 있음 → setOpen에서 suppress로 무시, 실제 토글은 pointerup
   // Hooks 호출 순서를 유지하기 위해 조건 분기 전에 선언합니다.
@@ -249,10 +248,11 @@ interface TooltipContentProps
   extends
     React.ComponentProps<typeof TooltipPrimitive.Content>,
     VariantProps<typeof tooltipContentVariants> {
-  showArrow?: boolean;
   portal?: boolean;
   container?: HTMLElement | null | React.RefObject<HTMLElement>;
   showCloseButton?: boolean;
+  /** 닫기 버튼 읽기 이름 (`showCloseButton`일 때) */
+  closeLabel?: string;
   onClose?: () => void;
 }
 
@@ -265,6 +265,7 @@ function TooltipContent({
   portal = true,
   container,
   showCloseButton = false,
+  closeLabel = "닫기",
   onClose,
   children,
   ...props
@@ -296,7 +297,7 @@ function TooltipContent({
               e.stopPropagation();
               handleClose();
             }}
-            aria-label="Close tooltip"
+            aria-label={closeLabel}
           >
             ×
           </button>
@@ -335,8 +336,8 @@ export {
   TooltipProvider,
 };
 export type {
-  VariantProps as TooltipVariantProps,
   TooltipContentProps,
   TooltipProps,
   TooltipProviderProps,
+  TooltipTriggerProps,
 };

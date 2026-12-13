@@ -4,6 +4,16 @@
   background-color: var(--color-bg-brand);
 }
 
+/* 기본 렌더의 펼침 버튼: 기존 [+]/[-] 글자 모양 유지 */
+.treeViewToggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .treeView {
   border: 1px solid var(--color-border-subtle);
   > ul[role="list"] {

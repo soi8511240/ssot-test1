@@ -40,7 +40,6 @@ import { CountBadge } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 색·크기 바꾸기 → `tone`을 씁니다.
 - 상태(오류·완료) 표시에 쓰기 → 상태는 `StatusDot`·Badge를 씁니다. CountBadge는 개수 전용입니다.
 - 누를 수 있는 요소로 쓰기 → 버튼 안에 넣어 씁니다.
 

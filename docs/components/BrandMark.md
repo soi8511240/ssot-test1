@@ -37,5 +37,4 @@ import { BrandMark } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 크기 바꾸기
 - 버튼 아이콘으로 쓰기 → 아이콘은 `Icon`을 씁니다.
