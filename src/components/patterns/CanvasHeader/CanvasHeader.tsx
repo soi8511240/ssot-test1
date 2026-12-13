@@ -14,7 +14,7 @@ type CanvasHeaderProps = Omit<
   title: string;
   /** 제목 옆 유형 배지 글자 (Badge tone="brand" shape="square") */
   badge?: string;
-  /** 오른쪽 액션 영역. Figma 기본은 `<PanelControls />`. 필요하면 IconToggle·IconButton·HeaderSwitch를 앞에 둡니다. */
+  /** 오른쪽 액션 영역. Figma 기본은 `<PanelControls />`. 필요하면 IconToggle·Button(iconOnly)·HeaderSwitch를 앞에 둡니다. */
   actions?: React.ReactNode;
 };
 

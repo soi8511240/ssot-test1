@@ -1,5 +1,5 @@
 /* Figma EvidenceCard (Patterns 20:930) */
-/* 바깥 상자 모양(테두리·모서리)은 공통 Collapsible을 따르고, 여기서는 배치만 정합니다.
+/* 바깥 상자 모양(테두리·모서리)은 공통 Accordion을 따르고, 여기서는 배치만 정합니다.
    Figma 폭 760 → 최대 폭 --size-content */
 .evidenceCard {
   box-sizing: border-box;

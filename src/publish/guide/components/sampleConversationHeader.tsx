@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { ConversationHeader, HeaderSwitch } from "@/components/patterns";
-import { CapsuleButton, IconButton, IconToggle } from "@/components/ui";
+import { Button, IconToggle } from "@/components/ui";
 import { GuideBox } from "@/publish/guide/GuideBox";
 import {
   GuidePlayground,
@@ -17,11 +17,11 @@ const DEFAULT_BADGE = "AI 비서";
 const FIGMA_CODE = `<ConversationHeader
   title="타이틀 노출"
   badge="AI 비서"
-  leading={<IconButton icon="sidebar-left" size="md" aria-label="사이드바 열기" />}
+  leading={<Button iconOnly icon="sidebar-left" variant="ghost" size="md" shape="round" aria-label="사이드바 열기" />}
   actions={
     <>
       <IconToggle aria-label="음성 AI" defaultChecked />
-      <CapsuleButton icon="refresh">다시 브리핑</CapsuleButton>
+      <Button icon="refresh" variant="outline" size="md" shape="round">다시 브리핑</Button>
       <HeaderSwitch label="업무맥락" defaultChecked />
     </>
   }
@@ -38,7 +38,7 @@ function ConversationHeaderPlayground() {
     `  title="${title}"`,
     badge ? `  badge="${badge}"` : "",
     hasLeading
-      ? `  leading={<IconButton icon="sidebar-left" size="md" aria-label="사이드바 열기" />}`
+      ? `  leading={<Button iconOnly icon="sidebar-left" variant="ghost" size="md" shape="round" aria-label="사이드바 열기" />}`
       : "",
     hasActions ? `  actions={…}` : "",
   ].filter(Boolean);
@@ -74,7 +74,7 @@ function ConversationHeaderPlayground() {
         {
           name: "leading",
           type: "ReactNode",
-          description: "제목 앞 요소 (예시는 사이드바 IconButton)",
+          description: "제목 앞 요소 (예시는 사이드바 아이콘 버튼: Button iconOnly)",
           control: (
             <PlaygroundSwitchControl
               label="leading"
@@ -86,7 +86,7 @@ function ConversationHeaderPlayground() {
         {
           name: "actions",
           type: "ReactNode",
-          description: "오른쪽 액션 (예시는 IconToggle + CapsuleButton + HeaderSwitch)",
+          description: "오른쪽 액션 (예시는 IconToggle + Button(outline md round) + HeaderSwitch)",
           control: (
             <PlaygroundSwitchControl
               label="actions"
@@ -111,9 +111,12 @@ function ConversationHeaderPlayground() {
         badge={badge || undefined}
         leading={
           hasLeading ? (
-            <IconButton
+            <Button
+              iconOnly
               icon="sidebar-left"
+              variant="ghost"
               size="md"
+              shape="round"
               aria-label="사이드바 열기"
               onClick={() => addEventLog("사이드바 onClick")}
             />
@@ -129,12 +132,15 @@ function ConversationHeaderPlayground() {
                   addEventLog(`IconToggle onCheckedChange: ${next}`)
                 }
               />
-              <CapsuleButton
+              <Button
                 icon="refresh"
+                variant="outline"
+                size="md"
+                shape="round"
                 onClick={() => addEventLog("다시 브리핑 onClick")}
               >
                 다시 브리핑
-              </CapsuleButton>
+              </Button>
               <HeaderSwitch
                 label="업무맥락"
                 defaultChecked
@@ -158,23 +164,26 @@ function SampleConversationHeaderPage() {
         <GuideSampleTabs playground={<ConversationHeaderPlayground />}>
           <GuideBox
             title="기본 (Figma)"
-            description="대화 화면 상단 헤더 (높이 68). 왼쪽 사이드바 IconButton + 제목 + Badge(brand, box), 오른쪽 IconToggle · CapsuleButton · HeaderSwitch. 폭은 부모에 맞춰 늘어납니다."
+            description="대화 화면 상단 헤더 (높이 68). 왼쪽 사이드바 아이콘 버튼(Button iconOnly) + 제목 + Badge(brand, box), 오른쪽 IconToggle · Button(outline md round) · HeaderSwitch. 폭은 부모에 맞춰 늘어납니다."
             code={FIGMA_CODE}
           >
             <ConversationHeader
               title={DEFAULT_TITLE}
               badge={DEFAULT_BADGE}
               leading={
-                <IconButton
+                <Button
+                  iconOnly
                   icon="sidebar-left"
+                  variant="ghost"
                   size="md"
+                  shape="round"
                   aria-label="사이드바 열기"
                 />
               }
               actions={
                 <>
                   <IconToggle aria-label="음성 AI" defaultChecked />
-                  <CapsuleButton icon="refresh">다시 브리핑</CapsuleButton>
+                  <Button icon="refresh" variant="outline" size="md" shape="round">다시 브리핑</Button>
                   <HeaderSwitch label="업무맥락" defaultChecked />
                 </>
               }

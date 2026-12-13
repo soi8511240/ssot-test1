@@ -1,10 +1,10 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { IconButton } from "@/components/ui";
+import { Button } from "@/components/ui";
 import styles from "./PanelControls.module.css";
 
-// Figma PanelControls (Patterns 81:1682): 패널 크게 보기·닫기 IconButton 묶음 (알약형 테두리 + shadow/composer)
+// Figma PanelControls (Patterns 81:1682): 패널 크게 보기·닫기 아이콘 버튼(Button iconOnly) 묶음 (알약형 테두리 + shadow/composer)
 type PanelControlsProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** 크게 보기(maximize) 버튼을 눌렀을 때 */
   onMaximize?: React.MouseEventHandler<HTMLButtonElement>;
@@ -33,15 +33,21 @@ function PanelControls({
       className={cn(styles.panelControls, className)}
       {...props}
     >
-      <IconButton
+      <Button
+        iconOnly
         icon="maximize"
+        variant="ghost"
         size="sm"
+        shape="round"
         aria-label={maximizeLabel}
         onClick={onMaximize}
       />
-      <IconButton
+      <Button
+        iconOnly
         icon="cross"
+        variant="ghost"
         size="sm"
+        shape="round"
         aria-label={closeLabel}
         onClick={onClose}
       />

@@ -47,7 +47,7 @@ function SamplePanelControlsPage() {
         <GuideSampleTabs playground={<PanelControlsPlayground />}>
           <GuideBox
             title="기본"
-            description="패널 크게 보기(maximize)·닫기(cross) IconButton(ghost, sm) 묶음. 흰 배경 + border/strong + shadow/composer 알약형(높이 36)입니다. role=group으로 묶여 있습니다."
+            description="패널 크게 보기(maximize)·닫기(cross) 아이콘 버튼(Button iconOnly ghost sm round) 묶음. 흰 배경 + border/strong + shadow/composer 알약형(높이 36)입니다. role=group으로 묶여 있습니다."
             code={`<PanelControls onMaximize={handleMaximize} onClose={handleClose} />`}
           >
             <PanelControls />

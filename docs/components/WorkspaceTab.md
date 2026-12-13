@@ -17,7 +17,7 @@ import { WorkspaceTabList } from "@/components/patterns/WorkspaceTab/WorkspaceTa
 | `variant` | `tab` · `add` | `tab` | Figma `type`. HTML `type`과 겹치지 않도록 `variant`로 씁니다 |
 | `children` | `ReactNode` | — | 탭 글자 (Figma `label`). `tab`에만 |
 | `selected` | `boolean` | `false` | 선택된 탭 (Figma `state=active`) → `aria-selected`. `tab`에만 |
-| `onRemove` | `MouseEventHandler` | — | 닫기(`RemoveButton`)를 눌렀을 때. 없으면 닫기 버튼을 그리지 않음 |
+| `onRemove` | `MouseEventHandler` | — | 닫기 버튼(`Button` `iconOnly` ghost xs round, `cross-circle`)을 눌렀을 때. 없으면 닫기 버튼을 그리지 않음 |
 | `removeLabel` | `string` | `"탭 닫기"` | 닫기 버튼 `aria-label`. "홍길동 설계 A 탭 닫기"처럼 탭 이름을 넣습니다 |
 | `aria-label` | `string` | `add`: `"새 탭 추가"` | |
 | 그 외 | `onClick` 등 `<button>` 속성 | | `tab`은 안쪽 탭 버튼, `add`는 버튼에 전달. `className`은 바깥 모양에 |
@@ -44,11 +44,11 @@ Export 타입: `WorkspaceTabProps`, `WorkspaceTabListProps`, `WorkspaceTabVarian
 
 ## 구성
 
-- `Icon`, `RemoveButton` (primitive)
+- `Icon`, `Button` (primitive, `iconOnly` xs)
 
 ## 접근성
 
-- 탭 안에 닫기 버튼이 있어 버튼끼리 겹치지 않도록, 바깥 `<div>`가 모양을 맡고 `role="tab"` 버튼과 `RemoveButton`을 나란히 둡니다.
+- 탭 안에 닫기 버튼이 있어 버튼끼리 겹치지 않도록, 바깥 `<div>`가 모양을 맡고 `role="tab"` 버튼과 닫기 버튼을 나란히 둡니다.
 - `WorkspaceTabList`에 `aria-label`을 줍니다. 탭이 패널을 바꾸면 `aria-controls`를 넘깁니다.
 - 방향키 이동(roving tabindex)은 포함하지 않습니다. 필요하면 사용하는 쪽에서 `tabIndex`·`onKeyDown`을 넘깁니다.
 - add 버튼은 탭이 아니므로 `WorkspaceTabList` 바깥 옆에 둡니다.

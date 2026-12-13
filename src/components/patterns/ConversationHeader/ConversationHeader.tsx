@@ -6,7 +6,7 @@ import type { SwitchProps } from "@/components/ui/Switch/Switch";
 import styles from "./ConversationHeader.module.css";
 
 // Figma ConversationHeader (Patterns 82:1822): 대화 화면 상단 헤더 (높이 68).
-// 왼쪽: 앞 버튼(사이드바 열기 IconButton) + 제목 + 유형 Badge / 오른쪽: 액션(IconToggle · CapsuleButton · HeaderSwitch)
+// 왼쪽: 앞 버튼(사이드바 열기 Button iconOnly) + 제목 + 유형 Badge / 오른쪽: 액션(IconToggle · Button(outline md round) · HeaderSwitch)
 type ConversationHeaderProps = Omit<
   React.ComponentProps<"header">,
   "title" | "children"
@@ -15,9 +15,9 @@ type ConversationHeaderProps = Omit<
   title: string;
   /** 제목 옆 유형 배지 글자 (Badge tone="brand" shape="square"). 예: "AI 비서" */
   badge?: string;
-  /** 제목 앞 요소. Figma 기본은 `<IconButton icon="sidebar-left" size="md" />` */
+  /** 제목 앞 요소. Figma 기본은 `<Button iconOnly icon="sidebar-left" variant="ghost" size="md" shape="round" />` */
   leading?: React.ReactNode;
-  /** 오른쪽 액션 영역. Figma 기본은 IconToggle + CapsuleButton + HeaderSwitch */
+  /** 오른쪽 액션 영역. Figma 기본은 IconToggle + Button(outline md round) + HeaderSwitch */
   actions?: React.ReactNode;
 };
 

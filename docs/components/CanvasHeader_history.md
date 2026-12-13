@@ -5,3 +5,4 @@
 | 날짜 | 결정 | 이유 | 관련 커밋 | 작성자 |
 | --- | --- | --- | --- | --- |
 | 2026-12-11 | 배지 설명의 `shape=box` → `shape=square` | `docs/component_token.md` 수정안 반영(사용자 결정, 2026-12-11) | 82c9e81 | soi8511240 |
+| 2026-12-13 | `actions` 설명의 IconButton → Button `iconOnly` | 사용자 결정 (2026-12-13): IconButton·RemoveButton·CapsuleButton은 Button으로 처리, Collapsible 삭제 | 미커밋 | soi8511240 |

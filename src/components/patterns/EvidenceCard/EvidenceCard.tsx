@@ -1,17 +1,18 @@
 import * as React from "react";
 
 import {
-  Collapsible,
-  CollapsibleContent,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  Button,
   Icon,
-  IconButton,
 } from "@/components/ui";
 import type { IconName } from "@/components/ui/Icon/Icon.types";
 import { cn } from "@/lib/utils";
 import styles from "./EvidenceCard.module.css";
 
-// Figma EvidenceCard (Patterns 20:930): AI 판단 근거 카드 (아이콘 + 근거 문장 + 펼치기 IconButton)
-// 접고 펴기는 공통 Collapsible로 처리합니다. 펼쳐지는 내용은 children입니다.
+// Figma EvidenceCard (Patterns 20:930): AI 판단 근거 카드 (아이콘 + 근거 문장 + 펼치기 아이콘 버튼)
+// 접고 펴기는 공통 Accordion(항목 1개)으로 처리합니다. 펼쳐지는 내용은 children입니다.
 type EvidenceCardProps = Omit<
   React.ComponentProps<"div">,
   "children" | "defaultValue" | "dir"
@@ -33,6 +34,8 @@ type EvidenceCardProps = Omit<
   /** 펼쳐져 있을 때 접기 버튼 aria-label */
   collapseLabel?: string;
 };
+
+const ITEM_VALUE = "evidence";
 
 function EvidenceCard({
   className,
@@ -58,31 +61,39 @@ function EvidenceCard({
   };
 
   return (
-    <Collapsible
-      open={open}
-      onOpenChange={handleOpenChange}
+    <Accordion
+      type="single"
+      collapsible
+      value={open ? ITEM_VALUE : ""}
+      onValueChange={(value) => handleOpenChange(value === ITEM_VALUE)}
       data-pattern="evidence-card"
       className={cn(styles.evidenceCard, className)}
       {...props}
     >
-      <div className={styles.header}>
-        <Icon name={icon} size="sm" aria-hidden />
-        <p className={styles.text}>{text}</p>
+      <AccordionItem value={ITEM_VALUE}>
+        <div className={styles.header}>
+          <Icon name={icon} size="sm" aria-hidden />
+          <p className={styles.text}>{text}</p>
+          {hasDetail ? (
+            // AccordionTrigger는 줄 전체 모양이라, Figma처럼 아이콘 버튼으로 열고 닫습니다.
+            <Button
+              iconOnly
+              icon={open ? "minimize" : "maximize"}
+              variant="ghost"
+              size="sm"
+              shape="round"
+              aria-label={open ? collapseLabel : expandLabel}
+              aria-expanded={open}
+              aria-controls={contentId}
+              onClick={() => handleOpenChange(!open)}
+            />
+          ) : null}
+        </div>
         {hasDetail ? (
-          // CollapsibleTrigger는 줄 전체 모양이라, Figma처럼 IconButton으로 열고 닫습니다.
-          <IconButton
-            icon={open ? "minimize" : "maximize"}
-            aria-label={open ? collapseLabel : expandLabel}
-            aria-expanded={open}
-            aria-controls={contentId}
-            onClick={() => handleOpenChange(!open)}
-          />
+          <AccordionContent id={contentId}>{children}</AccordionContent>
         ) : null}
-      </div>
-      {hasDetail ? (
-        <CollapsibleContent id={contentId}>{children}</CollapsibleContent>
-      ) : null}
-    </Collapsible>
+      </AccordionItem>
+    </Accordion>
   );
 }
 

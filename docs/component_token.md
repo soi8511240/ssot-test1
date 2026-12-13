@@ -8,7 +8,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 > 각 컴포넌트에서 이 토큰이 어떻게 작동하는지는 `docs/components/{이름}.md`, 색상·폰트·간격·크기의 실제 값은 `docs/design_token.md`, 컴포넌트 목록은 `docs/components.md`를 따릅니다.
 > 기준: Figma `Test-AI-Native-Sales`의 속성 이름 사전 (2026-12-07 내보낸 `components.md`와 대조). 이름은 Figma 이름을 기본으로 하되, 이 문서 규칙(2장 `type`·7.1 `selected`·6장 `round`·`square`)과 다른 Figma 이름은 바꾸고 8.1에 대응을 적습니다.
 > 상태: **초안** (2026-12-02)
-> 마지막 수정: 2026-12-11
+> 마지막 수정: 2026-12-13
 
 ---
 
@@ -65,7 +65,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 - 종류를 나눌 때는 아래 기준을 따릅니다.
     - **모양이 달라지면** `variant`
     - **넣은 내용(이미지·아이콘·붙임 요소)으로 저절로 정해지면** 속성을 만들지 않습니다. (예: Avatar는 이미지가 있으면 사진, 없으면 이니셜)
-    - **역할이 다르면** 다른 컴포넌트로 나눕니다. (예: WorkspaceTab의 추가 버튼 → IconButton)
+    - **역할이 다르면** 다른 컴포넌트로 나눕니다. (예: WorkspaceTab의 추가 버튼 → Button `iconOnly`)
 
 ## 3. tone (의미 색)
 
@@ -105,17 +105,18 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 - **같은 줄에 놓이는 입력·선택·버튼은 같은 높이**를 씁니다. (같은 줄 규칙이 다른 기준보다 우선)
 - `size`가 없는 컴포넌트(입력 필드 등)의 높이는 컴포넌트 문서를 따릅니다.
-- 아이콘 크기는 높이 토큰과 따로 정하며, `Icon`의 `size`를 씁니다: `xs` 16 · `sm` 20 · `md` 24 · `lg` 44 (Figma 아이콘 크기). 버튼 안 아이콘은 `lg`·`md` 버튼이 `sm`(20), `sm` 버튼이 `xs`(16)입니다.
+- 아이콘 크기는 높이 토큰과 따로 정하며, `Icon`의 `size`를 씁니다: `xs` 16 · `sm` 20 · `md` 24 · `lg` 44 (Figma 아이콘 크기). 버튼 안 아이콘은 `lg`·`md` 버튼이 `sm`(20), `sm` 버튼이 `xs`(16)입니다. 아이콘만 있는 버튼(Button `iconOnly`)은 `lg`·`md` `md`(24), `sm` `xs`(16), `xs` `sm`(20)입니다.
 
 ## 6. shape (외형)
 
+| `xs` | 20 | `--size-element-md` | 아주 작은 아이콘 버튼 | 탭 닫기처럼 다른 요소 안에 붙는 아이콘만 있는 버튼 | Button `iconOnly` 전용. 글자 버튼에 쓰지 않음 |
 | 토큰 | 정의 | 의미·용도 | 선택 기준 | 제한 |
 | --- | --- | --- | --- | --- |
 | `round` | 알약형 (끝까지 둥긂, `--radius-full`) | 기본 외형 | 특별한 이유가 없으면 항상 | — |
 | `square` | 둥근 사각 | 표·목록 안처럼 촘촘한 곳 | 여러 개가 줄·열로 붙어 있어 알약형이 어색할 때 (표 셀 안 배지 등) | — |
 
 - `square`의 모서리 값은 컴포넌트 문서에 적습니다.
-- `shape`를 Props로 두는 컴포넌트는 Figma에 그 속성이 있는 것(Badge 등)뿐입니다. 나머지는 외형이 고정이며 컴포넌트 문서를 따릅니다.
+- `shape`를 Props로 두는 컴포넌트는 Figma에 그 속성이 있는 것(Badge 등)과 Button(이전 CapsuleButton·IconButton을 합치며 추가, 기본 `square`)입니다. 나머지는 외형이 고정이며 컴포넌트 문서를 따릅니다.
 
 ## 7. 상태
 
@@ -173,7 +174,7 @@ Figma는 상태를 `state` 하나로 보여 주지만, 코드에서는 `state` P
 | BrandMark `type` `ai` · `work` | `variant` |
 | AiButton `type` `ai` · `brief` | `variant` |
 | Avatar `type` `initial` · `image` | 속성 없음 (이미지 유무) |
-| WorkspaceTab `type` `tab` · `add` | `add`는 IconButton으로 분리 |
+| WorkspaceTab `type` `tab` · `add` | `add`는 Button `iconOnly`로 분리 |
 
 ### 8.2 대응 없는 토큰
 

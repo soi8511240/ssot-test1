@@ -27,10 +27,10 @@ import { Composer } from "@/components/patterns";
 
 | 영역 | 사용 컴포넌트 |
 | --- | --- |
-| 첨부 | `IconButton` ghost md, `add` |
+| 첨부 | `Button` `iconOnly` ghost md round, `add` |
 | 입력 | `<input type="text">` (body/lg-light, 안내 문구 text/placeholder) |
-| 음성 | `IconButton` ghost md, `mic` |
-| 전송 | `IconButton` solid md, `arrow-up`, `type="submit"`. 값이 비면 `disabled`(bg/disabled) |
+| 음성 | `Button` `iconOnly` ghost md round, `mic` |
+| 전송 | `Button` `iconOnly` solid md round, `arrow-up`, `type="submit"`. 값이 비면 `disabled`(투명도 40%) |
 
 - 상자: 높이 52, 여백 8, 간격 8, 모서리 24(`--radius-xl`), 테두리 border/default, 그림자 `--shadow-composer`.
 - 폭: Figma 760 → `max-width: var(--size-content)`, 그 안에서는 부모 폭을 따릅니다.
@@ -45,4 +45,4 @@ import { Composer } from "@/components/patterns";
 
 - `className`으로 높이·모서리·그림자·색 바꾸기 (허용: 배치용 `mx-auto`, `mt-6` 등)
 - `state="active"` 같은 Prop을 만들어 전송 버튼을 켜기 → 값으로 자동 결정
-- 전송 버튼을 `IconButton` 대신 `<div onClick>`으로 만들기
+- 전송 버튼을 `Button` 대신 `<div onClick>`으로 만들기

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { IconButton } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import styles from "./Composer.module.css";
 
@@ -84,9 +84,12 @@ function Composer({
       onSubmit={handleSubmitForm}
       {...props}
     >
-      <IconButton
+      <Button
+        iconOnly
         icon="add"
+        variant="ghost"
         size="md"
+        shape="round"
         aria-label={attachLabel}
         disabled={disabled}
         onClick={onAttach}
@@ -102,18 +105,23 @@ function Composer({
         onChange={handleChangeInput}
         onKeyDown={handleKeyDownInput}
       />
-      <IconButton
+      <Button
+        iconOnly
         icon="mic"
+        variant="ghost"
         size="md"
+        shape="round"
         aria-label={voiceLabel}
         disabled={disabled}
         onClick={onVoice}
       />
-      <IconButton
+      <Button
         type="submit"
+        iconOnly
         icon="arrow-up"
         variant="solid"
         size="md"
+        shape="round"
         aria-label={submitLabel}
         disabled={!canSubmit}
       />

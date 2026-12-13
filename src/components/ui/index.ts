@@ -164,21 +164,6 @@ export {
 } from "./Accordion/Accordion.variants";
 export type { AccordionVariantProps } from "./Accordion/Accordion";
 export {
-  Collapsible,
-  CollapsibleGroup,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "./Collapsible/Collapsible";
-export { collapsibleChevronClassName } from "./Collapsible/Collapsible.variants";
-export type {
-  CollapsibleGroupProps,
-  CollapsibleGroupMultipleProps,
-  CollapsibleGroupSingleProps,
-  CollapsibleGroupedProps,
-  CollapsibleProps,
-  CollapsibleStandaloneProps,
-} from "./Collapsible/Collapsible";
-export {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
@@ -256,12 +241,9 @@ export type {
   ChartRadarProps,
   ChartSeries,
 } from "./Chart/Chart";
-export { IconButton } from "./IconButton/IconButton";
 export { LinkButton } from "./LinkButton/LinkButton";
-export { CapsuleButton } from "./CapsuleButton/CapsuleButton";
 export { MenuButton } from "./MenuButton/MenuButton";
 export { CountButton } from "./CountButton/CountButton";
-export { RemoveButton } from "./RemoveButton/RemoveButton";
 export { AiButton } from "./AiButton/AiButton";
 export { IconToggle } from "./IconToggle/IconToggle";
 export { Badge } from "./Badge/Badge";

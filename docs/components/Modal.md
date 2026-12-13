@@ -43,7 +43,7 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
-| 알림 | `size="alert"`, `ModalHeader` 없이 `ModalBody` + `ModalFooter`(확인 1개) | "설계 내용이 저장되었습니다." |
+| 알림 | `size="alert"`, `ModalHeader` 없이 `ModalBody` + `ModalFooter`(확인 1개) | "설계 내용이 저장되었습니다." — **새 화면은 `AlertDialog`를 씁니다** (기존 사용처 호환용) |
 | 확인·입력 창 | `small`·`medium`·`large` + `ModalHeader`(`ModalTitle`) + `ModalBody` + `ModalFooter`(취소 + 확인) | 피보험자 추가 입력 |
 | 풀스크린 | `size="full"` + 헤더·본문·버튼 | 설계서 미리보기, 상세 폼 |
 | 트리거로 열기 | `ModalTrigger asChild` + `<Button>` | |
@@ -67,7 +67,7 @@ Radix Dialog 기반입니다. `ModalContent`가 Portal(`document.body`)과 어�
 ```
 
 - 버튼 짝은 가이드와 같이 취소 `variant="outline" color="gray"`, 확인 `Button` 기본입니다. (`docs/components/Button.md`)
-- "삭제하시겠습니까?"처럼 확인만 받는 창은 `AlertDialog`도 있습니다. (`docs/components/AlertDialog.md`) 가이드 Modal "Alert" 예시도 같은 문구를 쓰고 있어 둘의 구분은 정해지지 않았습니다.
+- Modal은 여러 작업(내용 보기·폼 입력 등)을 하는 레이어 팝업입니다. "삭제하시겠습니까?"처럼 얼럿(알림)·컨펌(확인·취소)만 받는 창은 `AlertDialog`를 씁니다. (`docs/components/AlertDialog.md`)
 
 ## 접근성
 

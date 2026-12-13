@@ -10,11 +10,11 @@ import { HeaderSwitch } from "@/components/patterns/ConversationHeader/Conversat
 <ConversationHeader
   title="타이틀 노출"
   badge="AI 비서"
-  leading={<IconButton icon="sidebar-left" size="md" aria-label="사이드바 열기" />}
+  leading={<Button iconOnly icon="sidebar-left" variant="ghost" size="md" shape="round" aria-label="사이드바 열기" />}
   actions={
     <>
       <IconToggle aria-label="음성 AI" defaultChecked />
-      <CapsuleButton icon="refresh">다시 브리핑</CapsuleButton>
+      <Button icon="refresh" variant="outline" size="md" shape="round">다시 브리핑</Button>
       <HeaderSwitch label="업무맥락" defaultChecked />
     </>
   }
@@ -29,8 +29,8 @@ import { HeaderSwitch } from "@/components/patterns/ConversationHeader/Conversat
 | --- | --- | --- | --- |
 | `title` | `string` | — (필수) | 대화 제목 (Figma `title`). `<h2>`로 그림, 넘치면 말줄임 |
 | `badge` | `string` | — | 제목 옆 유형 배지 글자 (`Badge` tone=brand, shape=square) |
-| `leading` | `ReactNode` | — | 제목 앞 요소. Figma 기본은 사이드바 `IconButton`(md) |
-| `actions` | `ReactNode` | — | 오른쪽 액션(간격 8). Figma 기본은 `IconToggle` + `CapsuleButton` + `HeaderSwitch` |
+| `leading` | `ReactNode` | — | 제목 앞 요소. Figma 기본은 사이드바 아이콘 버튼(`Button` `iconOnly` ghost md round) |
+| `actions` | `ReactNode` | — | 오른쪽 액션(간격 8). Figma 기본은 `IconToggle` + `Button`(outline md round) + `HeaderSwitch` |
 | 그 외 | `<header>` 속성 | | 그대로 전달. `children`은 받지 않습니다 |
 
 ### HeaderSwitch
@@ -54,12 +54,12 @@ Export 타입: `ConversationHeaderProps`, `HeaderSwitchProps`
 ## 구성
 
 - `Badge`, `Switch` (primitive, 컴포넌트 안)
-- `IconButton`, `IconToggle`, `CapsuleButton` (primitive, `leading`·`actions` 슬롯에 넣어 사용)
+- `Button`, `IconToggle` (primitive, `leading`·`actions` 슬롯에 넣어 사용)
 
 ## 접근성
 
 - 제목은 `<h2>`입니다. 페이지 제목(h1)이 따로 있다고 가정했습니다.
-- 아이콘만 있는 `leading`·`actions` 요소(IconButton·IconToggle)는 `aria-label`이 필수입니다.
+- 아이콘만 있는 `leading`·`actions` 요소(`Button` `iconOnly`·IconToggle)는 `aria-label`이 필수입니다.
 - HeaderSwitch 글자를 눌러도 스위치가 켜지고 꺼집니다.
 
 ## 하면 안 되는 것

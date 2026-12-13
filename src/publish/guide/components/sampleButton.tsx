@@ -13,20 +13,24 @@ import { useGuideEventLog } from "@/publish/guide/useGuideEventLog";
 
 type ButtonVariant = "solid" | "outline" | "soft" | "ghost";
 type ButtonSize = "lg" | "md" | "sm";
+type ButtonShape = "square" | "round";
 
 const VARIANT_OPTIONS: ButtonVariant[] = ["solid", "outline", "soft", "ghost"];
 const SIZE_OPTIONS: ButtonSize[] = ["lg", "md", "sm"];
+const SHAPE_OPTIONS: ButtonShape[] = ["square", "round"];
 const DEFAULT_LABEL = "업무로 시작";
 
 function buildPlaygroundCode({
   variant,
   size,
+  shape,
   hasIcon,
   disabled,
   label,
 }: {
   variant: ButtonVariant;
   size: ButtonSize;
+  shape: ButtonShape;
   hasIcon: boolean;
   disabled: boolean;
   label: string;
@@ -34,6 +38,7 @@ function buildPlaygroundCode({
   const props = [
     variant !== "solid" ? `variant="${variant}"` : "",
     size !== "lg" ? `size="${size}"` : "",
+    shape !== "square" ? `shape="${shape}"` : "",
     hasIcon ? `icon="refresh"` : "",
     disabled ? "disabled" : "",
   ]
@@ -45,6 +50,7 @@ function buildPlaygroundCode({
 function ButtonPlayground() {
   const [variant, setVariant] = useState<ButtonVariant>("solid");
   const [size, setSize] = useState<ButtonSize>("lg");
+  const [shape, setShape] = useState<ButtonShape>("square");
   const [hasIcon, setHasIcon] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const [label, setLabel] = useState(DEFAULT_LABEL);
@@ -52,7 +58,7 @@ function ButtonPlayground() {
 
   return (
     <GuidePlayground
-      code={buildPlaygroundCode({ variant, size, hasIcon, disabled, label })}
+      code={buildPlaygroundCode({ variant, size, shape, hasIcon, disabled, label })}
       controls={[
         {
           name: "variant",
@@ -77,6 +83,19 @@ function ButtonPlayground() {
               value={size}
               options={SIZE_OPTIONS}
               onValueChange={(next) => setSize(next as ButtonSize)}
+            />
+          ),
+        },
+        {
+          name: "shape",
+          type: '"square" | "round"',
+          description: "외형: 둥근 사각 / 알약형 (docs/component_token.md 6장)",
+          control: (
+            <PlaygroundRadioControl
+              label="shape"
+              value={shape}
+              options={SHAPE_OPTIONS}
+              onValueChange={(next) => setShape(next as ButtonShape)}
             />
           ),
         },
@@ -117,11 +136,12 @@ function ButtonPlayground() {
           ),
         },
       ]}
-      state={{ variant, size, icon: hasIcon ? "refresh" : undefined, disabled }}
+      state={{ variant, size, shape, icon: hasIcon ? "refresh" : undefined, disabled }}
       eventLogs={eventLogs}
       onReset={() => {
         setVariant("solid");
         setSize("lg");
+        setShape("square");
         setHasIcon(false);
         setDisabled(false);
         setLabel(DEFAULT_LABEL);
@@ -131,6 +151,7 @@ function ButtonPlayground() {
       <Button
         variant={variant}
         size={size}
+        shape={shape}
         icon={hasIcon ? "refresh" : undefined}
         disabled={disabled}
         onClick={() => addEventLog("onClick")}
@@ -206,6 +227,80 @@ function SampleButtonPage() {
                   ))}
                 </div>
               ))}
+            </div>
+          </GuideBox>
+
+          <GuideBox
+            title="shape"
+            description="square(기본, 크기별 둥근 사각) · round(알약형). 헤더의 '다시 브리핑'처럼 알약형 버튼은 outline md round로 씁니다."
+            code={`<Button variant="outline" size="md">다시 브리핑</Button>
+<Button variant="outline" size="md" shape="round" icon="refresh">다시 브리핑</Button>`}
+          >
+            <div className="flex flex-wrap items-center gap-4">
+              {SHAPE_OPTIONS.map((shape) => (
+                <Button
+                  key={shape}
+                  variant="outline"
+                  size="md"
+                  shape={shape}
+                  icon="refresh"
+                >
+                  다시 브리핑
+                </Button>
+              ))}
+            </div>
+          </GuideBox>
+
+          <GuideBox
+            title="iconOnly"
+            description="아이콘만 있는 버튼. 높이와 같은 정사각형이며 icon·aria-label이 필수입니다. 아이콘은 md 24 · sm 16 · xs 20px. xs(20)는 탭 닫기처럼 다른 요소 안에 붙는 버튼 전용입니다."
+            code={`<Button iconOnly icon="sidebar-left" variant="ghost" size="md" shape="round" aria-label="사이드바 열기" />
+<Button iconOnly icon="cross" variant="ghost" size="sm" shape="round" aria-label="패널 닫기" />
+<Button iconOnly icon="arrow-up" variant="solid" size="md" shape="round" aria-label="보내기" />
+<Button iconOnly icon="cross-circle" variant="ghost" size="xs" shape="round" aria-label="탭 닫기" />`}
+          >
+            <div className="flex flex-wrap items-center gap-4">
+              <Button
+                iconOnly
+                icon="sidebar-left"
+                variant="ghost"
+                size="md"
+                shape="round"
+                aria-label="사이드바 열기"
+              />
+              <Button
+                iconOnly
+                icon="cross"
+                variant="ghost"
+                size="sm"
+                shape="round"
+                aria-label="패널 닫기"
+              />
+              <Button
+                iconOnly
+                icon="arrow-up"
+                variant="solid"
+                size="md"
+                shape="round"
+                aria-label="보내기"
+              />
+              <Button
+                iconOnly
+                icon="arrow-up"
+                variant="solid"
+                size="md"
+                shape="round"
+                aria-label="보내기 (사용 불가)"
+                disabled
+              />
+              <Button
+                iconOnly
+                icon="cross-circle"
+                variant="ghost"
+                size="xs"
+                shape="round"
+                aria-label="탭 닫기"
+              />
             </div>
           </GuideBox>
 

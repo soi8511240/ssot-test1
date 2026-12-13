@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { Icon, RemoveButton } from "@/components/ui";
+import { Button, Icon } from "@/components/ui";
 import styles from "./WorkspaceTab.module.css";
 
 type WorkspaceTabVariant = "tab" | "add";
@@ -14,7 +14,7 @@ type WorkspaceTabProps = React.ComponentProps<"button"> & {
   variant?: WorkspaceTabVariant;
   /** 선택된 탭 (Figma state=active) → aria-selected. tab에만 씁니다. */
   selected?: boolean;
-  /** 닫기(RemoveButton)를 눌렀을 때. 없으면 닫기 버튼을 그리지 않습니다. tab에만 씁니다. */
+  /** 닫기(Button iconOnly xs)를 눌렀을 때. 없으면 닫기 버튼을 그리지 않습니다. tab에만 씁니다. */
   onRemove?: React.MouseEventHandler<HTMLButtonElement>;
   /** 닫기 버튼의 aria-label. 예: "홍길동 설계 A 탭 닫기" */
   removeLabel?: string;
@@ -64,7 +64,15 @@ function WorkspaceTab({
         <span className={styles.label}>{children}</span>
       </button>
       {onRemove ? (
-        <RemoveButton aria-label={removeLabel} onClick={onRemove} />
+        <Button
+          iconOnly
+          icon="cross-circle"
+          variant="ghost"
+          size="xs"
+          shape="round"
+          aria-label={removeLabel}
+          onClick={onRemove}
+        />
       ) : null}
     </div>
   );

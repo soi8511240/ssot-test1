@@ -31,5 +31,5 @@ import { SectionLabel } from "@/components/patterns";
 
 ## 하면 안 되는 것
 
-- 누를 수 있는 요소로 쓰기 (접기·펼치기가 필요하면 `Collapsible` 등)
+- 누를 수 있는 요소로 쓰기 (접기·펼치기가 필요하면 `Accordion` 등)
 - `className`으로 글자 색·크기 바꾸기

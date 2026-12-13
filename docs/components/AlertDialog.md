@@ -33,7 +33,7 @@ import {
 | 트리거로 열기 | `AlertDialogTrigger asChild` + `<Button>` | 가입 진행 버튼 |
 | 상태로 열기 | `open={…} onOpenChange={…}` | 저장 실패 등 코드에서 띄우는 경고 |
 
-- 입력 폼이 들어가는 창은 AlertDialog가 아니라 `Modal`을 씁니다. AlertDialog는 "알림·확인"만 담습니다.
+- AlertDialog는 얼럿(알림)·컨펌(확인·취소)에만 씁니다. 입력 폼 등 여러 작업을 하는 레이어 팝업은 `Modal`을 씁니다.
 
 ## 접근성
 

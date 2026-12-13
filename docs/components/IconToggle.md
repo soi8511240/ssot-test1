@@ -38,6 +38,5 @@ import { IconToggle } from "@/components/ui";
 
 ## 하면 안 되는 것
 
-- `className`으로 크기·색·테두리 바꾸기
-- 누르면 한 번 동작하고 끝나는 버튼에 쓰기 → `IconButton`
+- 누르면 한 번 동작하고 끝나는 버튼에 쓰기 → `Button` `iconOnly`
 - 설정 목록의 켜기/끄기에 쓰기 → `Switch`

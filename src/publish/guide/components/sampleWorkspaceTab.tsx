@@ -47,7 +47,7 @@ function WorkspaceTabPlayground() {
         {
           name: "onRemove",
           type: "MouseEventHandler",
-          description: "있으면 닫기(RemoveButton)를 그립니다",
+          description: "있으면 닫기 버튼(Button iconOnly xs)을 그립니다",
           control: (
             <PlaygroundSwitchControl
               label="onRemove"
@@ -129,7 +129,7 @@ function SampleWorkspaceTabPage() {
         <GuideSampleTabs playground={<WorkspaceTabPlayground />}>
           <GuideBox
             title="variant=tab"
-            description="문서 아이콘 20 + 글자 + 닫기(RemoveButton). 기본 bg/subtle, 마우스를 올리면 bg/neutral, 선택(active)은 흰 배경 + border/brand + shadow/brand입니다. 탭은 WorkspaceTabList(role=tablist) 안에 둡니다."
+            description="문서 아이콘 20 + 글자 + 닫기 버튼(Button iconOnly xs). 기본 bg/subtle, 마우스를 올리면 bg/neutral, 선택(active)은 흰 배경 + border/brand + shadow/brand입니다. 탭은 WorkspaceTabList(role=tablist) 안에 둡니다."
             code={`<WorkspaceTabList aria-label="워크스페이스 문서">
   <WorkspaceTab onRemove={handleRemove} removeLabel="홍길동 설계 A 탭 닫기">홍길동 설계 A</WorkspaceTab>
   <WorkspaceTab selected onRemove={handleRemove} removeLabel="홍길동 설계 B 탭 닫기">홍길동 설계 B</WorkspaceTab>

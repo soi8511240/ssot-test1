@@ -102,7 +102,74 @@
     }
   }
 
-  /* 아이콘만 있는 버튼(기존 사용처 호환): 높이와 같은 정사각형. 새 화면은 IconButton을 씁니다. */
+  /* xs: 높이 20 (--size-element-md). iconOnly 전용 (이전 RemoveButton) */
+  &.sizeXs {
+    height: var(--size-element-md);
+    padding: 0;
+    gap: var(--spacing-4);
+    border-radius: var(--radius-xs);
+    font-size: var(--text-label-md-strong);
+    line-height: var(--text-label-md-strong--line-height);
+    font-weight: var(--text-label-md-strong--font-weight);
+  }
+
+  /* ---------- shape ---------- */
+  /* round: 알약형 (이전 CapsuleButton·IconButton 모서리) */
+  &.shapeRound {
+    border-radius: var(--radius-full);
+  }
+
+  /* ---------- iconOnly ---------- */
+  /* 높이와 같은 정사각형, 여백 없음 (이전 IconButton·RemoveButton) */
+  /* [data-icon]의 글자 버튼 여백보다 앞서도록 [data-icon-only]로 한 단계 높입니다 */
+  &.iconOnly[data-icon-only] {
+    padding: 0;
+    &.sizeLg {
+      width: var(--size-control-lg);
+    }
+    &.sizeMd {
+      width: var(--size-control-md);
+    }
+    &.sizeSm {
+      width: var(--size-control-sm);
+    }
+    &.sizeXs {
+      width: var(--size-element-md);
+      /* 20 안에 아이콘 20이 꽉 차도록 투명 테두리를 뺌 (이전 RemoveButton) */
+      border-width: 0;
+    }
+  }
+
+  &.iconOnly {
+
+    /* ghost: 아이콘 icon/default, hover 시 bg/neutral (이전 IconButton ghost) */
+    &.variantGhost {
+      & svg {
+        color: var(--color-icon-default);
+      }
+      &:hover {
+        background-color: var(--color-bg-neutral);
+      }
+    }
+    /* solid: 아이콘 icon/inverse */
+    &.variantSolid svg {
+      color: var(--color-icon-inverse);
+    }
+    /* ghost xs: 배경 없이 아이콘 icon/faint, hover 시 icon/subtle (이전 RemoveButton) */
+    &.variantGhost.sizeXs {
+      & svg {
+        color: var(--color-icon-faint);
+      }
+      &:hover {
+        background-color: transparent;
+        & svg {
+          color: var(--color-icon-subtle);
+        }
+      }
+    }
+  }
+
+  /* 아이콘만 넣은 기존 사용처 호환: 높이와 같은 정사각형. 새 화면은 iconOnly를 씁니다. */
   &:has(> svg:only-child),
   &:has(> img:only-child) {
     padding: 0;

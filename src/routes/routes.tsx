@@ -9,7 +9,6 @@ import { PageLayoutBasic } from "@/components/layout/pageLayoutBasic/";
 import Guide from "@/publish/guide/Guide";
 import PublishingList from "@/publish/guide/PublishingList";
 import SampleAccordionPage from "@/publish/guide/components/sampleAccordion";
-import SampleCollapsiblePage from "@/publish/guide/components/sampleCollapsible";
 import SampleCheckboxPage from "@/publish/guide/components/sampleCheckbox";
 import SampleChipPage from "@/publish/guide/components/sampleChip";
 import SampleDatePickerPage from "@/publish/guide/components/sampleDatePicker";
@@ -29,12 +28,9 @@ import SampleScrollAreaPage from "@/publish/guide/components/sampleScrollArea";
 import SampleSelectPage from "@/publish/guide/components/sampleSelect";
 import SampleSwitchPage from "@/publish/guide/components/sampleToggle";
 import SampleButtonPage from "@/publish/guide/components/sampleButton";
-import SampleIconButtonPage from "@/publish/guide/components/sampleIconButton";
 import SampleLinkButtonPage from "@/publish/guide/components/sampleLinkButton";
-import SampleCapsuleButtonPage from "@/publish/guide/components/sampleCapsuleButton";
 import SampleMenuButtonPage from "@/publish/guide/components/sampleMenuButton";
 import SampleCountButtonPage from "@/publish/guide/components/sampleCountButton";
-import SampleRemoveButtonPage from "@/publish/guide/components/sampleRemoveButton";
 import SampleAiButtonPage from "@/publish/guide/components/sampleAiButton";
 import SampleIconTogglePage from "@/publish/guide/components/sampleIconToggle";
 import SampleBadgePage from "@/publish/guide/components/sampleBadge";
@@ -211,29 +207,14 @@ export const routes = [
         handle: { title: getGuideChildTitle("accordion") },
       },
       {
-        path: "collapsible",
-        element: <SampleCollapsiblePage />,
-        handle: { title: getGuideChildTitle("collapsible") },
-      },
-      {
         path: "button",
         element: <SampleButtonPage />,
         handle: { title: getGuideChildTitle("button") },
       },
       {
-        path: "icon-button",
-        element: <SampleIconButtonPage />,
-        handle: { title: getGuideChildTitle("icon-button") },
-      },
-      {
         path: "link-button",
         element: <SampleLinkButtonPage />,
         handle: { title: getGuideChildTitle("link-button") },
-      },
-      {
-        path: "capsule-button",
-        element: <SampleCapsuleButtonPage />,
-        handle: { title: getGuideChildTitle("capsule-button") },
       },
       {
         path: "menu-button",
@@ -244,11 +225,6 @@ export const routes = [
         path: "count-button",
         element: <SampleCountButtonPage />,
         handle: { title: getGuideChildTitle("count-button") },
-      },
-      {
-        path: "remove-button",
-        element: <SampleRemoveButtonPage />,
-        handle: { title: getGuideChildTitle("remove-button") },
       },
       {
         path: "ai-button",

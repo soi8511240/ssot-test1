@@ -74,7 +74,7 @@ function SampleEvidenceCardPage() {
         <GuideSampleTabs playground={<EvidenceCardPlayground />}>
           <GuideBox
             title="기본 (펼치기)"
-            description="아이콘 + 근거 문장 + 펼치기 IconButton. children이 펼쳐지는 자세한 근거입니다. 접고 펴기는 공통 Collapsible이 처리합니다."
+            description="아이콘 + 근거 문장 + 펼치기 아이콘 버튼(Button iconOnly). children이 펼쳐지는 자세한 근거입니다. 접고 펴기는 공통 Accordion(항목 1개)이 처리합니다."
             code={`<EvidenceCard text="최근 3개월 이생명 FC 상담 42건 · 지점 상위 FC 패턴 비교">
   상담 42건 중 …
 </EvidenceCard>`}

@@ -15,19 +15,19 @@ import { CanvasHeader, PanelControls } from "@/components/patterns";
 | --- | --- | --- | --- |
 | `title` | `string` | — (필수) | 캔버스 제목 (Figma `title`). `<h2>`로 그림, 넘치면 말줄임 |
 | `badge` | `string` | — | 제목 옆 유형 배지 글자 (`Badge` tone=brand, shape=square) |
-| `actions` | `ReactNode` | — | 오른쪽 액션(간격 8). Figma 기본은 `PanelControls`. 필요하면 앞에 `IconToggle`·`IconButton`·`HeaderSwitch` |
+| `actions` | `ReactNode` | — | 오른쪽 액션(간격 8). Figma 기본은 `PanelControls`. 필요하면 앞에 `IconToggle`·`Button`(`iconOnly`)·`HeaderSwitch` |
 | 그 외 | `<header>` 속성 | | 그대로 전달. `children`은 받지 않습니다 |
 
 ## 모양
 
 - 높이 68(`--size-header`), 여백 16, 흰 배경(`--color-bg-canvas`). 제목 묶음 왼쪽 8 · 간격 8, 제목 `label/lg-strong` `--color-text-primary`.
 - Figma 폭 1440은 `width: 100%`(패널 폭)로 바꿨습니다.
-- Figma에서 받은 기본 모양은 제목 + PanelControls만 보입니다. Badge·IconToggle·IconButton·Switch는 컴포넌트 설명에 있어 `badge`·`actions` 슬롯으로 열어 두었습니다.
+- Figma에서 받은 기본 모양은 제목 + PanelControls만 보입니다. Badge·IconToggle·아이콘 버튼·Switch는 컴포넌트 설명에 있어 `badge`·`actions` 슬롯으로 열어 두었습니다.
 
 ## 구성
 
 - `Badge` (primitive, 컴포넌트 안)
-- `PanelControls` (pattern), `IconToggle`·`IconButton`·`HeaderSwitch` (`actions` 슬롯)
+- `PanelControls` (pattern), `IconToggle`·`Button`(`iconOnly`)·`HeaderSwitch` (`actions` 슬롯)
 
 ## 접근성
 

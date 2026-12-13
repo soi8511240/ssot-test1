@@ -64,7 +64,7 @@ import { Icon } from "@/components/ui";
 - **꾸밈 아이콘**(옆에 글자가 있음)은 `aria-hidden`을 붙여 읽히지 않게 합니다.
     - 예: `<Button icon="calculator">보험료 계산</Button>` (Button이 aria-hidden을 붙임)
 - **뜻이 있는 아이콘**(글자 없이 아이콘만 있음)은 아이콘이 아니라 **감싼 버튼에** `aria-label`을 붙입니다.
-    - 예: `<IconButton icon="search" aria-label="검색" />`
+    - 예: `<Button iconOnly icon="search" variant="ghost" size="sm" aria-label="검색" />`
 - 아이콘만 단독으로 뜻을 전할 때(예: 표 안 상태 표시)는 `role="img"`와 `aria-label`을 함께 붙입니다.
     - 예: `<Icon name="checkbox-circle-fill" role="img" aria-label="가입가능" />`
 - 상태를 아이콘 색만으로 구분하지 않습니다. 글자를 함께 둡니다.

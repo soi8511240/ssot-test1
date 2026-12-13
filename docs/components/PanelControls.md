@@ -22,11 +22,11 @@ import { PanelControls } from "@/components/patterns";
 
 - 높이 36(`--size-control-md`), 여백 2, 간격 4, 알약형, 흰 배경 + `--color-border-strong` 안쪽 선 + `--shadow-composer`.
 - Figma 테두리는 크기에 들어가지 않는 안쪽 선이라, 36 높이를 지키려고 `box-shadow: inset 0 0 0 1px`로 그립니다.
-- 안의 버튼은 `IconButton` ghost · sm(32, 아이콘 16). Figma 안 버튼 모서리는 8(`--radius-sm`)이지만 IconButton primitive는 원형(full)이라 hover 배경이 원형으로 보입니다.
+- 안의 버튼은 `Button` `iconOnly` ghost · sm · round(32, 아이콘 16). Figma 안 버튼 모서리는 8(`--radius-sm`)이지만 `shape="round"`(full)라 hover 배경이 원형으로 보입니다.
 
 ## 구성
 
-- `IconButton` (primitive) × 2
+- `Button` (primitive, `iconOnly`) × 2
 
 ## 접근성
 
@@ -35,5 +35,5 @@ import { PanelControls } from "@/components/patterns";
 
 ## 하면 안 되는 것
 
-- `className`으로 버튼 모서리·색 바꾸기 → IconButton에 필요한 모양이 있으면 primitive 변경으로 제안합니다
+- `className`으로 버튼 모서리·색 바꾸기 → Button에 필요한 모양이 있으면 primitive 변경으로 제안합니다
 - 버튼 순서 바꾸기 (크게 보기 → 닫기)

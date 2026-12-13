@@ -59,7 +59,7 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     id: "button",
     title: "Button",
     path: "/guide/button",
-    description: "버튼의 variant, size, icon 조합을 확인합니다.",
+    description: "버튼의 variant, size, shape, icon, iconOnly(아이콘만) 조합을 확인합니다.",
     section: "components",
   },
   {
@@ -94,14 +94,6 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     title: "Chip",
     path: "/guide/chip",
     description: "32px 선택 칩(selected)과 필터 묶음 샘플을 비교합니다.",
-    section: "components",
-  },
-  {
-    id: "collapsible",
-    title: "Collapsible",
-    path: "/guide/collapsible",
-    description:
-      "Collapsible·CollapsibleGroup(single/multiple) 접기/펼치기, 기본·제어·비활성 예시를 확인합니다.",
     section: "components",
   },
   {
@@ -348,24 +340,10 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     section: "components",
   },
   {
-    id: "iconButton",
-    title: "IconButton",
-    path: "/guide/icon-button",
-    description: "아이콘만 있는 버튼 (ghost·solid, sm·md)",
-    section: "components",
-  },
-  {
     id: "linkButton",
     title: "LinkButton",
     path: "/guide/link-button",
     description: "글자 링크 버튼 (뒤 chevron, tone neutral·brand)",
-    section: "components",
-  },
-  {
-    id: "capsuleButton",
-    title: "CapsuleButton",
-    path: "/guide/capsule-button",
-    description: "알약형 버튼 (앞 아이콘 + 라벨)",
     section: "components",
   },
   {
@@ -380,13 +358,6 @@ const guideNavComponentItems: PublishGuideNavItem[] = [
     title: "CountButton",
     path: "/guide/count-button",
     description: "라벨 + 숫자 배지 버튼",
-    section: "components",
-  },
-  {
-    id: "removeButton",
-    title: "RemoveButton",
-    path: "/guide/remove-button",
-    description: "20px 삭제(×) 버튼",
     section: "components",
   },
   {
