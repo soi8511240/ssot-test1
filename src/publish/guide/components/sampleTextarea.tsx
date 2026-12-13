@@ -296,6 +296,7 @@ const len = value.length;
     maxLength={MAX}
     rows={5}
     placeholder="최대 500자까지 입력할 수 있습니다."
+    aria-label="요약"
     aria-describedby="textarea-hint textarea-count"
   />
   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -320,6 +321,7 @@ const len = value.length;
                 maxLength={SUGGESTED_MAX}
                 rows={5}
                 placeholder="최대 500자까지 입력할 수 있습니다."
+                aria-label="요약"
                 aria-describedby="textarea-hint textarea-count"
               />
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -353,13 +355,13 @@ const len = value.length;
       <TextFieldGroupAddon align="block-start">
         <TextFieldGroupText>상세 설명</TextFieldGroupText>
       </TextFieldGroupAddon>
-      <TextFieldGroupTextarea placeholder="계약 관련 요청사항을 입력하세요" />
+      <TextFieldGroupTextarea aria-label="상세 설명" placeholder="계약 관련 요청사항을 입력하세요" />
     </TextFieldGroup>
   </div>
   <div className="flex flex-col gap-2">
     <div className="text-sm text-text-tertiary">with bottom action</div>
     <TextFieldGroup>
-      <TextFieldGroupTextarea placeholder="첨부파일과 함께 메모를 남겨보세요" />
+      <TextFieldGroupTextarea aria-label="메모" placeholder="첨부파일과 함께 메모를 남겨보세요" />
       <TextFieldGroupAddon align="block-end">
         <TextFieldGroupText>
           <Icon name="attachment" />
@@ -384,14 +386,14 @@ const len = value.length;
                   <TextFieldGroupAddon align="block-start">
                     <TextFieldGroupText>상세 설명</TextFieldGroupText>
                   </TextFieldGroupAddon>
-                  <TextFieldGroupTextarea placeholder="계약 관련 요청사항을 입력하세요" />
+                  <TextFieldGroupTextarea aria-label="상세 설명" placeholder="계약 관련 요청사항을 입력하세요" />
                 </TextFieldGroup>
               </div>
 
               <div className="flex flex-col gap-2">
                 <div className="text-sm text-text-tertiary">with bottom action</div>
                 <TextFieldGroup>
-                  <TextFieldGroupTextarea placeholder="첨부파일과 함께 메모를 남겨보세요" />
+                  <TextFieldGroupTextarea aria-label="메모" placeholder="첨부파일과 함께 메모를 남겨보세요" />
                   <TextFieldGroupAddon align="block-end">
                     <TextFieldGroupText>
                       <Icon name="attachment" />
@@ -422,6 +424,7 @@ const len = value.length;
     <TextFieldGroupText>메모</TextFieldGroupText>
   </TextFieldGroupAddon>
   <TextFieldGroupTextarea
+    aria-label="메모"
     value={value}
     onChange={(e) => setValue(e.target.value)}
     maxLength={MAX}
@@ -449,6 +452,7 @@ const len = value.length;
                   <TextFieldGroupText>메모</TextFieldGroupText>
                 </TextFieldGroupAddon>
                 <TextFieldGroupTextarea
+                  aria-label="메모"
                   value={groupCount}
                   onChange={(e) => setGroupCount(e.target.value)}
                   maxLength={300}

@@ -138,6 +138,7 @@ const STATUS_OPTIONS: SelectOption[] = [
 ## 글자
 
 - 트리거 값·placeholder·`label`: `label/md-regular`(14px · 400). `label` 색은 `--color-text-tertiary`, 너비 80. `SelectMultiple`의 `label`(상자 밖 왼쪽)도 14px · 400.
+- 트리거 값·placeholder는 한 줄로 두고, 넘치면 말줄임(…)으로 자릅니다.
 - 목록 항목·그룹 레이블·개수 표시는 Figma에 없어 기존 모양 그대로입니다.
 
 ## 접근성
@@ -157,7 +158,7 @@ const STATUS_OPTIONS: SelectOption[] = [
 
 ## 알려진 제약
 
-- 아이콘 규칙과 다름: 트리거 화살표·리셋은 `Icon`(`chevron-down`·`cross-circle`)으로 바꿨지만, 목록의 체크·스크롤 화살표는 아직 `lucide-react`입니다(목록 디자인이 없어 그대로 둠). (`docs/pending.md` P9)
+- 목록의 체크(`check`)·스크롤 화살표(`chevron-up`·`chevron-down`, `text-icon-subtle`)는 Figma 목록 디자인이 없어 기본 아이콘으로 정했습니다.
 - 리셋 버튼은 트리거 `<button>` 안의 `<span>`이라 **키보드로 누를 수 없습니다.** 마우스로만 동작합니다.
 - `SelectMultiple`의 `label`이 글자가 아닌 옵션(아이콘 등)은 트리거 글자에서 빠집니다.
 - `SelectMultiple`은 `readOnly`를 지원하지 않습니다(Popover 기반이라 따로 구현 필요).

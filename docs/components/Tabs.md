@@ -25,7 +25,7 @@ Radix Tabs 기반입니다. 쓰는 방법은 두 가지입니다.
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `variant` | `default` · `line` · `button` | `default` | 모양. `line`: `default` + 탭 목록 아래 전체 1px 구분선. `default`: 글자 탭 + 아래 3px 밑줄(활성은 그라디언트), 글자 20px / `btn`: 둥근 버튼형(높이 48), 활성은 진한 배경·흰 글자 |
-| `size` | `sm` | 없음 | 작은 글자(16px, 최소 높이 32). **`variant="default"`에서만 적용** |
+| `size` | `sm` | 없음 | 작은 글자(16px, 최소 높이 32). **`variant="default"`에서만 적용**. 기본 크기는 `size`를 쓰지 않습니다 |
 | `orientation` | `horizontal` · `vertical` | `horizontal` | 세로면 탭 목록이 왼쪽, 내용이 오른쪽 |
 | `value` / `defaultValue` | `string` | 없음 | 선택 탭 (제어형 / 비제어형) |
 | `onValueChange` | `(value: string) => void` | 없음 | 사용자가 탭을 고를 때 |
@@ -33,13 +33,12 @@ Radix Tabs 기반입니다. 쓰는 방법은 두 가지입니다.
 | `scrollSpy` | `TabsScrollSpyConfig` | 없음 | 아래 scrollSpy 표. 켜면 `value`·`defaultValue`는 무시됨 |
 | `className` | `string` | | 루트(`flex`)에 붙음. 배치용 (예: `gap-4`) |
 
-- `size="default"`는 연결된 스타일이 없어 생략과 같습니다. 기본 크기는 `size`를 쓰지 않습니다.
 
 **`TabsList`** · **`TabsTrigger`** · **`TabsContent`**: Radix 속성을 그대로 전달합니다.
 
 | 조각 | 주요 Props | 설명 |
 | --- | --- | --- |
-| `TabsList` | `className` | 탭 묶음. 가로면 폭 100%, `default` 간격 24px / `button` 간격 8px. `variant`·`size`는 `Tabs`에서 자동으로 받음 |
+| `TabsList` | `className` | 탭 묶음. 가로면 폭 100%, `default` 간격 24px / `button` 간격 8px(가로에서 폭이 좁으면 다음 줄로 넘어감). `variant`·`size`는 `Tabs`에서 자동으로 받음 |
 | `TabsTrigger` | `value`(필수), `disabled` | 탭 버튼. 비활성이면 반투명(0.5)·클릭 불가 |
 | `TabsContent` | `value`(필수) | 탭 내용 |
 
@@ -128,7 +127,6 @@ const SECTION_IDS = ["customer", "coverage", "premium"] as const;
 
 ## 알려진 제약
 
-- `size`가 `string`으로 선언되어 있어 없는 값(`size="lg"` 등)을 넣어도 타입 오류가 나지 않고 모양도 바뀌지 않습니다.
 - `TabsContent`는 비활성 탭 내용을 DOM에서 빼므로, 그 안에서 `useTabActive()`는 사실상 항상 `true`입니다. 가이드 "useTabActive 훅" 예시도 같은 상태입니다. `false`가 의미 있는 곳은 `TabsScrollSpyPanel` 안입니다.
 - `scrollSpy`에서 `TabsTrigger`의 `aria-controls`가 Radix가 만든 id(존재하지 않는 `TabsContent`)를 가리키고, `TabsScrollSpyPanel`(`role="tabpanel"`)에는 `aria-labelledby`가 없어 탭과 패널이 보조기기에서 연결되지 않습니다.
 - `variant="default"`의 hover 스타일에 `border-color`가 있지만 트리거에 테두리가 없어 효과가 없습니다.

@@ -13,7 +13,7 @@ import styles from "./InputStepper.module.css";
 
 export type InputStepperMode = "number" | "date";
 
-export type InputStepperControlVariant = "plusMinus" | "chevron";
+export type InputStepperControlVariant = "plus-minus" | "chevron";
 
 type TextFieldGroupVariant = React.ComponentProps<typeof TextFieldGroup>["variant"];
 
@@ -22,7 +22,8 @@ export type InputStepperProps = Omit<
   "type" | "step" | "min" | "max" | "onChange" | "value" | "defaultValue"
 > & {
   mode?: InputStepperMode;
-  stepperVariant?: InputStepperControlVariant;
+  /** 버튼 모양 (−/+ 또는 ‹/›) */
+  variant?: InputStepperControlVariant;
   /** number: 증감 단위. date: 일(day) 단위. */
   step?: number;
   min?: string | number;
@@ -32,6 +33,7 @@ export type InputStepperProps = Omit<
   onValueChange?: (value: string) => void;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   inputGroupClassName?: string;
+  /** 바깥 TextFieldGroup 모양. 하위 묶음 모양이라 사전 이름(`variant`)을 쓰지 않는 예외 */
   inputGroupVariant?: TextFieldGroupVariant;
 };
 
@@ -94,7 +96,7 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
   function InputStepper(
     {
       mode = "number",
-      stepperVariant = "plusMinus",
+      variant = "plus-minus",
       step: stepProp,
       min,
       max,
@@ -234,7 +236,7 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
             aria-label={decLabel}
             onClick={() => stepValue(-1)}
           >
-            {stepperVariant === "chevron" ? (
+            {variant === "chevron" ? (
               <Icon name="datepicker-left" size={16} />
             ) : (
               <span className="text-sm font-semibold leading-none">−</span>
@@ -264,7 +266,7 @@ const InputStepper = React.forwardRef<HTMLInputElement, InputStepperProps>(
             aria-label={incLabel}
             onClick={() => stepValue(1)}
           >
-            {stepperVariant === "chevron" ? (
+            {variant === "chevron" ? (
               <Icon name="datepicker-right" size={16} />
             ) : (
               <span className="text-sm font-semibold leading-none">+</span>

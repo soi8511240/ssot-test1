@@ -23,9 +23,9 @@ import type { ToastProps } from "@/components/ui";
 | --- | --- | --- | --- |
 | `position` | `top-left` · `top-center` · `top-right` · `bottom-left` · `bottom-center` · `bottom-right` | `bottom-right` (sonner 기본) | 토스트가 쌓이는 기본 위치 |
 | `theme` | | `useTheme()` 값 | 컴포넌트가 다크모드 상태(`dark`/그 밖은 `light`)로 넣습니다. 따로 넘기지 않습니다 |
-| `icons` | | 컴포넌트가 지정 | `success`·`info`·`warning`·`error`·`loading` 아이콘 (`lucide-react`, 16px) |
+| `icons` | | 컴포넌트가 지정 | `success`(`check-circle`)·`info`(`info-circle`)·`warning`(`error-warning`)·`error`(`x-circle`)·`loading`(`loading-01`, 회전) 아이콘, 16px |
 | `className` | `string` | | 토스트 목록 묶음에 붙음. 기본 클래스 `toastRoot`(`z-index: 100`) |
-| `style` | | 컴포넌트가 지정 (넘기면 합쳐짐) | 배경 `--bg-base`, 글자 `--font-b`, 테두리 `--line02`, 모서리 8px |
+| `style` | | 컴포넌트가 지정 (넘기면 합쳐짐) | 배경 `--color-bg-canvas`, 글자 `--color-text-primary`, 테두리 `--color-border-default`, 모서리 `--radius-sm`(8px) |
 
 - `icons`·`theme`는 넘기면 **통째로 덮어씁니다.** `style`은 컴포넌트 값과 합쳐집니다(같은 키만 덮어씀).
 - `toastRootVariants`(cva)는 variant 없이 기본 클래스만 있습니다.
@@ -88,6 +88,6 @@ import type { ToastProps } from "@/components/ui";
 ## 알려진 제약
 
 - **지금 `<Toast />`를 두는 곳이 없습니다.** 가이드 `/guide/toast` 페이지만 자기 안에 둡니다. 레이아웃(`DefaultLayout` 등)에 없어서 일반 페이지에서 `toast()`를 불러도 보이지 않습니다.
-- 아이콘 규칙과 다름: 아이콘이 `lucide-react`입니다. (`docs/pending.md` P9)
+- `warning` 아이콘은 Figma 원본이 없어 기존 아이콘 `error-warning`(빨강 고정)을 씁니다. 다른 아이콘과 달리 색이 고정입니다.
 - 토스트 목록 이름과 닫기 버튼 이름이 sonner 기본값인 영어("Notifications", "Close toast")입니다. 바꾸는 Props(`containerAriaLabel`, `toastOptions.closeButtonAriaLabel`)는 컴포넌트에서 지정하지 않았습니다.
 - `z-index: 100`(`toastRoot`)과 sonner 기본 스타일(`z-index: 999999999`) 중 무엇이 적용되는지 확인하지 않았습니다. 100이 적용되면 전체 화면 `Loading`(`z-index: 9999`)에 가려집니다.

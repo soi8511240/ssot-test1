@@ -7,21 +7,29 @@
 
 ## 2026-12-13 (일)
 
-### 1. 컴포넌트 토큰 준수 점검 (브랜치 `component/v2-a2ui`)
+### 1. 컴포넌트 토큰 상수 만들기
+
+- [ ] `component_token.md` 기준으로 토큰 상수(`size`·`tone`·`shape`·`variant` 등 값 목록)를 코드에 만들고, 공통 컴포넌트 Props 타입을 그 상수에 연결하기
+  - [ ] 위치·이름 정하기 (예: `src/lib/tokens.ts`)
+  - [ ] md ↔ 코드 중 원본(SSOT)을 어디로 둘지 정하기
+
+> **12-13 배경:** 지금은 토큰이 md에만 있고, 컴포넌트마다 cva에 값을 직접 적어 타입을 따로 만듦 (공용은 Icon `SizeToken`뿐). Tabs `size` 정리 중 나온 이야기
+
+### 2. 컴포넌트 토큰 준수 점검 (브랜치 `component/v2-a2ui`)
 
 - [ ] 점검 — 공통 컴포넌트가 `component_token.md`를 따르는지 확인. 기준은 `personal/component-token-checklist.md`
   - 1차
-    - [x] Accordion — 남음: lucide `ChevronDownIcon` → `Icon`
-    - [x] AiButton — 남음: `pressed` Prop 이름 (점검표 10번 `aria-pressed`·`selected`와 맞출지)
+    - [o] Accordion — 12-13 반영(펼침 화살표 lucide → `Icon` `chevron-down` xs, 색 `text-icon-subtle`)
+    - [o] AiButton — 12-13 반영(`pressed` → `selected`, 토큰 7.1)
     - [o] AiMessage
     - [o] AlertDialog
     - [o] Avatar
   - 2차
     - [o] Badge
     - [o] BrandMark
-    - [x] Button — 남음: 기본값 `solid`+`lg` ↔ `component_token.md` 9.2 `outline`+`md` 관계 정하기
+    - [o] Button — 12-13 결정: 코드 기본값은 Figma 그대로, 9.2는 고르는 기준이라 다름을 `component_token.md` 9.2·`Button.md`에 적음
     - [o] Card
-    - [x] Chart — 남음: `ChartPie` 기본 색·문서 색 안내가 hex → 토큰으로 바꾸기
+    - [o] Chart — 12-13 반영(hex → 상태 토큰 임시 사용, 차트 색 토큰은 `pending.md` P23)
   - 3차
     - [o] Checkbox
     - [o] Chip
@@ -38,7 +46,7 @@
     - [o] Icon
     - [o] IconToggle
     - [o] Image
-    - [x] InputStepper — 남음: Prop 이름 `stepperVariant`·`inputGroupVariant`가 토큰 사전에 없음 (점검표 1번)
+    - [o] InputStepper — 12-13 반영(`stepperVariant` → `variant`, 값 `plus-minus`. `inputGroupVariant`는 남기고 md에 사전 예외로 적음)
     - [o] LinkButton
   - 6차
     - [o] List
@@ -50,31 +58,23 @@
     - [o] Popover
     - [o] Radio — DOM 핸들러 합치기는 Checkbox와 맞춰 제외
     - [o] Row
-    - [x] Select — 남음: 목록 체크·스크롤 화살표 lucide→Icon (P9)
+    - [o] Select — 12-13 반영(목록 체크 `check`·스크롤 화살표 `chevron-up`·`chevron-down` → `Icon`)
     - [o] Skeleton
   - 8차
-    - [o] Slider — 선택 1: `thumbLabels` 추가 (12-13)
+    - [o] Slider — `thumbLabels` 추가 (12-13)
     - [o] SortableList
     - [o] StatusDot
     - [o] Switch
-    - [o] Table — 선택 2: 그대로 둠 (12-13)
+    - [o] Table
   - 9차
-    - [x] Tabs — 남음: `size` 값 `default`가 토큰 사전 크기 이름과 다름 (점검표 1번)
-    - [x] TextArea — 남음: 폴더 `TextArea` ↔ 컴포넌트 `Textarea` 이름 다름 (`ui/textarea.tsx`는 12-13 삭제)
+    - [o] Tabs — 12-13 반영(`size` 값 `default` 삭제, `sm`만 받음. `string` 선언도 없앰)
+    - [o] TextArea — 12-13 반영(폴더·css를 `Textarea/`·`Textarea.module.css`로 이름 변경, 컴포넌트 이름에 맞춤)
     - [o] TextField
-    - [x] TextList — 남음: `gap`에 아무 숫자나 들어감 (간격 토큰 밖 값 허용)
-    - [x] Toast — 남음: 아이콘 lucide → `Icon`, 모서리 `8px` 고정값 → 토큰
+    - [o] TextList — 12-13 반영(`gap`을 간격 토큰 12단계 숫자로 좁힘 → `--spacing-N`, 가이드 `gap={10}` → `12`)
+    - [o] Toast — 12-13 반영(아이콘 lucide → `Icon`, warning은 기존 `error-warning`(색 고정), 모서리 `--radius-sm`)
   - 10차
-    - [x] Tooltip — 선택 3·4 반영(`closeLabel` 기본 "닫기", `showArrow` 삭제). 남음: 닫기 버튼 `×` 글자 → `Icon`
-    - [x] TreeView — 선택 6 반영(기본 펼침 `<button aria-expanded>`). 남음: 스타일이 전역 `TreeView.scss`(module 아님)
-  - **선택할 것 (8~10차 점검 중 나온 것, 추천안 먼저)**
-    - [o] 1. Slider 손잡이 이름 — 지금은 단일 손잡이에 이름이 없고 범위는 영어 `"Minimum"`·`"Maximum"`. → 추천: `thumbLabels?: string[]`(손잡이별 `aria-label`) Prop 추가 / 대안: 그대로 두고 md 제약 유지
-    - [o] 2. Table 바깥 `<div>`에 속성 넘기기 — 지금 `className`만 바깥 div, 나머지는 `<table>`. 가로 스크롤 영역에 `role="region"`·`tabIndex`·`aria-label`을 줄 수 없음. → 추천: 그대로 두고 스크롤은 페이지에서 `overflow-x-auto` 묶음으로 감쌈(지금 가이드 방식) / 대안: `containerProps` Prop 추가
-    - [o] 3. Tooltip 닫기 버튼 이름이 영어(`"Close tooltip"`) → 추천: `closeLabel` Prop 추가(기본 `"닫기"`) / 대안: `"닫기"` 고정
-    - [o] 4. Tooltip `showArrow` — 선언만 있고 쓰이지 않음(화살표는 `arrow`). → 추천: 지움 / 대안: `arrow`의 별칭으로 연결
-    - [o] 5. `src/components/ui/textarea.tsx` — shadcn 원본 사본, 쓰는 곳 없음 → 추천: 삭제 / 대안: 그대로 — 12-13 삭제
-    - [o] 6. TreeView 기본 렌더의 펼침 표시 `<span onClick>`(키보드 불가) → 추천: `<button type="button" aria-expanded>`로 교체 / 대안: 그대로 두고 md에서 `renderNode` 필수 안내 유지(지금)
-    - [o] 7. 폼 연결 기준(React Hook Form) 추가 전에 끝낸 입력 컴포넌트(1~6차: Checkbox·DatePicker·InputStepper 등) 다시 볼지 → 추천: ui 점검 끝난 지금 한 번에 다시 봄 / 대안: 다시 보지 않음 — 12-13 Checkbox·DatePicker·InputStepper md에 연결 방법 추가, DateRangePickerTwoPickers `ref` 타입 허용. IconToggle·Chip·CountButton은 폼 값 입력이 아니라 제외
+    - [o] Tooltip — 12-13 반영(`closeLabel` 기본 "닫기", `showArrow` 삭제, 닫기 `×` 글자 → `Icon` `cross` 12px)
+    - [o] TreeView — 12-13 반영(기본 펼침 `<button aria-expanded>`, 전역 `TreeView.scss` → `TreeView.module.scss`)
 - [ ] patterns (ui 점검과 따로 진행)
   - [ ] CanvasHeader
   - [ ] ChatMessage

@@ -34,7 +34,7 @@ const DEFAULT_STEP = 1;
 
 type InputStepperPlaygroundValues = {
   mode: InputStepperMode;
-  stepperVariant: InputStepperControlVariant;
+  variant: InputStepperControlVariant;
   step: number;
   minText: string;
   maxText: string;
@@ -61,12 +61,12 @@ function formatBoundProp(name: string, text: string, mode: InputStepperMode) {
 
 /** 현재 컨트롤 값으로 사용 코드를 만듭니다. */
 function buildPlaygroundCode(values: InputStepperPlaygroundValues) {
-  const { mode, stepperVariant, step, minText, maxText, value } = values;
+  const { mode, variant, step, minText, maxText, value } = values;
   const modeProp = mode === "number" ? "" : `\n    mode="${mode}"`;
   const variantProp =
-    stepperVariant === "plusMinus"
+    variant === "plus-minus"
       ? ""
-      : `\n    stepperVariant="${stepperVariant}"`;
+      : `\n    variant="${variant}"`;
   const stepProp = step === DEFAULT_STEP ? "" : `\n    step={${step}}`;
   const disabledProp = values.isDisabled ? "\n    disabled" : "";
   const readOnlyProp = values.isReadOnly ? "\n    readOnly" : "";
@@ -91,8 +91,8 @@ const [value, setValue] = useState("${value}");
 function InputStepperPlayground() {
   const inputId = useId();
   const [mode, setMode] = useState<InputStepperMode>("number");
-  const [stepperVariant, setStepperVariant] =
-    useState<InputStepperControlVariant>("plusMinus");
+  const [variant, setVariant] =
+    useState<InputStepperControlVariant>("plus-minus");
   const [stepText, setStepText] = useState(String(DEFAULT_STEP));
   const [minText, setMinText] = useState(MODE_DEFAULTS.number.min);
   const [maxText, setMaxText] = useState(MODE_DEFAULTS.number.max);
@@ -122,7 +122,7 @@ function InputStepperPlayground() {
 
   const handleClickReset = () => {
     setMode("number");
-    setStepperVariant("plusMinus");
+    setVariant("plus-minus");
     setStepText(String(DEFAULT_STEP));
     setMinText(MODE_DEFAULTS.number.min);
     setMaxText(MODE_DEFAULTS.number.max);
@@ -150,16 +150,16 @@ function InputStepperPlayground() {
       ),
     },
     {
-      name: "stepperVariant",
-      type: '"plusMinus" | "chevron"',
+      name: "variant",
+      type: '"plus-minus" | "chevron"',
       description: "버튼 모양 (−/+ 또는 ‹/›)",
       control: (
         <PlaygroundRadioControl
-          label="stepperVariant"
-          value={stepperVariant}
-          options={["plusMinus", "chevron"]}
+          label="variant"
+          value={variant}
+          options={["plus-minus", "chevron"]}
           onValueChange={(next) =>
-            setStepperVariant(next as InputStepperControlVariant)
+            setVariant(next as InputStepperControlVariant)
           }
         />
       ),
@@ -262,7 +262,7 @@ function InputStepperPlayground() {
       description="Controls에서 Props를 바꾸면 미리보기와 코드가 바로 바뀝니다. 미리보기에서 −/+ 버튼을 누르거나 값을 입력해도 Controls의 value가 함께 바뀝니다(제어형)."
       code={buildPlaygroundCode({
         mode,
-        stepperVariant,
+        variant,
         step,
         minText,
         maxText,
@@ -275,7 +275,7 @@ function InputStepperPlayground() {
       controlsNote="inputGroupVariant(attached)은 테두리 없는 버튼형 묶음용이라 docs/components/InputStepper.md의 '쓸 수 있는 형태'에 없어 넣지 않았습니다. className·inputGroupClassName은 배치용이라 Controls에 넣지 않았습니다."
       state={{
         mode,
-        stepperVariant,
+        variant,
         value,
         step,
         min: minText,
@@ -294,7 +294,7 @@ function InputStepperPlayground() {
         <InputStepper
           id={inputId}
           mode={mode}
-          stepperVariant={stepperVariant}
+          variant={variant}
           value={value}
           onValueChange={handleChangeStepperValue}
           min={minText || undefined}
@@ -322,11 +322,11 @@ function SampleInputStepperPage() {
 <div className="grid max-w-3xl gap-6 md:grid-cols-2">
   <div className="flex flex-col gap-2">
     <div className="text-sm text-text-tertiary">기본 (step 1)</div>
-    <InputStepper defaultValue="0" min={0} max={10} />
+    <InputStepper aria-label="수량" defaultValue="0" min={0} max={10} />
   </div>
   <div className="flex flex-col gap-2">
     <div className="text-sm text-text-tertiary">step 0.5, min/max</div>
-    <InputStepper defaultValue="1" step={0.5} min={0} max={5} />
+    <InputStepper aria-label="비율" defaultValue="1" step={0.5} min={0} max={5} />
   </div>
 </div>
           `}
@@ -334,24 +334,25 @@ function SampleInputStepperPage() {
             <div className="grid max-w-3xl gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-2">
                 <div className="text-sm text-text-tertiary">기본 (step 1)</div>
-                <InputStepper defaultValue="0" min={0} max={10} />
+                <InputStepper aria-label="수량" defaultValue="0" min={0} max={10} />
               </div>
               <div className="flex flex-col gap-2">
                 <div className="text-sm text-text-tertiary">step 0.5, min/max</div>
-                <InputStepper defaultValue="1" step={0.5} min={0} max={5} />
+                <InputStepper aria-label="비율" defaultValue="1" step={0.5} min={0} max={5} />
               </div>
             </div>
           </GuideBox>
 
           <GuideBox
             title="숫자 · &lt; &gt; (chevron)"
-            description='stepperVariant="chevron"일 때 날짜 피커와 같은 좌우 화살표 아이콘을 씁니다.'
+            description='variant="chevron"일 때 날짜 피커와 같은 좌우 화살표 아이콘을 씁니다.'
             code={`
 <div className="grid max-w-3xl gap-6 md:grid-cols-2">
   <div className="flex flex-col gap-2">
     <div className="text-sm text-text-tertiary">chevron</div>
     <InputStepper
-      stepperVariant="chevron"
+      aria-label="수량"
+      variant="chevron"
       defaultValue="5"
       min={1}
       max={99}
@@ -364,7 +365,8 @@ function SampleInputStepperPage() {
               <div className="flex flex-col gap-2">
                 <div className="text-sm text-text-tertiary">chevron</div>
                 <InputStepper
-                  stepperVariant="chevron"
+                  aria-label="수량"
+                  variant="chevron"
                   defaultValue="5"
                   min={1}
                   max={99}
@@ -379,8 +381,9 @@ function SampleInputStepperPage() {
             code={`
 <div className="grid max-w-3xl gap-6 md:grid-cols-2">
   <div className="flex flex-col gap-2">
-    <div className="text-sm text-text-tertiary">date · plusMinus</div>
+    <div className="text-sm text-text-tertiary">date · plus-minus</div>
     <InputStepper
+      aria-label="시작일"
       mode="date"
       defaultValue="2025-06-15"
       min="2025-01-01"
@@ -391,8 +394,9 @@ function SampleInputStepperPage() {
   <div className="flex flex-col gap-2">
     <div className="text-sm text-text-tertiary">date · 7일 단위</div>
     <InputStepper
+      aria-label="점검일"
       mode="date"
-      stepperVariant="chevron"
+      variant="chevron"
       defaultValue="2025-06-01"
       min="2025-01-01"
       max="2025-12-31"
@@ -404,8 +408,9 @@ function SampleInputStepperPage() {
           >
             <div className="grid max-w-3xl gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <div className="text-sm text-text-tertiary">date · plusMinus</div>
+                <div className="text-sm text-text-tertiary">date · plus-minus</div>
                 <InputStepper
+                  aria-label="시작일"
                   mode="date"
                   defaultValue="2025-06-15"
                   min="2025-01-01"
@@ -416,8 +421,9 @@ function SampleInputStepperPage() {
               <div className="flex flex-col gap-2">
                 <div className="text-sm text-text-tertiary">date · 7일 단위</div>
                 <InputStepper
+                  aria-label="점검일"
                   mode="date"
-                  stepperVariant="chevron"
+                  variant="chevron"
                   defaultValue="2025-06-01"
                   min="2025-01-01"
                   max="2025-12-31"
@@ -437,19 +443,19 @@ function SampleInputStepperPage() {
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">기본</div>
-        <InputStepper defaultValue="4" min={0} max={10} />
+        <InputStepper aria-label="수량" defaultValue="4" min={0} max={10} />
       </div>
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">disabled</div>
-        <InputStepper defaultValue="3" min={0} max={10} disabled />
+        <InputStepper aria-label="수량" defaultValue="3" min={0} max={10} disabled />
       </div>
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">readOnly</div>
-        <InputStepper defaultValue="7" min={0} max={10} readOnly />
+        <InputStepper aria-label="수량" defaultValue="7" min={0} max={10} readOnly />
       </div>
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">error (aria-invalid)</div>
-        <InputStepper defaultValue="-1" min={0} max={10} aria-invalid />
+        <InputStepper aria-label="수량" defaultValue="-1" min={0} max={10} aria-invalid />
       </div>
     </div>
   </div>
@@ -459,6 +465,7 @@ function SampleInputStepperPage() {
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">기본</div>
         <InputStepper
+          aria-label="시작일"
           mode="date"
           defaultValue="2025-06-15"
           min="2025-01-01"
@@ -468,6 +475,7 @@ function SampleInputStepperPage() {
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">disabled</div>
         <InputStepper
+          aria-label="시작일"
           mode="date"
           defaultValue="2025-03-01"
           min="2025-01-01"
@@ -478,6 +486,7 @@ function SampleInputStepperPage() {
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">readOnly</div>
         <InputStepper
+          aria-label="시작일"
           mode="date"
           defaultValue="2025-08-20"
           min="2025-01-01"
@@ -488,6 +497,7 @@ function SampleInputStepperPage() {
       <div className="flex flex-col gap-2">
         <div className="text-sm text-text-tertiary">error (aria-invalid)</div>
         <InputStepper
+          aria-label="시작일"
           mode="date"
           defaultValue="2024-06-01"
           min="2025-01-01"
@@ -506,21 +516,22 @@ function SampleInputStepperPage() {
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">기본</div>
-                    <InputStepper defaultValue="4" min={0} max={10} />
+                    <InputStepper aria-label="수량" defaultValue="4" min={0} max={10} />
                   </div>
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">disabled</div>
-                    <InputStepper defaultValue="3" min={0} max={10} disabled />
+                    <InputStepper aria-label="수량" defaultValue="3" min={0} max={10} disabled />
                   </div>
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">readOnly</div>
-                    <InputStepper defaultValue="7" min={0} max={10} readOnly />
+                    <InputStepper aria-label="수량" defaultValue="7" min={0} max={10} readOnly />
                   </div>
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">
                       error (aria-invalid)
                     </div>
                     <InputStepper
+                      aria-label="수량"
                       defaultValue="-1"
                       min={0}
                       max={10}
@@ -535,6 +546,7 @@ function SampleInputStepperPage() {
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">기본</div>
                     <InputStepper
+                      aria-label="시작일"
                       mode="date"
                       defaultValue="2025-06-15"
                       min="2025-01-01"
@@ -544,6 +556,7 @@ function SampleInputStepperPage() {
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">disabled</div>
                     <InputStepper
+                      aria-label="시작일"
                       mode="date"
                       defaultValue="2025-03-01"
                       min="2025-01-01"
@@ -554,6 +567,7 @@ function SampleInputStepperPage() {
                   <div className="flex flex-col gap-2">
                     <div className="text-sm text-text-tertiary">readOnly</div>
                     <InputStepper
+                      aria-label="시작일"
                       mode="date"
                       defaultValue="2025-08-20"
                       min="2025-01-01"
@@ -566,6 +580,7 @@ function SampleInputStepperPage() {
                       error (aria-invalid)
                     </div>
                     <InputStepper
+                      aria-label="시작일"
                       mode="date"
                       defaultValue="2024-06-01"
                       min="2025-01-01"

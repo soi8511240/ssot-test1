@@ -1,6 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { Icon } from "@/components/ui/Icon/Icon";
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover/Popover";
 import { Select as SelectPrimitive } from "radix-ui";
 import * as React from "react";
@@ -311,7 +310,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
     >
       <span data-slot="select-item-indicator" className={styles.itemIndicator}>
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon />
+          <Icon name="check" size="xs" aria-hidden />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -339,7 +338,7 @@ function SelectScrollUpButton({
       className={cn(styles.scrollButton, className)}
       {...props}
     >
-      <ChevronUpIcon />
+      <Icon name="chevron-up" size="xs" aria-hidden className="text-icon-subtle" />
     </SelectPrimitive.ScrollUpButton>
   );
 }
@@ -354,7 +353,7 @@ function SelectScrollDownButton({
       className={cn(styles.scrollButton, className)}
       {...props}
     >
-      <ChevronDownIcon />
+      <Icon name="chevron-down" size="xs" aria-hidden className="text-icon-subtle" />
     </SelectPrimitive.ScrollDownButton>
   );
 }
@@ -543,7 +542,7 @@ function SelectMultiple({
                   >
                     <span>{option.label}</span>
                     <span className={styles.multiItemIndicator} aria-hidden="true">
-                      {checked ? <CheckIcon /> : null}
+                      {checked ? <Icon name="check" size="xs" /> : null}
                     </span>
                   </button>
                 );

@@ -28,7 +28,7 @@ import { ChartLine, ChartArea, ChartBar, ChartPie, ChartRadar } from "@/componen
 | --- | --- | --- | --- |
 | `data` | 객체 배열 | — (필수) | |
 | `series` | `{ dataKey, nameKey?, innerRadius?, outerRadius? }` (배열 아님) | — (필수) | `nameKey` 기본 `"name"`, `outerRadius` 기본 `90`. `innerRadius`를 주면 도넛형 |
-| `colors` | `string[]` | 초록·파랑·보라·빨강·갈색 5색 | 조각 색 (순서대로 반복) |
+| `colors` | `string[]` | 상태 토큰 5색 (`status-info-base`·`status-success-chart`·`status-warning-base`·`status-danger-base`·`icon-subtle`) | 조각 색 (순서대로 반복). 차트 전용 색 토큰은 미정 (`docs/pending.md` P23) |
 | `height` · `showLegend` | | `280` · `true` | |
 
 **ChartRadar** — 여러 지표 비교: `data`, `angleKey`(둘레 항목 키), `series`, `height`(기본 **`320`**), `showLegend`(기본 `true`)
@@ -57,4 +57,4 @@ import { ChartLine, ChartArea, ChartBar, ChartPie, ChartRadar } from "@/componen
 - 부모나 `className`에서 `[&_svg]:…`처럼 차트 안쪽 모양 바꾸기
 - 차트 높이를 화면마다 제각각 정하기 → 기본 `280`(Radar `320`)을 쓰고, 바꿔야 하면 사용자에게 확인합니다.
 - `recharts`를 페이지에서 직접 불러 새 차트 만들기 → 필요한 형태가 없으면 이 파일에 먼저 추가합니다.
-- `series`의 `color`에 아무 색이나 쓰기 → 가이드에 쓰인 색(`#00997a`, `#2b7bd6`, `#a63ac0`)이나 생략(`--color-icon-brand`)만 씁니다.
+- `series`의 `color`에 hex 등 아무 색이나 쓰기 → `ChartPie` 기본 5색과 같은 토큰(`var(--color-status-info-base)` 등)이나 생략(`--color-icon-brand`)만 씁니다.

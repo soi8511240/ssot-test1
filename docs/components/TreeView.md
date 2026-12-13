@@ -1,6 +1,6 @@
 # TreeView
 
-> 파일: `src/components/ui/TreeView/TreeView.tsx` (+ `TreeView.scss`) · 가이드: `/guide/tree-view` (Samples · Playground 탭)
+> 파일: `src/components/ui/TreeView/TreeView.tsx` (+ `TreeView.module.scss`) · 가이드: `/guide/tree-view` (Samples · Playground 탭)
 > 기준: 컴포넌트 코드 (2026-12-02). 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
@@ -108,6 +108,5 @@ const [checkedIds, setCheckedIds] = useState<TreeViewNodeId[]>([]);
 ## 알려진 제약
 
 - `onTreeDataChange` 없이 `dragEnabled`를 켜면 드롭 결과가 반영되지 않습니다(비제어형에서 드롭 시 내부 상태를 갱신하지 않음).
-- 스타일 파일이 CSS Module이 아닌 전역 SCSS(`.treeView`, `.treeViewPlaceholder`)입니다.
 - 라이브러리 타입과 맞추느라 `any`를 씁니다. `export default`도 함께 있습니다(`docs/stack.md` 4장은 이름 있는 export).
 - 가이드 샘플은 아이콘을 `lucide-react`로 쓰고(아이콘 규칙과 다름), 멀티 체크 예시는 `<input type="checkbox">`, `aria-label`이 영어(`"select …"`, `"edit"`, `"drag handle"`)입니다. 드래그 손잡이는 `role="button" tabIndex={0}`이지만 키보드로 동작하지 않습니다. 가이드 샘플은 이번 작업(문서 작성) 범위가 아니라 그대로 둡니다.

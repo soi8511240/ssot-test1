@@ -76,9 +76,13 @@
   }
 }
 
-/* variant: button */
+/* variant: button (폭이 좁으면 다음 줄로 넘어감) */
 .tabsList[data-variant="button"] {
   gap: 8px;
+
+  &[data-orientation="horizontal"] {
+    flex-wrap: wrap;
+  }
 }
 
 .tabsTrigger[data-variant="button"] {

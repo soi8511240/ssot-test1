@@ -9,7 +9,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { ComponentProps, ReactElement, ReactNode, RefObject } from "react";
 
 import { cn } from "@/lib/utils";
-import "./TreeView.scss";
+import styles from "./TreeView.module.scss";
 
 export type TreeViewNodeId = string | number;
 
@@ -221,7 +221,7 @@ function TreeView({
             insertDroppableFirst: false,
             placeholderRender: (_node: unknown, { depth }: { depth: number }) => (
               <div
-                className="treeViewPlaceholder"
+                className={styles.treeViewPlaceholder}
                 style={{ marginLeft: depth * indentPerDepthPx }}
               />
             ),
@@ -255,7 +255,7 @@ function TreeView({
               <>
                 <button
                   type="button"
-                  className="treeViewToggle"
+                  className={styles.treeViewToggle}
                   aria-expanded={typedCtx.isOpen}
                   aria-label={`${node.text} 하위 항목`}
                   onClick={typedCtx.onToggle}
@@ -272,7 +272,7 @@ function TreeView({
   );
 
   return (
-    <div className={cn("treeView", className)} {...props}>
+    <div className={cn(styles.treeView, className)} {...props}>
       {withDndProvider ? (
         <DndProvider backend={MultiBackend} options={getBackendOptions()}>
           {tree}

@@ -1,6 +1,6 @@
 # Textarea
 
-> 파일: `src/components/ui/TextArea/Textarea.tsx` (+ `TextArea.module.css`) · 가이드: `/guide/textarea` (Samples · Playground 탭)
+> 파일: `src/components/ui/Textarea/Textarea.tsx` (+ `Textarea.module.css`) · 가이드: `/guide/textarea` (Samples · Playground 탭)
 > 기준: 컴포넌트 코드 (2026-12-02). 규칙: `docs/stack.md` 4장 className 사용 범위
 
 ```tsx
@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui";
 import { TextFieldGroup, TextFieldGroupAddon, TextFieldGroupText, TextFieldGroupButton, TextFieldGroupTextarea } from "@/components/ui";
 ```
 
-기본 `<textarea>`에 공통 모양만 입힌 컴포넌트입니다. 폴더 이름은 `TextArea/`, 컴포넌트 이름은 `Textarea`입니다.
+기본 `<textarea>`에 공통 모양만 입힌 컴포넌트입니다.
 
 ## Props
 
@@ -42,7 +42,7 @@ import { TextFieldGroup, TextFieldGroupAddon, TextFieldGroupText, TextFieldGroup
 
 ## 크기
 
-| 항목 | 값 (`TextArea.module.css`) |
+| 항목 | 값 (`Textarea.module.css`) |
 | --- | --- |
 | 폭 | 100% (부모를 꽉 채움) |
 | 최소 높이 | 64px |

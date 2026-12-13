@@ -149,6 +149,14 @@
   text-overflow: ellipsis;
 }
 
+/* placeholder일 때는 SelectValue에 className이 붙지 않아 data-slot으로 한 줄 유지 */
+.trigger :global([data-slot="select-value"]) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .triggerIcon {
   display: inline-flex;
   color: var(--color-icon-default);
@@ -369,13 +377,7 @@
   align-items: center;
   justify-content: center;
   padding: 6px;
-  color: var(--color-text-tertiary);
   cursor: default;
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
 }
 
 @keyframes select-fade-in {

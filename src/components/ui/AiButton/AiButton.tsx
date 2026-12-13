@@ -37,14 +37,14 @@ const LABELS = {
 
 type AiButtonProps = Omit<React.ComponentProps<"button">, "children"> &
   VariantProps<typeof aiButtonVariants> & {
-    /** 켜진 상태 (Figma state=active). aria-pressed로 표시됩니다. */
-    pressed?: boolean;
+    /** 켜진 상태 (Figma state=active → selected, docs/component_token.md 7.1). aria-pressed로 표시됩니다. */
+    selected?: boolean;
   };
 
 function AiButton({
   className,
   variant = "ai",
-  pressed,
+  selected,
   type = "button",
   ...props
 }: AiButtonProps) {
@@ -57,7 +57,7 @@ function AiButton({
       data-variant={kind}
       className={cn(aiButtonVariants({ variant: kind }), className)}
       type={type}
-      aria-pressed={pressed}
+      aria-pressed={selected}
       {...props}
     >
       {kind === "ai" ? (

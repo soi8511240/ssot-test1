@@ -6,7 +6,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 
 > 이 문서는 프로젝트의 **공통 컴포넌트 전체 목록과 상태**를 관리합니다. 공통 훅 목록은 `docs/hooks.md`를 따릅니다.
 > 컴포넌트별 사용 규칙(Props, variant, 접근성, 금지 사항)은 `docs/components/{이름}.md`, 실제 예시는 `/guide/{경로}` 샘플 페이지가 기준입니다.
-> 마지막 수정: 2026-12-11
+> 마지막 수정: 2026-12-13
 
 ---
 
@@ -24,20 +24,13 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | Accordion | 여러 항목을 묶어 펼침 | `Accordion/` | `/guide/accordion` | [Accordion.md](components/Accordion.md) | 임시 | — |
 | AlertDialog | 얼럿(알림)·컨펌(확인·취소)에만 쓰는 창 | `AlertDialog/` | `/guide/alert-dialog` | [AlertDialog.md](components/AlertDialog.md) | 임시 | — |
 | Button | 일반 동작 버튼 | `Button/` | `/guide/button` | [Button.md](components/Button.md) | 초안 | — |
-| Button: Figma variant·size | — | `Button/` | `/guide/button` | [Button.md](components/Button.md) | 초안 | Figma Button. `variant` `solid`·`outline`·`soft`·`ghost`, `size` `lg` 44·`md` 36·`sm` 32, `icon`(앞 아이콘). 기존 `color`·`shape`·`iconSize`·`text`·`underline` 정리는 `component_token.md` 8장 대응대로 |
-| Button: iconOnly·xs·shape | — | `Button/` | `/guide/button` | [Button.md](components/Button.md) | 초안 | IconButton·RemoveButton·CapsuleButton을 Button으로 통합(2026-12-13). `iconOnly`(아이콘만), `size` `xs` 20(iconOnly 전용), `shape` `square`·`round` |
 | Card | 기본 묶음 상자 | `Card/` | `/guide/card` | [Card.md](components/Card.md) | 임시 | — |
 | Chart | — | `Chart/` | `/guide/chart` | [Chart.md](components/Chart.md) | 임시 | — |
 | Checkbox, CheckboxGroup | 체크하거나 여러 개 고름 | `Checkbox/` | `/guide/checkbox` | [Checkbox.md](components/Checkbox.md) | 임시 | — |
-| Checkbox: Figma 모양 | — | `Checkbox/` | `/guide/checkbox` | [Checkbox.md](components/Checkbox.md) | 초안 | Figma Checkbox 20px. `checked`, `disabled` |
 | Chip | 눌러서 켜고 끄는 선택 칩 (필터) | `Chip/` | `/guide/chip` | [Chip.md](components/Chip.md) | 임시 | — |
-| Chip: Figma 선택 칩 | — | `Chip/` | `/guide/chip` | [Chip.md](components/Chip.md) | 초안 | Figma Chip 32px 선택형(`selected`, `label`). 기존 상태 꼬리표 variant(`tint`·`solid`·`stateYes`·`stateNo`·`iconData`)는 Badge로 옮김 |
 | DatePicker, DateRangePicker | — | `DatePicker/` | `/guide/datepicker` | [DatePicker.md](components/DatePicker.md) | 초안 | — |
-| DatePicker: Figma 필드 모양 | — | `DatePicker/` | `/guide/datepicker` | [DatePicker.md](components/DatePicker.md) | 초안 | Figma `state` → `invalid`·`disabled`·`readOnly`(`component_token.md` 7.1). 달력 팝업은 Figma에 디자인 없음 → 기존 모양 유지 |
 | Icon | — | `Icon/` | `/guide/icon` | [Icon.md](components/Icon.md) | 임시 | — |
-| Icon: Figma 아이콘 교체 | — | `Icon/` | `/guide/icon` | [Icon.md](components/Icon.md) | 초안 | Figma 기본 아이콘 41개(24px) + Plump 7개(16·44px)로 교체. `size` `xs` 16·`sm` 20·`md` 24·`lg` 44로 바꿈 |
 | TextField | — | `TextField/` | `/guide/text-field` | [TextField.md](components/TextField.md) | 초안 | — |
-| TextField: Input에서 이름 변경 | — | `Input/` → `TextField/` | `/guide/text-field` | [TextField.md](components/TextField.md) | 초안 | Figma TextField. `type` `basic`·`suffix`·`search`. Figma `type`은 Prop으로 두지 않고 `suffix`·`search` 구성으로 정함. 쓰는 곳 이름도 함께 바꿈 |
 | InputStepper | −/+로 숫자·날짜 증감 | `InputStepper/` | `/guide/input-stepper` | [InputStepper.md](components/InputStepper.md) | 임시 | — |
 | Loading | 스피너로 화면·영역을 가림 | `Loading/` | `/guide/loading` | [Loading.md](components/Loading.md) | 임시 | — |
 | Modal | 여러 작업(내용 보기·폼 입력 등)을 하는 레이어 팝업 | `Modal/` | `/guide/modal` | [Modal.md](components/Modal.md) | 임시 | — |
@@ -48,17 +41,14 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | Radio | 펼쳐 놓고 하나 고름 | `Radio/` | `/guide/radio` | [Radio.md](components/Radio.md) | 임시 | — |
 | ScrollArea | — | `ScrollArea/` | `/guide/scrollarea` | [ScrollArea.md](components/ScrollArea.md) | 임시 | — |
 | Select | 드롭다운으로 고름 | `Select/` | `/guide/select` | [Select.md](components/Select.md) | 초안 | — |
-| Select: Figma 필드 모양 | — | `Select/` | `/guide/select` | [Select.md](components/Select.md) | 초안 | Figma `state` → `invalid`·`disabled`·`readOnly`. 옵션 목록은 Figma에 디자인 없음 → 기존 모양 유지 |
 | Skeleton | 불러오는 자리에 회색 상자 | `Skeleton/` | `/guide/skeleton` | [Skeleton.md](components/Skeleton.md) | 임시 | — |
 | Slider | — | `Slider/` | `/guide/slider` | [Slider.md](components/Slider.md) | 임시 | — |
 | SortableList | 끌어서 순서 바꾸는 목록 | `SortableList/` | `/guide/sortable-list` | [SortableList.md](components/SortableList.md) | 임시 | — |
 | Swiper (SwiperCustom) | 좌우로 넘기는 슬라이드 | `SwiperCustom/` | `/guide/swiper` | [Swiper.md](components/Swiper.md) | 임시 | — |
 | Switch | 설정 하나를 켜고 끔 | `Switch/` | `/guide/switch` | [Switch.md](components/Switch.md) | 임시 | — |
-| Switch: Figma 모양 | — | `Switch/` | `/guide/switch` | [Switch.md](components/Switch.md) | 초안 | Figma Switch. `checked` |
 | Table | — | `Table/` | `/guide/table` | [Table.md](components/Table.md) | 초안 | — |
-| Table: Figma TableCell 모양 | — | `Table/` | `/guide/table` | [Table.md](components/Table.md) | 초안 | Figma TableCell. `type` `header`·`body`·`body-strong`, `align`. 기존 `TableHead`·`TableCell` 모양을 맞춤(새 컴포넌트 아님) |
 | Tabs | 내용 영역 전환 탭 | `Tabs/` | `/guide/tabs` | [Tabs.md](components/Tabs.md) | 임시 | — |
-| Textarea | — | `TextArea/` | `/guide/textarea` | [Textarea.md](components/Textarea.md) | 임시 | — |
+| Textarea | — | `Textarea/` | `/guide/textarea` | [Textarea.md](components/Textarea.md) | 임시 | — |
 | TextList | 기호·번호 붙는 글 목록 | `TextList/` | `/guide/text-list` | [TextList.md](components/TextList.md) | 임시 | — |
 | Toast | 작업 결과를 잠깐 알림 | `Toast/` | `/guide/toast` | [Toast.md](components/Toast.md) | 임시 | — |
 | Tooltip | 올리면 뜨는 짧은 설명 | `Tooltip/` | `/guide/tooltip` | [Tooltip.md](components/Tooltip.md) | 임시 | — |
@@ -67,7 +57,7 @@ status: 초안 # 임시 | 초안 | 확정 | 동결
 | LinkButton | 글자 링크 버튼 | `LinkButton/` | `/guide/link-button` | [LinkButton.md](components/LinkButton.md) | 초안 | Figma Primitives. 글자 링크 버튼(뒤 chevron). `tone` `neutral`·`brand`. 기존 Button `variant="text"` 대체 |
 | MenuButton | 메뉴를 여는 알약형 버튼 | `MenuButton/` | `/guide/menu-button` | [MenuButton.md](components/MenuButton.md) | 초안 | Figma Primitives. 알약형 메뉴 열기 버튼(라벨 + chevron). 펼쳐지는 메뉴는 Figma에 디자인 없음 |
 | CountButton | 라벨 + 숫자 버튼 | `CountButton/` | `/guide/count-button` | [CountButton.md](components/CountButton.md) | 초안 | Figma Primitives. 라벨 + 숫자 배지 버튼 (설계이력 2) |
-| AiButton | AI 호출 버튼 | `AiButton/` | `/guide/ai-button` | [AiButton.md](components/AiButton.md) | 초안 | Figma Primitives. AI 호출 버튼. `type` `ai`·`brief`, `state` `active` → `aria-pressed` |
+| AiButton | AI 호출 버튼 | `AiButton/` | `/guide/ai-button` | [AiButton.md](components/AiButton.md) | 초안 | Figma Primitives. AI 호출 버튼. `type` `ai`·`brief` → `variant`, `state` `active` → `selected`(`aria-pressed`) |
 | IconToggle | 원형 아이콘으로 켜고 끔 (음성 AI) | `IconToggle/` | `/guide/icon-toggle` | [IconToggle.md](components/IconToggle.md) | 초안 | Figma Primitives. 원형 아이콘 토글 (음성 AI 켜기). `checked` |
 | Badge | 상태·유형 표시. 누를 수 없음 | `Badge/` | `/guide/badge` | [Badge.md](components/Badge.md) | 초안 | Figma Primitives. 상태·유형 배지. `tone` 6개, `shape` `round`·`square` |
 | CountBadge | 숫자만 표시 | `CountBadge/` | `/guide/count-badge` | [CountBadge.md](components/CountBadge.md) | 초안 | Figma Primitives. 20px 숫자 배지. `tone` `brand`·`brand-strong`·`brand-subtle` |

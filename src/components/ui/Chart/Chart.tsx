@@ -225,7 +225,14 @@ function ChartBar<T extends Record<string, unknown>>({
 function ChartPie<T extends Record<string, unknown>>({
   data,
   series,
-  colors = ["#00997a", "#2b7bd6", "#a63ac0", "#e73434", "#ad7f23"],
+  // 차트 전용 색 토큰이 정해질 때까지 상태 토큰을 빌려 씀 (docs/pending.md P23)
+  colors = [
+    "var(--color-status-info-base)",
+    "var(--color-status-success-chart)",
+    "var(--color-status-warning-base)",
+    "var(--color-status-danger-base)",
+    "var(--color-icon-subtle)",
+  ],
   height = 280,
   showLegend = true,
   ...props

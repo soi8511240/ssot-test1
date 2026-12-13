@@ -12,13 +12,13 @@ import { AiButton } from "@/components/ui";
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `variant` | `ai` · `brief` | `ai` | ai(AI 비서 호출) · brief(브리핑 호출). **Figma 속성 `type`** — HTML `type`과 겹쳐 `variant`로 씁니다 |
-| `pressed` | `boolean` | — | 켜진 상태 (Figma `state=active`). `aria-pressed`로 표시됩니다 |
+| `selected` | `boolean` | — | 켜진 상태 (Figma `state=active` → `selected`, `docs/component_token.md` 7.1). `aria-pressed`로 표시됩니다 |
 | `type` | `button` · `submit` · `reset` | **`button`** | HTML 버튼 type (Figma `type`이 아님) |
 | 그 외 | `disabled`, `onClick`, `aria-label` 등 `<button>` 속성 | | 그대로 전달. `children`은 받지 않습니다 |
 
 ## 모양
 
-| variant | 앞 그림 | 기본 | hover (켜짐이 아닐 때) | 켜짐 (`pressed`) |
+| variant | 앞 그림 | 기본 | hover (켜짐이 아닐 때) | 켜짐 (`selected`) |
 | --- | --- | --- | --- | --- |
 | `ai` | 브랜드 마크 20px (`src/assets/images/ai-button-ai.svg`) | 배경 `--color-bg-brand-subtle`, 회색 글자 | `--color-bg-canvas` + 1px `--gradient-brand` 테두리, 그라데이션 글자 | 배경 없음, 그라데이션 글자 |
 | `brief` | `ai-filled` 아이콘 16px | 배경 없음, 회색 글자 | `--color-bg-canvas` + 1px `--gradient-brand` 테두리, 그라데이션 글자 | 배경 `--color-bg-brand-subtle`, 회색 글자 |
@@ -30,11 +30,11 @@ import { AiButton } from "@/components/ui";
 ## 접근성
 
 - 버튼 이름은 글자 그림의 `alt`("AI" · "Brief")입니다. 더 구체적인 이름이 필요하면 `aria-label`을 넘깁니다. 예: `aria-label="AI 비서 열기"`
-- 패널을 여닫는 등 켜고 끄는 버튼은 `pressed`로 상태를 알립니다. 색만으로 상태를 표시하지 않습니다.
+- 패널을 여닫는 등 켜고 끄는 버튼은 `selected`로 상태를 알립니다. 색만으로 상태를 표시하지 않습니다.
 - 포커스 표시를 없애지 않습니다.
 
 ## 하면 안 되는 것
 
 - Figma 이름대로 `type="ai"`로 쓰기 → `variant="ai"`
-- 켜짐 상태를 `className`으로 흉내 내기 → `pressed`
+- 켜짐 상태를 `className`으로 흉내 내기 → `selected`
 - 글자를 바꾸려고 children 넣기 (글자는 고정)

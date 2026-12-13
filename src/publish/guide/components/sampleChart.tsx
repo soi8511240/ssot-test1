@@ -63,14 +63,14 @@ const CHART_COMPONENT_NAME: Record<ChartKind, string> = {
 
 /** 가로축 차트(Line·Area·Bar)에서 고를 수 있는 series (가이드에 쓰인 색) */
 const XY_SERIES = [
-  { dataKey: "sales", name: "Sales", color: "#00997a" },
-  { dataKey: "revenue", name: "Revenue", color: "#2b7bd6" },
+  { dataKey: "sales", name: "Sales", color: "var(--color-status-info-base)" },
+  { dataKey: "revenue", name: "Revenue", color: "var(--color-status-success-chart)" },
 ];
 
 /** ChartRadar에서 고를 수 있는 series */
 const RADAR_SERIES = [
-  { dataKey: "current", name: "현재", color: "#00997a" },
-  { dataKey: "target", name: "목표", color: "#2b7bd6" },
+  { dataKey: "current", name: "현재", color: "var(--color-status-info-base)" },
+  { dataKey: "target", name: "목표", color: "var(--color-status-success-chart)" },
 ];
 
 const Y_DOMAIN_OPTIONS = [
@@ -359,8 +359,8 @@ function SampleChartPage() {
   data={monthlyData}
   xKey="month"
   series={[
-    { dataKey: "sales", name: "Sales", color: "#00997a" },
-    { dataKey: "revenue", name: "Revenue", color: "#2b7bd6" },
+    { dataKey: "sales", name: "Sales", color: "var(--color-status-info-base)" },
+    { dataKey: "revenue", name: "Revenue", color: "var(--color-status-success-chart)" },
   ]}
 />
           `}
@@ -369,8 +369,8 @@ function SampleChartPage() {
               data={monthlyData}
               xKey="month"
               series={[
-                { dataKey: "sales", name: "Sales", color: "#00997a" },
-                { dataKey: "revenue", name: "Revenue", color: "#2b7bd6" },
+                { dataKey: "sales", name: "Sales", color: "var(--color-status-info-base)" },
+                { dataKey: "revenue", name: "Revenue", color: "var(--color-status-success-chart)" },
               ]}
             />
           </GuideBox>
@@ -382,14 +382,14 @@ function SampleChartPage() {
 <ChartArea
   data={monthlyData}
   xKey="month"
-  series={[{ dataKey: "revenue", name: "Revenue", color: "#a63ac0" }]}
+  series={[{ dataKey: "revenue", name: "Revenue", color: "var(--color-status-warning-base)" }]}
 />
           `}
           >
             <ChartArea
               data={monthlyData}
               xKey="month"
-              series={[{ dataKey: "revenue", name: "Revenue", color: "#a63ac0" }]}
+              series={[{ dataKey: "revenue", name: "Revenue", color: "var(--color-status-warning-base)" }]}
             />
           </GuideBox>
 
@@ -400,14 +400,14 @@ function SampleChartPage() {
 <ChartBar
   data={monthlyData}
   xKey="month"
-  series={[{ dataKey: "sales", name: "Sales", color: "#00997a" }]}
+  series={[{ dataKey: "sales", name: "Sales", color: "var(--color-status-info-base)" }]}
 />
           `}
           >
             <ChartBar
               data={monthlyData}
               xKey="month"
-              series={[{ dataKey: "sales", name: "Sales", color: "#00997a" }]}
+              series={[{ dataKey: "sales", name: "Sales", color: "var(--color-status-info-base)" }]}
             />
           </GuideBox>
 
@@ -429,8 +429,8 @@ function SampleChartPage() {
   data={radarData}
   angleKey="subject"
   series={[
-    { dataKey: "current", name: "현재", color: "#00997a" },
-    { dataKey: "target", name: "목표", color: "#2b7bd6" },
+    { dataKey: "current", name: "현재", color: "var(--color-status-info-base)" },
+    { dataKey: "target", name: "목표", color: "var(--color-status-success-chart)" },
   ]}
 />
           `}
@@ -439,8 +439,8 @@ function SampleChartPage() {
               data={radarData}
               angleKey="subject"
               series={[
-                { dataKey: "current", name: "현재", color: "#00997a" },
-                { dataKey: "target", name: "목표", color: "#2b7bd6" },
+                { dataKey: "current", name: "현재", color: "var(--color-status-info-base)" },
+                { dataKey: "target", name: "목표", color: "var(--color-status-success-chart)" },
               ]}
             />
           </GuideBox>

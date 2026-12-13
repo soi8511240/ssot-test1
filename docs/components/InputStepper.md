@@ -14,12 +14,12 @@ import { InputStepper } from "@/components/ui";
 | Props | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `mode` | `number` · `date` | `number` | 숫자 입력 / 날짜 입력(`type="date"`) |
-| `stepperVariant` | `plusMinus` · `chevron` | `plusMinus` | 버튼 모양 (−/+ 또는 ‹/›) |
+| `variant` | `plus-minus` · `chevron` | `plus-minus` | 버튼 모양 (−/+ 또는 ‹/›) |
 | `step` | `number` | `1` | 한 번에 바뀌는 양. `date`에서는 **일(day)** 단위 |
 | `min` / `max` | 숫자 또는 `"yyyy-MM-dd"` | — | 범위. 끝에 닿으면 해당 버튼이 비활성 |
 | `value` / `onValueChange` | `string` / `(value) => void` | — | 제어형 (값은 **문자열**) |
 | `defaultValue` | `string` | `""` | 처음 값 (비제어형) |
-| `inputGroupVariant` | `default` · `attached` | `default` | 바깥 `TextFieldGroup` 모양 |
+| `inputGroupVariant` | `default` · `attached` | `default` | 바깥 `TextFieldGroup` 모양. **사전 예외:** 하위 묶음 모양이라 `variant`(버튼 모양)와 이름을 나눔 |
 | `inputGroupClassName` | `string` | — | 바깥 묶음의 배치용 className |
 | 그 외 | `id`, `name`, `disabled`, `readOnly`, `aria-*` 등 `<input>` 속성 | | 입력창에 전달 |
 
@@ -31,9 +31,9 @@ import { InputStepper } from "@/components/ui";
 | 형태 | 구성 | 보험 설계 예 |
 | --- | --- | --- |
 | 숫자 · −/+ | `min`·`max` (+ 필요하면 `step={0.5}`) | 가입 금액(천만 원 단위), 보험 기간(년) |
-| 숫자 · ‹/› | `stepperVariant="chevron"` | 납입 기간 |
+| 숫자 · ‹/› | `variant="chevron"` | 납입 기간 |
 | 날짜 · −/+ | `mode="date"` + `min`·`max` | 보험 시작일을 하루씩 조정 |
-| 날짜 · 7일 단위 | `mode="date" stepperVariant="chevron" step={7}` | 주 단위 일정 |
+| 날짜 · 7일 단위 | `mode="date" variant="chevron" step={7}` | 주 단위 일정 |
 | 상태 | `disabled`, `readOnly`, `aria-invalid`(오류 테두리) | 계산된 값은 `readOnly` |
 
 ```tsx

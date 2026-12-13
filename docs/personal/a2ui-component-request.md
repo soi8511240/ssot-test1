@@ -28,7 +28,7 @@ a2ui는 Google이 만든 규격입니다. AI 에이전트가 화면 구성을 JS
 | EmptyState | 데이터 없음 | 아이콘 + 문구 |
 | Icon | 아이콘 | size `sm` · `md` · `lg` |
 | Input | 한 줄 입력 | shape `rounded` · `capsule` / label / 지우기(×) / 앞뒤 붙임(단위 글자 · 버튼) |
-| InputStepper | 숫자 증감 | mode `number` · `date` / stepperVariant `plusMinus` · `chevron` |
+| InputStepper | 숫자 증감 | mode `number` · `date` / variant `plus-minus` · `chevron` |
 | Loading | 로딩 표시 | fullscreen / size `sm` · `md` · `lg` |
 | Modal | 대화상자 | size `alert` · `small` · `medium` · `large` · `full` / 머리 · 본문 · 버튼 줄 / 닫기(×) |
 | PageChangePanel | 레이아웃 전환 | `default` · `twoCol` · `twoCol2` · `threeCol` |

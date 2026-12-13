@@ -16,13 +16,13 @@ const VARIANT_OPTIONS: AiButtonVariant[] = ["ai", "brief"];
 
 function AiButtonPlayground() {
   const [variant, setVariant] = useState<AiButtonVariant>("ai");
-  const [pressed, setPressed] = useState(false);
+  const [selected, setSelected] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const { eventLogs, addEventLog, clearEventLogs } = useGuideEventLog();
 
   const props = [
     variant !== "ai" ? `variant="${variant}"` : "",
-    `pressed={${pressed}}`,
+    `selected={${selected}}`,
     disabled ? "disabled" : "",
   ]
     .filter(Boolean)
@@ -46,14 +46,14 @@ function AiButtonPlayground() {
           ),
         },
         {
-          name: "pressed",
+          name: "selected",
           type: "boolean",
           description: "켜진 상태 (Figma state=active, aria-pressed). 버튼을 누르면 바뀝니다.",
           control: (
             <PlaygroundSwitchControl
-              label="pressed"
-              checked={pressed}
-              onCheckedChange={setPressed}
+              label="selected"
+              checked={selected}
+              onCheckedChange={setSelected}
             />
           ),
         },
@@ -70,21 +70,21 @@ function AiButtonPlayground() {
           ),
         },
       ]}
-      state={{ variant, pressed, disabled }}
+      state={{ variant, selected, disabled }}
       eventLogs={eventLogs}
       onReset={() => {
         setVariant("ai");
-        setPressed(false);
+        setSelected(false);
         setDisabled(false);
         clearEventLogs();
       }}
     >
       <AiButton
         variant={variant}
-        pressed={pressed}
+        selected={selected}
         disabled={disabled}
         onClick={() => {
-          setPressed((prev) => !prev);
+          setSelected((prev) => !prev);
           addEventLog("onClick");
         }}
       />
@@ -111,14 +111,14 @@ function SampleAiButtonPage() {
           </GuideBox>
 
           <GuideBox
-            title="pressed (켜짐)"
-            description="패널이 열려 있는 등 켜진 상태는 pressed로 표시합니다(aria-pressed). ai는 배경이 사라지고 글자가 그라데이션, brief는 bg/brand-subtle 배경이 됩니다."
-            code={`<AiButton pressed />
-<AiButton variant="brief" pressed />`}
+            title="selected (켜짐)"
+            description="패널이 열려 있는 등 켜진 상태는 selected로 표시합니다(aria-pressed). ai는 배경이 사라지고 글자가 그라데이션, brief는 bg/brand-subtle 배경이 됩니다."
+            code={`<AiButton selected />
+<AiButton variant="brief" selected />`}
           >
             <div className="flex flex-wrap items-center gap-4">
-              <AiButton pressed />
-              <AiButton variant="brief" pressed />
+              <AiButton selected />
+              <AiButton variant="brief" selected />
             </div>
           </GuideBox>
 

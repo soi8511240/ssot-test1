@@ -3,7 +3,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/Button/Button";
 import { Icon } from "@/components/ui/Icon/Icon";
-import { Textarea, type TextareaProps } from "@/components/ui/TextArea/Textarea";
+import { Textarea, type TextareaProps } from "@/components/ui/Textarea/Textarea";
 import { cn } from "@/lib/utils";
 import styles from "./TextField.module.css";
 
