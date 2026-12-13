@@ -39,5 +39,4 @@ import { EvidenceCard } from "@/components/patterns";
 
 ## 하면 안 되는 것
 
-- `className`으로 Accordion 테두리·모서리·배경 바꾸기 (허용: 폭·배치)
 - 펼칠 내용이 없는데 버튼만 두기 → `children`을 비우면 버튼이 사라집니다

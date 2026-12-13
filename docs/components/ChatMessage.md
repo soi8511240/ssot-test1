@@ -28,5 +28,4 @@ import { ChatMessage } from "@/components/patterns";
 
 ## 하면 안 되는 것
 
-- `className`으로 말풍선 색·모서리·글자 크기 바꾸기
 - AI 응답을 ChatMessage 말풍선으로 그리기 → `AiMessage`

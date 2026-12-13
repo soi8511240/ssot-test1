@@ -64,6 +64,5 @@ Export 타입: `ConversationHeaderProps`, `HeaderSwitchProps`
 
 ## 하면 안 되는 것
 
-- `className`으로 높이·배경·글자 크기 바꾸기
 - `actions`에 primitive가 아닌 임의 버튼(`<button className="…">`) 넣기
 - `badge`에 Badge 요소를 직접 넣기 → 글자만 넘깁니다

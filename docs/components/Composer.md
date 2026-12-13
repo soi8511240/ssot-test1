@@ -43,6 +43,5 @@ import { Composer } from "@/components/patterns";
 
 ## 하면 안 되는 것
 
-- `className`으로 높이·모서리·그림자·색 바꾸기 (허용: 배치용 `mx-auto`, `mt-6` 등)
 - `state="active"` 같은 Prop을 만들어 전송 버튼을 켜기 → 값으로 자동 결정
 - 전송 버튼을 `Button` 대신 `<div onClick>`으로 만들기

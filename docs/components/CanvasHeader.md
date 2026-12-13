@@ -36,5 +36,4 @@ import { CanvasHeader, PanelControls } from "@/components/patterns";
 
 ## 하면 안 되는 것
 
-- `className`으로 높이·배경·글자 크기 바꾸기
 - `actions`에 primitive가 아닌 임의 버튼 넣기
