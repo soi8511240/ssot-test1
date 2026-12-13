@@ -127,16 +127,8 @@ function getGuideChildTitle(path: string) {
 const chartLibraryPages: { path: string; Page: ComponentType }[] = [
   { path: "chart/chartjs", Page: lazy(() => import("@/publish/guide/components/sampleChartChartjs")) },
   { path: "chart/echarts", Page: lazy(() => import("@/publish/guide/components/sampleChartEcharts")) },
-  { path: "chart/nivo", Page: lazy(() => import("@/publish/guide/components/sampleChartNivo")) },
   { path: "chart/visx", Page: lazy(() => import("@/publish/guide/components/sampleChartVisx")) },
   { path: "chart/d3", Page: lazy(() => import("@/publish/guide/components/sampleChartD3")) },
-  { path: "chart/victory", Page: lazy(() => import("@/publish/guide/components/sampleChartVictory")) },
-  {
-    path: "chart/lightweight-charts",
-    Page: lazy(() => import("@/publish/guide/components/sampleChartLightweightCharts")),
-  },
-  { path: "chart/apexcharts", Page: lazy(() => import("@/publish/guide/components/sampleChartApexcharts")) },
-  { path: "chart/highcharts", Page: lazy(() => import("@/publish/guide/components/sampleChartHighcharts")) },
 ];
 
 const chartLibraryChildren = chartLibraryPages.map(({ path, Page }) => ({

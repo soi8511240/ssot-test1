@@ -27,7 +27,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 슬라이드 | Swiper 12 (`swiper`) | `src/components/ui/SwiperCustom/` |
 | 날짜 | `react-day-picker` 9, `date-fns` 4 | DatePicker |
 | 차트 | `recharts` 3 | Chart |
-| 차트 비교 샘플 (가이드 전용) | `d3` 7(`@types/d3` 7, dev), `chart.js` 4 + `react-chartjs-2` 6, `@visx/*` 4(axis·grid·group·scale·shape), `echarts` 6 + `echarts-for-react` 3, `highcharts` 13 + `highcharts-react-official` 3, `apexcharts` 8 + `react-apexcharts` 2, `@nivo/*` 0.99(core·bar·line·pie), `lightweight-charts` 5, `victory` 38 | 가이드 `/guide/chart/*` 비교 샘플(`src/publish/guide/components/sampleChart*.tsx`)에서만 사용. 공통 Chart는 `recharts`. Highcharts·ApexCharts는 유료 라이선스 |
+| 차트 비교 샘플 (가이드 전용) | `d3` 7(`@types/d3` 7, dev), `chart.js` 4 + `react-chartjs-2` 6, `@visx/*` 4(axis·grid·group·scale·shape), `echarts` 6 + `echarts-for-react` 3 | 가이드 `/guide/chart/*` 비교 샘플(`src/publish/guide/components/sampleChart*.tsx`)에서만 사용. 공통 Chart는 `recharts` |
 | 드래그 앤 드롭 | `@dnd-kit/core` 6·`@dnd-kit/sortable` 10·`@dnd-kit/utilities` 3, `@minoru/react-dnd-treeview` 3 + `react-dnd` 16 | SortableList, TreeView |
 | 토스트 | `sonner` 2 | Toast |
 | 코드 하이라이트 | `shiki` 4 | 가이드 `GuideBox` |

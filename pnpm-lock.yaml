@@ -38,18 +38,6 @@ importers:
       '@mui/material':
         specifier: ^7.3.9
         version: 7.3.9(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.3))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.3))(@types/react@19.2.7)(react@19.2.3))(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/bar':
-        specifier: ^0.99.0
-        version: 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core':
-        specifier: ^0.99.0
-        version: 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/line':
-        specifier: ^0.99.0
-        version: 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/pie':
-        specifier: ^0.99.0
-        version: 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@radix-ui/react-slot':
         specifier: ^1.2.4
         version: 1.2.4(@types/react@19.2.7)(react@19.2.3)
@@ -89,9 +77,6 @@ importers:
       ag-grid-react:
         specifier: ^35.0.1
         version: 35.0.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      apexcharts:
-        specifier: ^8.10.0
-        version: 8.10.0
       chart.js:
         specifier: ^4.6.2
         version: 4.6.2
@@ -113,15 +98,6 @@ importers:
       echarts-for-react:
         specifier: ^3.1.0
         version: 3.1.0(echarts@6.1.0)(react@19.2.3)
-      highcharts:
-        specifier: ^13.1.1
-        version: 13.1.1
-      highcharts-react-official:
-        specifier: ^3.2.3
-        version: 3.2.3(highcharts@13.1.1)(react@19.2.3)
-      lightweight-charts:
-        specifier: ^5.3.0
-        version: 5.3.0
       lucide-react:
         specifier: ^0.576.0
         version: 0.576.0(react@19.2.3)
@@ -140,9 +116,6 @@ importers:
       react:
         specifier: ^19.2.0
         version: 19.2.3
-      react-apexcharts:
-        specifier: ^2.2.1
-        version: 2.2.1(apexcharts@8.10.0)(react@19.2.3)
       react-chartjs-2:
         specifier: ^6.0.0
         version: 6.0.0(chart.js@4.6.2)(react@19.2.3)
@@ -176,9 +149,6 @@ importers:
       tailwind-merge:
         specifier: ^3.5.0
         version: 3.5.0
-      victory:
-        specifier: ^38.1.1
-        version: 38.1.1(react@19.2.3)
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -1011,77 +981,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-
-  '@nivo/annotations@0.99.0':
-    resolution: {integrity: sha512-jCuuXPbvpaqaz4xF7k5dv0OT2ubn5Nt0gWryuTe/8oVsC/9bzSuK8bM9vBty60m9tfO+X8vUYliuaCDwGksC2g==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/arcs@0.99.0':
-    resolution: {integrity: sha512-UcvWLQPl+A3APk2Gm74N5xDfT+ATnVs2XkP73WxhYPWJk+dBzF00cndA5g/dptOwdFBvvo62VgcCsNiwUsjKTw==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/axes@0.99.0':
-    resolution: {integrity: sha512-3KschnmEL0acRoa7INSSOSEFwJLm54aZwSev7/r8XxXlkgRBriu6ReZy/FG0wfN+ljZ4GMvx+XyIIf6kxzvrZg==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/bar@0.99.0':
-    resolution: {integrity: sha512-9yfMn7H6UF/TqtCwVZ/vihVAXUff9wWvSaeF2Z1DCfgr5S07qs31Qb2p0LZA+YgCWpaU7zqkeb3VZ4WCpZbrDA==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/canvas@0.99.0':
-    resolution: {integrity: sha512-UxA8zb+NPwqmNm81hoyUZSMAikgjU1ukLf4KybVNyV8ejcJM+BUFXsb8DxTcLdt4nmCFHqM56GaJQv2hnAHmzg==}
-
-  '@nivo/colors@0.99.0':
-    resolution: {integrity: sha512-hyYt4lEFIfXOUmQ6k3HXm3KwhcgoJpocmoGzLUqzk7DzuhQYJo+4d5jIGGU0N/a70+9XbHIdpKNSblHAIASD3w==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/core@0.99.0':
-    resolution: {integrity: sha512-olCItqhPG3xHL5ei+vg52aB6o+6S+xR2idpkd9RormTTUniZb8U2rOdcQojOojPY5i9kVeQyLFBpV4YfM7OZ9g==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/legends@0.99.0':
-    resolution: {integrity: sha512-P16FjFqNceuTTZphINAh5p0RF0opu3cCKoWppe2aRD9IuVkvRm/wS5K1YwMCxDzKyKh5v0AuTlu9K6o3/hk8hA==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/line@0.99.0':
-    resolution: {integrity: sha512-bAqTXSjpnpcGMs341qWFUi7hJTqQiNoSeJHsYPuPS3icuXPcp3WETQH+zRZACeEF79ZigeOWCW+dzODgne1y9w==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/pie@0.99.0':
-    resolution: {integrity: sha512-zUbo8UdLndp2RMljrOqitAKKEnl7YypkJrOzjKLk8jQGU7qqUKtgFoJIPhiBsvNPs3xtX2KwgtS1+JKNTNns7A==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/scales@0.99.0':
-    resolution: {integrity: sha512-g/2K4L6L8si6E2BWAHtFVGahtDKbUcO6xHJtlIZMwdzaJc7yB16EpWLK8AfI/A42KadLhJSJqBK3mty+c7YZ+w==}
-
-  '@nivo/text@0.99.0':
-    resolution: {integrity: sha512-ho3oZpAZApsJNjsIL5WJSAdg/wjzTBcwo1KiHBlRGUmD+yUWO8qp7V+mnYRhJchwygtRVALlPgZ/rlcW2Xr/MQ==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/theming@0.99.0':
-    resolution: {integrity: sha512-KvXlf0nqBzh/g2hAIV9bzscYvpq1uuO3TnFN3RDXGI72CrbbZFTGzprPju3sy/myVsauv+Bb+V4f5TZ0jkYKRg==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/tooltip@0.99.0':
-    resolution: {integrity: sha512-weoEGR3xAetV4k2P6k96cdamGzKQ5F2Pq+uyDaHr1P3HYArM879Pl+x+TkU0aWjP6wgUZPx/GOBiV1Hb1JxIqg==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
-
-  '@nivo/voronoi@0.99.0':
-    resolution: {integrity: sha512-KfmMdidbYzhiUCki1FG4X4nHEFT4loK8G5bMBnmCl9U+S78W+gvkfrgD2Aoqp/Q9yKQvr3Y8UcZKSFZnn3HgjQ==}
-    peerDependencies:
-      react: ^16.14 || ^17.0 || ^18.0 || ^19.0
 
   '@noble/ciphers@1.3.0':
     resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
@@ -2027,33 +1926,6 @@ packages:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
 
-  '@react-spring/animated@10.1.2':
-    resolution: {integrity: sha512-yAsQ/bbp6+vko7WNCI1M00c6KLE9XKTGCrgRhQqS4JcK3oF5qBV4rHYrQEprvEvYXxt+1H5FsLS2eVValEPfFw==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  '@react-spring/core@10.1.2':
-    resolution: {integrity: sha512-lPGOAg0V+PV3ucopOajD+YCxoe8twALqAeG4c/+sqVjBsyUNNdx8qfz/DcNSPKA8PV3+AyQELlCxlDfap9cmBQ==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  '@react-spring/rafz@10.1.2':
-    resolution: {integrity: sha512-KC6vSFZyPnRJ2rXqipV9QqR4SaYbYXjvKfdYKWipNK2mWuV79gr20WmpVUOsTiEHGRY3WSOdWCHN+P9Pdaqb7Q==}
-
-  '@react-spring/shared@10.1.2':
-    resolution: {integrity: sha512-47/8bNQ/o0uEmxEnPBuERlC29VSqiTn5P9ln9tUMSVkYKYxBtouYE686F5kAGj+eHRPoNCw7drxWE9nv2d1LMw==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  '@react-spring/types@10.1.2':
-    resolution: {integrity: sha512-G4CWowmVPz+rDG1y9QRVq/prZNxiNwQaHC0kgT/MgY6jAGgdRgTV4VThpvJDwWvUitk3xZB4soP4d36fjeQ09g==}
-
-  '@react-spring/web@10.1.2':
-    resolution: {integrity: sha512-KxDB3zaDqy9qFsu7fdxjyraAxweHH4k5TW5WGT/OuMK6hKaxSDfhrQfRBzfFaSVvMBf+NghbJFanllV4ia6i7A==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
   '@reduxjs/toolkit@2.11.2':
     resolution: {integrity: sha512-Kd6kAHTA6/nUpp8mySPqj3en3dm0tdMIgbttnQ1xFMVpufoj+ADi8pXLBsd4xzTRHQa7t/Jv8W5UnCuW4kuWMQ==}
     peerDependencies:
@@ -2510,9 +2382,6 @@ packages:
   '@types/d3-force@3.0.10':
     resolution: {integrity: sha512-ZYeSaCF3p73RdOKcjj+swRlZfnYpK1EbaDiYICEEp5Q6sUiqFaFQ9qgoshp5CzIyyb/yD09kD9o2zEltCexlgw==}
 
-  '@types/d3-format@1.4.5':
-    resolution: {integrity: sha512-mLxrC1MSWupOSncXN/HOlWUAAIffAEBaI4+PKy2uMPsKe4FNZlk7qrbTjmzJXITQQqBHivaks4Td18azgqnotA==}
-
   '@types/d3-format@3.0.1':
     resolution: {integrity: sha512-5KY70ifCCzorkLuIkDe0Z9YTf9RR2CjBX1iaJG+rgM/cPP+sO+q9YdQ9WdhQcgPj1EQiJ2/0+yUkkziTG6Lubg==}
 
@@ -2561,14 +2430,8 @@ packages:
   '@types/d3-time-format@2.1.0':
     resolution: {integrity: sha512-/myT3I7EwlukNOX2xVdMzb8FRgNzRMpsZddwst9Ld/VFe6LyJyRp0s32l/V9XoUzk+Gqu56F/oGk6507+8BxrA==}
 
-  '@types/d3-time-format@2.3.4':
-    resolution: {integrity: sha512-xdDXbpVO74EvadI3UDxjxTdR6QIxm1FKzEA/+F8tL4GWWUg/hgvBqf6chql64U5A9ZUGWo7pEu4eNlyLwbKdhg==}
-
   '@types/d3-time-format@3.0.4':
     resolution: {integrity: sha512-or9DiDnYI1h38J9hxKEsw513+KVuFbEVhl7qdxcaudoiqWWepapUen+2vAriFGexr6W5+P4l9+HJrB39GG+oRg==}
-
-  '@types/d3-time@1.1.4':
-    resolution: {integrity: sha512-JIvy2HjRInE+TXOmIGN5LCmeO0hkFZx5f9FZ7kiN+D+YTcc8pptsiLiuHsvwxwC7VVKmJ2ExHUgNlAiV7vQM9g==}
 
   '@types/d3-time@3.0.0':
     resolution: {integrity: sha512-sZLCdHvBUcNby1cB6Fd3ZBrABbjz3v1Vm90nysCQ6Vt7vd6e/h9Lt7SiJUoEX0l4Dzc7P5llKyhqSi1ycSf1Hg==}
@@ -2872,13 +2735,6 @@ packages:
     resolution: {integrity: sha512-HqZ5rWlFjGiV0tDm3UxxgNRqsOTniqoKZu0pIAfh7TZQMGuZK+hH0drySty0si0QXj1ieop4+SkSfPZBPPkHig==}
     engines: {node: '>=14'}
 
-  apex-commons@0.11.1:
-    resolution: {integrity: sha512-NZSuYHD8Yhag7c9a7eeRoYjd01XaIRQ5bE2KBgZU3J59FSs9CzZa7kzYIIs5ibLfEGES3ShbD8aDYhqrMisKSQ==}
-
-  apexcharts@8.10.0:
-    resolution: {integrity: sha512-aX0/ukrXT0Cg9rHdFAmDgOFnEAq4zb263oZtlWHENP1xx+15iYS2hRKlQC4JCU54AO8Iwkw70LCk2FEr8hYL8A==}
-    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
-
   aproba@2.1.0:
     resolution: {integrity: sha512-tLIEcj5GuR2RSTnxNKdkK0dJ/GrC7P38sUkiDmDuHfsHmbagTFAxDVIBltoklXEVIQ/f14IL8IMJ5pn9Hez1Ew==}
 
@@ -3167,9 +3023,6 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha1-7EjA8+mT5QZIyG2lWeJhCZXPmJo=}
 
-  d3-array@2.12.1:
-    resolution: {integrity: sha512-B0ErZK/66mHtEsR1TkPEEkwdy+WDesimkM5gpZr5Dsg54BiTA5RXtYW5qTLIAcekaS9xfZrzBLF/OAkB3Qn1YQ==}
-
   d3-array@3.2.1:
     resolution: {integrity: sha512-gUY/qeHq/yNqqoCKNq4vtpFLdoCdvyNpWoC/KNjhGbhDuQpAM9sIQQKkXSNpXa9h5KySs/gzm7R88WkUutgwWQ==}
     engines: {node: '>=12'}
@@ -3242,9 +3095,6 @@ packages:
   d3-force@3.0.1:
     resolution: {integrity: sha512-kAaaHLFebBYwgi5cYBXAI8vKrQFMCD2MEswj2QuPKKbdU1wYLc8WXtS7O8F/b6POCIe3gJjY6hkDstHi1yMETQ==}
     engines: {node: '>=12'}
-
-  d3-format@1.4.5:
-    resolution: {integrity: sha512-J0piedu6Z8iB6TbIGfZgDzfXxUFN3qQRMofy2oPdXzQibYGqPB/9iMcxr/TGalU+2RsyDO+U4f33id8tbnSRMQ==}
 
   d3-format@3.1.0:
     resolution: {integrity: sha512-YyUI6AEuY/Wpt8KWLgZHsIU86atmikuoOmCfommt0LYHiQSPjvX2AcFc38PX0CBpr2RCyZhjex+NS/LPOv6YqA==}
@@ -3322,9 +3172,6 @@ packages:
     resolution: {integrity: sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw==}
     engines: {node: '>=12'}
 
-  d3-time-format@3.0.0:
-    resolution: {integrity: sha512-UXJh6EKsHBTjopVqZBhFysQcoXSv/5yLONZvkQ5Kk3qbwiUYkdX17Xa1PT6U1ZWXGGfB1ey5L8dKMlFq2DO0Ag==}
-
   d3-time-format@4.1.0:
     resolution: {integrity: sha512-dJxPBlzC7NugB2PDLwo9Q8JiTR3M3e4/XANkreKSUxF8vvXKqm1Yfq4Q5dl8budlunRVlUUaDUgFt7eA8D6NLg==}
     engines: {node: '>=12'}
@@ -3332,12 +3179,6 @@ packages:
   d3-time-format@4.1.1:
     resolution: {integrity: sha512-22XaqjyCjpqgda20erhsOjGmC3vvYwTNYniKAd45W5UWLDF43moeOuV9qYpRqobIlsnK0UhnKZjUUJm3VgORUA==}
     engines: {node: '>=12'}
-
-  d3-time@1.1.0:
-    resolution: {integrity: sha512-Xh0isrZ5rPYYdqhAVk8VLnMEidhz5aP7htAADH6MfzgmmicPkTo8LhkLxci61/lCB7n7UmE3bN0leRt+qvkLxA==}
-
-  d3-time@2.1.1:
-    resolution: {integrity: sha512-/eIQe/eR4kCQwq7yxi7z4c6qEXf2IYGcjoWB5OOQy4Tq9Uv39/947qlDcN2TLkiTzQWzvnsuYPB9TrWaNfipKQ==}
 
   d3-time@3.1.0:
     resolution: {integrity: sha512-VqKjzBLejbSMT4IgbmVgDjpkYrNWUYJnbCGo874u7MMKIWsILRX+OpX/gTk8MqjpT1A/c6HY2dCA77ZN0lkQ2Q==}
@@ -3360,9 +3201,6 @@ packages:
     engines: {node: '>=12'}
     peerDependencies:
       d3-selection: 2 - 3
-
-  d3-voronoi@1.1.4:
-    resolution: {integrity: sha512-dArJ32hchFsrQ8uMiTBLq256MpnZjeuBtdHpaDlYuQyjU0CVzCJl/BVW+SkszaAeH95D/8gxqAhgx0ouAWAfRg==}
 
   d3-zoom@3.0.1:
     resolution: {integrity: sha512-kfjD3BDQu/FOatpZ6JdMSyIoDwTxIpI29ySTI2J5ZlDaH1WbuJGQJ2Q9oJkWTEZEW98j6idezoomSD3Cn2zwiw==}
@@ -3436,14 +3274,8 @@ packages:
     resolution: {integrity: sha512-N+MeXYoqr3pOgn8xfyRPREN7gHakLYjhsHhWGT3fWAiL4IkAt0iDw14QiiEm2bE30c5XX5q0FtAA3CK5f9/BUg==}
     engines: {node: '>=12'}
 
-  delaunator@4.0.1:
-    resolution: {integrity: sha512-WNPWi1IRKZfCt/qIDMfERkDp93+iZEmOxN2yy4Jg+Xhv8SLk2UTqqbe1sfiipn0and9QrE914/ihdx82Y/Giag==}
-
   delaunator@5.1.0:
     resolution: {integrity: sha512-AGrQ4QSgssa1NGmWmLPqN5NY2KajF5MqxetNEO+o0n3ZwZZeTmt7bBnvzHWrmkZFxGgr4HdyFgelzgi06otLuQ==}
-
-  delaunay-find@0.0.6:
-    resolution: {integrity: sha512-1+almjfrnR7ZamBk0q3Nhg6lqSe6Le4vL0WJDSMx4IDbQwTpUTXPjxC00lqLBT8MYsJpPCbI16sIkw9cPsbi7Q==}
 
   delayed-stream@1.0.0:
     resolution: {integrity: sha1-3zrhmayt+31ECqrgsp4icrJOxhk=}
@@ -3692,9 +3524,6 @@ packages:
     resolution: {integrity: sha512-hIS4idWWai69NezIdRt2xFVofaF4j+6INOpJlVOLDO8zXGpUVEVzIYk12UUi2JzjEzWL3IOAxcTubgz9Po0yXw==}
     engines: {node: '>= 18'}
 
-  fancy-canvas@2.1.0:
-    resolution: {integrity: sha512-nifxXJ95JNLFR2NgRV4/MxVP45G9909wJTEKz5fg/TZS20JJZA6hfgRVh/bC9bwl2zBtBNcYPjiBE4njQHVBwQ==}
-
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
@@ -3927,23 +3756,6 @@ packages:
   hermes-parser@0.25.1:
     resolution: {integrity: sha1-W+Dkh7IJCIbGK9ihFyTNdm1fVNE=}
 
-  highcharts-react-official@3.2.3:
-    resolution: {integrity: sha512-2gL8bVGe6Pf75tSe6IB5Ucd0nIOJX7ZrpttQBZVrjN2J9StdVZ12aOinXHIOFvlc6EzP8CbN13WS8NUq+9mptA==}
-    peerDependencies:
-      highcharts: '>=6.0.0'
-      react: '>=16.8.0'
-
-  highcharts@13.1.1:
-    resolution: {integrity: sha512-k/smhxCgaqHDsuy9ZCWs8FJNTPrbzc8BmMA4M/8f9JMwv9HgmNZjulyWwZ9q9ly6AzHpskL9mhlW8vgsSqnstg==}
-    peerDependencies:
-      jspdf: ^4.1.0
-      svg2pdf.js: ^2.7.0
-    peerDependenciesMeta:
-      jspdf:
-        optional: true
-      svg2pdf.js:
-        optional: true
-
   hoist-non-react-statics@3.3.2:
     resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
 
@@ -4025,9 +3837,6 @@ packages:
 
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
-
-  internmap@1.0.1:
-    resolution: {integrity: sha512-lDB5YccMydFBtasVtxnZ3MRBHuaoE8GKsppq+EchKL2U4nK/DmEpPHNH8MZe5HkMtpSiTSOZwfN0tzYjO/lJEw==}
 
   internmap@2.0.3:
     resolution: {integrity: sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==}
@@ -4179,9 +3988,6 @@ packages:
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha1-nbe1lJatPzz+8wp1FC0tkwrXJlE=}
 
-  json-stringify-safe@5.0.1:
-    resolution: {integrity: sha512-ZClg6AaYvamvYEE82d3Iyd3vSSIjQ+odgjaTzRuO3s7toCdFKczob2i0zCh7JE8kWn17yvAWhUVxvqGwUalsRA==}
-
   json5@2.2.3:
     resolution: {integrity: sha1-eM1vGhm9wStz21rQxh79ZsHikoM=}
     engines: {node: '>=6'}
@@ -4275,9 +4081,6 @@ packages:
     resolution: {integrity: sha512-l51N2r93WmGUye3WuFoN5k10zyvrVs0qfKBhyC5ogUQ6Ew6JUSswh78mbSO+IU3nTWsyOArqPCcShdQSadghBQ==}
     engines: {node: '>= 12.0.0'}
 
-  lightweight-charts@5.3.0:
-    resolution: {integrity: sha512-w16fu2/FteUkIJdgc9G2tOCKs1fwFSqnqF8+kMgHGv0uGIfcfpEJhziSaQbML1yrkbeg4nQXV3msjmhBzhLNhw==}
-
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
@@ -4299,9 +4102,6 @@ packages:
 
   lodash.merge@4.6.2:
     resolution: {integrity: sha1-VYqlO0O2YeGSWgr9+japoQhf5Xo=}
-
-  lodash@4.18.1:
-    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   log-symbols@6.0.0:
     resolution: {integrity: sha512-i24m8rpwhmPIS4zscNzK6MSEhk0DUWa/8iYQWxhffV8jkI4Phvs3F+quL5xvS0gdQR0FyTCMMH33Y78dDTzzIw==}
@@ -4761,12 +4561,6 @@ packages:
     resolution: {integrity: sha512-K5zQjDllxWkf7Z5xJdV0/B0WTNqx6vxG70zJE4N0kBs4LovmEYWJzQGxC9bS9RAKu3bgM40lrd5zoLJ12MQ5BA==}
     engines: {node: '>= 0.10'}
 
-  react-apexcharts@2.2.1:
-    resolution: {integrity: sha512-cRx+RpRk6WG0SZelOvqDOqbJOWoUSHWAreAkgpNJwsG9axV+uEtTh8zOATW2uK0IjfmFZA8KenSIipslbras4g==}
-    peerDependencies:
-      apexcharts: '>=5.10.1'
-      react: '>=16.8.0'
-
   react-chartjs-2@6.0.0:
     resolution: {integrity: sha512-+kQd5ekL8DP1HVooZrJW7e4ZpNx7O3jxERv8+qg9XSExClt0sC/38MP0YdR3YIXjVeLQtAOlnlBXliYzT+MGUQ==}
     peerDependencies:
@@ -4804,9 +4598,6 @@ packages:
     resolution: {integrity: sha1-8LYdflxKhnc4ifzBhTrz7V8hWxc=}
     peerDependencies:
       react: ^19.2.3
-
-  react-fast-compare@3.2.4:
-    resolution: {integrity: sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw==}
 
   react-icons@5.6.0:
     resolution: {integrity: sha512-RH93p5ki6LfOiIt0UtDyNg/cee+HLVR6cHHtW3wALfo+eOHTp8RnU2kRkI6E+H19zMIs03DyxUG/GfZMOGvmiA==}
@@ -4899,12 +4690,6 @@ packages:
     peerDependenciesMeta:
       react-dom:
         optional: true
-
-  react-virtualized-auto-sizer@1.0.26:
-    resolution: {integrity: sha512-CblNyiNVw2o+hsa5/49NH2ogGxZ+t+3aweRvNSq7TVjDIlwk7ir4lencEg5HxHeSzwNarSkNkiu0qJSOXtxm5A==}
-    peerDependencies:
-      react: ^15.3.0 || ^16.0.0-alpha || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^15.3.0 || ^16.0.0-alpha || ^17.0.0 || ^18.0.0 || ^19.0.0
 
   react@19.2.3:
     resolution: {integrity: sha1-2D5ejnoljPa0/ihkBRX5m4fNGbg=}
@@ -5543,12 +5328,6 @@ packages:
       '@types/react':
         optional: true
 
-  use-debounce@10.1.1:
-    resolution: {integrity: sha512-kvds8BHR2k28cFsxW8k3nc/tRga2rs1RHYCqmmGqb90MEeE++oALwzh2COiuBLO1/QXiOuShXoSN2ZpWnMmvuQ==}
-    engines: {node: '>= 16.0.0'}
-    peerDependencies:
-      react: '*'
-
   use-sidecar@1.1.3:
     resolution: {integrity: sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==}
     engines: {node: '>=10'}
@@ -5587,151 +5366,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  victory-area@38.1.1:
-    resolution: {integrity: sha512-czyh4orrBrbq9R5pUgUAN6pOuycyXHrenaGwzqjTvVsEjFezsmEOkpdiz0Lkr8ILagPWNr6Aif8XjKxZXwAuVA==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-axis@38.1.1:
-    resolution: {integrity: sha512-0uW4x44PvGTHYHqwDvZKOsQUwWv0nnFNVAnqfAPyWXZDErlcIqdZHwOdd7ZNgJ0YTaW5wIsppuQ0v7NrlLvAaw==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-bar@38.1.1:
-    resolution: {integrity: sha512-GyFkPPF/pxvMsqx7ARwEPpOiZqV4cM09VMhP3Y6C40loO8uR99xMDOxVt1meumBZ8Ky3yCP5XI6ePqBRZKxnrw==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-box-plot@38.1.1:
-    resolution: {integrity: sha512-htNfc0TcNGJUHcxrTi+uVmie3Mu882Ss+sQa3jL0b/CU0UDQH9hb9rjLg5vlPAtPUXxbfDKv6GAg26rmoGAIow==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-brush-container@38.1.1:
-    resolution: {integrity: sha512-mxajOr6zSIY173Ht/oeeHhEGPPvm2eL5Uq2jhfhEfjJgdxwgKgAfJZAENzyvVoTZPJyJt29htxrW0P+vH/5fTA==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-brush-line@38.1.1:
-    resolution: {integrity: sha512-hlFME28j7uqB1GVlyCDA2avhih2iUuouf6xvo25+lLevPk0AJHxt97FHHGn97nYWEWTJA0RVQ8ns1ML5F/D+3A==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-candlestick@38.1.1:
-    resolution: {integrity: sha512-Y1FMeVOm2kSeyLKrCtrU7OgSVw9R9ohuOjgvz0nhqDzqq1H0d80n4sjHtEdaFWgn4pPrR8jwavREDxo/AOcBRA==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-canvas@38.1.1:
-    resolution: {integrity: sha512-RkuoHlWwEX+FU396V3Pk4FmF/Y5qNcUgWhnnaPkfu1VuvvLTVCFrn6BOF/0YXCI38nmpj4JAKS64aDus2eRw7w==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-chart@38.1.1:
-    resolution: {integrity: sha512-L9afsVI/YrEk/wbfhq/YF0dm61s2pp8ysS4npT5oR00URGPiuNimvgSg+KpcD401m0Sj/KZg62IVPFGBB/taJQ==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-core@38.1.1:
-    resolution: {integrity: sha512-uzFNLps/l92G4zBUmz+fVlAWIZvUzjHwvMWtjBzpp9xVFDMKMjhQRAFGkh0fom5fztP3t2UCxGCBcjj7YRLVXg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-create-container@38.1.1:
-    resolution: {integrity: sha512-9NhE1PCb7c+gDFHqUfd5HEZFbPJhVZj1Rtzbjj0DO6KAXEgp5su29om67H34wCVSsOUl7tHB8pD5TW6Yafu9jw==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-cursor-container@38.1.1:
-    resolution: {integrity: sha512-lO+65AnEo590sXClXCdA8DTSaNLmsRUfjtc/44LJH9oG1UP/gZ5xDY+uQTejbdcuKRNMLpGhF13N68t6Ss3Ywg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-errorbar@38.1.1:
-    resolution: {integrity: sha512-eyDu6b2FTnM6sV8W3KiUOTWIn9vtHFxeqcDUl/DgLWx+eDRX6PDj4S2f5o37/lMEV4hQ+8wOQ7/PldFoJarFQg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-group@38.1.1:
-    resolution: {integrity: sha512-YcKerdUzD9sM7Nzjkz2n2eag+HKtzBf6xwhAlyVy8Q7Bhvapy/1XPgJIeaKXxq7xo2UxBjsBd/6gz/axmvGA+w==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-histogram@38.1.1:
-    resolution: {integrity: sha512-Kyf6HBpi5L35maLjuyEel0uVqdQpZa3mV4kgIsyfWaFnfBxVfKUkI/7QivwEUrE+t7o7NTMKbtlg5itKsNEbtg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-legend@38.1.1:
-    resolution: {integrity: sha512-SA80ExNORurnqZPiJK9Mv4CblSBnUU2S84U7VkM4Tew8WEZpFVj542pSPjrvgQEoNz/UuG2kf51RZJakomeWHg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-line@38.1.1:
-    resolution: {integrity: sha512-vfWeKKnmUIDqDGEar+4Hjq2m0qU+sJdAu+wOtznazYfeynDGFJGh1nEUvy8IvNisRg9BHhEP2vBSZg1I5ra1iA==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-pie@38.1.1:
-    resolution: {integrity: sha512-YaU9poBSvA8aO1C1PJDgjpBzYVoVeQtaXU78DQW2MjRBsY2xonSF7cBp2rxJrUCr6WIeFEE/uQXULauGxvm+IA==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-polar-axis@38.1.1:
-    resolution: {integrity: sha512-WZmkTJC0K4TZ+hHd0VVljIgNrjh1ZalKhd1QTnA7QwVhfy7ToigFwQsClLSHBgXCACuFsASwlsZ8tWkly91ngg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-scatter@38.1.1:
-    resolution: {integrity: sha512-WqGW28HXsduw5JGNytH2oWUMBmNrAKEfIyEiRDicqh2i81yRbUDxERNf9DB8wVx9KO3voNTRRAPoH/JhnHwyOA==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-selection-container@38.1.1:
-    resolution: {integrity: sha512-Avw4JNyIUZFqefEI6q+w316jlRn42SZsiEsSypVWPz2RR3MIxc2QDMXs51NTM3/Rk1BdAQrjuXBBdego3h2aOQ==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-shared-events@38.1.1:
-    resolution: {integrity: sha512-s1WtMqJwS0BmcLl/fko1IT07cYBqWsotN/AXiZXWTwQ7bKxoDHqnDqyXNIMfTEAL4fFwz6swRm7xaZSPyZqATg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-stack@38.1.1:
-    resolution: {integrity: sha512-GP18Q5V7mnQ2G6twoQp57fg2dWgAlSxfZVeI187S6t/ndDwqGrDC0MXuiYWNlS+Tq/rDYId2lD1l35ruwBNdpg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-tooltip@38.1.1:
-    resolution: {integrity: sha512-1rAm6/ELa3DaVb/FXCpEIysyAa9Co1t51yAFuthrhPcFsn0YWog+0rY8jPAmIcpxT5TYh5E7XFAdXZS1CzDYYg==}
-    peerDependencies:
-      react: '>=18'
-
   victory-vendor@37.3.6:
     resolution: {integrity: sha512-SbPDPdDBYp+5MJHhBCAyI7wKM3d5ivekigc2Dk2s7pgbZ9wIgIBYGVw4zGHBml/qTFbexrofXW6Gu4noGxrOwQ==}
-
-  victory-vendor@38.1.1:
-    resolution: {integrity: sha512-noEFohUwHCd21U8wbPsUqPk1K3w3N1XvdH9UNffEvI3gQdZb6JTKhILbCXLPRorGGubk0C6Da3yXbc2xUEWYgg==}
-
-  victory-voronoi-container@38.1.1:
-    resolution: {integrity: sha512-avd133k5LqjSuIpS3+WPXgVf0K57ImCLbTL5nA4kiyBb3oigG0z8ni8tdnSSu9w0EGRF18WKRD7CuxfKDo3tdg==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-voronoi@38.1.1:
-    resolution: {integrity: sha512-3d/6sTBqhhc9amULl5xRC0S0g0/ZHWBU+JejtdnJCsyFyAhQu8WV1JNHRPOW1aOcWcThtsB8/4rv5s+Uu9qp7A==}
-    peerDependencies:
-      react: '>=18'
-
-  victory-zoom-container@38.1.1:
-    resolution: {integrity: sha512-n3T2klHFPs8YzkPmLNIzxA83ueAuUd6Eo0Vad1ImwajrxQHWbej6ez+GbrKRCLjF6Dh4otlbmvQe9xdW3UyUuw==}
-    peerDependencies:
-      react: '>=18'
-
-  victory@38.1.1:
-    resolution: {integrity: sha512-z3aC9RpZu/7fO58/1YBj2sHE85oY1bj5EttPJcAVwdPMXk4dKMnNd8wxQyNiZcwDn7OBhQKZEMqcr/80FrWB6w==}
-    peerDependencies:
-      react: '>=18'
 
   vite-node@3.2.4:
     resolution: {integrity: sha1-82dtlMSvHnaJjBYsknKLymX3uwc=}
@@ -6788,197 +6424,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.7
 
-  '@nivo/annotations@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/colors': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      lodash: 4.18.1
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/arcs@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/colors': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/text': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@react-spring/core': 10.1.2(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-shape': 3.1.8
-      d3-shape: 3.2.0
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/axes@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/scales': 0.99.0
-      '@nivo/text': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-format': 1.4.5
-      '@types/d3-time-format': 2.3.4
-      d3-format: 1.4.5
-      d3-time-format: 3.0.0
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/bar@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/annotations': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/axes': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/canvas': 0.99.0
-      '@nivo/colors': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/legends': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/scales': 0.99.0
-      '@nivo/text': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@nivo/tooltip': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-scale': 4.0.9
-      '@types/d3-shape': 3.1.8
-      d3-scale: 4.0.2
-      d3-shape: 3.2.0
-      lodash: 4.18.1
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/canvas@0.99.0': {}
-
-  '@nivo/colors@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@types/d3-color': 3.1.3
-      '@types/d3-scale': 4.0.9
-      '@types/d3-scale-chromatic': 3.1.0
-      d3-color: 3.1.0
-      d3-scale: 4.0.2
-      d3-scale-chromatic: 3.1.1
-      lodash: 4.18.1
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/core@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@nivo/tooltip': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-shape': 3.1.8
-      d3-color: 3.1.0
-      d3-format: 1.4.5
-      d3-interpolate: 3.0.1
-      d3-scale: 4.0.2
-      d3-scale-chromatic: 3.1.1
-      d3-shape: 3.2.0
-      d3-time-format: 3.0.0
-      lodash: 4.18.1
-      react: 19.2.3
-      react-virtualized-auto-sizer: 1.0.26(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      use-debounce: 10.1.1(react@19.2.3)
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/legends@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/colors': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/text': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@types/d3-scale': 4.0.9
-      d3-scale: 4.0.2
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/line@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/annotations': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/axes': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/colors': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/legends': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/scales': 0.99.0
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@nivo/tooltip': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/voronoi': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-shape': 3.1.8
-      d3-shape: 3.2.0
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/pie@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/arcs': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/colors': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/legends': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@nivo/tooltip': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-shape': 3.1.8
-      d3-shape: 3.2.0
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/scales@0.99.0':
-    dependencies:
-      '@types/d3-interpolate': 3.0.4
-      '@types/d3-scale': 4.0.9
-      '@types/d3-time': 1.1.4
-      '@types/d3-time-format': 3.0.4
-      d3-interpolate: 3.0.1
-      d3-scale: 4.0.2
-      d3-time: 1.1.0
-      d3-time-format: 3.0.0
-      lodash: 4.18.1
-
-  '@nivo/text@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/theming@0.99.0(react@19.2.3)':
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-
-  '@nivo/tooltip@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@react-spring/web': 10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
-  '@nivo/voronoi@0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@nivo/core': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@nivo/theming': 0.99.0(react@19.2.3)
-      '@nivo/tooltip': 0.99.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@types/d3-delaunay': 6.0.4
-      '@types/d3-scale': 4.0.9
-      d3-delaunay: 6.0.6
-      d3-scale: 4.0.2
-      react: 19.2.3
-    transitivePeerDependencies:
-      - react-dom
-
   '@noble/ciphers@1.3.0': {}
 
   '@noble/curves@1.9.7':
@@ -7999,39 +7444,6 @@ snapshots:
     transitivePeerDependencies:
       - pdfjs-dist
 
-  '@react-spring/animated@10.1.2(react@19.2.3)':
-    dependencies:
-      '@react-spring/shared': 10.1.2(react@19.2.3)
-      '@react-spring/types': 10.1.2
-      react: 19.2.3
-
-  '@react-spring/core@10.1.2(react@19.2.3)':
-    dependencies:
-      '@react-spring/animated': 10.1.2(react@19.2.3)
-      '@react-spring/shared': 10.1.2(react@19.2.3)
-      '@react-spring/types': 10.1.2
-      react: 19.2.3
-
-  '@react-spring/rafz@10.1.2': {}
-
-  '@react-spring/shared@10.1.2(react@19.2.3)':
-    dependencies:
-      '@react-spring/rafz': 10.1.2
-      '@react-spring/types': 10.1.2
-      react: 19.2.3
-
-  '@react-spring/types@10.1.2': {}
-
-  '@react-spring/web@10.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@react-spring/animated': 10.1.2(react@19.2.3)
-      '@react-spring/core': 10.1.2(react@19.2.3)
-      '@react-spring/shared': 10.1.2(react@19.2.3)
-      '@react-spring/types': 10.1.2
-      csstype: 3.2.3
-      react: 19.2.3
-      react-dom: 19.2.3(react@19.2.3)
-
   '@reduxjs/toolkit@2.11.2(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)':
     dependencies:
       '@standard-schema/spec': 1.1.0
@@ -8434,8 +7846,6 @@ snapshots:
 
   '@types/d3-force@3.0.10': {}
 
-  '@types/d3-format@1.4.5': {}
-
   '@types/d3-format@3.0.1': {}
 
   '@types/d3-geo@3.1.0':
@@ -8482,11 +7892,7 @@ snapshots:
 
   '@types/d3-time-format@2.1.0': {}
 
-  '@types/d3-time-format@2.3.4': {}
-
   '@types/d3-time-format@3.0.4': {}
-
-  '@types/d3-time@1.1.4': {}
 
   '@types/d3-time@3.0.0': {}
 
@@ -8886,12 +8292,6 @@ snapshots:
 
   ansis@4.2.0: {}
 
-  apex-commons@0.11.1: {}
-
-  apexcharts@8.10.0:
-    dependencies:
-      apex-commons: 0.11.1
-
   aproba@2.1.0:
     optional: true
 
@@ -9165,10 +8565,6 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  d3-array@2.12.1:
-    dependencies:
-      internmap: 1.0.1
-
   d3-array@3.2.1:
     dependencies:
       internmap: 2.0.3
@@ -9238,8 +8634,6 @@ snapshots:
       d3-quadtree: 3.0.2
       d3-timer: 3.0.2
 
-  d3-format@1.4.5: {}
-
   d3-format@3.1.0: {}
 
   d3-format@3.1.2: {}
@@ -9306,10 +8700,6 @@ snapshots:
     dependencies:
       d3-path: 3.1.1
 
-  d3-time-format@3.0.0:
-    dependencies:
-      d3-time: 2.1.1
-
   d3-time-format@4.1.0:
     dependencies:
       d3-time: 3.1.0
@@ -9317,12 +8707,6 @@ snapshots:
   d3-time-format@4.1.1:
     dependencies:
       d3-time: 3.1.1
-
-  d3-time@1.1.0: {}
-
-  d3-time@2.1.1:
-    dependencies:
-      d3-array: 2.12.1
 
   d3-time@3.1.0:
     dependencies:
@@ -9344,8 +8728,6 @@ snapshots:
       d3-interpolate: 3.0.2
       d3-selection: 3.0.1
       d3-timer: 3.0.2
-
-  d3-voronoi@1.1.4: {}
 
   d3-zoom@3.0.1:
     dependencies:
@@ -9431,15 +8813,9 @@ snapshots:
 
   define-lazy-prop@3.0.0: {}
 
-  delaunator@4.0.1: {}
-
   delaunator@5.1.0:
     dependencies:
       robust-predicates: 3.0.3
-
-  delaunay-find@0.0.6:
-    dependencies:
-      delaunator: 4.0.1
 
   delayed-stream@1.0.0: {}
 
@@ -9763,8 +9139,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  fancy-canvas@2.1.0: {}
-
   fast-deep-equal@3.1.3: {}
 
   fast-glob@3.3.3:
@@ -9999,13 +9373,6 @@ snapshots:
     dependencies:
       hermes-estree: 0.25.1
 
-  highcharts-react-official@3.2.3(highcharts@13.1.1)(react@19.2.3):
-    dependencies:
-      highcharts: 13.1.1
-      react: 19.2.3
-
-  highcharts@13.1.1: {}
-
   hoist-non-react-statics@3.3.2:
     dependencies:
       react-is: 16.13.1
@@ -10086,8 +9453,6 @@ snapshots:
     optional: true
 
   inherits@2.0.4: {}
-
-  internmap@1.0.1: {}
 
   internmap@2.0.3: {}
 
@@ -10202,8 +9567,6 @@ snapshots:
 
   json-stable-stringify-without-jsonify@1.0.1: {}
 
-  json-stringify-safe@5.0.1: {}
-
   json5@2.2.3: {}
 
   jsonfile@6.2.0:
@@ -10274,10 +9637,6 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.31.1
       lightningcss-win32-x64-msvc: 1.31.1
 
-  lightweight-charts@5.3.0:
-    dependencies:
-      fancy-canvas: 2.1.0
-
   lines-and-columns@1.2.4: {}
 
   linkify-it@5.0.2:
@@ -10305,8 +9664,6 @@ snapshots:
       p-locate: 5.0.0
 
   lodash.merge@4.6.2: {}
-
-  lodash@4.18.1: {}
 
   log-symbols@6.0.0:
     dependencies:
@@ -10809,12 +10166,6 @@ snapshots:
       iconv-lite: 0.7.2
       unpipe: 1.0.0
 
-  react-apexcharts@2.2.1(apexcharts@8.10.0)(react@19.2.3):
-    dependencies:
-      apexcharts: 8.10.0
-      prop-types: 15.8.1
-      react: 19.2.3
-
   react-chartjs-2@6.0.0(chart.js@4.6.2)(react@19.2.3):
     dependencies:
       chart.js: 4.6.2
@@ -10853,8 +10204,6 @@ snapshots:
     dependencies:
       react: 19.2.3
       scheduler: 0.27.0
-
-  react-fast-compare@3.2.4: {}
 
   react-icons@5.6.0(react@19.2.3):
     dependencies:
@@ -10931,11 +10280,6 @@ snapshots:
     dependencies:
       react: 19.2.3
     optionalDependencies:
-      react-dom: 19.2.3(react@19.2.3)
-
-  react-virtualized-auto-sizer@1.0.26(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
-    dependencies:
-      react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
 
   react@19.2.3: {}
@@ -11623,10 +10967,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.7
 
-  use-debounce@10.1.1(react@19.2.3):
-    dependencies:
-      react: 19.2.3
-
   use-sidecar@1.1.3(@types/react@19.2.7)(react@19.2.3):
     dependencies:
       detect-node-es: 1.1.0
@@ -11659,174 +10999,6 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  victory-area@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-      victory-vendor: 38.1.1
-
-  victory-axis@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-bar@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-      victory-vendor: 38.1.1
-
-  victory-box-plot@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-      victory-vendor: 38.1.1
-
-  victory-brush-container@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-brush-line@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-candlestick@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-canvas@38.1.1(react@19.2.3):
-    dependencies:
-      react: 19.2.3
-      victory-bar: 38.1.1(react@19.2.3)
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-chart@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-axis: 38.1.1(react@19.2.3)
-      victory-core: 38.1.1(react@19.2.3)
-      victory-polar-axis: 38.1.1(react@19.2.3)
-      victory-shared-events: 38.1.1(react@19.2.3)
-
-  victory-core@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-vendor: 38.1.1
-
-  victory-create-container@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-brush-container: 38.1.1(react@19.2.3)
-      victory-core: 38.1.1(react@19.2.3)
-      victory-cursor-container: 38.1.1(react@19.2.3)
-      victory-selection-container: 38.1.1(react@19.2.3)
-      victory-voronoi-container: 38.1.1(react@19.2.3)
-      victory-zoom-container: 38.1.1(react@19.2.3)
-
-  victory-cursor-container@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-errorbar@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-group@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-core: 38.1.1(react@19.2.3)
-      victory-shared-events: 38.1.1(react@19.2.3)
-
-  victory-histogram@38.1.1(react@19.2.3):
-    dependencies:
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-bar: 38.1.1(react@19.2.3)
-      victory-core: 38.1.1(react@19.2.3)
-      victory-vendor: 38.1.1
-
-  victory-legend@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-line@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-      victory-vendor: 38.1.1
-
-  victory-pie@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-      victory-vendor: 38.1.1
-
-  victory-polar-axis@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-scatter@38.1.1(react@19.2.3):
-    dependencies:
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-selection-container@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-shared-events@38.1.1(react@19.2.3):
-    dependencies:
-      json-stringify-safe: 5.0.1
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-stack@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-core: 38.1.1(react@19.2.3)
-      victory-shared-events: 38.1.1(react@19.2.3)
-
-  victory-tooltip@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
   victory-vendor@37.3.6:
     dependencies:
       '@types/d3-array': 3.2.2
@@ -11843,76 +11015,6 @@ snapshots:
       d3-shape: 3.2.0
       d3-time: 3.1.0
       d3-timer: 3.0.1
-
-  victory-vendor@38.1.1:
-    dependencies:
-      '@types/d3-array': 3.2.2
-      '@types/d3-ease': 3.0.2
-      '@types/d3-interpolate': 3.0.4
-      '@types/d3-scale': 4.0.9
-      '@types/d3-shape': 3.1.8
-      '@types/d3-time': 3.0.4
-      '@types/d3-timer': 3.0.2
-      d3-array: 3.2.4
-      d3-ease: 3.0.1
-      d3-interpolate: 3.0.1
-      d3-scale: 4.0.2
-      d3-shape: 3.2.0
-      d3-time: 3.1.0
-      d3-timer: 3.0.1
-
-  victory-voronoi-container@38.1.1(react@19.2.3):
-    dependencies:
-      delaunay-find: 0.0.6
-      lodash: 4.18.1
-      react: 19.2.3
-      react-fast-compare: 3.2.4
-      victory-core: 38.1.1(react@19.2.3)
-      victory-tooltip: 38.1.1(react@19.2.3)
-
-  victory-voronoi@38.1.1(react@19.2.3):
-    dependencies:
-      d3-voronoi: 1.1.4
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory-zoom-container@38.1.1(react@19.2.3):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.2.3
-      victory-core: 38.1.1(react@19.2.3)
-
-  victory@38.1.1(react@19.2.3):
-    dependencies:
-      react: 19.2.3
-      victory-area: 38.1.1(react@19.2.3)
-      victory-axis: 38.1.1(react@19.2.3)
-      victory-bar: 38.1.1(react@19.2.3)
-      victory-box-plot: 38.1.1(react@19.2.3)
-      victory-brush-container: 38.1.1(react@19.2.3)
-      victory-brush-line: 38.1.1(react@19.2.3)
-      victory-candlestick: 38.1.1(react@19.2.3)
-      victory-canvas: 38.1.1(react@19.2.3)
-      victory-chart: 38.1.1(react@19.2.3)
-      victory-core: 38.1.1(react@19.2.3)
-      victory-create-container: 38.1.1(react@19.2.3)
-      victory-cursor-container: 38.1.1(react@19.2.3)
-      victory-errorbar: 38.1.1(react@19.2.3)
-      victory-group: 38.1.1(react@19.2.3)
-      victory-histogram: 38.1.1(react@19.2.3)
-      victory-legend: 38.1.1(react@19.2.3)
-      victory-line: 38.1.1(react@19.2.3)
-      victory-pie: 38.1.1(react@19.2.3)
-      victory-polar-axis: 38.1.1(react@19.2.3)
-      victory-scatter: 38.1.1(react@19.2.3)
-      victory-selection-container: 38.1.1(react@19.2.3)
-      victory-shared-events: 38.1.1(react@19.2.3)
-      victory-stack: 38.1.1(react@19.2.3)
-      victory-tooltip: 38.1.1(react@19.2.3)
-      victory-voronoi: 38.1.1(react@19.2.3)
-      victory-voronoi-container: 38.1.1(react@19.2.3)
-      victory-zoom-container: 38.1.1(react@19.2.3)
 
   vite-node@3.2.4(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.31.1)(sass-embedded@1.97.3)(sass@1.97.3):
     dependencies:

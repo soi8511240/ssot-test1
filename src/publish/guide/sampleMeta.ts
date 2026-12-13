@@ -470,15 +470,6 @@ const guideNavChartLibraryItems: PublishGuideNavItem[] = [
   { id: "chart-chartjs", title: "Chart/3. Chart.js", path: "/guide/chart/chartjs" },
   { id: "chart-visx", title: "Chart/4. visx", path: "/guide/chart/visx" },
   { id: "chart-echarts", title: "Chart/5. ECharts", path: "/guide/chart/echarts" },
-  { id: "chart-highcharts", title: "Chart/6. Highcharts (유료)", path: "/guide/chart/highcharts" },
-  { id: "chart-apexcharts", title: "Chart/7. ApexCharts (유료)", path: "/guide/chart/apexcharts" },
-  { id: "chart-nivo", title: "Chart/8. Nivo", path: "/guide/chart/nivo" },
-  {
-    id: "chart-lightweight-charts",
-    title: "Chart/9. Lightweight Charts",
-    path: "/guide/chart/lightweight-charts",
-  },
-  { id: "chart-victory", title: "Chart/10. Victory", path: "/guide/chart/victory" },
 ].map((item) => ({
   ...item,
   navGroup: "Chart",

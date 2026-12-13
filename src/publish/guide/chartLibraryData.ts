@@ -9,13 +9,8 @@ export type ChartLibraryId =
   | "recharts"
   | "chartjs"
   | "echarts"
-  | "nivo"
   | "visx"
-  | "d3"
-  | "victory"
-  | "lightweightCharts"
-  | "apexcharts"
-  | "highcharts";
+  | "d3";
 
 export type ChartLibraryInfo = {
   id: ChartLibraryId;
@@ -25,7 +20,7 @@ export type ChartLibraryInfo = {
   reason: string;
   /** 이 프로젝트에서 쓸 때 주의할 점 */
   caution?: string;
-  /** 커스텀 자유도 순위 (10개 라이브러리 중 3위까지만 표시) */
+  /** 커스텀 자유도 순위 (비교 라이브러리 중 3위까지만 표시) */
   customizeRank?: { rank: number; reason: string };
   stars: string;
   starRank: number;
@@ -102,24 +97,6 @@ export const CHART_LIBRARY_INFO: Record<ChartLibraryId, ChartLibraryInfo> = {
     githubUrl: "https://github.com/apache/echarts",
     docsUrl: "https://echarts.apache.org",
   },
-  nivo: {
-    id: "nivo",
-    order: 8,
-    name: "Nivo",
-    reason:
-      "React 전용이라 디자인이 깔끔하고, theme 객체로 글자·선 색을 한 번에 바꿀 수 있어 다크모드에 맞추기 쉬움.",
-    caution: "차트 종류마다 패키지를 따로 설치함. (@nivo/line, @nivo/bar, @nivo/pie)",
-    stars: "14,145",
-    starRank: 10,
-    weeklyDownloads: "191만",
-    downloadRank: 9,
-    downloadPackage: "@nivo/core",
-    license: "MIT",
-    isPaid: false,
-    packages: ["@nivo/core", "@nivo/line", "@nivo/bar", "@nivo/pie"],
-    githubUrl: "https://github.com/plouc/nivo",
-    docsUrl: "https://nivo.rocks",
-  },
   visx: {
     id: "visx",
     order: 4,
@@ -165,78 +142,6 @@ export const CHART_LIBRARY_INFO: Record<ChartLibraryId, ChartLibraryInfo> = {
     githubUrl: "https://github.com/d3/d3",
     docsUrl: "https://d3js.org",
   },
-  victory: {
-    id: "victory",
-    order: 10,
-    name: "Victory",
-    reason:
-      "React 컴포넌트 방식이고, 같은 코드를 React Native 앱(victory-native)에서도 쓸 수 있어 모바일 앱으로 넓힐 때 유리함.",
-    stars: "11,277",
-    starRank: 15,
-    weeklyDownloads: "75만",
-    downloadRank: 14,
-    downloadPackage: "victory",
-    license: "MIT",
-    isPaid: false,
-    packages: ["victory"],
-    githubUrl: "https://github.com/FormidableLabs/victory",
-    docsUrl: "https://commerce.nearform.com/open-source/victory",
-  },
-  lightweightCharts: {
-    id: "lightweightCharts",
-    order: 9,
-    name: "Lightweight Charts",
-    reason:
-      "약 45KB로 아주 가벼운 시계열 전용 차트. 적립금·수익률 추이처럼 날짜에 따라 변하는 값을 모바일에서 터치로 확대·이동하며 볼 때 좋음.",
-    caution: "시간 축 차트(선·면적·캔들·막대)만 있고, 원형 차트는 없음.",
-    stars: "18,073",
-    starRank: 7,
-    weeklyDownloads: "166만",
-    downloadRank: 11,
-    downloadPackage: "lightweight-charts",
-    license: "Apache-2.0",
-    isPaid: false,
-    packages: ["lightweight-charts"],
-    githubUrl: "https://github.com/tradingview/lightweight-charts",
-    docsUrl: "https://tradingview.github.io/lightweight-charts",
-  },
-  apexcharts: {
-    id: "apexcharts",
-    order: 7,
-    name: "ApexCharts",
-    reason:
-      "애니메이션과 기본 디자인이 예뻐서 설정을 적게 해도 보기 좋음. 툴바(확대·내려받기)도 기본으로 들어 있음.",
-    stars: "15,189",
-    starRank: 8,
-    weeklyDownloads: "277만",
-    downloadRank: 7,
-    downloadPackage: "apexcharts",
-    license: "Community(무료 조건부) / Commercial",
-    isPaid: true,
-    paidNote:
-      "연 매출·예산이 200만 달러 이상인 회사는 상업 라이선스를 사야 함. 보험사 서비스는 해당됨.",
-    packages: ["apexcharts", "react-apexcharts"],
-    githubUrl: "https://github.com/apexcharts/apexcharts.js",
-    docsUrl: "https://apexcharts.com",
-  },
-  highcharts: {
-    id: "highcharts",
-    order: 6,
-    name: "Highcharts",
-    reason:
-      "금융·보험권에서 오래 써 온 라이브러리라 접근성(스크린리더 설명, 키보드 이동)이 가장 잘 되어 있음.",
-    stars: "12,508",
-    starRank: 13,
-    weeklyDownloads: "326만",
-    downloadRank: 6,
-    downloadPackage: "highcharts",
-    license: "Highcharts License (상업용 유료)",
-    isPaid: true,
-    paidNote: "개인·비영리 용도만 무료이고, 회사 서비스에 쓰려면 라이선스를 사야 함.",
-    packages: ["highcharts", "highcharts-react-official"],
-    githubUrl: "https://github.com/highcharts/highcharts",
-    docsUrl: "https://www.highcharts.com",
-  },
 };
 
 /** 차트 색 (가이드 Chart 샘플과 같은 색, 라이트모드 토큰 값) */
@@ -263,13 +168,6 @@ export const MONTHLY_DATA = [
   { month: "May", sales: 170, revenue: 260 },
   { month: "Jun", sales: 155, revenue: 230 },
 ];
-
-/** 시간 축 차트(Lightweight Charts)용: MONTHLY_DATA의 월을 날짜로 바꾼 값 */
-export const MONTHLY_TIME_DATA = MONTHLY_DATA.map((item, index) => ({
-  time: `2026-0${index + 1}-01`,
-  sales: item.sales,
-  revenue: item.revenue,
-}));
 
 /** Line Chart series (Sales·Revenue) */
 export const LINE_SERIES = [
@@ -345,16 +243,6 @@ export const SPECIAL_CHART_DESCRIPTIONS = {
   progressRing: "목표 대비 달성률을 고리 모양으로 보여줍니다.",
   gauge: "현재 값이 범위 안에서 어디쯤인지 계기판처럼 보여줍니다.",
   calendarHeatmap: "날짜별 값을 달력 칸의 색 농도로 보여줍니다.",
-  stock: "아래 미니 차트(네비게이터)에서 기간을 골라 확대해 봅니다.",
-  gantt: "작업별 시작일·종료일을 일정 막대로 보여줍니다.",
-  radialBar: "여러 지표의 달성률을 겹친 고리로 보여줍니다.",
-  heatmap: "두 기준(요일·시간)이 만나는 칸의 값을 색으로 보여줍니다.",
-  patternBar: "색 대신 무늬(빗금·점)로도 항목을 구분합니다.",
-  divergingBar: "0을 기준으로 늘어난 값과 줄어든 값을 양쪽으로 보여줍니다.",
-  candlestick: "기간별 시가·고가·저가·종가를 봉 모양으로 보여줍니다.",
-  baseline: "기준값보다 높으면 초록, 낮으면 빨강으로 나눠 보여줍니다.",
-  boxPlot: "값의 분포(최솟값·사분위·중앙값·최댓값)를 상자로 보여줍니다.",
-  errorBar: "값과 함께 오차 범위를 막대 위 선으로 보여줍니다.",
   longLabel: "좁은 칸에 긴 x축 라벨이 들어갈 때 폭을 재서 여러 줄로 나눕니다.",
   richTooltip: "정보가 많은 툴팁의 크기를 내용에 맞추고, 화면 끝에 닿으면 반대쪽으로 뒤집습니다.",
   designCustom: "디자인 시안처럼 그라데이션·둥근 막대 끝·목표선·강조 배지를 직접 그립니다.",
@@ -456,80 +344,6 @@ export const DAILY_VISIT_DATA = (() => {
   }
   return result;
 })();
-
-/** Stock·Baseline: 2026-01-01부터 180일 일별 수익률 지수 (시작 100) */
-export const DAILY_INDEX_DATA = (() => {
-  const random = createSeededRandom(21);
-  const start = Date.UTC(2026, 0, 1);
-  let value = 100;
-  return Array.from({ length: 180 }, (_, index) => {
-    value = Math.max(80, value + (random() - 0.48) * 3);
-    return { time: start + index * 86400000, date: toDateString(new Date(start + index * 86400000)), value: Number(value.toFixed(2)) };
-  });
-})();
-
-/** Gantt: 프로젝트 일정 (UTC 기준 날짜) */
-export const GANTT_TASKS = [
-  { name: "기획", start: "2026-01-05", end: "2026-01-23" },
-  { name: "디자인", start: "2026-01-19", end: "2026-02-13" },
-  { name: "퍼블리싱", start: "2026-02-09", end: "2026-03-13" },
-  { name: "개발", start: "2026-02-23", end: "2026-04-10" },
-  { name: "테스트", start: "2026-04-06", end: "2026-04-24" },
-  { name: "오픈", start: "2026-04-27", end: "2026-04-30" },
-];
-
-/** 히트맵: 요일 × 시간대별 상담 건수 */
-export const HEATMAP_DAYS = ["월", "화", "수", "목", "금", "토", "일"];
-export const HEATMAP_HOURS = ["09시", "11시", "13시", "15시", "17시", "19시"];
-export const HEATMAP_DATA = (() => {
-  const random = createSeededRandom(3);
-  return HEATMAP_DAYS.map((day, dayIndex) => ({
-    day,
-    values: HEATMAP_HOURS.map((hour) => ({
-      hour,
-      value: Math.round((dayIndex >= 5 ? 5 : 20) + random() * 40),
-    })),
-  }));
-})();
-
-/** 좌우 비교 막대: 월별 신규 가입(+)·해지(-) 건수 */
-export const DIVERGING_DATA = [
-  { month: "Jan", join: 42, leave: -18 },
-  { month: "Feb", join: 35, leave: -22 },
-  { month: "Mar", join: 50, leave: -15 },
-  { month: "Apr", join: 38, leave: -26 },
-  { month: "May", join: 56, leave: -20 },
-  { month: "Jun", join: 48, leave: -24 },
-];
-
-/** 캔들스틱: 2026-01-01부터 40일 일별 시가·고가·저가·종가 */
-export const CANDLE_DATA = (() => {
-  const random = createSeededRandom(11);
-  const start = Date.UTC(2026, 0, 1);
-  let close = 100;
-  return Array.from({ length: 40 }, (_, index) => {
-    const open = close;
-    close = Number((open + (random() - 0.48) * 6).toFixed(2));
-    const high = Number((Math.max(open, close) + random() * 3).toFixed(2));
-    const low = Number((Math.min(open, close) - random() * 3).toFixed(2));
-    return { time: toDateString(new Date(start + index * 86400000)), open, high, low, close };
-  });
-})();
-
-/** 박스플롯: 채널별 상담 처리 시간(분) 원본 값 */
-export const BOX_DATA = [
-  { channel: "전화", values: [4, 6, 7, 8, 9, 10, 12, 13, 15, 22] },
-  { channel: "채팅", values: [2, 3, 3, 4, 5, 6, 7, 8, 9, 14] },
-  { channel: "이메일", values: [8, 10, 12, 15, 18, 20, 22, 26, 30, 38] },
-  { channel: "방문", values: [10, 12, 13, 15, 16, 18, 19, 21, 24, 28] },
-];
-
-/** 오차 막대: 월별 Sales와 오차 범위(±) */
-export const ERROR_DATA = MONTHLY_DATA.map((item, index) => ({
-  month: item.month,
-  sales: item.sales,
-  error: [12, 8, 15, 10, 18, 14][index],
-}));
 
 /** 긴 라벨 줄바꿈: 띄어쓰기가 거의 없는 긴 기간 이름별 가입 건수 */
 export const LONG_LABEL_DATA = [
