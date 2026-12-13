@@ -9,15 +9,37 @@
 
 ### 1. 컴포넌트 토큰 상수 만들기
 
-- [ ] `component_token.md` 기준으로 토큰 상수(`size`·`tone`·`shape`·`variant` 등 값 목록)를 코드에 만들고, 공통 컴포넌트 Props 타입을 그 상수에 연결하기
-  - [ ] 위치·이름 정하기 (예: `src/lib/tokens.ts`)
-  - [ ] md ↔ 코드 중 원본(SSOT)을 어디로 둘지 정하기
+- [x] `component_token.md` 기준으로 토큰 상수(`size`·`tone`·`shape`·`variant` 등 값 목록)를 코드에 만들고, 공통 컴포넌트 Props 타입을 그 상수에 연결하기
+  - [x] 위치·이름 정하기 → `src/lib/tokens.ts` (`Object.freeze` 배열 + `(typeof X)[number]` 타입)
+  - [x] md ↔ 코드 중 원본(SSOT)을 어디로 둘지 정하기 → md가 원본, `tokens.ts`는 복사본 (`component_token.md` 1.0)
+  - [x] 공통 컴포넌트 연결 — Button·Badge·LinkButton·CountBadge·Tabs·Loading·TextList·Popover·Slider·Tooltip·Modal·Accordion (부분집합은 `Extract`)
+    - Modal `size` `small·medium·large` → `sm·md·lg` (AlertDialog는 그대로)
+    - Tooltip `variant`(default·light·dark) / `tone`(success·warning·danger) 분리, `info` 삭제
+    - Accordion `size` `default` 삭제
+  - [x] 여백 예외 방식 정하기 → C안(padding 토큰 Prop). `PADDINGS` 5단계(`xs`~`xl`)만 `tokens.ts`·`component_token.md` 10장에 추가, 컴포넌트 연결은 필요할 때
+- [ ] `docs/stack.md` 3장에 `lib/tokens.ts` 한 줄 추가 (확정 문서, 승인 필요)
+- [ ] TextList `gap` 간격 값(12단계)을 `tokens.ts`로 옮길지 정하기
 
 > **12-13 배경:** 지금은 토큰이 md에만 있고, 컴포넌트마다 cva에 값을 직접 적어 타입을 따로 만듦 (공용은 Icon `SizeToken`뿐). Tabs `size` 정리 중 나온 이야기
+>
+> **12-13 정한 것:** 공통값은 Mantine 방식(공용 타입 하나) + 컴포넌트별로 `Extract`·덧붙임. 덧붙임은 그 컴포넌트에서만 뜻이 있을 때만, 컴포넌트 md에 적음. 여러 곳에서 쓰면 md·`tokens.ts`로 올림. 정리 문서: `personal/ai-native-build-plan.md`
 
-### 2. 컴포넌트 토큰 준수 점검 (브랜치 `component/v2-a2ui`)
+### 2. export 정리
 
-- [ ] 점검 — 공통 컴포넌트가 `component_token.md`를 따르는지 확인. 기준은 `personal/component-token-checklist.md`
+- [x] `ui/index.ts`(404줄)를 컴포넌트 폴더별 `index.ts`로 분리 — `ui/index.ts`는 `export * from "./{Name}";`만 둠 (`stack.md` 3·4·11·12장 수정 승인)
+- [x] `patterns/index.ts`도 같은 구조로 분리
+- [ ] patterns 폴더에 Props 타입 export 넣을지 정하기
+
+### 3. 검수·반영
+
+- [x] 별도 세션 검수 — 누락 4곳 고침 (Tabs Context 타입, Modal CSS 클래스명, Modal·Tooltip md 예시)
+- [x] 빌드·린트 통과, 화면 검수(가이드 12개 화면 × 768·1024 × 라이트·다크) 합격 (바로가기 메뉴 겹침은 `pending.md` P7)
+- [x] 작업별 커밋 5개 → main 머지·푸시 (`81a20d4`)
+- [ ] 7.2 수동 검수 — Tooltip tone 색, Modal sm·md·lg 크기, Tab 키 포커스 표시
+
+### 4. 컴포넌트 토큰 준수 점검 (브랜치 `component/v2-a2ui`)
+
+- [x] 점검 (ui 1~10차 끝, 12-13 main 반영) — 공통 컴포넌트가 `component_token.md`를 따르는지 확인. 기준은 `personal/component-token-checklist.md`
   - 1차
     - [o] Accordion — 12-13 반영(펼침 화살표 lucide → `Icon` `chevron-down` xs, 색 `text-icon-subtle`)
     - [o] AiButton — 12-13 반영(`pressed` → `selected`, 토큰 7.1)
