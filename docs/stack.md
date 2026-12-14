@@ -36,7 +36,7 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 | 기타 포함 라이브러리 | `lucide-react` 0.576, `react-icons` 5, `@mui/material` 7, `@emotion/react`·`@emotion/styled` 11, `next-themes`, `@tanstack/react-table` 8, `ag-grid-community`·`ag-grid-react` 35, `@react-pdf-viewer/*` 3, `pdfjs-dist` 3, `axios`·`form-data`·`js-yaml`(dev) | 아이콘 2종은 기존 코드에서만 사용, 나머지는 현재 `src`에서 미사용. 아이콘·MUI·Emotion은 아래 사용 금지 참고 |
 | 테스트 | Vitest 3, `@testing-library/react` 16·`jest-dom` 6·`user-event` 14, `jsdom` 26 | `vitest.setup.ts` |
 | 린트 | ESLint 9, `typescript-eslint` 8, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh` | `eslint.config.js` |
-| 패키지 매니저 | pnpm 10.26.1 (`packageManager` 필드) | `pnpm-lock.yaml` |
+| 패키지 매니저 | npm 11.21.3 (`packageManager` 필드) | `package-lock.json` |
 
 **명세 문서**
 
@@ -52,15 +52,15 @@ status: 확정 # 임시 | 초안 | 확정 | 동결
 
 ## 2. 주요 명령어
 
-pnpm이 전역 설치되어 있지 않으면 `npx pnpm@10.26.1 <명령>`으로 실행합니다.
+npm은 Node.js에 함께 설치됩니다. 의존성 버전은 `package-lock.json`에 고정되어 있으므로 처음 설치할 때는 `npm ci`를 씁니다.
 
 ```bash
-pnpm install       # 의존성 설치
-pnpm dev           # 개발 서버 (http://localhost:5173/ → /guide/ialist로 이동)
-pnpm build         # 프로덕션 빌드 (tsc -b + vite build)
-pnpm preview       # 빌드 미리보기
-pnpm lint          # ESLint
-pnpm test          # Vitest
+npm ci            # 의존성 설치 (package-lock.json 버전 그대로)
+npm run dev       # 개발 서버 (http://localhost:5173/ → /guide/ialist로 이동)
+npm run build     # 프로덕션 빌드 (tsc -b + vite build)
+npm run preview   # 빌드 미리보기
+npm run lint      # ESLint
+npm test          # Vitest
 ```
 
 ## 3. 폴더 구조
@@ -228,8 +228,8 @@ export { Sample };
 
 | 규칙 | 도구 |
 | --- | --- |
-| 타입 오류 없음 | `pnpm build` (`tsc -b`) |
-| ESLint 권장 규칙, Hooks 규칙 | `pnpm lint` (`eslint.config.js`) |
+| 타입 오류 없음 | `npm run build` (`tsc -b`) |
+| ESLint 권장 규칙, Hooks 규칙 | `npm run lint` (`eslint.config.js`) |
 
 - 린트 오류 0건 상태를 유지합니다. 
 - `_` 접두어 변수·인자는 "의도적으로 쓰지 않는 값"으로 보고 미사용 검사에서 제외합니다.

@@ -1,8 +1,8 @@
-## Node.js 및 pnpm 설치
+## Node.js 및 npm 설치
 
 ### 1. Node.js (npm 포함)
 
-[Node.js 공식 사이트](https://nodejs.org/)에서 LTS 버전을 설치합니다. (Windows는 설치 마법사를 쓰면 `node`, `npm` 명령이 Path에 잡힙니다.)
+[Node.js 공식 사이트](https://nodejs.org/)에서 LTS 버전을 설치합니다. (Windows는 설치 마법사를 쓰면 `node`, `npm` 명령이 Path에 잡힙니다.) npm은 Node.js에 함께 설치되므로 따로 설치하지 않습니다.
 
 설치 후 터미널을 새로 열고 다음으로 확인합니다.
 
@@ -11,40 +11,18 @@ node -v
 npm -v
 ```
 
-### 2. npm으로 pnpm 설치
+**Windows 참고:** `npm`을 찾을 수 없다고 나오면, Node 설치 폴더(보통 `C:\Program Files\nodejs`)가 사용자 **Path**에 있는지 확인합니다. Node 설치 시 “Add to PATH” 옵션을 켰다면 대부분 자동입니다.
 
-전역(global)으로 pnpm을 올립니다.
-
-```bash
-npm install -g pnpm
-```
-
-설치가 끝나면 버전을 확인합니다.
-
-```bash
-pnpm -v
-```
-
-**Windows 참고:** `pnpm`을 찾을 수 없다고 나오면, npm 전역 실행 파일 경로(보통 `%AppData%\npm`)가 사용자 **Path**에 있는지 확인합니다. Node 설치 시 “Add to PATH” 옵션을 켰다면 대부분 자동입니다.
-
-### 3. (선택) 스토어 경로 고정
-
-여러 프로젝트나 오프라인 환경에서 패키지 캐시 위치를 통일하려면 한 번만 설정합니다.
-
-```bash
-pnpm config set store-dir C:\workspaces\pnpm-store
-```
-
-### 4. 이 프로젝트에서 실행
+### 2. 이 프로젝트에서 실행
 
 프로젝트 루트(`package.json`이 있는 폴더)에서:
 
 ```bash
-pnpm install
-pnpm dev
+npm ci
+npm run dev
 ```
 
-스토어를 미리 맞춰 둔 오프라인 PC라면 `pnpm install --offline`을 사용할 수 있습니다. (스토어에 없는 패키지가 있으면 실패합니다.)
+`npm ci`는 `package-lock.json`에 적힌 버전 그대로 설치합니다. 처음 받은 PC에서는 npm 캐시가 비어 있어 설치가 오래 걸릴 수 있습니다.
 
 ## 스택
 
