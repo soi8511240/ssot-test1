@@ -31,4 +31,10 @@ export const publishingList = [
     status: "검수",
     date: "2026-12-11",
   },
+  {
+    name: "패널 레이아웃 + a2ui 샘플",
+    path: "/publish/panel-layout",
+    status: "검수",
+    date: "2026-12-14",
+  },
 ];
