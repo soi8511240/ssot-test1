@@ -26,26 +26,41 @@ import {
   InteractiveCard,
   PriorityCard,
   PromptCard,
+  QuickPrompt,
   SuggestedAction,
   SuggestionHeader,
   WorkCard,
 } from "@/components/patterns";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   AiMessage,
+  Avatar,
   Badge,
   Button,
   Card,
   CardContent,
+  ChartArea,
+  ChartBar,
+  ChartLine,
+  ChartPie,
+  ChartRadar,
   Checkbox,
   CheckboxGroup,
   Chip,
   Column,
   ConditionChip,
+  CountBadge,
+  CustomerAvatar,
   DatePicker,
   Divider,
   EmptyState,
   Icon,
   Image,
+  InputStepper,
+  LinkButton,
   List,
   Modal,
   ModalBody,
@@ -56,6 +71,7 @@ import {
   Row,
   SelectSimple,
   Slider,
+  StatusDot,
   Switch,
   Table,
   TableBody,
@@ -69,24 +85,35 @@ import {
   TabsList,
   TabsTrigger,
   TextField,
+  TextList,
   Textarea,
 } from "@/components/ui";
 import type { IconName } from "@/components/ui/Icon/Icon.types";
 
 import {
+  AccordionApi,
+  AvatarApi,
   BadgeApi,
+  ChartApi,
   ConditionChipApi,
+  CountBadgeApi,
+  CustomerAvatarApi,
   EmptyStateApi,
   EvidenceCardApi,
   InfoRowApi,
+  InputStepperApi,
   InteractiveCardApi,
+  LinkButtonApi,
   PriorityCardApi,
   PromptCardApi,
+  QuickPromptApi,
   SelectApi,
+  StatusDotApi,
   SuggestedActionApi,
   SuggestionHeaderApi,
   SwitchApi,
   TableApi,
+  TextListApi,
   WorkCardApi,
 } from "./customApis";
 
@@ -649,3 +676,134 @@ export const A2uiTable = createComponentImplementation(TableApi, ({ props }) => 
     </Table>
   );
 });
+
+// ---------- 2차 추가 (docs/a2ui.md 4장, 2026-12-15) ----------
+
+export const A2uiTextList = createComponentImplementation(TextListApi, ({ props }) => (
+  <TextList
+    items={(props.items ?? []).map(String)}
+    markerType={props.markerType ?? "dot"}
+    size={props.size ?? "md"}
+  />
+));
+
+/** Accordion: 하나만 펼칠 때는 다시 눌러 닫을 수 있게 함(collapsible) */
+export const A2uiAccordion = createComponentImplementation(AccordionApi, ({ props, buildChild }) => {
+  const items = (props.items ?? []).map((item, index) => (
+    <AccordionItem key={index} value={String(index)}>
+      <AccordionTrigger>{String(item.title ?? "")}</AccordionTrigger>
+      <AccordionContent>{renderChildRef(item.child, buildChild)}</AccordionContent>
+    </AccordionItem>
+  ));
+  return props.multiple ? (
+    <Accordion type="multiple">{items}</Accordion>
+  ) : (
+    <Accordion type="single" collapsible>
+      {items}
+    </Accordion>
+  );
+});
+
+/** CustomerAvatar: man은 suit만 있어 man + casual은 suit로 그림 */
+export const A2uiCustomerAvatar = createComponentImplementation(CustomerAvatarApi, ({ props }) => {
+  const gender = props.gender ?? "woman";
+  return (
+    <CustomerAvatar
+      gender={gender}
+      outfit={gender === "man" ? "suit" : (props.outfit ?? "suit")}
+      alt={props.description ? String(props.description) : ""}
+    />
+  );
+});
+
+export const A2uiAvatar = createComponentImplementation(AvatarApi, ({ props }) => (
+  <Avatar
+    initial={props.initial ? String(props.initial) : undefined}
+    src={props.url ? String(props.url) : undefined}
+    alt={props.description ? String(props.description) : undefined}
+  />
+));
+
+export const A2uiStatusDot = createComponentImplementation(StatusDotApi, ({ props }) => (
+  <StatusDot status={props.status ?? "active"} label={props.label ? String(props.label) : undefined} />
+));
+
+export const A2uiCountBadge = createComponentImplementation(CountBadgeApi, ({ props }) => (
+  <CountBadge
+    count={props.count ?? 0}
+    tone={props.tone ?? "brand"}
+    aria-label={props.label ? String(props.label) : undefined}
+  />
+));
+
+export const A2uiLinkButton = createComponentImplementation(LinkButtonApi, ({ props }) => (
+  <LinkButton tone={props.tone ?? "neutral"} onClick={() => void props.action?.()}>
+    {String(props.label ?? "")}
+  </LinkButton>
+));
+
+export const A2uiQuickPrompt = createComponentImplementation(QuickPromptApi, ({ props }) => (
+  <QuickPrompt onClick={() => void props.action?.()}>{String(props.label ?? "")}</QuickPrompt>
+));
+
+/** Chart: chartType으로 공통 차트를 고르고, 색은 공통 컴포넌트 기본 색을 씀 */
+export const A2uiChart = createComponentImplementation(ChartApi, ({ props }) => {
+  const data: Record<string, unknown>[] = Array.isArray(props.data)
+    ? props.data.filter((row): row is Record<string, unknown> => typeof row === "object" && row !== null)
+    : [];
+  const key = props.categoryKey ?? "";
+  const series = (props.series ?? []).map((item) => ({ dataKey: item.dataKey, name: item.name }));
+  const a11y = { role: "img", "aria-label": String(props.label ?? "") };
+  switch (props.chartType) {
+    case "line":
+      return <ChartLine data={data} xKey={key} series={series} {...a11y} />;
+    case "area":
+      return <ChartArea data={data} xKey={key} series={series} {...a11y} />;
+    case "bar":
+      return <ChartBar data={data} xKey={key} series={series} {...a11y} />;
+    case "pie":
+      return series[0] ? (
+        <ChartPie data={data} series={{ dataKey: series[0].dataKey, nameKey: key }} {...a11y} />
+      ) : null;
+    case "radar":
+      return <ChartRadar data={data} angleKey={key} series={series} {...a11y} />;
+    default:
+      return null;
+  }
+});
+
+/** InputStepper: label Prop이 없어 <label>로 연결 */
+export const A2uiInputStepper = createComponentImplementation(InputStepperApi, ({ props }) => (
+  <InputStepperField
+    label={String(props.label ?? "")}
+    value={String(props.value ?? "")}
+    mode={props.mode ?? "number"}
+    step={props.step}
+    min={props.min}
+    max={props.max}
+    onValueChange={(next) => props.setValue?.(next)}
+  />
+));
+
+function InputStepperField({
+  label,
+  ...stepperProps
+}: {
+  label: string;
+  value: string;
+  mode: "number" | "date";
+  step?: number;
+  min?: number | string;
+  max?: number | string;
+  onValueChange: (value: string) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-sm text-text-secondary">
+        {label}
+      </label>
+      <InputStepper id={id} {...stepperProps} />
+    </div>
+  );
+}

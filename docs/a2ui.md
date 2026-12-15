@@ -66,9 +66,9 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 
 ## 4. 커스텀 카탈로그
 
-- 기본 카탈로그 밖의 공통 컴포넌트는 아래 **14개**를 커스텀 컴포넌트로 등록합니다. (12-11 카드 패턴 4개 추가, 12-15 `docs/components.md` 대조 후 8개 추가 — 6장)
+- 기본 카탈로그 밖의 공통 컴포넌트는 아래 **24개**를 커스텀 컴포넌트로 등록합니다. (12-11 카드 패턴 4개 추가, 12-15 `docs/components.md` 대조 후 1차 8개·2차 10개 추가 — 6장)
 - 커스텀 컴포넌트의 값 이름은 우리 이름(`docs/component_token.md`)을 그대로 씁니다. 변환이 없습니다.
-- 카드 아이콘은 에이전트가 정하지 않고 공통 컴포넌트 기본 아이콘을 씁니다.
+- 카드 아이콘과 차트 색은 에이전트가 정하지 않고 공통 컴포넌트 기본값을 씁니다.
 
 | 커스텀 컴포넌트 | 공통 컴포넌트 | 쓰임 | 공통 컴포넌트 상태 |
 | --- | --- | --- | --- |
@@ -86,6 +86,16 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 | Switch | Switch | 설정 하나 켜고 끔 | 임시 |
 | Select | Select (`SelectSimple`) | 드롭다운으로 하나 고름 | 초안 |
 | Table | Table | 비교표 (머리글 위쪽 한 줄) | 초안 |
+| TextList | TextList | 기호·번호 붙는 글 목록 | 임시 |
+| Accordion | Accordion | 여러 항목을 묶어 펼침 | 임시 |
+| CustomerAvatar | CustomerAvatar | 고객 일러스트 아바타 | 초안 |
+| Avatar | Avatar | 사용자 아바타 (이니셜·사진) | 초안 |
+| StatusDot | StatusDot | 상태를 점으로 표시 | 초안 |
+| CountBadge | CountBadge | 숫자만 표시 | 초안 |
+| LinkButton | LinkButton | 글자 링크 버튼 | 초안 |
+| QuickPrompt | QuickPrompt (Figma Patterns) | 빠른 프롬프트 버튼 | 초안 |
+| Chart | ChartLine·ChartArea·ChartBar·ChartPie·ChartRadar | 차트 (`chartType`으로 고름) | 임시 |
+| InputStepper | InputStepper | −/+로 숫자·날짜 증감 | 임시 |
 
 **Props 대응 (Zod 스키마, `src/a2ui/catalog/customApis.ts`)**
 
@@ -135,13 +145,41 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 | | `columns` | `{ label: DynamicString, align?: left·center·right }[]` | `TableHead` (`orientation="vertical"`) |
 | | `rows` | DynamicString 2차원 배열 (셀 글자를 바로 적거나 `@path`) | `TableRow` · `TableCell` (열 `align`을 따름) |
 
+| TextList | `items` | DynamicStringList | `items` |
+| | `markerType` (선택) | `dot`·`star`·`square`·`decimal`·`circled` | `markerType` (기본 `dot`) |
+| | `size` (선택) | `sm`·`md`·`lg` | `size` (기본 `md`) |
+| Accordion | `items` | `{ title: DynamicString, child: ComponentId }[]` | `AccordionItem` (`value`는 순서 번호) · `AccordionTrigger` · `AccordionContent` |
+| | `multiple` (선택) | boolean | `true` → `type="multiple"`, 없으면 `type="single"` + `collapsible` |
+| CustomerAvatar | `gender` (선택) | `woman`·`man` | `gender` (기본 `woman`) |
+| | `outfit` (선택) | `suit`·`casual` | `outfit` (기본 `suit`. `man`은 `suit`로 고정) |
+| | `description` (선택) | DynamicString | `alt` (없으면 장식) |
+| Avatar | `initial` · `url` · `description` (모두 선택) | DynamicString | `initial` · `src` · `alt` |
+| StatusDot | `status` (선택) | `active`·`warning`·`success` | `status` (기본 `active`) |
+| | `label` (선택) | DynamicString | `label` (없으면 장식) |
+| CountBadge | `count` | DynamicNumber | `count` |
+| | `tone` (선택) | `brand`·`brand-strong`·`brand-subtle` | `tone` (기본 `brand`) |
+| | `label` (선택) | DynamicString | `aria-label` |
+| LinkButton | `label` | DynamicString | children |
+| | `tone` (선택) | `neutral`·`brand` | `tone` (기본 `neutral`) |
+| | `action` | Action | `onClick` (action 보냄) |
+| QuickPrompt | `label` | DynamicString | children |
+| | `action` | Action | `onClick` (action 보냄) |
+| Chart | `chartType` | `line`·`area`·`bar`·`pie`·`radar` | 공통 차트 하나를 고름 |
+| | `label` | DynamicString | 바깥 상자 `role="img"` + `aria-label` |
+| | `data` | DynamicValue (객체 배열 또는 데이터 경로) | `data` |
+| | `categoryKey` | string | line·area·bar `xKey`, pie `series.nameKey`, radar `angleKey` |
+| | `series` | `{ dataKey, name? }[]` | `series` (pie는 첫 번째만 씀). 색·높이·격자·범례는 기본값 |
+| InputStepper | `label` | DynamicString | 어댑터가 `<label>`로 연결 (InputStepper에 label Prop 없음) |
+| | `value` | DynamicString (데이터 경로에 묶음) | `value` · `onValueChange` |
+| | `mode` · `step` · `min` · `max` (선택) | `number`·`date` / number / number·string | 같은 이름 (`variant`는 기본 `plus-minus`) |
+
 - Select는 기본 카탈로그 ChoicePicker를 늘리지 않고 커스텀으로 둡니다. ChoicePicker는 `displayStyle`이 `checkbox`·`chips`뿐이고 스키마가 닫혀 있어(`strict`) 드롭다운 값을 더할 수 없습니다. ChoicePicker는 펼쳐 놓는 선택(Radio·CheckboxGroup·Chip)으로 그대로 씁니다.
 - Table 행 반복 템플릿(List처럼 데이터 목록으로 행 만들기)은 행이 많은 조회 표가 생길 때 정합니다.
 
 ## 5. 구현 현황 (2026-12-11)
 
 - 카탈로그: `src/a2ui/catalog/` (카탈로그 id `https://example.com/a2ui/ssot-demo-catalog/v1.json`, 프로토콜 1.0)
-- **연결한 것:** 2장 기본 카탈로그 16개 전부(AudioPlayer·Video 제외) + 4장 커스텀 14개. 카탈로그에 없는 컴포넌트가 든 JSON은 화면 대신 오류 문구가 나옵니다.
+- **연결한 것:** 2장 기본 카탈로그 16개 전부(AudioPlayer·Video 제외) + 4장 커스텀 24개. 카탈로그에 없는 컴포넌트가 든 JSON은 화면 대신 오류 문구가 나옵니다.
 - ChoicePicker 그룹 이름(`label`)은 `<fieldset>`·`<legend>`로, longText TextField는 Textarea + `<label>`로 그립니다.
 - Modal: `trigger`를 누르면 `content`를 Modal(`size="sm"`)로 엽니다. 제목은 Modal 기본 숨김 제목("알림")을 씁니다.
 - Slider: `steps`는 `(max − min) / steps` 간격으로 바꿉니다. 이름과 현재 값을 위에 글자로 보여 줍니다.
@@ -171,7 +209,7 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 - 새로 연결하려면 SVG를 `src/assets/icons/`에 넣고 `IconName`에 등록한 뒤, `src/a2ui/catalog/components.tsx`의 `ICON_NAME`에 한 줄 추가합니다.
 - a2ui가 정한 59개 밖의 이름은 에이전트가 보낼 수 없습니다(JSON 검사에서 거절). 필요하면 커스텀 컴포넌트로 따로 만듭니다.
 
-**샘플 화면 (목업 응답 6개, 12-11 기준 컴포넌트 22개를 모두 한 번 이상 씀. 12-15에 추가한 커스텀 8개는 목업에 넣지 않음)**
+**샘플 화면 (목업 응답 6개, 12-11 기준 컴포넌트 22개를 모두 한 번 이상 씀. 12-15에 추가한 커스텀 18개는 목업에 넣지 않음)**
 
 | 질문 | 쓰는 컴포넌트 |
 | --- | --- |
@@ -187,15 +225,15 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 
 ## 6. `docs/components.md` 대조 (2026-12-15)
 
-> `docs/components.md` 2장 72행을 카탈로그와 대조한 결과입니다. 사용자 승인으로 1차 8개를 4장에 연결했습니다.
+> `docs/components.md` 2장 72행을 카탈로그와 대조한 결과입니다. 사용자 승인으로 1차 8개, 2차 10개를 4장에 연결했습니다.
 
 ### 6.1 대조 결과 요약
 
 | 구분 | 수 | 컴포넌트 |
 | --- | --- | --- |
 | 이미 연결 | 24 | Button · Card · Checkbox(CheckboxGroup) · Radio · Chip · DatePicker · Icon · TextField · Textarea · Modal · Slider · Tabs · AiMessage(Text) · Row · Column · List · Divider · Image · PriorityCard · SuggestedAction · PromptCard · WorkCard · InteractiveCard · EvidenceCard |
-| 12-15 추가 연결 | 8 | Badge · ConditionChip · InfoRow · SuggestionHeader · EmptyState · Switch · Select · Table (4장) |
-| 2차 (필요할 때) | 10 | TextList · Accordion · CustomerAvatar · Avatar · StatusDot · CountBadge · LinkButton · QuickPrompt · Chart · InputStepper (6.2) |
+| 12-15 1차 연결 | 8 | Badge · ConditionChip · InfoRow · SuggestionHeader · EmptyState · Switch · Select · Table (4장) |
+| 12-15 2차 연결 | 10 | TextList · Accordion · CustomerAvatar · Avatar · StatusDot · CountBadge · LinkButton · QuickPrompt · Chart · InputStepper (4장) |
 | 제외 — 대화 앱 틀 | 13 | GlobalNav · NavItem · SectionLabel · QuickItem · WorkItem · UserProfile · WorkspaceTab · ConversationHeader · CanvasHeader · PanelControls · Composer · ChatMessage · PageChangePanel |
 | 제외 — 앱 틀 버튼·마크 | 5 | AiButton · IconToggle · CountButton · MenuButton · BrandMark |
 | 제외 — 렌더러·앱 동작이 씀 | 6 | Loading · Skeleton · Toast · AlertDialog · Portal · ScrollArea |
@@ -207,16 +245,3 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 - **렌더러·앱 동작:** Loading·Skeleton은 응답이 도착하기 전 자리(A2uiView가 씀), Toast·AlertDialog는 action 결과를 앱이 알리는 것이라 에이전트가 화면 요소로 보내지 않습니다. Portal·ScrollArea는 배치 도구입니다.
 - **숨김·조작형:** 올려야 보이거나(Tooltip·Popover) 페이지·트리·순서·슬라이드를 조작하는 UI는 대화 응답에 맞지 않습니다. 응답 안 반복은 List로 그립니다.
 - 다른 컴포넌트 안에서만 쓰는 것(EvidenceCard 안 Accordion, PriorityCard 안 CountBadge·LinkButton, SuggestionHeader 안 BrandMark)은 단독 등록 여부를 따로 판단했습니다.
-
-### 6.2 2차 (필요할 때 추가)
-
-| 컴포넌트 | 미루는 이유 |
-| --- | --- |
-| TextList | Text(AiMessage) 마크다운 목록으로 대신할 수 있는지 먼저 확인 |
-| Accordion | 응답 안 접기는 지금 EvidenceCard로 충분. 일반 접기가 필요해지면 `items: { title, child }[]` |
-| CustomerAvatar · Avatar | 고객 정보 화면은 지금 Image로 그림. 디자인 원본 화면이 나오면 Image 대신 쓸지 정함 |
-| StatusDot · CountBadge · LinkButton | 단독으로 쓰는 장면이 아직 없음 (카드 안에서만 씀) |
-| QuickPrompt | 새 업무 화면(앱 틀)용. 응답 안 다음 행동은 SuggestedAction·PromptCard가 맡음 |
-| Chart | 공통 컴포넌트가 `임시`이고 데이터 모양(계열·축)을 JSON으로 정하는 일이 큼 |
-| InputStepper | 숫자 조정은 Slider·TextField(`number`)로 대신함 |
-| DateRangePicker | a2ui DateTimeInput은 날짜 하나만 받음. 기간이 필요하면 커스텀으로 따로 만듦 (P20과 같이 판단) |

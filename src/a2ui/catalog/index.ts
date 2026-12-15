@@ -2,7 +2,17 @@ import { Catalog } from "@a2ui/web_core";
 import type { ReactCatalogComponent } from "@a2ui/react";
 
 import {
+  A2uiAccordion,
+  A2uiAvatar,
   A2uiBadge,
+  A2uiChart,
+  A2uiCountBadge,
+  A2uiCustomerAvatar,
+  A2uiInputStepper,
+  A2uiLinkButton,
+  A2uiQuickPrompt,
+  A2uiStatusDot,
+  A2uiTextList,
   A2uiButton,
   A2uiCard,
   A2uiColumn,
@@ -37,7 +47,7 @@ import {
 /**
  * 이 프로젝트의 a2ui 커스텀 카탈로그 (docs/a2ui.md).
  * 에이전트는 createSurface의 catalogId에 이 값을 적어야 합니다.
- * 기본 카탈로그 16개(AudioPlayer·Video 제외) + 커스텀 14개. docs/a2ui.md 2·4장
+ * 기본 카탈로그 16개(AudioPlayer·Video 제외) + 커스텀 24개. docs/a2ui.md 2·4장
  */
 export const A2UI_CATALOG_ID = "https://example.com/a2ui/ssot-demo-catalog/v1.json";
 
@@ -72,4 +82,14 @@ export const a2uiCatalog = new Catalog<ReactCatalogComponent>(A2UI_CATALOG_ID, "
   A2uiSwitch,
   A2uiSelect,
   A2uiTable,
+  A2uiTextList,
+  A2uiAccordion,
+  A2uiCustomerAvatar,
+  A2uiAvatar,
+  A2uiStatusDot,
+  A2uiCountBadge,
+  A2uiLinkButton,
+  A2uiQuickPrompt,
+  A2uiChart,
+  A2uiInputStepper,
 ]);

@@ -211,3 +211,155 @@ export const TableApi = {
     })
     .strict(),
 };
+
+// ---------- 2차 추가 (docs/a2ui.md 4장, 2026-12-15) ----------
+
+/** 기호·번호 붙는 글 목록 → TextList */
+export const TextListApi = {
+  name: "TextList",
+  schema: z
+    .object({
+      items: CommonSchemas.DynamicStringList.describe("항목 글자 목록"),
+      markerType: z
+        .enum(["dot", "star", "square", "decimal", "circled"])
+        .describe("마커. 기본 dot")
+        .optional(),
+      size: z.enum(["sm", "md", "lg"]).describe("글자 크기. 기본 md").optional(),
+    })
+    .strict(),
+};
+
+/** 여러 항목을 묶어 펼침 → Accordion */
+export const AccordionApi = {
+  name: "Accordion",
+  schema: z
+    .object({
+      items: z
+        .array(
+          z
+            .object({
+              title: CommonSchemas.DynamicString.describe("항목 제목 (펼침 버튼 글자)"),
+              child: CommonSchemas.ComponentId.describe("펼쳤을 때 보일 내용"),
+            })
+            .strict(),
+        )
+        .describe("항목 목록"),
+      multiple: z.boolean().describe("true면 여러 항목을 함께 펼침. 기본 false (하나만)").optional(),
+    })
+    .strict(),
+};
+
+/** 고객 일러스트 아바타 → CustomerAvatar */
+export const CustomerAvatarApi = {
+  name: "CustomerAvatar",
+  schema: z
+    .object({
+      gender: z.enum(["woman", "man"]).describe("성별. 기본 woman").optional(),
+      outfit: z.enum(["suit", "casual"]).describe("옷차림. 기본 suit. man은 suit만 있음").optional(),
+      description: CommonSchemas.DynamicString.describe("대체 텍스트. 없으면 장식").optional(),
+    })
+    .strict(),
+};
+
+/** 사용자 아바타 → Avatar */
+export const AvatarApi = {
+  name: "Avatar",
+  schema: z
+    .object({
+      initial: CommonSchemas.DynamicString.describe("이니셜 글자. url이 없을 때 표시").optional(),
+      url: CommonSchemas.DynamicString.describe("사진 주소").optional(),
+      description: CommonSchemas.DynamicString.describe("대체 텍스트. 없으면 장식").optional(),
+    })
+    .strict(),
+};
+
+/** 상태를 점으로 표시 → StatusDot */
+export const StatusDotApi = {
+  name: "StatusDot",
+  schema: z
+    .object({
+      status: z.enum(["active", "warning", "success"]).describe("상태. 기본 active").optional(),
+      label: CommonSchemas.DynamicString.describe("화면낭독기용 글자. 없으면 장식").optional(),
+    })
+    .strict(),
+};
+
+/** 숫자만 표시 → CountBadge */
+export const CountBadgeApi = {
+  name: "CountBadge",
+  schema: z
+    .object({
+      count: CommonSchemas.DynamicNumber.describe("표시할 숫자"),
+      tone: z.enum(["brand", "brand-strong", "brand-subtle"]).describe("진하기. 기본 brand").optional(),
+      label: CommonSchemas.DynamicString.describe('화면낭독기용 글자 (예: "새 알림 3개")').optional(),
+    })
+    .strict(),
+};
+
+/** 글자 링크 버튼 → LinkButton */
+export const LinkButtonApi = {
+  name: "LinkButton",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("버튼 글자 (뒤에 chevron 자동)"),
+      tone: z.enum(["neutral", "brand"]).describe("글자 색. 기본 neutral").optional(),
+      action: CommonSchemas.Action.describe("눌렀을 때 보낼 action"),
+    })
+    .strict(),
+};
+
+/** 빠른 프롬프트 버튼 → QuickPrompt */
+export const QuickPromptApi = {
+  name: "QuickPrompt",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("버튼 글자"),
+      action: CommonSchemas.Action.describe("눌렀을 때 보낼 action"),
+    })
+    .strict(),
+};
+
+/**
+ * 차트 → ChartLine·ChartArea·ChartBar·ChartPie·ChartRadar.
+ * 색은 에이전트가 정하지 않고 공통 컴포넌트 기본 색을 씁니다.
+ */
+export const ChartApi = {
+  name: "Chart",
+  schema: z
+    .object({
+      chartType: z.enum(["line", "area", "bar", "pie", "radar"]).describe("차트 종류"),
+      label: CommonSchemas.DynamicString.describe("차트 이름 (화면낭독기용)"),
+      data: CommonSchemas.DynamicValue.describe(
+        '객체 배열 (예: [{ "month": "1월", "premium": 52000 }]) 또는 데이터 경로',
+      ),
+      categoryKey: z
+        .string()
+        .describe("항목 이름 키. line·area·bar는 가로축, pie는 조각 이름, radar는 둘레 항목"),
+      series: z
+        .array(
+          z
+            .object({
+              dataKey: z.string().describe("값 키"),
+              name: z.string().describe("범례 이름").optional(),
+            })
+            .strict(),
+        )
+        .describe("그릴 값 목록. pie는 첫 번째만 씀"),
+    })
+    .strict(),
+};
+
+/** −/+로 숫자·날짜 증감 → InputStepper */
+export const InputStepperApi = {
+  name: "InputStepper",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("입력 이름"),
+      value: CommonSchemas.DynamicString.describe('현재 값 (데이터 경로에 묶음). date는 "yyyy-MM-dd"'),
+      mode: z.enum(["number", "date"]).describe("기본 number").optional(),
+      step: z.number().describe("한 번에 바뀌는 양. date는 일 단위. 기본 1").optional(),
+      min: z.union([z.number(), z.string()]).describe('최솟값 (date는 "yyyy-MM-dd")').optional(),
+      max: z.union([z.number(), z.string()]).describe('최댓값 (date는 "yyyy-MM-dd")').optional(),
+    })
+    .strict(),
+};
