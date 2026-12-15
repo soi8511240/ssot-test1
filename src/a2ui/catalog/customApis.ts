@@ -84,3 +84,130 @@ export const EvidenceCardApi = {
     })
     .strict(),
 };
+
+// ---------- 1차 추가 (docs/a2ui.md 4장, 2026-12-15) ----------
+// 커스텀이라 값 이름은 우리 이름(docs/component_token.md) 그대로 씁니다.
+
+/** 상태·유형 표시 → Badge */
+export const BadgeApi = {
+  name: "Badge",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("배지 글자"),
+      tone: z
+        .enum(["ai", "neutral", "brand", "danger", "warning", "success"])
+        .describe("의미 색. 기본 neutral")
+        .optional(),
+      shape: z.enum(["round", "square"]).describe("외형. 기본 round").optional(),
+    })
+    .strict(),
+};
+
+/** 조건 라벨 + 값 → ConditionChip */
+export const ConditionChipApi = {
+  name: "ConditionChip",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe('조건 이름 (예: "상품")'),
+      value: CommonSchemas.DynamicString.describe('조건 값 (예: "종신보험")'),
+      status: z
+        .enum(["default", "attention"])
+        .describe("attention: 확인이 필요한 조건. 기본 default")
+        .optional(),
+    })
+    .strict(),
+};
+
+/** 키-값 정보 한 줄 → InfoRow */
+export const InfoRowApi = {
+  name: "InfoRow",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("키"),
+      value: CommonSchemas.DynamicString.describe("값"),
+    })
+    .strict(),
+};
+
+/** AI 제안 카드의 머리 → SuggestionHeader */
+export const SuggestionHeaderApi = {
+  name: "SuggestionHeader",
+  schema: z
+    .object({
+      title: CommonSchemas.DynamicString.describe("질문"),
+      badgeLabel: CommonSchemas.DynamicString.describe('배지 글자. 기본 "AI 제안"').optional(),
+    })
+    .strict(),
+};
+
+/** 조회 결과 0건 → EmptyState */
+export const EmptyStateApi = {
+  name: "EmptyState",
+  schema: z
+    .object({
+      title: CommonSchemas.DynamicString.describe("안내 문구"),
+      description: CommonSchemas.DynamicString.describe("보조 문구 (다음에 할 일)").optional(),
+      icon: z
+        .string()
+        .describe("a2ui 아이콘 이름 (Icon과 같은 이름). 대응 아이콘이 없거나 생략하면 search")
+        .optional(),
+      child: CommonSchemas.ComponentId.describe("문구 아래 버튼 영역").optional(),
+    })
+    .strict(),
+};
+
+/** 설정 하나 켜고 끔 → Switch */
+export const SwitchApi = {
+  name: "Switch",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("스위치 이름"),
+      value: CommonSchemas.DynamicBoolean.describe("켜짐 여부 (데이터 경로에 묶음)"),
+    })
+    .strict(),
+};
+
+/** 드롭다운으로 하나 고름 → Select (SelectSimple) */
+export const SelectApi = {
+  name: "Select",
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString.describe("선택 상자 이름"),
+      options: z
+        .array(
+          z
+            .object({
+              label: CommonSchemas.DynamicString.describe("보이는 글자"),
+              value: z.string().describe("이 항목의 값"),
+            })
+            .strict(),
+        )
+        .describe("고를 항목"),
+      value: CommonSchemas.DynamicString.describe("선택된 값 (데이터 경로에 묶음)"),
+      placeholder: CommonSchemas.DynamicString.describe("고르기 전 글자").optional(),
+    })
+    .strict(),
+};
+
+/** 비교표 → Table (머리글 위쪽 한 줄) */
+export const TableApi = {
+  name: "Table",
+  schema: z
+    .object({
+      caption: CommonSchemas.DynamicString.describe("표 이름 (화면에는 숨김, 화면낭독기용)"),
+      columns: z
+        .array(
+          z
+            .object({
+              label: CommonSchemas.DynamicString.describe("머리글 글자"),
+              align: z.enum(["left", "center", "right"]).describe("열 정렬").optional(),
+            })
+            .strict(),
+        )
+        .describe("열 머리글"),
+      rows: z
+        .array(z.array(CommonSchemas.DynamicString).describe("한 행의 칸 글자 (columns 순서)"))
+        .describe("행 목록"),
+    })
+    .strict(),
+};

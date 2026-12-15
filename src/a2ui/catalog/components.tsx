@@ -22,14 +22,17 @@ import { format, isValid, parseISO } from "date-fns";
 
 import {
   EvidenceCard,
+  InfoRow,
   InteractiveCard,
   PriorityCard,
   PromptCard,
   SuggestedAction,
+  SuggestionHeader,
   WorkCard,
 } from "@/components/patterns";
 import {
   AiMessage,
+  Badge,
   Button,
   Card,
   CardContent,
@@ -37,8 +40,10 @@ import {
   CheckboxGroup,
   Chip,
   Column,
+  ConditionChip,
   DatePicker,
   Divider,
+  EmptyState,
   Icon,
   Image,
   List,
@@ -49,7 +54,16 @@ import {
   Radio,
   RadioGroup,
   Row,
+  SelectSimple,
   Slider,
+  Switch,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tabs,
   TabsContent,
   TabsList,
@@ -60,11 +74,19 @@ import {
 import type { IconName } from "@/components/ui/Icon/Icon.types";
 
 import {
+  BadgeApi,
+  ConditionChipApi,
+  EmptyStateApi,
   EvidenceCardApi,
+  InfoRowApi,
   InteractiveCardApi,
   PriorityCardApi,
   PromptCardApi,
+  SelectApi,
   SuggestedActionApi,
+  SuggestionHeaderApi,
+  SwitchApi,
+  TableApi,
   WorkCardApi,
 } from "./customApis";
 
@@ -509,3 +531,121 @@ export const A2uiEvidenceCard = createComponentImplementation(EvidenceCardApi, (
     {props.detail ? <p>{String(props.detail)}</p> : undefined}
   </EvidenceCard>
 ));
+
+// ---------- 1차 추가 (docs/a2ui.md 4장, 2026-12-15) ----------
+
+export const A2uiBadge = createComponentImplementation(BadgeApi, ({ props }) => (
+  <Badge tone={props.tone ?? "neutral"} shape={props.shape ?? "round"}>
+    {String(props.label ?? "")}
+  </Badge>
+));
+
+export const A2uiConditionChip = createComponentImplementation(ConditionChipApi, ({ props }) => (
+  <ConditionChip
+    label={String(props.label ?? "")}
+    value={String(props.value ?? "")}
+    status={props.status ?? "default"}
+  />
+));
+
+export const A2uiInfoRow = createComponentImplementation(InfoRowApi, ({ props }) => (
+  <InfoRow label={String(props.label ?? "")} value={String(props.value ?? "")} />
+));
+
+export const A2uiSuggestionHeader = createComponentImplementation(
+  SuggestionHeaderApi,
+  ({ props }) => (
+    <SuggestionHeader
+      title={String(props.title ?? "")}
+      badgeLabel={props.badgeLabel ? String(props.badgeLabel) : undefined}
+    />
+  ),
+);
+
+/** EmptyState: 아이콘 이름은 Icon과 같은 대응표(ICON_NAME)로 바꾸고, 없으면 기본 search */
+export const A2uiEmptyState = createComponentImplementation(EmptyStateApi, ({ props, buildChild }) => (
+  <EmptyState
+    title={String(props.title ?? "")}
+    description={props.description ? String(props.description) : undefined}
+    icon={(props.icon ? ICON_NAME[props.icon] : undefined) ?? "search"}
+  >
+    {props.child ? buildChild(props.child) : undefined}
+  </EmptyState>
+));
+
+/** Switch: label Prop이 없어 <label>로 연결 */
+export const A2uiSwitch = createComponentImplementation(SwitchApi, ({ props }) => (
+  <SwitchField
+    label={String(props.label ?? "")}
+    checked={props.value === true}
+    onCheckedChange={(checked) => props.setValue?.(checked)}
+  />
+));
+
+function SwitchField({
+  label,
+  checked,
+  onCheckedChange,
+}: {
+  label: string;
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <label htmlFor={id} className="text-sm text-text-secondary">
+        {label}
+      </label>
+      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
+    </div>
+  );
+}
+
+export const A2uiSelect = createComponentImplementation(SelectApi, ({ props }) => {
+  const value = props.value ? String(props.value) : undefined;
+  const options = (props.options ?? []).map((option) => ({
+    label: String(option.label ?? ""),
+    value: String(option.value ?? ""),
+  }));
+  return (
+    <SelectSimple
+      label={String(props.label ?? "")}
+      options={options}
+      value={value}
+      placeholder={props.placeholder ? String(props.placeholder) : undefined}
+      onValueChange={(next) => props.setValue?.(next)}
+    />
+  );
+});
+
+/** Table: 머리글은 위쪽 한 줄(orientation vertical), 칸 정렬은 열(columns)의 align을 따름 */
+export const A2uiTable = createComponentImplementation(TableApi, ({ props }) => {
+  const columns = props.columns ?? [];
+  const rows = props.rows ?? [];
+  return (
+    <Table orientation="vertical">
+      <TableCaption>{String(props.caption ?? "")}</TableCaption>
+      <TableHeader>
+        <TableRow>
+          {columns.map((column, index) => (
+            <TableHead key={index} scope="col" align={column.align}>
+              {String(column.label ?? "")}
+            </TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row, rowIndex) => (
+          <TableRow key={rowIndex}>
+            {(row ?? []).map((cell, cellIndex) => (
+              <TableCell key={cellIndex} align={columns[cellIndex]?.align}>
+                {String(cell ?? "")}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+});
