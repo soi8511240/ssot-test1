@@ -245,3 +245,29 @@ status: 임시 # 임시 | 초안 | 확정 | 동결
 - **렌더러·앱 동작:** Loading·Skeleton은 응답이 도착하기 전 자리(A2uiView가 씀), Toast·AlertDialog는 action 결과를 앱이 알리는 것이라 에이전트가 화면 요소로 보내지 않습니다. Portal·ScrollArea는 배치 도구입니다.
 - **숨김·조작형:** 올려야 보이거나(Tooltip·Popover) 페이지·트리·순서·슬라이드를 조작하는 UI는 대화 응답에 맞지 않습니다. 응답 안 반복은 List로 그립니다.
 - 다른 컴포넌트 안에서만 쓰는 것(EvidenceCard 안 Accordion, PriorityCard 안 CountBadge·LinkButton, SuggestionHeader 안 BrandMark)은 단독 등록 여부를 따로 판단했습니다.
+
+## 7. Claude 에이전트 플레이그라운드 (2026-12-15)
+
+> `/publish/a2ui/playground-claude` (pub.ia A2UI-002). 목업 대신 **Claude Code가 에이전트 역할**을 해 프롬프트마다 A2UI JSON을 만듭니다. 실제 API 연동이 아니라 파일을 사이에 둔 주고받기라 퍼블리싱 범위 안입니다.
+
+| 단계 | 하는 쪽 | 파일·경로 |
+| --- | --- | --- |
+| 1. 프롬프트 보냄 | Claude Code 채팅(Claude가 inbox 파일을 만듦) 또는 페이지 → dev 서버 브리지 | `POST /__a2ui-agent/prompts` → `src/a2ui/agent/inbox/{id}.json` (`{ id, prompt, createdAt }`) |
+| 2. 응답 만듦 | Claude Code `/a2ui-agent` 스킬 (`.claude/skills/a2ui-agent/SKILL.md`) | `src/a2ui/agent/outbox/{id}.json` (`{ id, prompt, reply, generatedBy, analysis, backendData, messages }`) |
+| 3. 검사 | 스킬 | `npx vite-node src/a2ui/agent/validate.ts {id}` (MessageProcessor + 카탈로그 Zod 스키마) |
+| 4. 그림 | 페이지 | `GET /__a2ui-agent/history`를 1.5초마다 확인해 새 프롬프트·답을 그림. 오른쪽 탭: ① 프롬프트 분석 ② 백엔드 데이터 ③ A2UI 화면 JSON |
+
+- 브리지는 `vite.config.ts`의 dev 전용 플러그인(`a2uiAgentBridge`, `apply: "serve"`)입니다. 빌드 결과물(GitHub Pages)에는 없어서 배포 화면에서는 "dev 서버에서만 동작" 안내가 나옵니다.
+- id 형식 `YYYYMMDD-HHmmss-SSS`, surfaceId는 `s_{id의 -를 _로}`. inbox·outbox JSON은 git에 남겨 샘플로 다시 씁니다. dev 서버는 이 두 폴더를 감시하지 않습니다(`server.watch.ignored`).
+- 응답을 만드는 규칙(쓸 수 있는 컴포넌트, 바인딩, id, action 모양)은 스킬 파일이 이 문서 2~5장을 가리키는 방식으로 둡니다. 카탈로그가 바뀌면 이 문서만 고치면 됩니다.
+- 계속 받아 주려면 Claude Code에서 `/loop /a2ui-agent`로 돌립니다.
+
+**응답의 세 부분** (2026-12-15)
+
+| 키 | 내용 |
+| --- | --- |
+| `analysis` | 프롬프트 분석: `intent`(필수) · `target` · `conditions[{label, value}]` · `approach`(화면 구성 이유) |
+| `backendData` | 백엔드가 줄 법한 데이터: `endpoint`(필수) · `request` · `response`(필수) |
+| `messages` | A2UI 화면. `updateDataModel.value`에 `backendData.response`를 그대로 넣고 `@path`로 묶음 |
+
+- 가능성을 가늠하는 샘플이며, 실제 연동 구조(백엔드 API·에이전트 위치)를 정한 것이 아닙니다.

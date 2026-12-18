@@ -32,6 +32,12 @@ export const publishingList = [
     date: "2026-12-11",
   },
   {
+    name: "a2ui 플레이그라운드 (Claude 에이전트)",
+    path: "/publish/a2ui/playground-claude",
+    status: "검수",
+    date: "2026-12-15",
+  },
+  {
     name: "패널 레이아웃 + a2ui 샘플",
     path: "/publish/panel-layout",
     status: "검수",

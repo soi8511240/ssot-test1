@@ -2,7 +2,7 @@
 
 > 퍼블리싱 페이지별 **작업 상태의 원본**입니다. 페이지마다 한 행을 두고, 상태가 바뀌면 같은 작업에서 이 표를 고칩니다.
 > 퍼블리싱 목록 화면 데이터(`src/publish/guide/publishing.ts`)의 이름·경로·상태·날짜는 이 표와 맞춥니다. 목록 화면 명세는 `docs/ia-spec-react.md`를 따릅니다.
-> 마지막 수정: 2026-12-14
+> 마지막 수정: 2026-12-15
 
 ---
 
@@ -39,4 +39,5 @@
 | EX-002 | 로그인 | `/publish/login/login` | 완료 | 2026-03-12 | 템플릿 예시 |
 | EX-003 | 대시보드 | `/publish/dashboard/dashboard` | 작업중 | — | 템플릿 예시 |
 | A2UI-001 | a2ui 플레이그라운드 | `/publish/a2ui/playground` | 검수 | — | 챗봇 화면 + 에이전트가 보낸 A2UI JSON·쓰인 컴포넌트·action 보기. 목업 응답 6개로 카탈로그 22개를 모두 씀. 빌드·린트 통과, 사용자 확인 전 |
+| A2UI-002 | a2ui 플레이그라운드 (Claude 에이전트) | `/publish/a2ui/playground-claude` | 검수 | — | A2UI-001을 복사. 목업 대신 페이지 프롬프트를 dev 서버 브리지로 inbox 파일에 두고, Claude Code `/a2ui-agent` 스킬이 outbox에 쓴 A2UI JSON을 받아 그림(`docs/a2ui.md` 7장). dev 서버에서만 동작. 빌드·린트 통과, 사용자 확인 전 |
 | EX-004 | 패널 레이아웃 + a2ui 샘플 | `/publish/panel-layout` | 검수 | — | 왼쪽 세션 목록·가운데 챗봇(a2ui 브리핑 예제)·오른쪽 상세 패널 폭 전환 확인용. 챗봇 action을 오른쪽 패널로 보냄. Right 800 고정, A < 1160에서 Chat 숨김·Right가 남은 폭 전체 |

@@ -1,0 +1,122 @@
+{
+  "catalogId": "https://example.com/a2ui/catalogs/ssot-test1/button-sample/v1",
+  "protocolVersion": "1.0",
+  "instructions": "## 버튼 고르는 순서\n1. 사용자가 누를 수 있는 동작이면 Button을 쓴다. 문장 안에서 다른 곳으로 이동하는 글자 링크는 Button으로 만들지 않는다.\n2. variant(동작의 무게)를 고른다.\n   - 영역에서 가장 중요한 동작 하나, 사용자가 이 영역에서 끝내야 하는 동작(조회, 저장, 다음, 전송) → solid\n   - 눈에 띄어야 하지만 주요 동작은 아닌 보조 동작 → soft\n   - solid 옆의 보조 동작, 같은 무게로 여러 개 나열되는 동작, 취소·초기화 → outline\n   - 아이콘만 있는 가벼운 동작(닫기, 추가, 더보기), 배경 없이 보여야 하는 글자 버튼 → ghost\n3. size(놓이는 위치)를 고른다.\n   - 화면 하단·단독 영역의 최종 동작(다음, 저장), 폼 입력과 같은 줄의 버튼 → lg (높이 44)\n   - 카드·모달·패널 안의 동작 → md (높이 36)\n   - 표 셀 안, 툴바, 좁은 필터 영역, 아이콘 버튼의 기본 → sm (높이 32)\n   - 탭 닫기처럼 다른 요소 안에 붙는 아주 작은 아이콘만 있는 버튼 → xs (높이 20)\n4. shape(외형)를 고른다.\n   - 특별한 이유가 없으면 round (알약형)\n   - 여러 개가 줄·열로 붙어 있어 알약형이 어색할 때(표·목록 안처럼 촘촘한 곳) → square (둥근 사각)\n\n## 기준이 둘 이상 맞을 때\n- variant는 solid > soft > outline > ghost 순으로 앞쪽을 고른다.\n- size는 같은 줄 맞춤 > 위치 기준 > 기본값 순으로 고른다.\n- 같은 줄에 놓이는 입력·선택·버튼은 같은 size를 쓴다. 이 규칙이 다른 size 기준보다 우선한다.\n\n## 어느 기준에도 맞지 않을 때의 기본값\n- 글자 버튼: variant outline, size md, shape round\n- 아이콘만 있는 버튼: variant ghost, size sm, shape round\n- variant, size, shape는 항상 적는다. 생략하면 의도와 다른 모양(solid, lg, square)으로 그려진다.\n\n## 짝 규칙\n- 확인 / 취소: 왼쪽 outline(취소), 오른쪽 solid(확인)\n- 검색 조건 [초기화] [조회]: 왼쪽 outline(초기화), 오른쪽 solid(조회), 같은 size\n- 이전 / 다음: 왼쪽 outline(이전), 오른쪽 solid(다음)\n- 짝을 이루는 버튼은 같은 size를 쓴다.\n- 한 영역의 주요 동작(solid)은 오른쪽 끝에 둔다.\n\n## 자주 쓰는 예\n- 헤더의 '다시 브리핑'·'업무로 전환': variant outline, size md, shape round, icon refresh(또는 알맞은 아이콘)\n- 사이드바 열기·패널 닫기: iconOnly, variant ghost, size sm 또는 md, shape round\n- 메시지 전송: iconOnly, variant solid, size md, shape round\n- 탭 닫기: iconOnly, variant ghost, size xs, shape round, icon cross-circle\n\n## 하면 안 되는 것\n- 한 영역에 solid 버튼을 두 개 이상 두지 않는다. 하나만 solid, 나머지는 outline으로 한다.\n- soft 버튼을 solid 버튼보다 앞(왼쪽)에 두지 않는다.\n- 글자 버튼에 size xs를 쓰지 않는다. xs는 아이콘만 있는 버튼(iconOnly) 전용이다.\n- size lg를 표 안에 쓰지 않는다.\n- size sm을 화면의 최종 동작에 쓰지 않는다.\n- 아이콘만 있는 버튼은 ariaLabel을 반드시 넣는다. 무엇을 하는지 적는다(예: '상담 브리핑 탭 닫기').\n- 사용할 수 없는 동작은 disabled를 true로 둔다. 버튼을 흐리게 보이게 하려고 다른 값을 바꾸지 않는다.",
+  "components": {
+    "Button": {
+      "type": "object",
+      "description": "사용자가 눌러서 동작을 실행하는 버튼. 글자 버튼과 아이콘만 있는 버튼(iconOnly)을 모두 이 컴포넌트로 그린다. 문장 안 글자 링크로 이동하는 동작에는 쓰지 않는다.",
+      "properties": {
+        "component": {
+          "const": "Button"
+        },
+        "child": {
+          "type": "string",
+          "description": "버튼 글자로 보여 줄 Text 컴포넌트의 id. 글자 버튼이면 필수. iconOnly가 true면 넣지 않는다."
+        },
+        "variant": {
+          "type": "string",
+          "enum": ["solid", "outline", "soft", "ghost"],
+          "description": "동작의 무게(시각 스타일). solid: 브랜드 색으로 채운 버튼. 영역에서 가장 중요한 동작 하나, 사용자가 이 영역에서 끝내야 하는 동작(조회, 저장, 다음, 전송). 한 영역에 1개만. outline: 테두리 버튼. solid 옆의 보조 동작, 같은 무게로 여러 개 나열되는 동작, 취소·초기화. soft: 연한 브랜드 색으로 채운 버튼. 눈에 띄어야 하지만 주요 동작은 아닌 보조 동작. solid보다 앞(왼쪽)에 두지 않음. ghost: 배경·테두리 없는 버튼. 아이콘만 있는 가벼운 동작(닫기, 추가, 더보기), 배경 없이 보여야 하는 글자 버튼. 우선순위: solid > soft > outline > ghost."
+        },
+        "size": {
+          "type": "string",
+          "enum": ["lg", "md", "sm", "xs"],
+          "description": "크기. 놓이는 위치로 고른다. lg(높이 44): 화면 하단·단독 영역의 최종 동작(다음, 저장), 폼 입력과 같은 줄의 버튼. 표 안에는 쓰지 않음. md(높이 36): 카드·모달·패널 안의 동작. sm(높이 32): 표 셀 안, 툴바, 좁은 필터 영역, 아이콘 버튼의 기본. 화면의 최종 동작에는 쓰지 않음. xs(높이 20): 탭 닫기처럼 다른 요소 안에 붙는 아주 작은 아이콘 버튼. iconOnly 전용, 글자 버튼에 쓰지 않음. 같은 줄의 입력·선택·버튼은 같은 size를 쓴다."
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["round", "square"],
+          "description": "외형. round: 알약형(끝까지 둥긂). 특별한 이유가 없으면 항상 round. square: 둥근 사각(lg 모서리 12, md 8, sm 6). 여러 개가 줄·열로 붙어 있어 알약형이 어색할 때(표·목록 안처럼 촘촘한 곳)."
+        },
+        "icon": {
+          "type": "string",
+          "description": "글자 앞에 붙는 아이콘 이름(예: refresh, close, search, add, cross-circle). iconOnly가 true면 필수. 아이콘은 버튼 글자 색을 따른다."
+        },
+        "iconOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "아이콘만 있는 정사각형 버튼이면 true. true면 icon과 ariaLabel이 필수이고 child는 넣지 않는다."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "화면 낭독기가 읽는 버튼 이름. iconOnly가 true면 필수. 무엇을 하는지 적는다(예: '상담 브리핑 탭 닫기')."
+        },
+        "disabled": {
+          "description": "사용할 수 없는 상태면 true(투명도 40%로 그려짐). 고정값(true/false) 또는 데이터 경로 바인딩({\"@path\": \"/...\"}).",
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "properties": {
+                "@path": { "type": "string", "description": "참·거짓 값이 들어 있는 데이터 모델 경로" }
+              },
+              "required": ["@path"]
+            }
+          ]
+        },
+        "action": {
+          "type": "object",
+          "description": "버튼을 눌렀을 때 실행할 동작. 에이전트에 이벤트를 보내려면 event, 화면 안 함수만 실행하려면 functionCall을 쓴다. 둘 중 하나만 넣는다.",
+          "oneOf": [
+            {
+              "properties": {
+                "event": {
+                  "type": "object",
+                  "description": "에이전트에 보내는 이벤트",
+                  "properties": {
+                    "name": { "type": "string", "description": "이벤트 이름(예: subscribe, search, confirm)" },
+                    "userMessage": { "type": "string", "description": "대화에 사용자 발화로 남길 문장(선택)" },
+                    "context": {
+                      "type": "object",
+                      "description": "이벤트와 함께 보낼 값. 고정값 또는 {\"@path\": \"/...\"} 바인딩",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": ["name"]
+                }
+              },
+              "required": ["event"]
+            },
+            {
+              "properties": {
+                "functionCall": {
+                  "type": "object",
+                  "description": "화면 안에서 실행할 함수 호출(에이전트 왕복 없음)",
+                  "properties": {
+                    "@call": { "type": "string", "description": "함수 이름(예: openUrl)" },
+                    "args": { "type": "object", "description": "함수 인자", "additionalProperties": true }
+                  },
+                  "required": ["@call"]
+                }
+              },
+              "required": ["functionCall"]
+            }
+          ]
+        },
+        "weight": {
+          "type": "number",
+          "description": "Row·Column 안에서 차지하는 비율(선택)."
+        }
+      },
+      "required": ["component", "variant", "size", "shape", "action"],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "iconOnly": { "const": true } },
+            "required": ["iconOnly"]
+          },
+          "then": {
+            "required": ["icon", "ariaLabel"],
+            "not": { "required": ["child"] }
+          },
+          "else": {
+            "required": ["child"],
+            "properties": { "size": { "not": { "const": "xs" } } }
+          }
+        }
+      ]
+    }
+  },
+  "functions": {}
+}

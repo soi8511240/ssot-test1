@@ -1,0 +1,37 @@
+{
+  "id": "20261215-152108-935",
+  "prompt": "대답언제줘",
+  "reply": "늦어서 죄송해요. 지금은 프롬프트를 보내면 Claude Code가 처리해야 답이 와요.",
+  "generatedBy": "claude-code /a2ui-agent",
+  "analysis": {
+    "intent": "답이 늦는 이유와 언제 오는지 알고 싶음",
+    "target": "playground-claude 응답 흐름",
+    "conditions": [],
+    "approach": "화면 요청이 아니라 질문이라, 처리 상태를 안내하는 빈 상태 화면으로 답했어요."
+  },
+  "backendData": {
+    "endpoint": "GET /api/agent/status",
+    "request": {},
+    "response": { "mode": "manual", "message": "Claude Code가 inbox를 처리할 때 답이 와요." }
+  },
+  "messages": [
+    { "version": "1.0", "createSurface": { "surfaceId": "s_20261215_152108_935", "catalogId": "https://example.com/a2ui/ssot-demo-catalog/v1.json" } },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "s_20261215_152108_935",
+        "components": [
+          { "id": "root", "component": "EmptyState", "title": "답을 준비하고 있어요", "description": { "@path": "/message" }, "icon": "info" }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "s_20261215_152108_935",
+        "path": "/",
+        "value": { "mode": "manual", "message": "Claude Code가 inbox를 처리할 때 답이 와요." }
+      }
+    }
+  ]
+}

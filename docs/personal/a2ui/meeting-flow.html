@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2UI 전체 흐름</title>
+<meta name="claude:search" content="A2UI 에이전트 화면 구성의 전체 흐름도와 구성 요소 표를 한 페이지에 정리한 설명 자료입니다. 카탈로그가 서버 측 에이전트와 프론트 렌더러 양쪽에 어떻게 들어가는지, 컴포넌트 SOT와 업무 흐름 SOT가 어디에 들어가는지, 사용자 입력과 action이 어떻게 오가는지 공식 근거와 함께 보여 줍니다. 파란 제목 띠, 흐름도, 표, 단계 예시로 구성된 엔지니어링 데이터시트 형식입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#111,#e8ebf5);--mute:light-dark(#555c6e,#9aa3bd);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d5dbec,#262f52);--co:light-dark(#1240e0,#7d9bff);--mat:light-dark(#eef2ff,#16204a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:#1240e0;color:#fff}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+header p{margin:0 0 8px;max-width:72ch;font-size:17px}
+header small{display:block;margin-top:12px;opacity:.85;font-size:13px}
+h2{font:700 24px/1.2 "Noto Sans KR",sans-serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:75ch}
+figure{margin:0;background:var(--zone);border-radius:8px;padding:16px;overflow-x:auto}
+svg{display:block;width:100%;min-width:680px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.flow{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.flow li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;background:var(--bg);border-radius:6px}
+.flow b{color:var(--co)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600}
+tr.m td:first-child{color:var(--co)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--zone);white-space:nowrap}
+.tag.todo{background:light-dark(#fff1e6,#3a2312);color:light-dark(#a3470a,#ffb27a)}
+.tag.spec{background:light-dark(#e3e9ff,#1a2656);color:light-dark(#1240e0,#9db3ff)}
+.tag.doc{background:light-dark(#eef0f4,#1c2133);color:light-dark(#3d4558,#c3c9da)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.steps li{background:var(--zone);border-radius:8px;padding:14px 16px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{display:block;font-size:14px;color:var(--mute)}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px;padding-left:20px;margin:0}
+.q li{padding-block:4px}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+.src a{color:var(--co)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.flow li{grid-template-columns:2em minmax(0,1fr)}.flow li .tag{grid-column:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<h1>A2UI 전체 흐름</h1>
+<p>화면을 정하는 건 <b>서버 측 에이전트</b>(LLM + A2UI SDK), 그리는 건 <b>프론트의 렌더러</b>입니다. 둘은 <b>같은 카탈로그</b>를 기준으로 맞춥니다.</p>
+<p>에이전트는 카탈로그로 <b>무엇을 그릴 수 있는지</b>, 업무 흐름 SOT로 <b>무엇을 해야 하는지</b>를 압니다.</p>
+<small>2026-12-17 · 작업 중 문서 · 근거 표시: <b>공식 스펙</b> = v1.0 스펙 규칙, <b>공식 문서</b> = a2ui.org 설명·가이드</small>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>전체 흐름</h2>
+<p class="lead">위쪽은 미리 만들어 두는 것, 아래쪽은 쓸 때마다 도는 흐름입니다. 카탈로그는 에이전트와 렌더러 양쪽에 들어가는 약속입니다.</p>
+<figure>
+<svg viewBox="0 0 1040 430" role="img" aria-label="컴포넌트 SOT가 catalog.json이 되어 서버 측 에이전트와 프론트 렌더러 양쪽에 들어가고, 업무 흐름 SOT가 에이전트의 판단 기준이 되며, 실행 중에는 렌더러가 지원 카탈로그를 알리고, 채팅 입력이 서버로 가고, 에이전트가 화면 메시지를 보내고, 렌더러가 action을 돌려보내는 흐름">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g font-family="Noto Sans KR, sans-serif" font-size="13" text-anchor="middle">
+<text x="10" y="14" text-anchor="start" font-size="12" fill="var(--mute)">준비 (미리 만들어 둠)</text>
+<rect x="520" y="22" width="200" height="54" rx="6" fill="var(--mat)" stroke="var(--co)" stroke-width="2"/>
+<text x="620" y="45" font-weight="700" fill="var(--co)">컴포넌트 SOT</text><text x="620" y="65" fill="var(--mute)">용도·속성·선택 기준</text>
+<rect x="800" y="22" width="180" height="54" rx="6" fill="var(--mat)" stroke="var(--co)" stroke-width="2"/>
+<text x="890" y="45" font-weight="700" fill="var(--co)">업무 흐름 SOT</text><text x="890" y="65" fill="var(--mute)">목표·절차</text>
+<rect x="300" y="120" width="170" height="64" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="385" y="147" font-weight="700" fill="currentColor">공통 컴포넌트 코드</text><text x="385" y="168" fill="var(--mute)">실제 화면 부품</text>
+<rect x="520" y="120" width="200" height="64" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="620" y="147" font-weight="700" fill="currentColor">catalog.json</text><text x="620" y="168" fill="var(--mute)">에이전트·렌더러 공통 약속</text>
+<rect x="800" y="128" width="180" height="50" rx="6" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity=".7"/>
+<text x="890" y="150" fill="var(--mute)">few-shot 예시</text><text x="890" y="168" font-size="12" fill="var(--mute)">보조</text>
+<g stroke="currentColor" fill="none" marker-end="url(#ar)">
+<line x1="620" y1="76" x2="620" y2="118"/>
+<line x1="400" y1="184" x2="440" y2="268"/>
+<line x1="580" y1="184" x2="485" y2="268"/>
+<line x1="660" y1="184" x2="780" y2="268"/>
+<polyline points="980,49 1008,49 1008,300 982,300"/>
+</g>
+<line x1="890" y1="178" x2="872" y2="266" stroke="currentColor" stroke-dasharray="4 3" opacity=".7" marker-end="url(#ar)"/>
+<text x="632" y="102" text-anchor="start" font-size="12" fill="var(--mute)">description · instructions</text>
+<text x="396" y="232" text-anchor="end" font-size="12" fill="var(--mute)">등록</text>
+<text x="548" y="206" text-anchor="end" font-size="12" fill="var(--mute)">같은 catalogId로</text>
+<text x="712" y="214" text-anchor="start" font-size="12" fill="var(--mute)">프롬프트 생성·검증</text>
+<text x="1000" y="226" text-anchor="end" font-size="12" fill="var(--mute)">판단 기준</text>
+<text x="10" y="228" text-anchor="start" font-size="12" fill="var(--mute)">실행 (쓸 때마다)</text>
+<rect x="140" y="240" width="420" height="125" rx="8" fill="none" stroke="currentColor" stroke-dasharray="5 4" opacity=".6"/>
+<text x="152" y="258" text-anchor="start" font-size="12" fill="var(--mute)">프론트 (웹페이지)</text>
+<rect x="640" y="240" width="380" height="125" rx="8" fill="none" stroke="currentColor" stroke-dasharray="5 4" opacity=".6"/>
+<text x="652" y="258" text-anchor="start" font-size="12" fill="var(--mute)">서버</text>
+<rect x="20" y="270" width="90" height="70" rx="6" fill="var(--bg)" stroke="currentColor"/>
+<text x="65" y="310" font-weight="700" fill="currentColor">사용자</text>
+<rect x="160" y="270" width="180" height="70" rx="6" fill="var(--bg)" stroke="currentColor"/>
+<text x="250" y="298" font-weight="700" fill="currentColor">앱</text><text x="250" y="320" fill="var(--mute)">틀·입력창·통신</text>
+<rect x="370" y="270" width="170" height="70" rx="6" fill="var(--bg)" stroke="currentColor"/>
+<text x="455" y="298" font-weight="700" fill="currentColor">렌더러</text><text x="455" y="320" fill="var(--mute)">④ 받은 대로 그림</text>
+<rect x="680" y="270" width="300" height="70" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="830" y="298" font-weight="700" fill="currentColor">서버 측 에이전트</text><text x="830" y="320" fill="var(--mute)">LLM + A2UI SDK · 다음 단계 결정</text>
+<g stroke="currentColor" fill="none" marker-end="url(#ar)">
+<line x1="110" y1="305" x2="158" y2="305"/>
+<line x1="540" y1="282" x2="678" y2="282"/>
+<line x1="680" y1="305" x2="542" y2="305"/>
+<line x1="540" y1="328" x2="678" y2="328"/>
+<polyline points="250,340 250,400 760,400 760,342" stroke-dasharray="5 4"/>
+</g>
+<text x="610" y="278" font-size="12" fill="currentColor">①</text>
+<text x="610" y="301" font-size="12" fill="currentColor">③</text>
+<text x="610" y="324" font-size="12" fill="currentColor">⑤</text>
+<text x="505" y="392" font-size="12" fill="currentColor">② 채팅 입력 (A2UI 밖 통신)</text>
+</g>
+</svg>
+<figcaption>파란 테두리는 SOT 문서입니다. 점선 상자(few-shot)는 없어도 동작하는 보조 자료이고, 점선 화살표(②)는 A2UI가 정하지 않는 통신입니다.</figcaption>
+<ol class="flow">
+<li><b>①</b><span>렌더러가 지원하는 카탈로그 목록(<code>supportedCatalogIds</code>)을 에이전트에 알림</span><span class="tag spec">공식 문서</span></li>
+<li><b>②</b><span>사용자가 채팅을 입력하면 앱이 서버로 보냄. 통로(A2A·AG-UI·WebSocket 등)는 A2UI가 정하지 않음</span><span class="tag">스펙 밖</span></li>
+<li><b>③</b><span>에이전트가 카탈로그를 골라 <code>createSurface</code>와 화면 메시지를 보냄. LLM은 기본적으로 축약 형식(Express)으로 쓰고 SDK가 JSON으로 바꿔 카탈로그로 검증</span><span class="tag spec">공식 문서</span></li>
+<li><b>④</b><span>렌더러가 카탈로그에 등록된 공통 컴포넌트로 그림</span><span class="tag spec">공식 스펙</span></li>
+<li><b>⑤</b><span>사용자가 누르면 렌더러가 <code>action</code> 메시지를 만들어 에이전트에 보냄. 에이전트가 업무 흐름 SOT를 기준으로 다음 단계를 판단해 ③으로 반복</span><span class="tag spec">공식 스펙</span></li>
+</ol>
+</figure>
+</div></section>
+
+<section class="band" style="background:var(--zone)"><div class="in">
+<h2>구성 요소: 어디에, 어떻게</h2>
+<p class="lead">"어떻게 들어가나"는 공식 SDK 기준입니다. 사내 런타임이 공식 SDK를 쓰지 않으면 달라질 수 있습니다.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>항목</th><th>어디에</th><th>어떻게 들어가나</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>공통 컴포넌트 코드</td><td>프론트</td><td>렌더러가 같은 <code>catalogId</code>로 등록해 화면을 그림</td><td><span class="tag doc">공식 문서</span></td></tr>
+<tr class="m"><td>컴포넌트 SOT</td><td>GitLab (원본)</td><td>나눠서 <code>catalog.json</code>에 넣음. 컴포넌트마다 다른 내용(용도·속성)은 <code>description</code>, 카탈로그 전체 공통 내용(선택 기준·차이·금지 사항)은 마크다운 필드 <code>instructions</code>. SDK가 둘 다 시스템 프롬프트에 넣음. 경로가 아니라 내용을 넣어야 함</td><td><span class="tag doc">공식 문서</span></td></tr>
+<tr><td>catalog.json</td><td>에이전트·렌더러 양쪽</td><td>에이전트: SDK가 프롬프트·스킬을 만들고 결과를 검증. 렌더러: 같은 <code>catalogId</code>로 컴포넌트를 등록하고 지원 목록을 알림</td><td><span class="tag doc">공식 문서</span></td></tr>
+<tr class="m"><td>업무 흐름 SOT (목표·절차·판단 기준)</td><td>에이전트 쪽</td><td>에이전트가 다음 단계를 판단하는 기준으로 프롬프트·스킬에 들어감 (예: 청약 절차의 단계와 분기)</td><td>스펙 밖</td></tr>
+<tr><td>few-shot 예시 (선택)</td><td>에이전트 쪽</td><td>공식 SDK에 <code>examples</code>로 넘기면 검증 후 프롬프트에 들어감. 없어도 동작함. 넣는다면 컴포넌트별이 아니라 화면 유형별 대표 예시</td><td><span class="tag doc">공식 문서: 선택 사항</span></td></tr>
+<tr><td>A2UI 프로토콜 규칙</td><td>에이전트 쪽</td><td>공식 SDK가 프롬프트에 넣음. 사내 런타임이 SDK를 쓰지 않으면 따로 정리 필요</td><td><span class="tag doc">공식 문서</span></td></tr>
+<tr><td>서버 측 에이전트 (LLM + A2UI SDK)</td><td>서버</td><td>채팅과 <code>action</code>을 받아 판단하고 화면 메시지를 보냄</td><td><span class="tag doc">공식 문서</span></td></tr>
+<tr><td>렌더러</td><td>프론트 (웹페이지 안)</td><td>스펙을 코드로 구현: 메시지 해석, 데이터 바인딩, <code>action</code> 생성·전송, 팝업 닫기</td><td><span class="tag spec">공식 스펙</span></td></tr>
+<tr><td>앱 조작 (패널 열기·화면 이동)</td><td>프론트</td><td>카탈로그 커스텀 함수로 만들면 에이전트가 부를 수 있음(<code>callRendererFunction</code>). 화면 이동 함수의 공식 예시는 없음</td><td><span class="tag spec">공식 스펙</span> (함수 방식)</td></tr>
+<tr><td>채팅 입력 전달</td><td>통신</td><td>A2UI가 정하지 않음 (A2A·AG-UI·WebSocket 등)</td><td>스펙 밖</td></tr>
+<tr><td>이벤트 처리 (청약 등)</td><td>서버</td><td><code>action</code>을 받아 처리하고 다음 화면 메시지를 보냄</td><td><span class="tag doc">공식 문서</span></td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>예: 카드 → 상세 팝업 → 청약 → 다음 단계</h2>
+<p class="lead">렌더러는 업무 흐름을 몰라도 됩니다. 청약 처리와 다음 화면은 서버 측 에이전트가 만들어 보냅니다.</p>
+<ol class="steps">
+<li><b>1. 카드 표시</b><span>에이전트가 카드 + Modal(<code>trigger</code>, <code>content</code>)을 한 번에 보냄</span></li>
+<li><b>2. 상세 팝업</b><span>누르면 렌더러가 혼자 엶. 서버 왕복 없음</span></li>
+<li><b>3. 청약 선택</b><span>렌더러가 <code>action</code>(이름 + 상품 id)을 만들어 서버로 보냄. 팝업 닫는 방법은 스펙에 없어 렌더러가 정함</span></li>
+<li><b>4. 다음 단계</b><span>에이전트가 업무 흐름 SOT 기준으로 판단해 새 화면 메시지를 보냄</span></li>
+</ol>
+<p class="src">출처: <a href="https://a2ui.org/specification/v1.0-a2ui/">A2UI v1.0 스펙</a> · <a href="https://a2ui.org/concepts/overview/">overview</a> · <a href="https://a2ui.org/concepts/catalogs/">catalogs</a> · <a href="https://a2ui.org/guides/defining-a-catalog/">defining a catalog</a> · <a href="https://a2ui.org/guides/agent-integration/">agent integration</a> · <a href="https://a2ui.org/guides/client-integration/">client integration</a> · <a href="https://a2ui.org/concepts/actions-and-functions/">actions and functions</a></p>
+</div></section>
+
+</body>
+</html>

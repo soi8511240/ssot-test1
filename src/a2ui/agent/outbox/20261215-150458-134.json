@@ -1,0 +1,137 @@
+{
+  "id": "20261215-150458-134",
+  "prompt": "김민수 고객 정보 보여줘",
+  "reply": "김민수 고객님 정보를 정리했어요. 갱신이 다가온 계약이 1건 있어요.",
+  "generatedBy": "claude-code /a2ui-agent",
+  "analysis": {
+    "intent": "김민수 고객의 기본 정보와 보유 계약·진행 중인 업무를 한 번에 보고 싶음",
+    "target": "김민수 고객 (기존 고객)",
+    "conditions": [
+      { "label": "고객", "value": "김민수" },
+      { "label": "범위", "value": "기본 정보 · 보유 계약 · 진행 업무 (가정)" }
+    ],
+    "approach": "고객 카드에 아바타와 기본 정보를 InfoRow로 두고, 보유 계약은 표로, 갱신 임박은 배지로 강조했어요. 진행 중인 업무는 WorkCard로 이어서 할 수 있게 하고, 다음 행동 버튼을 붙였어요."
+  },
+  "backendData": {
+    "endpoint": "GET /api/customers/C-1024?include=contracts,tasks",
+    "request": { "customerId": "C-1024", "include": ["contracts", "tasks"] },
+    "response": {
+      "customer": {
+        "id": "C-1024",
+        "name": "김민수",
+        "age": 45,
+        "gender": "M",
+        "grade": "VIP",
+        "phoneMasked": "010-****-3821",
+        "job": "회사원 (사무직)",
+        "lastContactAt": "2026-12-08",
+        "lastContactLabel": "12월 8일 · 전화 상담"
+      },
+      "summary": { "contractCount": 3, "monthlyPremiumTotal": 412000, "monthlyPremiumLabel": "월 412,000원", "renewalSoonCount": 1 },
+      "contracts": [
+        { "product": "종신보험", "status": "유지", "monthlyPremium": "210,000원", "renewalDate": "—" },
+        { "product": "실손보험", "status": "갱신 임박", "monthlyPremium": "48,000원", "renewalDate": "2026-12-28" },
+        { "product": "연금보험", "status": "유지", "monthlyPremium": "154,000원", "renewalDate": "—" }
+      ],
+      "tasks": [
+        { "id": "T-301", "title": "김민수 · 실손보험 갱신 안내", "caption": "D-13 · 안내 문자 미발송" },
+        { "id": "T-302", "title": "김민수 · 자녀 보험 상담", "caption": "12월 20일 방문 예정" }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": { "surfaceId": "s_20261215_150458_134", "catalogId": "https://example.com/a2ui/ssot-demo-catalog/v1.json" }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "s_20261215_150458_134",
+        "components": [
+          { "id": "root", "component": "Column", "children": ["profile_card", "contracts_title", "contracts", "tasks_title", "tasks", "actions"] },
+          { "id": "profile_card", "component": "Card", "child": "profile" },
+          { "id": "profile", "component": "Column", "children": ["profile_head", "divider", "info_phone", "info_job", "info_contact", "info_premium"] },
+          { "id": "profile_head", "component": "Row", "align": "center", "children": ["avatar", "name_col"] },
+          { "id": "avatar", "component": "CustomerAvatar", "gender": "man", "description": "김민수 고객" },
+          { "id": "name_col", "component": "Column", "children": ["name", "badges"] },
+          { "id": "name", "component": "Text", "text": "## 김민수 고객 (45세)" },
+          { "id": "badges", "component": "Row", "children": ["badge_grade", "badge_renewal"] },
+          { "id": "badge_grade", "component": "Badge", "label": { "@path": "/customer/grade" }, "tone": "brand" },
+          { "id": "badge_renewal", "component": "Badge", "label": "갱신 임박 1건", "tone": "warning" },
+          { "id": "divider", "component": "Divider" },
+          { "id": "info_phone", "component": "InfoRow", "label": "연락처", "value": { "@path": "/customer/phoneMasked" } },
+          { "id": "info_job", "component": "InfoRow", "label": "직업", "value": { "@path": "/customer/job" } },
+          { "id": "info_contact", "component": "InfoRow", "label": "최근 접촉", "value": { "@path": "/customer/lastContactLabel" } },
+          { "id": "info_premium", "component": "InfoRow", "label": "보험료 합계", "value": { "@path": "/summary/monthlyPremiumLabel" } },
+          { "id": "contracts_title", "component": "Text", "text": "### 보유 계약 3건" },
+          {
+            "id": "contracts",
+            "component": "Table",
+            "caption": "김민수 고객 보유 계약",
+            "columns": [
+              { "label": "상품" },
+              { "label": "상태", "align": "center" },
+              { "label": "월 보험료", "align": "right" },
+              { "label": "갱신일", "align": "center" }
+            ],
+            "rows": [
+              [{ "@path": "/contracts/0/product" }, { "@path": "/contracts/0/status" }, { "@path": "/contracts/0/monthlyPremium" }, { "@path": "/contracts/0/renewalDate" }],
+              [{ "@path": "/contracts/1/product" }, { "@path": "/contracts/1/status" }, { "@path": "/contracts/1/monthlyPremium" }, { "@path": "/contracts/1/renewalDate" }],
+              [{ "@path": "/contracts/2/product" }, { "@path": "/contracts/2/status" }, { "@path": "/contracts/2/monthlyPremium" }, { "@path": "/contracts/2/renewalDate" }]
+            ]
+          },
+          { "id": "tasks_title", "component": "Text", "text": "### 진행 중인 업무" },
+          { "id": "tasks", "component": "List", "children": ["task1", "task2"] },
+          {
+            "id": "task1",
+            "component": "WorkCard",
+            "title": { "@path": "/tasks/0/title" },
+            "caption": { "@path": "/tasks/0/caption" },
+            "action": { "event": { "name": "openTask", "context": { "taskId": "T-301" } } }
+          },
+          {
+            "id": "task2",
+            "component": "WorkCard",
+            "title": { "@path": "/tasks/1/title" },
+            "caption": { "@path": "/tasks/1/caption" },
+            "action": { "event": { "name": "openTask", "context": { "taskId": "T-302" } } }
+          },
+          { "id": "actions", "component": "Row", "children": ["next_renewal", "next_design"] },
+          { "id": "next_renewal", "component": "SuggestedAction", "label": "갱신 안내 문자 보내기", "action": { "event": { "name": "sendRenewalNotice", "context": { "customerId": "C-1024", "product": "실손보험" } } } },
+          { "id": "next_design", "component": "SuggestedAction", "label": "자녀 보험 설계 시작", "action": { "event": { "name": "startDesign", "context": { "customerId": "C-1024", "type": "child" } } } }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "s_20261215_150458_134",
+        "path": "/",
+        "value": {
+          "customer": {
+            "id": "C-1024",
+            "name": "김민수",
+            "age": 45,
+            "gender": "M",
+            "grade": "VIP",
+            "phoneMasked": "010-****-3821",
+            "job": "회사원 (사무직)",
+            "lastContactAt": "2026-12-08",
+            "lastContactLabel": "12월 8일 · 전화 상담"
+          },
+          "summary": { "contractCount": 3, "monthlyPremiumTotal": 412000, "monthlyPremiumLabel": "월 412,000원", "renewalSoonCount": 1 },
+          "contracts": [
+            { "product": "종신보험", "status": "유지", "monthlyPremium": "210,000원", "renewalDate": "—" },
+            { "product": "실손보험", "status": "갱신 임박", "monthlyPremium": "48,000원", "renewalDate": "2026-12-28" },
+            { "product": "연금보험", "status": "유지", "monthlyPremium": "154,000원", "renewalDate": "—" }
+          ],
+          "tasks": [
+            { "id": "T-301", "title": "김민수 · 실손보험 갱신 안내", "caption": "D-13 · 안내 문자 미발송" },
+            { "id": "T-302", "title": "김민수 · 자녀 보험 상담", "caption": "12월 20일 방문 예정" }
+          ]
+        }
+      }
+    }
+  ]
+}

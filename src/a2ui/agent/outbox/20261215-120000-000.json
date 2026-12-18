@@ -1,0 +1,275 @@
+{
+  "id": "20261215-120000-000",
+  "prompt": "이번 달 신규 계약 현황 보여줘",
+  "reply": "12월 신규 계약 현황을 정리했어요.",
+  "generatedBy": "claude-code /a2ui-agent",
+  "analysis": {
+    "intent": "이번 달 신규 계약 실적을 한눈에 보고 싶음",
+    "target": "로그인한 FC 본인의 신규 계약",
+    "conditions": [
+      {
+        "label": "기간",
+        "value": "2026-12-01 ~ 오늘(12-15)"
+      },
+      {
+        "label": "집계",
+        "value": "건수 · 월 보험료 · 상품별"
+      }
+    ],
+    "approach": "요약 숫자는 InfoRow, 주차별 추이는 막대 차트, 상품별 비교는 표로 나누고, 목표 대비 진행률은 배지로 위에 올렸어요. 다음 행동으로 목표 달성 전략 추천을 붙였어요."
+  },
+  "backendData": {
+    "endpoint": "GET /api/fc/me/contracts/summary?month=2026-12",
+    "request": {
+      "month": "2026-12",
+      "until": "2026-12-15"
+    },
+    "response": {
+      "month": "2026-12",
+      "period": {
+        "from": "2026-12-01",
+        "to": "2026-12-15"
+      },
+      "goalRate": 68,
+      "count": "14건",
+      "premium": "2,250,000원",
+      "topProduct": "종신보험 (7건)",
+      "weekly": [
+        {
+          "week": "1주",
+          "count": 4
+        },
+        {
+          "week": "2주",
+          "count": 6
+        },
+        {
+          "week": "3주",
+          "count": 4
+        }
+      ],
+      "byProduct": [
+        {
+          "product": "종신보험",
+          "count": 7,
+          "monthlyPremium": 1240000
+        },
+        {
+          "product": "건강보험",
+          "count": 5,
+          "monthlyPremium": 410000
+        },
+        {
+          "product": "연금보험",
+          "count": 2,
+          "monthlyPremium": 600000
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "s_20261215_120000_000",
+        "catalogId": "https://example.com/a2ui/ssot-demo-catalog/v1.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "s_20261215_120000_000",
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "title",
+              "badges",
+              "summary_card",
+              "chart",
+              "table",
+              "next"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## 12월 신규 계약 현황"
+          },
+          {
+            "id": "badges",
+            "component": "Row",
+            "children": [
+              "badge_period",
+              "badge_goal"
+            ]
+          },
+          {
+            "id": "badge_period",
+            "component": "Badge",
+            "label": "12/1 ~ 12/15",
+            "tone": "neutral"
+          },
+          {
+            "id": "badge_goal",
+            "component": "Badge",
+            "label": "목표 대비 68%",
+            "tone": "brand"
+          },
+          {
+            "id": "summary_card",
+            "component": "Card",
+            "child": "summary"
+          },
+          {
+            "id": "summary",
+            "component": "Column",
+            "children": [
+              "row_count",
+              "row_premium",
+              "row_top"
+            ]
+          },
+          {
+            "id": "row_count",
+            "component": "InfoRow",
+            "label": "신규 계약",
+            "value": {
+              "@path": "/count"
+            }
+          },
+          {
+            "id": "row_premium",
+            "component": "InfoRow",
+            "label": "월 보험료 합계",
+            "value": {
+              "@path": "/premium"
+            }
+          },
+          {
+            "id": "row_top",
+            "component": "InfoRow",
+            "label": "가장 많은 상품",
+            "value": {
+              "@path": "/topProduct"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "Chart",
+            "chartType": "bar",
+            "label": "주차별 신규 계약 건수",
+            "data": {
+              "@path": "/weekly"
+            },
+            "categoryKey": "week",
+            "series": [
+              {
+                "dataKey": "count",
+                "name": "계약 건수"
+              }
+            ]
+          },
+          {
+            "id": "table",
+            "component": "Table",
+            "caption": "상품별 신규 계약",
+            "columns": [
+              {
+                "label": "상품"
+              },
+              {
+                "label": "건수",
+                "align": "right"
+              },
+              {
+                "label": "월 보험료",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              [
+                "종신보험",
+                "7건",
+                "1,240,000원"
+              ],
+              [
+                "건강보험",
+                "5건",
+                "410,000원"
+              ],
+              [
+                "연금보험",
+                "2건",
+                "600,000원"
+              ]
+            ]
+          },
+          {
+            "id": "next",
+            "component": "SuggestedAction",
+            "label": "목표 달성 전략 추천받기",
+            "action": {
+              "event": {
+                "name": "askStrategy",
+                "context": {
+                  "month": "2026-12"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "s_20261215_120000_000",
+        "path": "/",
+        "value": {
+          "month": "2026-12",
+          "period": {
+            "from": "2026-12-01",
+            "to": "2026-12-15"
+          },
+          "goalRate": 68,
+          "count": "14건",
+          "premium": "2,250,000원",
+          "topProduct": "종신보험 (7건)",
+          "weekly": [
+            {
+              "week": "1주",
+              "count": 4
+            },
+            {
+              "week": "2주",
+              "count": 6
+            },
+            {
+              "week": "3주",
+              "count": 4
+            }
+          ],
+          "byProduct": [
+            {
+              "product": "종신보험",
+              "count": 7,
+              "monthlyPremium": 1240000
+            },
+            {
+              "product": "건강보험",
+              "count": 5,
+              "monthlyPremium": 410000
+            },
+            {
+              "product": "연금보험",
+              "count": 2,
+              "monthlyPremium": 600000
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

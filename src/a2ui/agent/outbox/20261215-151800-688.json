@@ -1,0 +1,108 @@
+{
+  "id": "20261215-151800-688",
+  "prompt": "ui 요소들 보여줘",
+  "reply": "에이전트가 화면에 쓸 수 있는 UI 요소를 종류별로 모아 봤어요.",
+  "generatedBy": "claude-code /a2ui-agent",
+  "analysis": {
+    "intent": "에이전트 화면에 쓸 수 있는 UI 요소(컴포넌트)를 한눈에 보고 싶음",
+    "target": "a2ui 커스텀 카탈로그",
+    "conditions": [{ "label": "범위", "value": "표시 · 입력 · 데이터 · 행동 (가정)" }],
+    "approach": "요소를 표시·입력·데이터·행동 네 묶음으로 나눠 카드에 실제 모양으로 넣었어요."
+  },
+  "backendData": {
+    "endpoint": "GET /api/agent/ui-catalog/preview",
+    "request": {},
+    "response": {
+      "groups": ["표시", "입력", "데이터", "행동"],
+      "notice": { "enabled": true },
+      "product": "health",
+      "months": "12",
+      "chart": [
+        { "month": "9월", "count": 8 },
+        { "month": "10월", "count": 11 },
+        { "month": "11월", "count": 9 },
+        { "month": "12월", "count": 14 }
+      ]
+    }
+  },
+  "messages": [
+    { "version": "1.0", "createSurface": { "surfaceId": "s_20261215_151800_688", "catalogId": "https://example.com/a2ui/ssot-demo-catalog/v1.json" } },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "s_20261215_151800_688",
+        "components": [
+          { "id": "root", "component": "Column", "children": ["title", "card_show", "card_input", "card_data", "card_action"] },
+          { "id": "title", "component": "Text", "text": "## UI 요소 모음" },
+
+          { "id": "card_show", "component": "Card", "child": "show" },
+          { "id": "show", "component": "Column", "children": ["show_t", "show_row1", "show_row2", "show_info", "show_list"] },
+          { "id": "show_t", "component": "Text", "text": "### 표시" },
+          { "id": "show_row1", "component": "Row", "align": "center", "children": ["b1", "b2", "b3", "cnt", "dot"] },
+          { "id": "b1", "component": "Badge", "label": "AI", "tone": "ai" },
+          { "id": "b2", "component": "Badge", "label": "추천", "tone": "brand" },
+          { "id": "b3", "component": "Badge", "label": "주의", "tone": "warning" },
+          { "id": "cnt", "component": "CountBadge", "count": 3, "label": "새 알림 3개" },
+          { "id": "dot", "component": "StatusDot", "status": "success", "label": "정상" },
+          { "id": "show_row2", "component": "Row", "align": "center", "children": ["av1", "av2", "chip"] },
+          { "id": "av1", "component": "CustomerAvatar", "gender": "woman" },
+          { "id": "av2", "component": "Avatar", "initial": "김" },
+          { "id": "chip", "component": "ConditionChip", "label": "상품", "value": "건강보험" },
+          { "id": "show_info", "component": "InfoRow", "label": "월 보험료", "value": "51,800원" },
+          { "id": "show_list", "component": "TextList", "items": ["목록 항목 하나", "목록 항목 둘"] },
+
+          { "id": "card_input", "component": "Card", "child": "input" },
+          { "id": "input", "component": "Column", "children": ["input_t", "in_text", "in_switch", "in_select", "in_step"] },
+          { "id": "input_t", "component": "Text", "text": "### 입력" },
+          { "id": "in_text", "component": "TextField", "label": "고객명", "value": "" },
+          { "id": "in_switch", "component": "Switch", "label": "알림 받기", "value": { "@path": "/notice/enabled" } },
+          {
+            "id": "in_select", "component": "Select", "label": "상품",
+            "options": [{ "label": "건강보험", "value": "health" }, { "label": "종신보험", "value": "life" }],
+            "value": { "@path": "/product" }
+          },
+          { "id": "in_step", "component": "InputStepper", "label": "기간(개월)", "value": { "@path": "/months" }, "min": 1, "max": 36 },
+
+          { "id": "card_data", "component": "Card", "child": "data" },
+          { "id": "data", "component": "Column", "children": ["data_t", "chart", "table"] },
+          { "id": "data_t", "component": "Text", "text": "### 데이터" },
+          { "id": "chart", "component": "Chart", "chartType": "line", "label": "월별 계약 건수", "data": { "@path": "/chart" }, "categoryKey": "month", "series": [{ "dataKey": "count", "name": "계약 건수" }] },
+          {
+            "id": "table", "component": "Table", "caption": "예시 표",
+            "columns": [{ "label": "항목" }, { "label": "값", "align": "right" }],
+            "rows": [["계약 건수", "14건"], ["보험료 합계", "2,250,000원"]]
+          },
+
+          { "id": "card_action", "component": "Card", "child": "act" },
+          { "id": "act", "component": "Column", "children": ["act_t", "act_row", "act_sugg"] },
+          { "id": "act_t", "component": "Text", "text": "### 행동" },
+          { "id": "act_row", "component": "Row", "align": "center", "children": ["btn", "link", "quick"] },
+          { "id": "btn", "component": "Button", "variant": "primary", "child": "btn_t", "action": { "event": { "name": "clickButton" } } },
+          { "id": "btn_t", "component": "Text", "text": "버튼" },
+          { "id": "link", "component": "LinkButton", "label": "링크 버튼", "action": { "event": { "name": "clickLink" } } },
+          { "id": "quick", "component": "QuickPrompt", "label": "빠른 질문", "action": { "event": { "name": "quickPrompt" } } },
+          { "id": "act_sugg", "component": "SuggestedAction", "label": "추천 다음 행동", "action": { "event": { "name": "suggested" } } }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "s_20261215_151800_688",
+        "path": "/",
+        "value": {
+          "groups": ["표시", "입력", "데이터", "행동"],
+          "notice": { "enabled": true },
+          "product": "health",
+          "months": "12",
+          "chart": [
+            { "month": "9월", "count": 8 },
+            { "month": "10월", "count": 11 },
+            { "month": "11월", "count": 9 },
+            { "month": "12월", "count": 14 }
+          ]
+        }
+      }
+    }
+  ]
+}
